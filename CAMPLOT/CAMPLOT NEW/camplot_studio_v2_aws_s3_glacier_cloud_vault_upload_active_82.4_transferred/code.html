@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Master Post-Show Export &amp; As-Run Reconciliation Dossier</title>
+<!-- Material Symbols Outlined Font -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Space Grotesk, JetBrains Mono, Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim from Style Guidance -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#353942",
+            "error": "#ffb4ab",
+            "inverse-primary": "#006970",
+            "surface-container": "#1c2028",
+            "on-tertiary": "#680012",
+            "inverse-on-surface": "#2c3039",
+            "surface": "#0f131c",
+            "secondary-fixed-dim": "#00e382",
+            "inverse-surface": "#dfe2ee",
+            "error-container": "#93000a",
+            "surface-container-high": "#262a33",
+            "on-secondary-fixed": "#00210e",
+            "on-secondary-container": "#006c3b",
+            "on-secondary-fixed-variant": "#00522b",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#31353e",
+            "outline-variant": "#3b494b",
+            "on-tertiary-fixed-variant": "#92001d",
+            "primary": "#dbfcff",
+            "on-tertiary-fixed": "#410007",
+            "surface-container-low": "#181c24",
+            "on-background": "#dfe2ee",
+            "surface-tint": "#00dbe9",
+            "primary-fixed": "#7df4ff",
+            "secondary-fixed": "#5bffa0",
+            "on-primary-fixed": "#002022",
+            "surface-container-lowest": "#0a0e16",
+            "primary-fixed-dim": "#00dbe9",
+            "on-primary-container": "#006970",
+            "on-secondary": "#00391c",
+            "on-surface": "#dfe2ee",
+            "on-error": "#690005",
+            "surface-container-highest": "#31353e",
+            "on-primary-fixed-variant": "#004f54",
+            "tertiary-container": "#ffcecc",
+            "on-tertiary-container": "#c00029",
+            "secondary-container": "#07f68e",
+            "outline": "#849495",
+            "tertiary-fixed": "#ffdad8",
+            "secondary": "#d0ffda",
+            "on-surface-variant": "#b9cacb",
+            "primary-container": "#00f0ff",
+            "tertiary": "#fff4f3",
+            "on-primary": "#00363a",
+            "surface-dim": "#0f131c",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "background": "#0f131c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter-mobile": "0.25rem",
+            "margin-mobile": "0.5rem",
+            "space-lg": "1rem",
+            "space-sm": "0.375rem",
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "margin": "0.75rem",
+            "gutter": "0.5rem",
+            "space-xl": "1.5rem"
+          },
+          "fontFamily": {
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"],
+            "label-timecode": ["JetBrains Mono"],
+            "label-tally": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    /* Custom scanline and tactical scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b494b;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+    .technical-grid-pattern {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(59, 73, 75, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 73, 75, 0.15) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- ========================================================================= -->
+<!-- TOP APP BAR / MASTER BROADCAST HEADER (Shared Component Source of Truth)   -->
+<!-- ========================================================================= -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant z-50 sticky top-0">
+<!-- Left Brand & Context -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container" data-icon="videocam">videocam</span>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container dark:text-primary-container uppercase">CamPlot Studio v2</span>
+</div>
+<div class="h-4 w-px bg-outline-variant mx-space-xs"></div>
+<!-- Timecode Lock Indicator -->
+<div class="flex items-center gap-space-xs px-space-xs py-0.5 bg-surface-container border border-outline-variant rounded">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant">LTC LOCK:</span>
+<span class="text-label-timecode font-label-timecode text-primary-container">07:18:38:25 DF</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 text-label-tally font-label-tally rounded bg-error-container text-tertiary-fixed border border-on-tertiary-container">OFF-AIR ARCHIVE</span>
+<span class="px-space-xs py-0.5 text-label-tally font-label-tally rounded bg-surface-container-high text-primary border border-outline-variant">STAGE B: VOL-01</span>
+</div>
+</div>
+<!-- Center Navigation Links (Exact from JSON blueprint) -->
+<nav class="hidden lg:flex items-center gap-space-lg h-full">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-sm hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary px-space-xs py-1 transition-none" href="#">MCR Switcher</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-sm hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary px-space-xs py-1 transition-none" href="#">2D Stage</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-sm hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary px-space-xs py-1 transition-none" href="#">3D Viewfinder</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-sm hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary px-space-xs py-1 transition-none" href="#">PTZ Telemetry</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-sm hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary px-space-xs py-1 transition-none" href="#">Shot Rundown</a>
+<!-- Active Tab: Post-Show Archive / Dossier -->
+<a class="text-primary-container dark:text-primary-container border-b-2 border-primary-container pb-1 font-headline-sm flex items-center gap-1" href="#">
+<span>Post-Show Archive</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</a>
+</nav>
+<!-- Trailing Actions (From JSON: CUT / PGM, AUTO / TRANS, trailing_icon_actions) -->
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1 bg-surface-container-low p-1 border border-outline-variant rounded">
+<button class="px-space-sm py-1 bg-surface-container-highest text-on-surface-variant text-label-data-sm font-label-data-sm border border-outline-variant hover:border-primary-container transition-none active:scale-[0.99]" title="MCR Bus Manual Override" type="button">
+          CUT / PGM
+        </button>
+<button class="px-space-sm py-1 bg-surface-container text-on-surface-variant text-label-data-sm font-label-data-sm border border-outline-variant hover:border-primary-container transition-none active:scale-[0.99]" title="Transition Engine Reset" type="button">
+          AUTO / TRANS
+        </button>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<button class="p-1 hover:bg-surface-container-high hover:text-primary rounded text-on-surface-variant" title="Sync Reference" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high hover:text-primary rounded text-on-surface-variant" title="Active Cams Telemetry" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="videocam">videocam</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high hover:text-primary rounded text-on-surface-variant" title="Sensor Array" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="sensors">sensors</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high hover:text-primary rounded text-on-surface-variant" title="Fullscreen Rack Display" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+<!-- Director Profile Avatar Pill -->
+<div class="flex items-center gap-space-xs pl-space-xs border-l border-outline-variant">
+<div class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center text-primary-container font-label-tally text-xs font-bold border border-primary-container/40">
+          DIR
+        </div>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- SUB-HEADER / BANNER: AS-RUN RECONCILIATION DOSSIER GENERATOR              -->
+<!-- ========================================================================= -->
+<section class="bg-surface-container-lowest border-b border-outline-variant technical-grid-pattern relative">
+<div class="max-w-[1920px] mx-auto px-space-md py-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Left: Engine Status Readout -->
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm flex-wrap"><span class="px-space-xs py-0.5 text-label-tally font-label-tally bg-primary-container/20 text-primary-container border border-primary-container/60 rounded flex items-center gap-1 animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>CLOUD MAM INGEST ACTIVE (82.4%)</span><span class="px-space-xs py-0.5 text-label-tally font-label-tally bg-surface-container text-secondary-container border border-secondary-container/40 rounded flex items-center gap-1 font-mono"><span class="material-symbols-outlined text-xs">speed</span>SPEED: 9.8 Gbps (AWS DIRECT CONNECT)</span><span class="px-space-xs py-0.5 text-label-tally font-label-tally bg-surface-container text-primary font-mono border border-outline-variant rounded">ETA: 00:01:14</span><span class="text-label-data-sm font-label-data-sm text-outline hidden md:inline">BUCKET: <span class="text-on-surface-variant font-mono text-[10px]">arn:aws:s3:us-east-1:prod-mcr-stage-b-vault</span></span></div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight flex items-center gap-space-sm">
+<span>AS-RUN EXPORT ENGINE &amp; POST-SHOW RECONCILIATION DOSSIER</span>
+<span class="text-primary-container text-headline-sm font-headline-sm font-normal">| DOC ID: REC-2024-C20-092</span>
+</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-4xl">Active Multi-Part Cloud Ingest to AWS S3 Glacier Flexible Deep Vault. Committed 4 of 5 asset parts (296.3 GB of 359.6 GB transferred, 82.4%). Dedicated 100GbE AWS Direct Connect pipe verified at 9.8 Gbps with SHA-256 block-level checksum validation.</p>
+</div>
+<!-- Right: Primary Download Buttons Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm self-start lg:self-center">
+<!-- CSV Download -->
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-surface-container-high hover:bg-surface-variant text-on-surface border border-outline-variant hover:border-primary-container text-label-data-lg font-label-data-lg rounded transition-none active:scale-[0.99] group shadow-sm" type="button">
+<span class="material-symbols-outlined text-primary-container group-hover:animate-bounce" data-icon="download">download</span>
+<div class="text-left">
+<div class="leading-none text-on-surface font-semibold">DOWNLOAD AS-RUN LOG (.CSV)</div>
+<div class="text-[9px] text-outline font-mono">SHA-256: 8f9b..e41a (6.2 MB)</div>
+</div>
+</button>
+<!-- XML Master Download -->
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-surface-container-high hover:bg-surface-variant text-on-surface border border-primary-container/60 hover:border-primary-container text-label-data-lg font-label-data-lg rounded transition-none active:scale-[0.99] group shadow-sm" style="box-shadow: 0 0 10px rgba(0, 240, 255, 0.15), inset 0 0 0 1px #00f0ff;" type="button">
+<span class="material-symbols-outlined text-primary-container" data-icon="data_object">data_object</span>
+<div class="text-left">
+<div class="leading-none text-primary-container font-semibold">MASTER AS-RUN (.XML)</div>
+<div class="text-[9px] text-primary/70 font-mono">SMPTE 2067-8 / BICC AUTOMATION</div>
+</div>
+</button>
+<!-- Full Audit Dossier PDF Download -->
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-secondary-container text-on-secondary hover:bg-secondary-fixed border border-secondary-fixed text-label-data-lg font-label-data-lg rounded transition-none active:scale-[0.99] group shadow-sm font-bold" type="button">
+<span class="material-symbols-outlined text-on-secondary" data-icon="verified_user">verified_user</span>
+<div class="text-left">
+<div class="leading-none text-on-secondary font-extrabold">FULL AUDIT DOSSIER (.PDF)</div>
+<div class="text-[9px] text-on-secondary-fixed-variant font-mono">48 PAGES - CERTIFIED ENCRYPTED</div>
+</div>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE: 3-COLUMN HIGH-DENSITY BROADCAST GRID                     -->
+<!-- ========================================================================= -->
+<main class="flex-1 max-w-[1920px] w-full mx-auto p-space-md grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- ======================================================================= -->
+<!-- COLUMN 1: COMPLETE AS-RUN CUES TIMELINE (Cue 01.0 -> 20.0) [5 COLS]    -->
+<!-- ======================================================================= -->
+<div class="xl:col-span-5 flex flex-col bg-surface-container-low border border-outline-variant rounded overflow-hidden shadow-sm">
+<!-- Panel Header -->
+<div class="h-8 bg-surface-container-lowest border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="format_list_numbered">format_list_numbered</span>
+<span class="text-headline-sm font-headline-sm text-on-surface uppercase text-xs">AS-RUN EXECUTION LEDGER (20 CUES VERIFIED)</span>
+</div>
+<div class="flex items-center gap-space-xs text-[11px] font-label-data-sm text-outline">
+<span class="text-secondary-container">20/20 COMMITTED</span>
+<span class="text-outline-variant">|</span>
+<span>DISCREPANCIES: 0</span>
+</div>
+</div>
+<!-- Ledger Filter / Quick Stat Strip -->
+<div class="px-space-md py-space-xs bg-surface-container border-b border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-space-sm text-outline">
+<span>SORT: SEQUENCE (01-20)</span>
+<span>BUS: ALL SWITCHED</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-secondary-container font-mono text-[10px]">ALL SHOTS COMPLIANCE MATCHED</span>
+</div>
+</div>
+<!-- High-Density Scrollable Cue Table -->
+<div class="flex-1 overflow-y-auto max-h-[740px] divide-y divide-outline-variant/60 font-label-data-sm text-label-data-sm">
+<!-- Table Column Headers -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1 bg-surface-container-lowest text-[10px] text-outline font-semibold uppercase tracking-wider sticky top-0 z-10 border-b border-outline-variant">
+<div class="col-span-2">CUE / ID</div>
+<div class="col-span-3">START - END LTC</div>
+<div class="col-span-2">DUR</div>
+<div class="col-span-2">PGM BUS</div>
+<div class="col-span-2">DSK/DMX</div>
+<div class="col-span-1 text-right">STATUS</div>
+</div>
+<!-- Cue 01.0: Cold Open -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>01.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">
+            04:33:20:13<br/><span class="text-outline">04:35:05:00</span>
+</div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:01:44:12</div>
+<div class="col-span-2">
+<span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-01 (CRANE)</span>
+</div>
+<div class="col-span-2 text-[10px] text-outline">L3-BUG / DMX-AMB</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- Cue 02.0: Studio A-Roll Anchor Intros -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>02.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">
+            04:35:05:00<br/><span class="text-outline">04:42:19:08</span>
+</div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:07:14:08</div>
+<div class="col-span-2">
+<span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-02 (PED-C)</span>
+</div>
+<div class="col-span-2 text-[10px] text-outline">L3-SLATE / TALLY-OK</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- Cue 03.0 to Cue 05.0 -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>03.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">
+            04:42:19:08<br/><span class="text-outline">04:49:10:20</span>
+</div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:06:51:12</div>
+<div class="col-span-2">
+<span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-04 (STEADI)</span>
+</div>
+<div class="col-span-2 text-[10px] text-outline">NDISPLAY_FRUSTUM</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>04.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">
+            04:49:10:20<br/><span class="text-outline">05:02:40:02</span>
+</div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:13:29:07</div>
+<div class="col-span-2">
+<span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">PTZ-ROBOTIC-01</span>
+</div>
+<div class="col-span-2 text-[10px] text-outline">OPTICS_TRACK_FOC</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>05.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">
+            05:02:40:02<br/><span class="text-outline">05:18:22:15</span>
+</div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:15:42:13</div>
+<div class="col-span-2">
+<span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">DDR-A (VT ROLL)</span>
+</div>
+<div class="col-span-2 text-[10px] text-outline">CLIP_ID: VT-201</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- Cue 06.0 - 10.0 Condensed -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>06.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">05:18:22:15<br/><span class="text-outline">05:31:00:00</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:12:37:10</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-03 (JIB-ARM)</span></div>
+<div class="col-span-2 text-[10px] text-outline">DMX-CUE-42</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>07.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">05:31:00:00<br/><span class="text-outline">05:44:12:00</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:13:12:00</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-01 (CRANE)</span></div>
+<div class="col-span-2 text-[10px] text-outline">AR_ELEMENT_B</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>08.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">05:44:12:00<br/><span class="text-outline">05:58:30:19</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:14:18:19</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">PTZ-ROBOTIC-02</span></div>
+<div class="col-span-2 text-[10px] text-outline">PRESET-04_HEAD</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>09.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">05:58:30:19<br/><span class="text-outline">06:09:44:02</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:11:13:08</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-05 (RAIL-CAM)</span></div>
+<div class="col-span-2 text-[10px] text-outline">SYNC_GENLOCK_OK</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>10.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">06:09:44:02<br/><span class="text-outline">06:21:00:15</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:11:16:13</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">DDR-B (SPONSOR)</span></div>
+<div class="col-span-2 text-[10px] text-outline">COMMERCIAL_VERIF</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<!-- Cue 11.0 to 18.0 (Batch Mid-Section) -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>11.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">06:21:00:15<br/><span class="text-outline">06:33:45:00</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:12:44:10</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-02 (PED-C)</span></div>
+<div class="col-span-2 text-[10px] text-outline">DISP_PROMPTER_ON</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>12.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">06:33:45:00<br/><span class="text-outline">06:40:15:20</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:06:30:20</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-04 (STEADI)</span></div>
+<div class="col-span-2 text-[10px] text-outline">MO-SYS_STAR_LOCK</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>13.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">06:40:15:20<br/><span class="text-outline">06:49:00:11</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:08:44:16</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-01 (CRANE)</span></div>
+<div class="col-span-2 text-[10px] text-outline">DMX_STROBE_SYNC</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>14.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">06:49:00:11<br/><span class="text-outline">06:55:20:00</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:06:19:14</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">PTZ-ROBOTIC-01</span></div>
+<div class="col-span-2 text-[10px] text-outline">ZOOM_FOCAL_SWEEP</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>15.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">06:55:20:00<br/><span class="text-outline">07:01:05:10</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:05:45:10</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-03 (JIB-ARM)</span></div>
+<div class="col-span-2 text-[10px] text-outline">VOL_BACKGROUND_C</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>16.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">07:01:05:10<br/><span class="text-outline">07:07:33:04</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:06:27:19</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-02 (PED-C)</span></div>
+<div class="col-span-2 text-[10px] text-outline">L3_CLOSING_ROSTER</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>17.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">07:07:33:04<br/><span class="text-outline">07:11:50:00</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:04:16:21</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-05 (RAIL-CAM)</span></div>
+<div class="col-span-2 text-[10px] text-outline">WIDE_PANORAMA_FX</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center bg-surface-container-low/50">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold"><span class="text-outline-variant">#</span>18.0</div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">07:11:50:00<br/><span class="text-outline">07:15:10:00</span></div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:03:20:00</div>
+<div class="col-span-2"><span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">CAM-01 (CRANE)</span></div>
+<div class="col-span-2 text-[10px] text-outline">CREDITS_ROLL_UP</div>
+<div class="col-span-1 text-right"><span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span></div>
+</div>
+<!-- Cue 19.0: Closing Credits & Sign-off -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-1.5 hover:bg-surface-container transition-none items-center">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary font-bold">
+<span class="text-outline-variant">#</span>19.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface">
+            07:15:10:00<br/><span class="text-outline">07:18:15:00</span>
+</div>
+<div class="col-span-2 font-mono text-on-surface-variant">00:03:05:00</div>
+<div class="col-span-2">
+<span class="px-1 py-0.5 bg-surface-container-highest border border-outline-variant rounded text-on-surface font-mono text-[10px]">GRAPHICS DSK-1</span>
+</div>
+<div class="col-span-2 text-[10px] text-outline">COPYRIGHT_LEGAL</div>
+<div class="col-span-1 text-right">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- CUE 20.0: FINAL BROADCAST FADE-TO-BLACK & OFF-AIR ARCHIVE (Highlighted Concluded Event) -->
+<div class="grid grid-cols-12 gap-1 px-space-md py-2.5 bg-surface-container-highest/60 border-l-4 border-primary-container items-center" style="box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.1);">
+<div class="col-span-2 flex items-center gap-1 font-mono text-primary-container font-extrabold text-[12px]">
+<span class="material-symbols-outlined text-xs" data-icon="flag">flag</span>
+            #20.0
+          </div>
+<div class="col-span-3 font-mono text-[11px] text-on-surface font-bold">
+            07:18:15:00<br/><span class="text-primary-container">07:18:38:25</span>
+</div>
+<div class="col-span-2 font-mono text-primary font-bold">00:00:23:25</div>
+<div class="col-span-2">
+<span class="px-1.5 py-0.5 bg-error-container text-tertiary-fixed border border-on-tertiary-container rounded text-[10px] font-mono font-bold">
+              BLACK / FTB
+            </span>
+</div>
+<div class="col-span-2 text-[10px] text-primary font-semibold">
+            OFF-AIR ARCHIVE
+          </div>
+<div class="col-span-1 text-right">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-container text-on-secondary font-bold text-[10px]">
+              ✓
+            </span>
+</div>
+</div>
+</div>
+<!-- Footer Metadata Bar -->
+<div class="h-9 px-space-md bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm text-outline">
+<span>TOTAL RUNTIME: <strong class="text-on-surface font-mono">02:45:18:12</strong></span>
+<span class="text-secondary-container">FRAME DROPS: 0 (100.0% RECONCILED)</span>
+</div>
+</div>
+<!-- ======================================================================= -->
+<!-- COLUMN 2: LIVE EXPORT CONFIGURATION & FORMAT SELECTOR [4 COLS]           -->
+<!-- ======================================================================= -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Panel 1: Format Selector & Cryptographic Token -->
+<div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+<div class="h-8 bg-surface-container-lowest border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="tune">tune</span>
+<span class="text-headline-sm font-headline-sm text-on-surface uppercase text-xs">EXPORT FORMAT &amp; ENCODER PROFILE</span>
+</div>
+<span class="text-[10px] font-label-data-sm text-secondary-container font-mono">ENGINE READY</span>
+</div>
+<div class="p-space-md space-y-space-md">
+<!-- Radio Format Selector (Avionics style switch buttons) -->
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Option 1: SMPTE XML -->
+<label class="relative flex flex-col p-2 bg-surface-container border border-primary-container rounded cursor-pointer text-left">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-xs font-bold text-primary-container">SMPTE ST 2067-8</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1 font-mono">Broadcast XML Automation</span>
+<input checked="" class="sr-only" name="export_format" type="radio"/>
+</label>
+<!-- Option 2: CSV Raw -->
+<label class="relative flex flex-col p-2 bg-surface-container-high border border-outline-variant hover:border-outline rounded cursor-pointer text-left">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-xs font-bold text-on-surface">RAW CSV LOG</span>
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</div>
+<span class="text-[10px] text-outline mt-1 font-mono">Comma Separated Telemetry</span>
+<input class="sr-only" name="export_format" type="radio"/>
+</label>
+<!-- Option 3: JSON Unreal Engine -->
+<label class="relative flex flex-col p-2 bg-surface-container-high border border-outline-variant hover:border-outline rounded cursor-pointer text-left">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-xs font-bold text-on-surface">UNREAL ICVFX</span>
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</div>
+<span class="text-[10px] text-outline mt-1 font-mono">nDisplay Tracking JSON</span>
+<input class="sr-only" name="export_format" type="radio"/>
+</label>
+<!-- Option 4: Audit Dossier PDF -->
+<label class="relative flex flex-col p-2 bg-surface-container-high border border-outline-variant hover:border-outline rounded cursor-pointer text-left">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-xs font-bold text-on-surface">AUDIT DOSSIER</span>
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</div>
+<span class="text-[10px] text-outline mt-1 font-mono">48p Compliance PDF</span>
+<input class="sr-only" name="export_format" type="radio"/>
+</label>
+</div>
+<!-- Cryptographic Hash Inspector -->
+<div class="p-space-sm bg-surface-container-lowest border border-outline-variant rounded space-y-1">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm text-outline">
+<span>CRYPTOGRAPHIC MANIFEST HASH</span>
+<span class="text-secondary-container">ALGORITHM: SHA-256</span>
+</div>
+<div class="font-mono text-[11px] text-primary break-all bg-surface-container px-2 py-1 rounded border border-outline-variant/80 select-all">
+              e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+            </div>
+<div class="flex items-center justify-between text-[9px] font-mono text-on-surface-variant pt-1">
+<span>LTO-9 CARTRIDGE: <strong class="text-on-surface">#LTO9-OFF-AIR-9904</strong></span>
+<span>CHECKSUM STATUS: <strong class="text-secondary-container">VERIFIED VALID</strong></span>
+</div>
+</div>
+<!-- Technical Specs Grid -->
+<div class="grid grid-cols-2 gap-space-xs text-label-data-sm font-label-data-sm">
+<div class="p-2 bg-surface-container border border-outline-variant rounded">
+<span class="text-outline text-[10px] block">TOTAL BROADCAST TIME</span>
+<span class="text-on-surface font-mono font-bold text-sm">02h 45m 18s 12f</span>
+</div>
+<div class="p-2 bg-surface-container border border-outline-variant rounded">
+<span class="text-outline text-[10px] block">TOTAL SWITCH TRANSITIONS</span>
+<span class="text-primary-container font-mono font-bold text-sm">184 CUTS / 12 DISS</span>
+</div>
+<div class="p-2 bg-surface-container border border-outline-variant rounded">
+<span class="text-outline text-[10px] block">DROP FRAME ACCURACY</span>
+<span class="text-secondary-container font-mono font-bold text-sm">SMPTE 12M EXACT</span>
+</div>
+<div class="p-2 bg-surface-container border border-outline-variant rounded">
+<span class="text-outline text-[10px] block">AUDIO LOUDNESS EBU R128</span>
+<span class="text-on-surface font-mono font-bold text-sm">-23.8 LUFS (±0.2)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 2: Master Delivery Package Checklist & Batch Progress -->
+<div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden flex-1 flex flex-col">
+<div class="h-8 bg-surface-container-lowest border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="inventory_2">inventory_2</span>
+<span class="text-headline-sm font-headline-sm text-on-surface uppercase text-xs">POST-SHOW ARCHIVE ASSETS CHECKLIST</span>
+</div>
+<span class="text-[10px] font-mono text-outline"><span class="text-primary-container font-semibold animate-pulse">STREAMING 4/5 SYNCED (82.4%)</span></span>
+</div>
+<div class="p-space-md space-y-space-sm flex-1 flex flex-col justify-between">
+<div class="space-y-2 font-label-data-sm text-label-data-sm"><div class="p-2 bg-surface-container-high border border-primary-container/60 rounded space-y-1"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm animate-spin">sync</span><div><div class="text-on-surface font-medium">Video PGM Master (ProRes 4444 XQ)</div><div class="text-[9px] text-outline font-mono">1080p59.94 / SMPTE 2110-20 / 342.8 GB</div></div></div><span class="text-primary-container font-mono text-xs font-bold">81.2%</span></div><div class="w-full bg-surface-container-lowest h-1.5 rounded overflow-hidden"><div class="bg-primary-container h-full rounded" style="width: 81.2%"></div></div><div class="flex items-center justify-between text-[9px] font-mono text-outline"><span>CHUNK 1,114 / 1,372 (278.4 GB / 342.8 GB)</span><span class="text-secondary-container">9.8 Gbps STREAMING</span></div></div><div class="flex items-center justify-between p-2 bg-surface-container border border-secondary-container/40 rounded"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span><div><div class="text-on-surface font-medium">Discrete 16-Ch Audio Stems (24-bit/48kHz)</div><div class="text-[9px] text-outline font-mono">AES67 Audio / SMPTE 2110-30 / 14.1 GB</div></div></div><span class="text-secondary-container font-mono text-xs font-bold">SYNCED (100%)</span></div><div class="flex items-center justify-between p-2 bg-surface-container border border-secondary-container/40 rounded"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span><div><div class="text-on-surface font-medium">PTZ &amp; Mo-Sys Camera Tracking Logs</div><div class="text-[9px] text-outline font-mono">Sub-millimeter Telemetry FIZ / 840 MB</div></div></div><span class="text-secondary-container font-mono text-xs font-bold">SYNCED (100%)</span></div><div class="flex items-center justify-between p-2 bg-surface-container border border-secondary-container/40 rounded"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span><div><div class="text-on-surface font-medium">GrandMA3 DMX Lighting Cue Snapshot</div><div class="text-[9px] text-outline font-mono">ArtNet / sACN Raw Log Dump / 120 MB</div></div></div><span class="text-secondary-container font-mono text-xs font-bold">SYNCED (100%)</span></div><div class="flex items-center justify-between p-2 bg-surface-container border border-secondary-container/40 rounded"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span><div><div class="text-on-surface font-medium">nDisplay Volume Shader Cache &amp; LUT Map</div><div class="text-[9px] text-outline font-mono">ACEScc OCIO Configs + Geometry / 1.8 GB</div></div></div><span class="text-secondary-container font-mono text-xs font-bold">SYNCED (100%)</span></div></div>
+<!-- Batch Ingest Button -->
+<div class="pt-2"><div class="p-2 bg-surface-container-high border border-primary-container/40 rounded flex flex-col gap-1"><div class="flex items-center justify-between text-label-data-sm font-label-data-sm"><span class="flex items-center gap-1.5 text-primary font-bold text-xs"><span class="material-symbols-outlined text-primary-container text-sm animate-pulse">cloud_sync</span>TAR.GZ STREAMING TO AWS S3 GLACIER MULTI-PART</span><span class="text-secondary-container font-mono text-[10px]">BUFFER: HEALTHY (98.4%)</span></div><div class="text-[10px] text-outline font-mono">Direct socket write to AWS S3 Glacier API via High-Throughput Ingest Pipeline</div></div></div>
+</div>
+</div>
+</div>
+<!-- ======================================================================= -->
+<!-- COLUMN 3: CHAIN OF CUSTODY & COMPLIANCE SIGN-OFF [3 COLS]               -->
+<!-- ======================================================================= -->
+<div class="xl:col-span-3 flex flex-col gap-space-md">
+<!-- Panel 1: Digital Signatures & Security Clearance -->
+<div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+<div class="h-8 bg-surface-container-lowest border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="badge">badge</span>
+<span class="text-headline-sm font-headline-sm text-on-surface uppercase text-xs">CHAIN OF CUSTODY &amp; CLEARANCES</span>
+</div>
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="lock">lock</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<!-- Sign-off 1: Lead TD -->
+<div class="p-space-xs bg-surface-container border border-outline-variant rounded flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="text-xs font-bold text-on-surface">Marcus Vance, Lead TD</div>
+<div class="text-[10px] text-outline font-mono">TECH DIR #992-B • ID-AUTH-OK</div>
+<div class="text-[9px] text-secondary-container font-mono">SIGNED: 07:19:02:10 DF</div>
+</div>
+<span class="px-1.5 py-0.5 bg-secondary-container/20 text-secondary-container border border-secondary-container/40 text-[10px] font-mono font-bold rounded">
+              VERIFIED
+            </span>
+</div>
+<!-- Sign-off 2: MCR Supervisor -->
+<div class="p-space-xs bg-surface-container border border-outline-variant rounded flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="text-xs font-bold text-on-surface">Elena Rostova, MCR Head</div>
+<div class="text-[10px] text-outline font-mono">BROADCAST COMPLIANCE OFCR</div>
+<div class="text-[9px] text-secondary-container font-mono">SIGNED: 07:19:14:00 DF</div>
+</div>
+<span class="px-1.5 py-0.5 bg-secondary-container/20 text-secondary-container border border-secondary-container/40 text-[10px] font-mono font-bold rounded">
+              VERIFIED
+            </span>
+</div>
+<!-- Sign-off 3: ICVFX Lead Engineer -->
+<div class="p-space-xs bg-surface-container border border-outline-variant rounded flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="text-xs font-bold text-on-surface">Dr. Kevin Thorne, VP Lead</div>
+<div class="text-[10px] text-outline font-mono">VOL-01 UNREAL OPERATOR</div>
+<div class="text-[9px] text-secondary-container font-mono">SIGNED: 07:19:28:18 DF</div>
+</div>
+<span class="px-1.5 py-0.5 bg-secondary-container/20 text-secondary-container border border-secondary-container/40 text-[10px] font-mono font-bold rounded">
+              VERIFIED
+            </span>
+</div>
+<!-- Cold Media Storage Hardware Safe Lock -->
+<div class="p-space-sm bg-surface-container-lowest border border-outline-variant rounded space-y-1">
+<div class="flex items-center gap-1.5 text-secondary-container font-label-data-sm text-xs font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="shield">shield</span>
+<span>LTO-9 VAULT DEPOSITORY ENCRYPTION</span>
+</div>
+<p class="text-[10px] text-on-surface-variant font-mono leading-relaxed">
+              AES-256 GCM Hardware Lock engaged on Cartridge #LTO9-OFF-AIR-9904. Master recovery seed stored in MCR HSM Key Ring #4.
+            </p>
+</div>
+</div>
+</div>
+<!-- Panel 2: Quick Dispatch & Terminal Controls -->
+<div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden flex-1 flex flex-col">
+<div class="h-8 bg-surface-container-lowest border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="bolt">bolt</span>
+<span class="text-headline-sm font-headline-sm text-on-surface uppercase text-xs">INGEST DISPATCH &amp; CLOUD SYNC</span>
+</div>
+<span class="text-[10px] font-label-data-sm text-outline">AWS US-EAST-1</span>
+</div>
+<div class="p-space-md space-y-space-sm flex-1 flex flex-col justify-between font-label-data-sm"><div class="space-y-space-sm"><div class="p-2 bg-surface-container-lowest border border-primary-container/60 rounded space-y-1.5"><div class="flex items-center justify-between"><span class="text-label-tally font-label-tally text-primary-container flex items-center gap-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>S3 GLACIER VAULT INGESTION</span><span class="text-xs font-mono font-bold text-secondary-container">82.4%</span></div><div class="w-full bg-surface-container-highest h-2 rounded overflow-hidden"><div class="bg-secondary-container h-full rounded transition-none" style="width: 82.4%"></div></div><div class="flex items-center justify-between text-[10px] font-mono text-outline"><span>TRANSFERRED: <strong class="text-on-surface">296.3 GB / 359.6 GB</strong></span><span>REMAINING: <strong class="text-primary">63.3 GB</strong></span></div></div><div class="p-2 bg-surface-container border border-outline-variant rounded space-y-1"><div class="text-[10px] text-outline font-mono flex items-center justify-between"><span>S3 TARGET URI</span><span class="text-secondary-container text-[9px]">TLS 1.3 / ENCRYPTED</span></div><div class="text-[10px] text-primary font-mono break-all bg-surface-container-lowest p-1 rounded border border-outline-variant/60 select-all leading-tight">arn:aws:s3:us-east-1:mcr-stage-b-offair-archive-vault/2024-C20-092/</div></div><div class="space-y-1"><div class="text-[10px] font-label-tally text-outline uppercase tracking-wider">MULTI-PART STREAMS (4/5 COMMITTED)</div><div class="space-y-1 text-[10px] font-mono"><div class="p-1.5 bg-surface-container border border-primary-container/40 rounded flex items-center justify-between"><div><span class="text-primary font-bold">PART 01</span> <span class="text-on-surface">PGM ProRes 4444 XQ</span></div><span class="text-primary-container font-bold animate-pulse">81.2% (CHUNK 1114/1372)</span></div><div class="p-1.5 bg-surface-container-low border border-outline-variant rounded flex items-center justify-between text-outline"><div><span class="text-secondary-container font-bold">PART 02</span> <span class="text-on-surface-variant">16-Ch Audio Stems</span></div><span class="text-secondary-container">100% (VERIFIED)</span></div><div class="p-1.5 bg-surface-container-low border border-outline-variant rounded flex items-center justify-between text-outline"><div><span class="text-secondary-container font-bold">PART 03</span> <span class="text-on-surface-variant">PTZ / Mo-Sys Tracking</span></div><span class="text-secondary-container">100% (VERIFIED)</span></div><div class="p-1.5 bg-surface-container-low border border-outline-variant rounded flex items-center justify-between text-outline"><div><span class="text-secondary-container font-bold">PART 04</span> <span class="text-on-surface-variant">GrandMA3 DMX Logs</span></div><span class="text-secondary-container">100% (VERIFIED)</span></div><div class="p-1.5 bg-surface-container-low border border-outline-variant rounded flex items-center justify-between text-outline"><div><span class="text-secondary-container font-bold">PART 05</span> <span class="text-on-surface-variant">nDisplay Shader Cache</span></div><span class="text-secondary-container">100% (VERIFIED)</span></div></div></div><div class="p-2 bg-surface-container-lowest border border-outline-variant rounded flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">verified</span><div class="text-[9px] text-on-surface-variant font-mono leading-tight"><strong class="text-secondary-container">GLACIER VAULT LOCK ENFORCED:</strong> WORM policy active • Immutable 7-year retention compliance lock.</div></div><div class="grid grid-cols-2 gap-space-xs pt-1"><button class="py-1.5 px-2 bg-surface-container hover:bg-surface-container-high border border-outline-variant hover:border-primary-container text-on-surface font-label-data-sm text-[10px] rounded flex items-center justify-center gap-1 transition-none" type="button"><span class="material-symbols-outlined text-xs">pause_circle</span><span>PAUSE / THROTTLE</span></button><button class="py-1.5 px-2 bg-surface-container hover:bg-surface-container-high border border-outline-variant hover:border-primary-container text-primary-container font-label-data-sm text-[10px] rounded flex items-center justify-center gap-1 transition-none" type="button"><span class="material-symbols-outlined text-xs">receipt_long</span><span>VIEW S3 EVENT LOGS</span></button></div></div><div class="pt-space-sm border-t border-outline-variant/60 flex items-center justify-between"><button class="w-full py-1.5 bg-error-container/30 hover:bg-error-container text-tertiary border border-on-tertiary-container hover:border-error text-[10px] font-bold uppercase tracking-wider rounded flex items-center justify-center gap-1 transition-none" type="button"><span class="material-symbols-outlined text-error text-xs">cancel</span><span>ABORT S3 INGEST UPLOAD</span></button></div></div>
+</div>
+</div>
+</main>
+<!-- ========================================================================= -->
+<!-- TELEMETRY FOOTER STATUS DOCK                                             -->
+<!-- ========================================================================= -->
+<footer class="h-8 bg-surface-container-lowest border-t border-outline-variant px-space-md flex items-center justify-between text-label-data-sm font-label-data-sm text-outline z-40">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-mono">SMPTE 2110 IP MATRIX: ONLINE</span>
+</div>
+<div class="hidden sm:flex items-center gap-1">
+<span class="text-outline-variant">|</span>
+<span>GENLOCK: <strong class="text-primary font-mono">PTP LOCKED (ST 2059-2)</strong></span>
+</div>
+<div class="hidden md:flex items-center gap-1">
+<span class="text-outline-variant">|</span>
+<span>LATENCY JITTER: <strong class="text-on-surface font-mono">&lt;0.04ms</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="hidden lg:inline text-on-surface-variant font-mono">CAMPLOT STUDIO TELEMETRY CORE v2.4.19-RUNDOWN</span>
+<div class="flex items-center gap-1 text-primary-container font-mono">
+<span class="material-symbols-outlined text-xs" data-icon="terminal">terminal</span>
+<span>S3 GLACIER INGEST: 82.4% (9.8 Gbps)</span>
+</div>
+</div>
+</footer>
+</body></html>

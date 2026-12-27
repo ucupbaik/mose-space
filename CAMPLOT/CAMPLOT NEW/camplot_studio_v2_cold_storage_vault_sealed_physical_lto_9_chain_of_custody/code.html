@@ -1,0 +1,652 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CamPlot Studio v2 - Cold Storage Vault Sealed &amp; Physical LTO-9 Chain of Custody Handover</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00522b",
+            "surface-dim": "#0f131c",
+            "on-secondary": "#00391c",
+            "primary": "#dbfcff",
+            "surface-container-lowest": "#0a0e16",
+            "on-tertiary-fixed-variant": "#92001d",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#00210e",
+            "surface-container-low": "#181c24",
+            "on-tertiary-fixed": "#410007",
+            "inverse-on-surface": "#2c3039",
+            "surface-bright": "#353942",
+            "secondary-fixed-dim": "#00e382",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#006c3b",
+            "tertiary": "#fff4f3",
+            "surface": "#0f131c",
+            "surface-container": "#1c2028",
+            "secondary": "#d0ffda",
+            "primary-container": "#00f0ff",
+            "error": "#ffb4ab",
+            "background": "#0f131c",
+            "outline": "#849495",
+            "on-primary": "#00363a",
+            "inverse-primary": "#006970",
+            "on-primary-container": "#006970",
+            "on-tertiary-container": "#c00029",
+            "inverse-surface": "#dfe2ee",
+            "error-container": "#93000a",
+            "secondary-fixed": "#5bffa0",
+            "surface-tint": "#00dbe9",
+            "on-primary-fixed": "#002022",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "on-primary-fixed-variant": "#004f54",
+            "primary-fixed": "#7df4ff",
+            "on-surface-variant": "#b9cacb",
+            "on-surface": "#dfe2ee",
+            "on-tertiary": "#680012",
+            "outline-variant": "#3b494b",
+            "tertiary-fixed": "#ffdad8",
+            "surface-variant": "#31353e",
+            "surface-container-highest": "#31353e",
+            "on-background": "#dfe2ee",
+            "primary-fixed-dim": "#00dbe9",
+            "tertiary-container": "#ffcecc",
+            "secondary-container": "#07f68e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-xl": "1.5rem",
+            "gutter": "0.5rem",
+            "space-lg": "1rem",
+            "margin-mobile": "0.5rem",
+            "gutter-mobile": "0.25rem",
+            "margin": "0.75rem",
+            "space-sm": "0.375rem"
+          },
+          "fontFamily": {
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "label-timecode": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"],
+            "label-tally": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #3b494b;
+    }
+    .barcode-lines {
+      background: repeating-linear-gradient(
+        90deg,
+        #dfe2ee,
+        #dfe2ee 2px,
+        transparent 2px,
+        transparent 4px,
+        #dfe2ee 4px,
+        #dfe2ee 7px,
+        transparent 7px,
+        transparent 9px,
+        #dfe2ee 9px,
+        #dfe2ee 13px,
+        transparent 13px,
+        transparent 14px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-surface-container-lowest min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TOP MASTER RIBBON (TopNavBar Authority Pattern) -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant z-50 sticky top-0 shrink-0">
+<!-- Brand / Studio Tag -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container" data-icon="videocam">videocam</span>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Primary Operational Status Badges -->
+<div class="flex items-center gap-space-xs">
+<!-- WORM Locked (Emerald) -->
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary-container/40 text-secondary-container font-label-tally text-label-tally">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span>
+          WORM VAULT IMMUTABLE [LOCKED]
+        </span>
+<!-- Courier In-Transit (Amber) -->
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/40 text-amber-400 font-label-tally text-label-tally">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          COURIER IN-TRANSIT
+        </span>
+<!-- Genlock Standby -->
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label-data-sm text-label-data-sm">
+          GENLOCK: DISENGAGED (STANDBY)
+        </span>
+</div>
+</div>
+<!-- Telemetry Clock & Compliance Metadata -->
+<div class="hidden lg:flex items-center gap-space-lg text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface-variant">UTC CLOCK:</span>
+<span class="text-primary-container font-label-timecode text-label-timecode tracking-wider" id="live-utc">07:17:56 UTC</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface-variant">MANIFEST:</span>
+<span class="text-on-surface font-semibold">#MAN-2025-0520-X88</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container" data-icon="verified_user">verified_user</span>
+<span class="text-on-surface-variant">COMPLIANCE:</span>
+<span class="text-secondary-container">SEC-17a-4 / WORM CERTIFIED</span>
+</div>
+</div>
+<!-- Header Actions -->
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface text-label-data-sm font-label-data-sm transition-none">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+        PRINT COC MANIFEST
+      </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface text-label-data-sm font-label-data-sm transition-none">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+        AUDIT TRAILS
+      </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-primary-container text-label-data-sm font-label-data-sm font-semibold transition-none">
+<span class="material-symbols-outlined text-primary-container" data-icon="restart_alt">restart_alt</span>
+        START NEW PRODUCTION SETUP
+      </button>
+</div>
+</header>
+<!-- MAIN SCROLL CONTAINER -->
+<main class="flex-1 flex flex-col p-space-md gap-space-md custom-scroll">
+<!-- TOP HERO CONFIRMATION BANNER: WORM HARDWARE LOCK RECORD -->
+<section class="border border-outline-variant bg-surface-container-lowest p-space-md relative overflow-hidden">
+<!-- Neon highlight line replicating anodized milled rack hardware -->
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-secondary-container via-primary-container to-secondary-container"></div>
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="p-3 bg-secondary-container/10 border border-secondary-container/40 rounded flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container" data-icon="lock" style="font-variation-settings: 'FILL' 1; font-size: 28px;">lock</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">MEDIA VAULT HARDWARE WRITE-LOCK COMMITTED &amp; PHYSICAL LOGISTICS DISPATCHED</span>
+<span class="px-1.5 py-0.2 bg-secondary-container/20 text-secondary-container font-label-data-sm text-label-data-sm rounded border border-secondary-container/40 uppercase">FINAL CUSTODY</span>
+</div>
+<div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-label-data-sm text-label-data-sm text-on-surface-variant">
+<span>ROOT SHA-512: <strong class="text-on-surface font-label-data-sm font-normal">8f4e2b9c71d604e1a052fa99872e411b9c3f1e72e389d...4401</strong></span>
+<span>•</span>
+<span class="text-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary-container" data-icon="verified">verified</span>
+                OPTICAL FUSE INTACT &amp; WORM BURN VERIFIED
+              </span>
+<span>•</span>
+<span>RETENTION WINDOW: <strong class="text-primary-container">7-YEAR WORM LOCK (EXPIRES 2032-05-18)</strong></span>
+</div>
+</div>
+</div>
+<!-- Micro Hardware Register State -->
+<div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant px-space-md py-1.5 rounded shrink-0">
+<div class="flex flex-col text-right">
+<span class="text-[9px] uppercase tracking-wider text-on-surface-variant font-label-data-sm">HARDWARE REGISTER BURN</span>
+<span class="font-label-data-sm text-label-data-sm text-secondary-container font-semibold">REG_0x7F41_COMMITTED</span>
+</div>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<div class="flex flex-col text-right">
+<span class="text-[9px] uppercase tracking-wider text-on-surface-variant font-label-data-sm">AS-RUN TIMECODE ARCHIVE</span>
+<span class="font-label-timecode text-label-data-lg text-primary-container">23:59:59:24 LOCK</span>
+</div>
+</div>
+</div>
+</section>
+<!-- BENTO 3-PANEL HIGH-DENSITY BROADCAST GRID (24-Column Matrix / Desktop Architecture) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md flex-1">
+<!-- LEFT PANEL: PHYSICAL ARMORED COURIER LOGISTICS & CHAIN OF CUSTODY (4 Cols) -->
+<section class="lg:col-span-4 border border-outline-variant bg-surface-container-lowest flex flex-col">
+<!-- Panel Header -->
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container" data-icon="local_shipping">local_shipping</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider text-[11px]">PHYSICAL ARMORED COURIER LOGISTICS &amp; COC</h2>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-label-tally text-[9px] border border-amber-500/30">DISPATCHED</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md flex-1">
+<!-- Logistics Card -->
+<div class="bg-surface-container-low border border-outline-variant p-space-sm flex flex-col gap-space-xs">
+<div class="flex justify-between items-center pb-space-xs border-b border-outline-variant/60">
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant uppercase">ARMORED COURIER</span>
+<span class="font-label-data-sm text-label-data-sm text-primary font-bold">Iron Mountain Secure Transport / Brink's Media</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-label-data-sm font-label-data-sm pt-1">
+<div>
+<span class="text-on-surface-variant block text-[9px]">WAYBILL NUMBER</span>
+<span class="text-on-surface font-semibold font-label-data-sm">#IM-GLO-88219-UK</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[9px]">ARMORED VEHICLE ID</span>
+<span class="text-primary-container font-semibold font-label-data-sm">#SEC-VAN-04 (LIVE GPS)</span>
+</div>
+</div>
+<!-- Live GPS Status Sub-box -->
+<div class="mt-2 bg-surface-container-lowest border border-outline-variant p-2 rounded flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+</span>
+<div class="text-[10px] font-label-data-sm leading-tight">
+<div class="text-on-surface font-semibold">TRANSIT DESTINATION:</div>
+<div class="text-on-surface-variant">Bunker Vault B - Berkshire Deep Salt Cavern</div>
+</div>
+</div>
+<span class="font-label-timecode text-primary-container text-[11px] font-bold">ETA 03:15 UTC</span>
+</div>
+</div>
+<!-- Custodial Chain Timeline (Stepped Ledger) -->
+<div class="flex-1 flex flex-col">
+<div class="font-headline-sm text-headline-sm text-on-surface-variant text-[11px] uppercase tracking-wider mb-2 flex items-center justify-between">
+<span>CHAIN OF CUSTODY (COC) AUDIT TRAIL</span>
+<span class="text-[9px] text-secondary-container">100% SIGNED</span>
+</div>
+<div class="relative pl-5 border-l border-outline-variant space-y-4 py-1 flex-1">
+<!-- Item 1 -->
+<div class="relative group">
+<span class="absolute -left-[25px] top-0.5 w-2.5 h-2.5 rounded-full bg-secondary-container border border-surface-container-lowest"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-data-sm text-label-data-sm text-secondary-container font-bold">01:35 UTC</span>
+<span class="font-label-data-sm text-[9px] text-on-surface-variant">STAGE A MCR</span>
+</div>
+<div class="text-[11px] text-on-surface font-medium leading-tight">MCR Master Record Sealed</div>
+<div class="text-[10px] text-on-surface-variant font-label-data-sm">Lead TD: M. Vance • PGM/PVW Bus Lock</div>
+</div>
+<!-- Item 2 -->
+<div class="relative group">
+<span class="absolute -left-[25px] top-0.5 w-2.5 h-2.5 rounded-full bg-secondary-container border border-surface-container-lowest"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-data-sm text-label-data-sm text-secondary-container font-bold">01:42 UTC</span>
+<span class="font-label-data-sm text-[9px] text-on-surface-variant">LTO RACK 02</span>
+</div>
+<div class="text-[11px] text-on-surface font-medium leading-tight">LTO-9 Dual-Spool Ejected &amp; Verified</div>
+<div class="text-[10px] text-on-surface-variant font-label-data-sm">Hash Match 100% • Physical Write-Protect Lug Locked</div>
+</div>
+<!-- Item 3 -->
+<div class="relative group">
+<span class="absolute -left-[25px] top-0.5 w-2.5 h-2.5 rounded-full bg-secondary-container border border-surface-container-lowest"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-data-sm text-label-data-sm text-secondary-container font-bold">01:48 UTC</span>
+<span class="font-label-data-sm text-[9px] text-on-surface-variant">SECURITY GATE 3</span>
+</div>
+<div class="text-[11px] text-on-surface font-medium leading-tight">Armored Courier Biometric Handshake</div>
+<div class="text-[10px] text-on-surface-variant font-label-data-sm">Dual Key Card Sign-off • Optical Barcode Scanned</div>
+</div>
+<!-- Item 4 (Current) -->
+<div class="relative group">
+<span class="absolute -left-[25px] top-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-surface-container-lowest animate-pulse"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-data-sm text-label-data-sm text-amber-400 font-bold">CURRENT</span>
+<span class="font-label-data-sm text-[9px] text-amber-300">HIGHWAY M4 WEST</span>
+</div>
+<div class="text-[11px] text-on-surface font-medium leading-tight">Vehicle En Route Under Telemetry Guard</div>
+<div class="text-[10px] text-on-surface-variant font-label-data-sm">Temp: 19.2°C • Shock Sensors: Nominal 0.02G</div>
+</div>
+</div>
+</div>
+<!-- Digital Signature & Badge Badge Record -->
+<div class="bg-surface-container-low border border-outline-variant p-space-sm rounded">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[9px] font-label-data-sm text-on-surface-variant uppercase">COURIER BADGE &amp; CRYPTO-SIG</span>
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="fingerprint">fingerprint</span>
+</div>
+<div class="font-label-data-sm text-[10px] text-on-surface">AGENT: D. CHENEY (BRINKS #891-B)</div>
+<div class="font-label-data-sm text-[9px] text-primary-container truncate">ECDSA: 3045022100cfb8...4a2b918730450220268a</div>
+</div>
+</div>
+</section>
+<!-- CENTER PANEL: LTO-9 PHYSICAL TAPE SPECIFICATION & INTEGRITY CERTIFICATE (5 Cols) -->
+<section class="lg:col-span-5 border border-outline-variant bg-surface-container-lowest flex flex-col">
+<!-- Panel Header -->
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container" data-icon="layers">layers</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider text-[11px]">LTO-9 PHYSICAL TAPE SPECIFICATION &amp; INTEGRITY</h2>
+</div>
+<span class="font-label-data-sm text-[9px] text-on-surface-variant font-semibold">TAPE 01 OF 01</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md flex-1">
+<!-- Tape Blueprint & Barcode Visualizer Box -->
+<div class="border border-outline-variant bg-surface-container-low p-space-md relative overflow-hidden">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<!-- Cartridge Schematic -->
+<div class="flex items-center gap-3">
+<div class="w-20 h-16 bg-surface-container-lowest border border-outline-variant rounded relative flex flex-col justify-between p-1.5 shadow-inner">
+<div class="flex justify-between items-center">
+<span class="text-[7px] font-label-data-sm text-on-surface-variant">LTO-9</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+</div>
+<!-- Spool indicators -->
+<div class="flex justify-around items-center my-auto">
+<div class="w-4 h-4 rounded-full border border-primary-container/60 border-dashed flex items-center justify-center">
+<div class="w-1 h-1 bg-primary-container rounded-full"></div>
+</div>
+<div class="w-4 h-4 rounded-full border border-outline flex items-center justify-center">
+<div class="w-1 h-1 bg-outline rounded-full"></div>
+</div>
+</div>
+<div class="text-[6px] font-label-data-sm text-center text-primary-container tracking-tighter">WORM COMMITTED</div>
+</div>
+<!-- Serial & Tape ID -->
+<div>
+<div class="text-[10px] font-label-data-sm text-on-surface-variant">SERIAL NUMBER</div>
+<div class="font-label-data-lg text-headline-sm font-bold text-on-surface tracking-wider">#LT09-STGA-084</div>
+<div class="text-[10px] font-label-data-sm text-primary-container mt-0.5">MEDIUM: LTO Ultrium Gen 9 (WORM)</div>
+</div>
+</div>
+<!-- Barcode Display -->
+<div class="flex flex-col items-center border border-outline-variant bg-surface-container-lowest px-3 py-1.5 rounded">
+<div class="w-36 h-8 barcode-lines"></div>
+<div class="font-label-data-sm text-[10px] tracking-widest text-on-surface mt-1">STGA-084-CYC4</div>
+</div>
+</div>
+<!-- Capacity Bar -->
+<div class="mt-space-md pt-space-xs border-t border-outline-variant/60">
+<div class="flex justify-between text-label-data-sm font-label-data-sm mb-1">
+<span class="text-on-surface-variant">PAYLOAD: <strong class="text-on-surface">17.01 TB</strong> (NATIVE 18.0 TB CAPACITY)</span>
+<span class="text-secondary-container">94.5% FILL FACTOR</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex">
+<div class="bg-primary-container h-full w-[20%]" title="Part 0: PGM Clean/Dirty"></div>
+<div class="bg-secondary-container h-full w-[65%]" title="Part 1: Multicam ISOs"></div>
+<div class="bg-amber-400 h-full w-[7%]" title="Part 2: Frustum &amp; Mo-Sys Telemetry"></div>
+<div class="bg-outline h-full w-[2.5%]" title="Part 3: SMPTE ST 2059 Logs"></div>
+</div>
+</div>
+</div>
+<!-- Content Partition Breakdown -->
+<div class="flex-1 flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant text-[11px] uppercase tracking-wider mb-2">PARTITION ALLOCATION MANIFEST</span>
+<div class="space-y-1.5 font-label-data-sm text-label-data-sm">
+<!-- Partition 0 -->
+<div class="flex items-center justify-between p-2 bg-surface-container-low border border-outline-variant/60 rounded">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-primary-container"></span>
+<div>
+<span class="text-on-surface font-medium text-[11px] block">PARTITION 0: Master PGM Clean &amp; Dirty</span>
+<span class="text-on-surface-variant text-[9px]">Codec: Apple ProRes 4444 XQ (12-bit, Rec.2020)</span>
+</div>
+</div>
+<span class="text-on-surface font-bold">368.4 GB</span>
+</div>
+<!-- Partition 1 -->
+<div class="flex items-center justify-between p-2 bg-surface-container-low border border-outline-variant/60 rounded">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-secondary-container"></span>
+<div>
+<span class="text-on-surface font-medium text-[11px] block">PARTITION 1: 5-Cam 4K Multicam ISO Bundle</span>
+<span class="text-on-surface-variant text-[9px]">CAM_A / B / C / CRANE_01 / POLE_02 Synchronized</span>
+</div>
+</div>
+<span class="text-on-surface font-bold">1.83 TB</span>
+</div>
+<!-- Partition 2 -->
+<div class="flex items-center justify-between p-2 bg-surface-container-low border border-outline-variant/60 rounded">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-amber-400"></span>
+<div>
+<span class="text-on-surface font-medium text-[11px] block">PARTITION 2: Spatial Frustum &amp; OptiTrack Telemetry</span>
+<span class="text-on-surface-variant text-[9px]">Mo-Sys 60Hz Encoders, Lens Distortion Maps, JSONs</span>
+</div>
+</div>
+<span class="text-on-surface font-bold">14.8 GB</span>
+</div>
+<!-- Partition 3 -->
+<div class="flex items-center justify-between p-2 bg-surface-container-low border border-outline-variant/60 rounded">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-outline"></span>
+<div>
+<span class="text-on-surface font-medium text-[11px] block">PARTITION 3: As-Run Log &amp; PTP Grandmaster</span>
+<span class="text-on-surface-variant text-[9px]">SMPTE ST 2059-2 Register Dump, SDI VANC Ancillary</span>
+</div>
+</div>
+<span class="text-on-surface font-bold">2.1 GB</span>
+</div>
+</div>
+</div>
+<!-- Bit-for-bit Verification Metrics Footer -->
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low border border-outline-variant p-2 text-center rounded">
+<div>
+<span class="text-[9px] font-label-data-sm text-on-surface-variant block uppercase">BIT ACCURACY</span>
+<span class="font-label-data-sm text-secondary-container font-bold text-[11px]">100.000%</span>
+</div>
+<div class="border-x border-outline-variant/60">
+<span class="text-[9px] font-label-data-sm text-on-surface-variant block uppercase">SOFT ERRORS</span>
+<span class="font-label-data-sm text-on-surface font-bold text-[11px]">0 DETECTED</span>
+</div>
+<div>
+<span class="text-[9px] font-label-data-sm text-on-surface-variant block uppercase">UNCORRECTABLE</span>
+<span class="font-label-data-sm text-secondary-container font-bold text-[11px]">0 BITS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: CLOUD & GEO-REDUNDANT DEPOSIT AUDIT (SEC RULE 17a-4 COMPLIANT) (3 Cols) -->
+<section class="lg:col-span-3 border border-outline-variant bg-surface-container-lowest flex flex-col">
+<!-- Panel Header -->
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container" data-icon="cloud_sync">cloud_sync</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider text-[11px]">CLOUD &amp; GEO-REDUNDANT DEPOSIT</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="verified_user">verified_user</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md flex-1">
+<!-- Tier 1: Cloud Deep Archive -->
+<div class="border border-outline-variant bg-surface-container-low p-space-sm rounded flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<span class="font-label-data-sm text-[10px] text-on-surface-variant uppercase">TIER 1 CLOUD REPOSITORY</span>
+<span class="px-1 py-0.2 bg-secondary-container/20 text-secondary-container font-label-data-sm text-[8px] rounded border border-secondary-container/40">IMMUTABLE</span>
+</div>
+<div class="text-on-surface font-semibold text-[11px]">AWS S3 Glacier Flexible Deep Archive</div>
+<div class="text-[10px] font-label-data-sm text-on-surface-variant space-y-0.5">
+<div class="flex justify-between">
+<span>Primary Vault:</span>
+<span class="text-on-surface">Dublin (eu-west-1)</span>
+</div>
+<div class="flex justify-between">
+<span>Cross-Region Replica:</span>
+<span class="text-on-surface">Frankfurt (eu-central-1)</span>
+</div>
+<div class="flex justify-between">
+<span>Object Lock:</span>
+<span class="text-secondary-container font-semibold">COMPLIANCE MODE (7YR)</span>
+</div>
+</div>
+</div>
+<!-- Tier 2: On-Premise Cold Hardware Pool -->
+<div class="border border-outline-variant bg-surface-container-low p-space-sm rounded flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<span class="font-label-data-sm text-[10px] text-on-surface-variant uppercase">TIER 2 ON-PREM STORAGE</span>
+<span class="px-1 py-0.2 bg-primary-container/20 text-primary-container font-label-data-sm text-[8px] rounded border border-primary-container/40">PHYSICAL DIP</span>
+</div>
+<div class="text-on-surface font-semibold text-[11px]">QNAP Enterprise ZFS TrueNAS Pool</div>
+<div class="text-[10px] font-label-data-sm text-on-surface-variant space-y-0.5">
+<div class="flex justify-between">
+<span>Hardware DIP Switch:</span>
+<span class="text-secondary-container font-semibold">LOCKED [READ-ONLY]</span>
+</div>
+<div class="flex justify-between">
+<span>Pool Status:</span>
+<span class="text-on-surface">DISMOUNTED &amp; COLD</span>
+</div>
+<div class="flex justify-between">
+<span>ZFS Snapshot:</span>
+<span class="text-primary-container">@snap-2025-0520-2359</span>
+</div>
+</div>
+</div>
+<!-- Digital Access Pipeline Transition -->
+<div class="border border-outline-variant bg-surface-container-low p-space-sm rounded">
+<span class="font-label-data-sm text-[9px] text-on-surface-variant uppercase block mb-1">CLIENT ACCESS TOKEN STATE</span>
+<div class="flex items-center justify-between text-[10px] font-label-data-sm">
+<span class="text-on-surface">Client Delivery Gate:</span>
+<span class="text-on-surface-variant">Presigned Links Sealed</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-label-data-sm mt-0.5">
+<span class="text-on-surface">Pipeline Throughput:</span>
+<span class="text-amber-400">Throttled to 10 Gbps Hold</span>
+</div>
+</div>
+<!-- Regulatory Compliance Stamp Grid -->
+<div class="mt-auto">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant text-[10px] uppercase tracking-wider block mb-1.5">REGULATORY COMPLIANCE SEALS</span>
+<div class="grid grid-cols-2 gap-1.5 font-label-data-sm text-[9px]">
+<div class="border border-outline-variant bg-surface-container-low p-1.5 text-center rounded">
+<span class="material-symbols-outlined text-secondary-container text-xs block mx-auto" data-icon="gavel">gavel</span>
+<span class="text-on-surface font-semibold block mt-0.5">SEC 17a-4</span>
+<span class="text-secondary-container text-[8px]">CERTIFIED WORM</span>
+</div>
+<div class="border border-outline-variant bg-surface-container-low p-1.5 text-center rounded">
+<span class="material-symbols-outlined text-secondary-container text-xs block mx-auto" data-icon="policy">policy</span>
+<span class="text-on-surface font-semibold block mt-0.5">FINRA 4511</span>
+<span class="text-secondary-container text-[8px]">BOOKS &amp; RECORDS</span>
+</div>
+<div class="border border-outline-variant bg-surface-container-low p-1.5 text-center rounded">
+<span class="material-symbols-outlined text-secondary-container text-xs block mx-auto" data-icon="shield">shield</span>
+<span class="text-on-surface font-semibold block mt-0.5">GDPR EXEMPT</span>
+<span class="text-on-surface-variant text-[8px]">BROADCAST ARCHIVE</span>
+</div>
+<div class="border border-outline-variant bg-surface-container-low p-1.5 text-center rounded">
+<span class="material-symbols-outlined text-secondary-container text-xs block mx-auto" data-icon="verified">verified</span>
+<span class="text-on-surface font-semibold block mt-0.5">SMPTE GRADE A</span>
+<span class="text-secondary-container text-[8px]">ZERO BIT LOSS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- BOTTOM ACTION BAR: FULL-WIDTH AUDIT CONFIRMATION & RETIREMENT DOCK -->
+<footer class="border border-outline-variant bg-surface-container-lowest p-space-md shrink-0 flex flex-col md:flex-row justify-between items-center gap-space-md shadow-2xl">
+<div class="flex items-center gap-space-md">
+<div class="w-3 h-3 rounded-full bg-secondary-container flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface flex items-center gap-2 text-sm">
+<span>ALL LIFECYCLE PHASES COMPLETED</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary-container">PRODUCTION STAGE A: VOL-01 SAFELY RETIRED</span>
+</div>
+<div class="text-[10px] font-label-data-sm text-on-surface-variant">
+            Master Session Record ID: #REC-VOL01-20250520 • Digital Notary Hash Anchored to Ethereum State Chain Checkpoint
+          </div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface text-label-data-sm font-label-data-sm transition-none" onclick="reverifyRegisters()">
+<span class="material-symbols-outlined text-primary-container" data-icon="sync">sync</span>
+          RE-VERIFY HARDWARE REGISTERS
+        </button>
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-primary-container text-label-data-sm font-label-data-sm font-bold transition-none" onclick="downloadPdfDossier()">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+          DOWNLOAD FULL DOSSIER &amp; COC RECEIPT (.PDF)
+        </button>
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container hover:bg-primary-fixed-dim text-surface-container-lowest font-headline-sm text-headline-sm text-xs font-bold transition-none" onclick="prepareNextStage()">
+<span class="material-symbols-outlined text-surface-container-lowest font-bold" data-icon="skip_next">skip_next</span>
+          DISMISS &amp; PREPARE NEXT STAGE SCHEDULE (STAGE B SETUP)
+        </button>
+</div>
+</footer>
+</main>
+<!-- Inline Micro-Interactions Script -->
+<script>
+    // Live Telemetry Clock Generator
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getUTCHours()).padStart(2, '0');
+      const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+      const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+      const clockElement = document.getElementById('live-utc');
+      if (clockElement) {
+        clockElement.textContent = `${hours}:${minutes}:${seconds} UTC`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function reverifyRegisters() {
+      const btn = event.currentTarget;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-primary-container">sync</span> VERIFYING BUS...`;
+      setTimeout(() => {
+        btn.innerHTML = `<span class="material-symbols-outlined text-secondary-container">check_circle</span> REGISTERS LOCKED (0x7F41)`;
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+        }, 3000);
+      }, 1000);
+    }
+
+    function downloadPdfDossier() {
+      alert("CamPlot Studio v2: Generating Cryptographic PDF Dossier and Chain of Custody Handover Certificate (#MAN-2025-0520-X88)...");
+    }
+
+    function prepareNextStage() {
+      if (confirm("Stage A: VOL-01 has been sealed and dispatched. Initialize stage reset to 'STAGE B SETUP'?")) {
+        alert("Initializing Stage B Virtual Volume and SMPTE 2110 PTP Grandmaster reconfiguration...");
+      }
+    }
+  </script>
+</body></html>

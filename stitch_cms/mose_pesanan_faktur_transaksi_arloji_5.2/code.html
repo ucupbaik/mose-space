@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pesanan &amp; Faktur Transaksi Arloji (Spesifikasi 5.2) — Mose Control Center</title>
+<!-- Google Fonts: EB Garamond & Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#005334",
+            "outline-variant": "#4d4638",
+            "tertiary": "#81e6b0",
+            "inverse-surface": "#e5e2e1",
+            "on-primary-fixed-variant": "#5a4300",
+            "on-secondary-fixed": "#241a00",
+            "on-surface": "#e5e2e1",
+            "error-container": "#93000a",
+            "secondary-fixed": "#ffdf92",
+            "surface-tint": "#e7c26c",
+            "surface-container-highest": "#353534",
+            "tertiary-container": "#65ca95",
+            "on-background": "#e5e2e1",
+            "on-secondary-container": "#d7b969",
+            "outline": "#99907f",
+            "on-primary-fixed": "#251a00",
+            "surface": "#131313",
+            "secondary": "#e3c373",
+            "on-error": "#690005",
+            "on-tertiary": "#003822",
+            "inverse-on-surface": "#313030",
+            "surface-container-lowest": "#0e0e0e",
+            "primary": "#f4cd76",
+            "on-tertiary-fixed-variant": "#005233",
+            "inverse-primary": "#765a0b",
+            "tertiary-fixed": "#91f7bf",
+            "surface-bright": "#3a3939",
+            "surface-dim": "#131313",
+            "background": "#131313",
+            "on-primary-container": "#5b4400",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#594400",
+            "on-error-container": "#ffdad6",
+            "primary-fixed-dim": "#e7c26c",
+            "primary-fixed": "#ffdf9a",
+            "surface-container": "#201f1f",
+            "tertiary-fixed-dim": "#75daa4",
+            "surface-container-low": "#1c1b1b",
+            "secondary-container": "#5e4800",
+            "on-primary": "#3f2e00",
+            "surface-container-high": "#2a2a2a",
+            "on-surface-variant": "#d0c5b3",
+            "primary-container": "#d6b25e",
+            "on-tertiary-fixed": "#002112",
+            "on-secondary": "#3e2e00",
+            "secondary-fixed-dim": "#e3c373",
+            "surface-variant": "#353534"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-xl": ["EB Garamond"],
+            "headline-sm": ["EB Garamond"],
+            "body-lg": ["Manrope"],
+            "headline-xl-mobile": ["EB Garamond"],
+            "label-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "headline-lg": ["EB Garamond"],
+            "body-md": ["Manrope"],
+            "label-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* Custom scrollbar for refined editorial luxury */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+    .gilded-radial-wash {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.12) 0%, rgba(12, 12, 12, 0) 65%);
+    }
+    .gold-glow {
+      box-shadow: 0 0 16px -2px rgba(214, 178, 94, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased selection:bg-primary/20 selection:text-primary font-body-md overflow-x-hidden">
+<!-- SIDEBAR NAVIGATION (Shared Component: SideNavBar) -->
+<aside class="fixed top-0 left-0 h-full w-[250px] z-40 bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant">
+<!-- Top Brand & Monogram -->
+<div>
+<div class="flex items-center gap-3 px-2 py-3 mb-6 border-b border-outline-variant/40">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-primary/40 relative">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-serif italic">M</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm tracking-tight text-on-surface flex items-center gap-1 font-serif">
+            Mose
+            <span class="text-[9px] font-sans font-semibold tracking-wider text-primary border border-primary/30 px-1.5 py-0.2 rounded">5.2</span>
+</span>
+<span class="text-label-sm font-label-sm text-outline tracking-normal text-[11px] truncate max-w-[160px]">
+            Pusat kontrol mose-official.space
+          </span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="space-y-1.5">
+<!-- Inactive: Ringkasan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<!-- ACTIVE: Pesanan (Spesifikasi 5.2 / 3 Menunggu Verifikasi) -->
+<a class="relative flex items-center justify-between px-4 h-11 text-on-surface bg-gradient-to-r from-primary/15 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary shadow-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span class="text-primary font-semibold">Pesanan</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-sm tracking-widest bg-primary/20 text-primary border border-primary/40 font-mono">
+            3
+          </span>
+</a>
+<!-- Inactive: Inventaris -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Inventaris</span>
+</a>
+<!-- Inactive: Pelanggan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Pelanggan</span>
+</a>
+<!-- Inactive: Laporan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span>Laporan</span>
+</a>
+<!-- Inactive: Pengaturan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer & Security Status -->
+<div class="pt-4 border-t border-outline-variant/40 space-y-3">
+<!-- Vault Enclave status card -->
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/30 flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="shield_lock">shield_lock</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-label-sm uppercase tracking-wider text-outline">Enkripsi Vault HSM</span>
+<span class="text-[11px] font-mono text-tertiary font-medium">BCA &amp; Xendit L2 Active</span>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-outline hover:text-on-surface text-label-md font-label-md rounded-lg transition-colors duration-150 hover:bg-surface-container-high/30" href="https://mose-official.space" target="_blank">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="open_in_new">open_in_new</span>
+            Buka situs
+          </span>
+<span class="text-[11px] text-outline/60 font-mono">.space</span>
+</a>
+<button class="w-full flex items-center justify-between px-3 py-2 text-outline hover:text-on-surface text-label-md font-label-md rounded-lg transition-colors duration-150 hover:bg-surface-container-high/30 text-left">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="dark_mode">dark_mode</span>
+            Ganti tema
+          </span>
+<span class="text-[10px] uppercase font-label-sm tracking-wider px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Obsidian</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- TOP APP BAR (Shared Component: TopNavBar) -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-6 w-[calc(100%-250px)] bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+<!-- Breadcrumbs & Search Area -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-label-md font-label-md">
+<span class="text-outline">Pusat Kendali Mose</span>
+<span class="text-outline-variant">/</span>
+<span class="text-outline">Pesanan &amp; Transaksi</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-semibold">Faktur &amp; Escrow Arloji</span>
+</div>
+<!-- Search Field -->
+<div class="relative w-80 hidden xl:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]" data-icon="search">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-body-sm font-body-sm bg-surface-container border border-outline-variant/60 rounded-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" placeholder="Cari no. faktur, nama arloji, atau kolektor... ⌘K" type="text"/>
+</div>
+</div>
+<!-- Trailing Actions & Status Badges -->
+<div class="flex items-center gap-4">
+<!-- Escrow Protected Chip -->
+<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-tertiary/30 bg-tertiary/10 text-tertiary text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+<span>Escrow Settlement: Terlindungi (BCA/Mandiri Prioritas &amp; Xendit Vault)</span>
+</div>
+<!-- Timezone indicator -->
+<div class="flex items-center gap-1.5 text-outline text-label-sm font-label-sm border-l border-outline-variant/40 pl-3">
+<span class="material-symbols-outlined text-base" data-icon="schedule">schedule</span>
+<span class="font-mono">14:48:20 WIB</span>
+</div>
+<!-- Notifications -->
+<button class="relative p-2 text-outline hover:text-on-surface rounded-lg hover:bg-surface-container-high transition-colors" title="Notifikasi Transaksi">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<!-- Super Admin Profile Cluster -->
+<div class="flex items-center gap-3 border-l border-outline-variant/50 pl-4">
+<div class="flex flex-col text-right">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Danur Wibawa</span>
+<span class="text-[11px] font-label-sm text-primary uppercase tracking-widest font-mono">Super Admin</span>
+</div>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-primary/40 flex items-center justify-center text-primary font-semibold text-label-md">
+          DW
+        </div>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS CONTENT -->
+<main class="ml-[250px] pt-20 px-8 pb-16 min-h-screen bg-background text-on-surface">
+<!-- 1. Header Halaman & Aksi -->
+<section class="py-6 border-b border-outline-variant/40 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+<div class="max-w-3xl space-y-2">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-label-sm font-label-sm tracking-wide">
+<span class="material-symbols-outlined text-sm" data-icon="watch">watch</span>
+<span>Haute Horlogerie Transaction Framework v5.2</span>
+</div>
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight font-serif">
+          Pesanan &amp; Faktur Transaksi Arloji
+        </h1>
+<p class="text-body-md font-body-md text-outline font-normal leading-relaxed">
+          Arsip transaksi akuisisi arloji <span class="text-on-surface italic font-serif">haute horlogerie</span>, penjaminan dana escrow nasabah VIP, penerbitan invoice resmi bernomor seri unik, dan bukti kepemilikan bernilai tinggi.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg border border-outline-variant hover:border-primary/40 text-on-surface hover:text-primary bg-surface-container-low text-label-md font-label-md flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span>+ Buat Pesanan Private Viewing / Bespoke</span>
+</button>
+<button class="px-4 py-2.5 rounded-lg border border-outline-variant hover:border-outline text-outline hover:text-on-surface bg-surface-container-low text-label-md font-label-md flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+<span>Ekspor Jurnal Penjualan (Excel/PDF)</span>
+</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-semibold text-label-md font-label-md flex items-center gap-2 transition-all duration-200 gold-glow">
+<span class="material-symbols-outlined text-lg font-bold" data-icon="post_add">post_add</span>
+<span>Terbitkan Faktur Proforma Baru</span>
+</button>
+</div>
+</section>
+<!-- 2. Top KPI Cards Transaksi (4 Kartu Elegan) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 my-8">
+<!-- Card 1: Hero Metric Card with radial gold wash -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest border border-primary/40 p-6 gilded-radial-wash shadow-lg">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm uppercase tracking-wider mb-2">
+<span>Total Volume (Bulan Ini)</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="account_balance">account_balance</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-primary font-serif font-bold tracking-tight">
+          Rp 18,75 Miliar
+        </div>
+<div class="flex items-center gap-2 mt-3 text-label-sm font-label-sm">
+<span class="text-tertiary flex items-center font-mono font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+            +24.6% MoM
+          </span>
+<span class="text-outline/80">• 14 Mahakarya Terakuisisi</span>
+</div>
+</div>
+<!-- Card 2: Escrow Aktif -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/60 p-6 hover:border-outline-variant transition-colors">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm uppercase tracking-wider mb-2">
+<span>Dana Dalam Escrow Aktif</span>
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="lock_clock">lock_clock</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface font-serif font-bold tracking-tight">
+          Rp 4,25 Miliar
+        </div>
+<div class="mt-3 text-label-sm font-label-sm text-outline flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>3 Transaksi Menunggu Serah Terima Butik</span>
+</div>
+</div>
+<!-- Card 3: Faktur Lunas & Terverifikasi -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/60 p-6 hover:border-outline-variant transition-colors">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm uppercase tracking-wider mb-2">
+<span>Faktur Lunas &amp; Terverifikasi</span>
+<span class="material-symbols-outlined text-tertiary text-xl" data-icon="verified">verified</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-tertiary font-serif font-bold tracking-tight">
+          98.4%
+        </div>
+<div class="mt-3 text-label-sm font-label-sm text-outline">
+          Tingkat penyelesaian transaksi tanpa sengketa
+        </div>
+</div>
+<!-- Card 4: Rata-rata Nilai Transaksi -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/60 p-6 hover:border-outline-variant transition-colors">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm uppercase tracking-wider mb-2">
+<span>Rata-rata Nilai (AOV)</span>
+<span class="material-symbols-outlined text-outline text-xl" data-icon="diamond">diamond</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface font-serif font-bold tracking-tight">
+          Rp 1,34 Miliar
+        </div>
+<div class="mt-3 text-label-sm font-label-sm text-outline">
+          Per arloji kurasi Haute Horlogerie Atelier
+        </div>
+</div>
+</section>
+<!-- 3. Filter & Tab Segmentasi Status -->
+<section class="space-y-4 mb-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-outline-variant/50 pb-3">
+<!-- Segmented Status Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 text-label-md font-label-md">
+<button class="px-4 py-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high/40 transition-colors whitespace-nowrap">
+            Semua Transaksi <span class="ml-1 text-xs opacity-70 font-mono">(142)</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary/15 text-primary border border-primary/30 font-medium whitespace-nowrap flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Menunggu Escrow / Verifikasi <span class="text-xs font-mono font-bold">(3)</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high/40 transition-colors whitespace-nowrap">
+            Dalam Penjaminan / Siap Handover <span class="ml-1 text-xs opacity-70 font-mono">(4)</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high/40 transition-colors whitespace-nowrap">
+            Lunas &amp; Diserahkan <span class="ml-1 text-xs opacity-70 font-mono">(128)</span>
+</button>
+<button class="px-4 py-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high/40 transition-colors whitespace-nowrap">
+            Dibatalkan / Refund <span class="ml-1 text-xs opacity-70 font-mono">(7)</span>
+</button>
+</div>
+<!-- Filter Dropdowns & Selectors -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/60 text-label-sm font-label-sm text-outline hover:border-outline transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-base" data-icon="calendar_today">calendar_today</span>
+<span>Februari 2025</span>
+<span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/60 text-label-sm font-label-sm text-outline hover:border-outline transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-base" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Escrow BCA / Mandiri / Wire</span>
+<span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/60 text-label-sm font-label-sm text-outline hover:border-outline transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-base" data-icon="storefront">storefront</span>
+<span>Semua Butik &amp; Salon Privé</span>
+<span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Master-Detail Layout (2 Kolom) -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- KOLOM KIRI: Daftar Faktur & Pesanan Aktif (5 Kolom Span) -->
+<div class="xl:col-span-5 space-y-4">
+<div class="flex items-center justify-between px-1">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Antrean Faktur Terpilih</span>
+<span class="text-label-sm font-label-sm text-outline">Diurutkan: Terkini</span>
+</div>
+<!-- Order Item 1: HIGHLIGHTED / TERPILIH (#INV-2025-MSE-088) -->
+<div class="p-5 rounded-xl bg-surface-container-low border-2 border-primary relative cursor-pointer shadow-xl transition-all">
+<div class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold tracking-wider uppercase">
+            Aktif Diperiksa
+          </div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-mono text-label-sm text-primary font-semibold">#INV-2025-MSE-088</span>
+<h3 class="font-serif text-headline-sm text-on-surface font-semibold mt-0.5">Drs. Raden Haryo Prabowo</h3>
+<span class="inline-block text-[11px] font-label-sm tracking-wide text-primary border border-primary/30 px-2 py-0.5 rounded-full mt-1 bg-primary/5">
+                Privé Royal Member
+              </span>
+</div>
+<div class="text-right">
+<span class="font-mono text-headline-sm text-on-surface font-bold text-primary">Rp 850.000.000</span>
+<span class="block text-[11px] text-outline mt-1 font-mono">18 Feb 2025 • 09:30 WIB</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/40 mb-3 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant text-primary">
+<span class="material-symbols-outlined" data-icon="watch">watch</span>
+</div>
+<div class="truncate">
+<span class="text-body-sm font-body-sm text-on-surface font-medium block truncate">Mose Obsidian Tourbillon 2024</span>
+<span class="text-[11px] font-mono text-outline">No. Seri: #03/10 Atelier Limited</span>
+</div>
+</div>
+<!-- Status badge pill emas -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Escrow Terverifikasi - Menunggu Handover Butik</span>
+</div>
+<span class="material-symbols-outlined text-primary text-base" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Order Item 2: Lunas (#INV-2025-MSE-087) -->
+<div class="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-outline transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-mono text-label-sm text-outline">#INV-2025-MSE-087</span>
+<h3 class="font-serif text-headline-sm text-on-surface font-semibold mt-0.5">Ibu Victoria Tanuwidjaja</h3>
+<span class="text-body-sm text-outline block mt-0.5">Mose Chrono Monopusher Atelier (#01/05 Rose Gold)</span>
+</div>
+<div class="text-right">
+<span class="font-mono text-body-lg text-on-surface font-semibold">Rp 1.400.000.000</span>
+<span class="block text-[11px] text-outline mt-1 font-mono">16 Feb 2025</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-tertiary/40 bg-tertiary/10 text-tertiary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+<span>Lunas &amp; Telah Diserahkan di Butik Fairmont</span>
+</div>
+<span class="text-label-sm text-outline font-mono">Fairmont Salon VIP</span>
+</div>
+</div>
+<!-- Order Item 3: Wire Verif (#INV-2025-MSE-086) -->
+<div class="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-outline transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-3">
+<div>
+<span class="font-mono text-label-sm text-outline">#INV-2025-MSE-086</span>
+<h3 class="font-serif text-headline-sm text-on-surface font-semibold mt-0.5">Michael S. Darmawan</h3>
+<span class="text-body-sm text-outline block mt-0.5">Mose Celestial Minute Repeater Titanium</span>
+</div>
+<div class="text-right">
+<span class="font-mono text-body-lg text-on-surface font-semibold">Rp 2.890.000.000</span>
+<span class="block text-[11px] text-outline mt-1 font-mono">14 Feb 2025</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/10 text-secondary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs" data-icon="sync">sync</span>
+<span>Verifikasi Bank Wire Internasional</span>
+</div>
+<span class="text-label-sm text-outline font-mono">Jenewa Salon Privé</span>
+</div>
+</div>
+<!-- Pagination / Summary indicator -->
+<div class="p-4 rounded-lg bg-surface-container-low/60 border border-outline-variant/30 flex items-center justify-between text-label-sm font-label-sm text-outline">
+<span>Menampilkan 3 dari 142 arsip transaksi</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded border border-outline-variant/50 hover:text-on-surface">Sebelumnya</button>
+<button class="px-2.5 py-1 rounded border border-outline-variant/50 hover:text-on-surface">Selanjutnya</button>
+</div>
+</div>
+</div>
+<!-- KOLOM KANAN: Lembar Inspeksi Detail Faktur Mewah (#INV-2025-MSE-088) (7 Kolom Span) -->
+<div class="xl:col-span-7 rounded-2xl bg-surface-container-low border border-outline-variant p-8 shadow-2xl relative">
+<!-- Kop Surat Faktur Resmi Mose Haute Horlogerie -->
+<div class="border-b border-outline-variant/60 pb-6 mb-6">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-serif italic text-headline-lg font-headline-lg text-primary">Mose</span>
+<span class="text-[11px] uppercase tracking-widest text-outline font-mono font-medium">Atelier Haute Horlogerie</span>
+</div>
+<p class="text-label-sm font-label-sm text-outline">Jakarta Salon Privé • Fairmont Suite 1802 • Genéve Vault L3</p>
+<p class="text-[11px] font-mono text-outline/80 mt-0.5">NPWP: 01.889.332.1-014.000 • Escrow Trust ID: XND-MSE-99201</p>
+</div>
+<!-- Invoice Identity Badge -->
+<div class="text-left sm:text-right">
+<span class="px-3 py-1 rounded bg-surface-container text-primary font-mono text-label-md border border-primary/30">
+                FAKTUR RESMI KEPEMILIKAN
+              </span>
+<div class="mt-2 font-mono text-body-sm text-on-surface font-semibold">#INV-2025-MSE-088</div>
+<div class="text-[11px] text-outline font-mono">Diterbitkan: 18 Februari 2025</div>
+</div>
+</div>
+</div>
+<!-- Rincian Kolektor & Personal Concierge -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/40 mb-6">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline block mb-1">Kolektor Terakreditasi (VIP)</span>
+<div class="text-headline-sm font-headline-sm text-on-surface font-serif">Drs. Raden Haryo Prabowo</div>
+<div class="text-body-sm font-body-sm text-outline mt-0.5">Jalan Diponegoro No. 42, Menteng, Jakarta Pusat</div>
+<div class="text-label-sm font-label-sm text-primary mt-1 font-mono">ID Anggota: MOSE-ROYAL-780</div>
+</div>
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline block mb-1">Personal Concierge Pelaksana</span>
+<div class="text-body-md font-body-md text-on-surface font-semibold">Danur Wibawa</div>
+<div class="text-body-sm font-body-sm text-outline">Senior Horology Advisor &amp; Private Vault Liaison</div>
+<div class="text-label-sm font-label-sm text-tertiary mt-1 font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="lock">lock</span> Sesi Terproteksi Privasi Tinggi
+            </div>
+</div>
+</div>
+<!-- Tabel Rincian Mahakarya Arloji -->
+<div class="mb-6 overflow-hidden rounded-xl border border-outline-variant/50">
+<div class="bg-surface-container-high/60 px-4 py-2.5 border-b border-outline-variant/50 text-label-sm font-label-sm uppercase tracking-wider text-outline flex justify-between">
+<span>Deskripsi Mahakarya &amp; Spesifikasi</span>
+<span>Jumlah Akumulasi</span>
+</div>
+<div class="p-4 bg-surface-container-lowest divide-y divide-outline-variant/30">
+<div class="pb-4">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-headline-sm font-headline-sm font-serif text-primary">Mose Obsidian Tourbillon 2024</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">
+                    Nomor Seri Terdaftar: <span class="font-mono text-primary font-semibold">#MSE-TB-2024-003</span> (Edisi 03 dari 10 di Dunia)
+                  </p>
+<p class="text-body-sm font-body-sm text-outline">
+                    Kaliber MC-88 In-house Manual Winding, Bezel Titanium Coated Obsidian Noir, 72 Jam Cadangan Daya.
+                  </p>
+</div>
+<div class="font-mono text-body-lg text-on-surface font-semibold text-right">
+                  Rp 850.000.000
+                </div>
+</div>
+<!-- Badges Sertifikasi & Garansi -->
+<div class="flex flex-wrap items-center gap-2 mt-3">
+<span class="px-2.5 py-1 rounded bg-surface-container text-secondary text-label-sm font-label-sm border border-secondary/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
+                  Poinçon de Genève Certified
+                </span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant text-label-sm font-label-sm border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="menu_book">menu_book</span>
+                  Paspor Fisik Atelier Mose
+                </span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary text-label-sm font-label-sm border border-tertiary/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="security">security</span>
+                  5 Tahun Full Concierge Coverage
+                </span>
+</div>
+</div>
+<!-- Breakdown Biaya & PPN -->
+<div class="pt-4 space-y-2 text-body-sm font-body-sm">
+<div class="flex justify-between text-outline">
+<span>Subtotal Nilai Arloji</span>
+<span class="font-mono text-on-surface">Rp 850.000.000</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>Pajak Pertambahan Nilai (PPN 11%)</span>
+<span class="text-tertiary font-mono">Ditanggung Atelier Mose (Rp 0)</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>Biaya Pengamanan Vault &amp; Asuransi Pengawalan Bintang 5</span>
+<span class="text-tertiary font-mono">Gratis (Bespoke Compliments)</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/60">
+<span class="font-serif text-headline-sm text-on-surface font-semibold">Total Akhir Faktur</span>
+<div class="text-right">
+<span class="font-mono text-headline-lg font-headline-lg text-primary font-bold">Rp 850.000.000</span>
+<span class="block text-[11px] text-tertiary font-mono">Terbayar via Escrow BCA Prioritas Terproteksi</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Status Alur Serah Terima (Handover Milestone Timeline) -->
+<div class="mb-6 p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary" data-icon="timeline">timeline</span>
+              Alur Protokol Penyerahan Mahakarya (Handover Milestone)
+            </span>
+<span class="text-[11px] font-mono text-tertiary">Tahap 3 dari 4 Berlangsung</span>
+</div>
+<div class="relative pl-6 space-y-5 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<!-- Step 1: Completed -->
+<div class="relative">
+<span class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary text-[10px]">
+                ✓
+              </span>
+<div class="text-label-md font-label-md text-on-surface font-semibold">
+                1. Pembayaran Escrow Diterima &amp; Masuk Enclave Vault
+              </div>
+<div class="text-body-sm font-body-sm text-outline">
+                Dana Rp 850.000.000 diamankan di rekening penampung resmi. Terverifikasi 18 Feb, 09:30 WIB.
+              </div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative">
+<span class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary text-[10px]">
+                ✓
+              </span>
+<div class="text-label-md font-label-md text-on-surface font-semibold">
+                2. Kalibrasi &amp; Inspeksi Akhir Master Watchmaker
+              </div>
+<div class="text-body-sm font-body-sm text-outline">
+                Akurasi diuji toleransi +1 detik/hari dengan sertifikat Haute Horlogerie. Selesai 18 Feb, 14:00 WIB.
+              </div>
+</div>
+<!-- Step 3: Current Active (Menunggu) -->
+<div class="relative">
+<span class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></span>
+</span>
+<div class="text-label-md font-label-md text-primary font-semibold flex items-center gap-2">
+<span>3. Jadwal Private Handover di Salon VIP Fairmont Jakarta</span>
+<span class="px-2 py-0.2 rounded text-[10px] bg-primary/20 text-primary border border-primary/30 uppercase font-mono">Menunggu Jadwal</span>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface">
+                Ditetapkan pada <strong class="text-primary font-serif">Sabtu, 22 Februari 2025, pukul 14:00 WIB</strong> bersama Kurator Utama.
+              </div>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative opacity-50">
+<span class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full bg-outline-variant flex items-center justify-center text-[10px] text-outline">
+                4
+              </span>
+<div class="text-label-md font-label-md text-outline font-semibold">
+                4. Penerbitan NFT Sertifikat Digital Kepemilikan (Vault L2)
+              </div>
+<div class="text-body-sm font-body-sm text-outline">
+                Diberikan otomatis setelah penandatanganan berita acara serah terima fisik arloji.
+              </div>
+</div>
+</div>
+</div>
+<!-- Aksi Dokumen Faktur -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-outline-variant/60">
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg border border-outline-variant hover:border-primary text-on-surface hover:text-primary text-label-md font-label-md flex items-center justify-center gap-2 bg-surface-container-high/40 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="print">print</span>
+<span>Cetak Faktur Segel Emas (PDF)</span>
+</button>
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg border border-outline-variant hover:border-primary text-on-surface hover:text-primary text-label-md font-label-md flex items-center justify-center gap-2 bg-surface-container-high/40 transition-colors" title="Kirim Salinan Terenkripsi">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+<span>Kirim Email Kolektor</span>
+</button>
+</div>
+<!-- Final Confirmation Action -->
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary text-on-primary font-bold text-label-md font-label-md flex items-center justify-center gap-2 transition-all hover:bg-primary/90 gold-glow">
+<span class="material-symbols-outlined text-lg font-bold" data-icon="key">key</span>
+<span>Konfirmasi Serah Terima Fisik &amp; Lepas Dana Escrow</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 5. Footer Keamanan Finansial & Audit Trail -->
+<footer class="mt-12 pt-6 border-t border-outline-variant/40 flex flex-col md:flex-row items-center justify-between gap-4 text-outline text-label-sm font-label-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="encrypted">encrypted</span>
+<span>
+          Audit trail transaksi terenkripsi <strong class="text-on-surface font-mono">SHA-256 (Node #MSE-JKT-098)</strong>. 
+          Sesuai kepatuhan Peraturan Bank Indonesia &amp; Anti-Money Laundering (AML/CFT) untuk barang mewah.
+        </span>
+</div>
+<div class="flex items-center gap-4 text-[11px] font-mono text-outline/70">
+<span>ISO/IEC 27001 Terakreditasi</span>
+<span>•</span>
+<span>Sesi Aman: ID #DW-9821-2025</span>
+</div>
+</footer>
+</main>
+<!-- Contextual Floating Indicator (Micro-Interaction Script) -->
+<script>
+    // Lightweight atmospheric interaction helper
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Mose Control Center 5.2 (Faktur & Escrow Arloji) Initialized.');
+    });
+  </script>
+</body></html>

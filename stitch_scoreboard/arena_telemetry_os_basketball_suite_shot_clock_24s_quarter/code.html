@@ -1,0 +1,1138 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS | Basketball FIBA/IBL Real-Time Scoreboard &amp; Broadcast Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#10141a",
+        "background": "#10141a",
+        "surface-dim": "#10141a",
+        "surface-bright": "#353940",
+        "surface-container-lowest": "#0a0e14",
+        "surface-container-low": "#181c22",
+        "surface-container": "#1c2026",
+        "surface-container-high": "#262a31",
+        "surface-container-highest": "#31353c",
+        "primary": "#e0fdff",
+        "primary-container": "#00f2fe",
+        "on-primary": "#00373a",
+        "secondary-container": "#0affa1",
+        "on-secondary": "#003920",
+        "outline": "#849495",
+        "outline-variant": "#3a494b",
+        "on-surface": "#dfe2eb",
+        "on-surface-variant": "#b9cacb",
+        "error": "#ffb4ab",
+        "error-container": "#93000a"
+      },
+      fontFamily: {
+        "headline": ["Space Grotesk", "sans-serif"],
+        "body": ["Inter", "sans-serif"],
+        "telemetry": ["JetBrains Mono", "monospace"]
+      }
+    }
+  }
+};
+</script>
+<style>
+.glow-cyan { box-shadow: 0 0 16px rgba(0, 242, 254, 0.3); }
+.glow-amber { box-shadow: 0 0 18px rgba(251, 191, 36, 0.4); }
+.glow-crimson { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+.animate-pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+.checker-bg {
+  background-image: linear-gradient(45deg, #1c2026 25%, transparent 25%), linear-gradient(-45deg, #1c2026 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1c2026 75%), linear-gradient(-45deg, transparent 75%, #1c2026 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #10141a;
+}
+</style>
+</head>
+<body class="bg-[#10141a] text-[#dfe2eb] font-body min-h-screen flex flex-col antialiased selection:bg-cyan-400 selection:text-black">
+
+<!-- HEADER TOP NAV BAR -->
+<header class="w-full h-16 px-4 md:px-6 flex items-center justify-between border-b border-[#3a494b] bg-[#0a0e14] sticky top-0 z-50">
+  <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 cursor-pointer" onclick="switchNavTab('Dashboard')">
+      <span class="material-symbols-outlined text-amber-400 text-2xl">sports_basketball</span>
+      <span class="font-headline text-lg font-bold text-[#e0fdff] tracking-wider uppercase">ARENA TELEMETRY OS</span>
+    </div>
+    <div class="hidden lg:flex items-center gap-2 px-3 py-1 bg-[#181c22] border border-[#3a494b] rounded-full">
+      <span class="w-2 h-2 rounded-full bg-[#0affa1] animate-pulse-dot shadow-[0_0_8px_#0affa1]"></span>
+      <span class="font-telemetry text-xs text-[#0affa1] font-semibold">WS CONNECTED</span>
+      <span class="font-telemetry text-xs text-[#849495]">| FIBA Room: #IBL-FINALS-2025</span>
+      <span class="font-telemetry text-xs text-[#b9cacb]">| 8ms</span>
+    </div>
+  </div>
+
+  <nav class="hidden md:flex items-center h-full space-x-1" id="main-nav-links">
+    <button class="border-b-2 border-cyan-400 text-[#e0fdff] font-headline text-sm font-semibold h-full flex items-center px-4" id="nav-Dashboard" onclick="switchNavTab('Dashboard')">Dashboard</button>
+    <button class="text-[#b9cacb] font-headline text-sm font-semibold h-full flex items-center px-4 border-b-2 border-transparent hover:text-cyan-300" id="nav-Referee Desk" onclick="switchNavTab('Referee Desk')">Referee &amp; Table Desk</button>
+    <button class="text-[#b9cacb] font-headline text-sm font-semibold h-full flex items-center px-4 border-b-2 border-transparent hover:text-cyan-300" id="nav-Bracket Tree" onclick="switchNavTab('Bracket Tree')">Playoffs Bracket</button>
+    <button class="text-[#b9cacb] font-headline text-sm font-semibold h-full flex items-center px-4 border-b-2 border-transparent hover:text-cyan-300" id="nav-Jumbotron &amp; OBS" onclick="switchNavTab('Jumbotron &amp; OBS')">Jumbotron &amp; OBS</button>
+  </nav>
+
+  <div class="flex items-center gap-3">
+    <div class="relative hidden sm:block">
+      <select class="bg-[#181c22] border border-amber-400/60 text-amber-300 font-telemetry text-xs px-2.5 py-1.5 rounded focus:outline-none" onchange="showToast('Mode Olahraga: ' + this.value)">
+        <option selected="" value="BASKETBALL">🏀 BASKETBALL (FIBA / NBA)</option>
+        <option value="FUTSAL">⚽ FUTSAL</option>
+        <option value="VOLLEYBALL">🏐 VOLLEYBALL</option>
+      </select>
+    </div>
+    <button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded shadow-[0_0_10px_rgba(10,255,161,0.3)]" onclick="showToast('Status: LIVE ON-AIR TRANSMITTING 4K')">
+      <span class="material-symbols-outlined text-[16px]">videocam</span>
+      <span>Go Live</span>
+    </button>
+    <div class="w-8 h-8 rounded bg-[#31353c] border border-[#3a494b] flex items-center justify-center text-cyan-300 font-headline text-xs font-bold" title="Production Director Badge">
+      DIR
+    </div>
+  </div>
+</header>
+
+<!-- MAIN APP BODY -->
+<div class="flex-1 flex overflow-hidden">
+  <!-- SIDEBAR -->
+  <aside class="hidden lg:flex flex-col justify-between h-[calc(100vh-4rem)] w-64 p-4 border-r border-[#3a494b] bg-[#181c22] shrink-0">
+    <div class="space-y-5">
+      <div class="p-3 bg-[#0a0e14] border border-[#3a494b] rounded">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-sm font-bold text-[#e0fdff]">COURT-01 BASKET</span>
+          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#0affa1]/10 border border-[#0affa1] text-[#0affa1] font-telemetry text-[10px] rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0affa1] animate-pulse-dot"></span> LIVE 4K
+          </span>
+        </div>
+        <p class="font-telemetry text-[11px] text-amber-400 mt-1">FIBA SHOT CLOCK: SYNCED</p>
+        <p class="text-xs text-[#849495] mt-0.5">IBL Grand Finals - Table Desk 01</p>
+      </div>
+
+      <div class="space-y-1">
+        <button class="w-full text-left bg-[#31353c] text-cyan-300 border-l-4 border-cyan-400 font-headline text-sm px-3 py-2.5 flex items-center gap-3" id="side-tab-0" onclick="switchNavTab('Dashboard')">
+          <span class="material-symbols-outlined text-cyan-400 text-lg">sensors</span>
+          <span>Live Switcher</span>
+        </button>
+        <button class="w-full text-left text-[#b9cacb] font-headline text-sm px-3 py-2.5 flex items-center gap-3 hover:bg-[#31353c] hover:text-white transition-all" id="side-tab-1" onclick="switchNavTab('Referee Desk')">
+          <span class="material-symbols-outlined text-lg">sports_score</span>
+          <span>Score &amp; Shot Clock</span>
+        </button>
+        <button class="w-full text-left text-[#b9cacb] font-headline text-sm px-3 py-2.5 flex items-center gap-3 hover:bg-[#31353c] hover:text-white transition-all" id="side-tab-2" onclick="switchNavTab('Referee Desk'); openFoulModal();">
+          <span class="material-symbols-outlined text-lg">groups</span>
+          <span>Roster &amp; Team Fouls</span>
+        </button>
+        <button class="w-full text-left text-[#b9cacb] font-headline text-sm px-3 py-2.5 flex items-center gap-3 hover:bg-[#31353c] hover:text-white transition-all" id="side-tab-3" onclick="switchNavTab('Jumbotron &amp; OBS')">
+          <span class="material-symbols-outlined text-lg">layers</span>
+          <span>OBS Scorebug &amp; Jumbotron</span>
+        </button>
+        <button class="w-full text-left text-[#b9cacb] font-headline text-sm px-3 py-2.5 flex items-center gap-3 hover:bg-[#31353c] hover:text-white transition-all" id="side-tab-4" onclick="switchNavTab('Bracket Tree')">
+          <span class="material-symbols-outlined text-lg">account_tree</span>
+          <span>Playoffs Bracket</span>
+        </button>
+      </div>
+
+      <div class="pt-2">
+        <button class="w-full py-2.5 px-3 bg-red-950/80 text-red-300 border border-red-500/40 font-headline text-xs uppercase tracking-wider font-bold rounded flex items-center justify-center gap-2 hover:bg-red-900 transition-colors glow-crimson" onclick="showToast('🚨 INSTANT REPLAY / IRS CHALLENGE DILUNCURKAN KE MONITOR WASIT!')">
+          <span class="material-symbols-outlined text-sm">videocam</span>
+          <span>IRS Review / Challenge</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-[#3a494b] space-y-1">
+      <button class="w-full text-left text-[#849495] hover:text-white text-xs px-3 py-2 flex items-center gap-2" onclick="triggerShotClockBuzzer()">
+        <span class="material-symbols-outlined text-base">alarm</span>
+        <span>Buzzer Horn Test</span>
+      </button>
+      <button class="w-full text-left text-[#849495] hover:text-white text-xs px-3 py-2 flex items-center gap-2" onclick="showToast('Meja Konsol Terkunci (Operator Guard Active)')">
+        <span class="material-symbols-outlined text-base">lock</span>
+        <span>Lock Table Console</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENT MAIN WORKSPACE -->
+  <main class="flex-1 overflow-y-auto bg-[#10141a] p-4 md:p-6 space-y-6">
+
+    <!-- VIEW 1: BASKETBALL DASHBOARD ADMIN -->
+    <section class="space-y-6 block" id="view-dashboard">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 font-telemetry text-xs rounded border border-amber-500/40 font-bold">FIBA PRO BASKETBALL TELEMETRY</span>
+            <span class="font-telemetry text-xs text-[#0affa1]">● 24s / 14s SHOT CLOCK ACTIVE</span>
+          </div>
+          <h1 class="font-headline text-2xl md:text-3xl text-[#e0fdff] font-bold tracking-tight mt-1">Basketball Tournament Control Room</h1>
+          <p class="text-sm text-[#b9cacb]">Multi-Court FIBA Live Table Dispatcher, Real-Time Quarter Clocks &amp; Shot Clock Engine</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="px-3.5 py-2 bg-amber-500 text-black font-headline text-xs font-bold rounded flex items-center gap-1.5 hover:bg-amber-400 glow-amber" onclick="simulateBasketScore('A', 3)">
+            <span class="material-symbols-outlined text-sm">sports_basketball</span>
+            <span>+3 3PT Satria Muda</span>
+          </button>
+          <button class="px-3.5 py-2 bg-cyan-500 text-black font-headline text-xs font-bold rounded flex items-center gap-1.5 hover:bg-cyan-400 glow-cyan" onclick="simulateBasketScore('B', 3)">
+            <span class="material-symbols-outlined text-sm">sports_basketball</span>
+            <span>+3 3PT Pelita Jaya</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Bento Cards: Basketball Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 bg-[#181c22] border border-[#3a494b] rounded">
+          <div class="flex items-center justify-between text-[#849495]">
+            <span class="font-telemetry text-xs">COMPETITION SERIES</span>
+            <span class="material-symbols-outlined text-amber-400">emoji_events</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-headline text-2xl font-bold text-[#e0fdff]">IBL 2025</span>
+            <span class="font-telemetry text-xs text-amber-400">Grand Finals G3</span>
+          </div>
+          <div class="w-full bg-[#262a31] h-1 mt-3 rounded-full overflow-hidden">
+            <div class="bg-amber-400 h-full w-full"></div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#181c22] border border-[#3a494b] rounded">
+          <div class="flex items-center justify-between text-[#849495]">
+            <span class="font-telemetry text-xs">COURT 01 SHOT CLOCK</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse-dot"></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-headline text-3xl font-bold text-amber-400" id="metric-shot-clock">14s</span>
+            <span class="font-telemetry text-xs text-[#0affa1]">Reset 14s (O-Reb)</span>
+          </div>
+          <div class="w-full bg-[#262a31] h-1 mt-3 rounded-full overflow-hidden">
+            <div class="bg-amber-400 h-full w-3/5"></div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#181c22] border border-[#3a494b] rounded">
+          <div class="flex items-center justify-between text-[#849495]">
+            <span class="font-telemetry text-xs">TEAM FOULS (Q4)</span>
+            <span class="material-symbols-outlined text-red-400">front_hand</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-headline text-2xl font-bold text-red-400" id="metric-fouls">4 - 3</span>
+            <span class="font-telemetry text-xs text-red-400 font-bold">SM IN BONUS (FT)</span>
+          </div>
+          <div class="w-full bg-[#262a31] h-1 mt-3 rounded-full overflow-hidden">
+            <div class="bg-red-500 h-full w-4/5"></div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#181c22] border border-[#3a494b] rounded">
+          <div class="flex items-center justify-between text-[#849495]">
+            <span class="font-telemetry text-xs">TABLE DESK CONSOLES</span>
+            <span class="material-symbols-outlined text-cyan-400">hub</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="font-headline text-2xl font-bold text-cyan-300">6 Tables</span>
+            <span class="font-telemetry text-xs text-[#0affa1]">IRS + Broadcaster</span>
+          </div>
+          <div class="w-full bg-[#262a31] h-1 mt-3 rounded-full overflow-hidden">
+            <div class="bg-cyan-400 h-full w-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Match Dispatcher Table -->
+      <div class="bg-[#181c22] border border-[#3a494b] rounded overflow-hidden">
+        <div class="p-4 border-b border-[#3a494b] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-base font-bold text-[#e0fdff]">Active Arena Basketball Match Dispatcher</span>
+            <span class="px-2 py-0.5 bg-[#31353c] text-amber-300 font-telemetry text-xs rounded">Court #1 - #3</span>
+          </div>
+          <span class="font-telemetry text-xs text-[#849495]">AUTO-REFRESH: REALTIME FIBA SYNC</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#0a0e14] border-b border-[#3a494b] font-telemetry text-xs text-[#849495]">
+                <th class="p-3.5">COURT / EVENT</th>
+                <th class="p-3.5">MATCHUP (HOME vs AWAY)</th>
+                <th class="p-3.5 text-center">SCORE</th>
+                <th class="p-3.5 text-center">QUARTER / CLOCK</th>
+                <th class="p-3.5 text-center">SHOT CLOCK</th>
+                <th class="p-3.5 text-center">TEAM FOULS</th>
+                <th class="p-3.5 text-right">OPERATIONS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#3a494b]/60 text-sm">
+              <!-- Court 01 Active -->
+              <tr class="bg-[#1c2026]/80 hover:bg-[#262a31] transition-colors">
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot"></span>
+                    <span class="font-headline font-bold text-white">Court 01 (Grand Final Decider)</span>
+                  </div>
+                  <span class="font-telemetry text-xs text-amber-400">IBL Championship Game 3</span>
+                </td>
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2 font-headline font-bold text-white">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f2fe]"></span>
+                    <span id="admin-t-teamA">Satria Muda</span>
+                    <span class="text-[#849495] font-normal">vs</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_6px_#f59e0b]"></span>
+                    <span id="admin-t-teamB">Pelita Jaya</span>
+                  </div>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="font-headline text-lg font-bold text-cyan-300 px-3 py-1 bg-[#0a0e14] border border-[#3a494b] rounded" id="admin-t-score">86 - 82</span>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="inline-block px-2.5 py-0.5 bg-amber-500/20 border border-amber-400/60 text-amber-300 font-telemetry text-xs rounded font-bold" id="admin-t-quarter">Q4</span>
+                  <p class="font-telemetry text-xs text-white font-bold mt-0.5" id="admin-t-clock">02:45.8</p>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="px-2.5 py-1 bg-[#0a0e14] border border-amber-400/70 text-amber-400 font-headline text-sm font-bold rounded glow-amber" id="admin-t-shotclock">14s</span>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="px-2 py-0.5 bg-red-950/80 text-red-300 border border-red-500/40 rounded font-telemetry text-xs font-bold" id="admin-t-fouls">4 (BONUS) : 3</span>
+                </td>
+                <td class="p-3.5 text-right space-x-2">
+                  <button class="px-3 py-1 bg-cyan-400 text-black font-headline text-xs font-bold rounded hover:bg-cyan-300" onclick="switchNavTab('Referee Desk')">Table Desk</button>
+                  <button class="px-3 py-1 bg-[#31353c] text-white font-headline text-xs font-bold rounded hover:bg-[#353940]" onclick="switchNavTab('Jumbotron &amp; OBS')">OBS Bug</button>
+                </td>
+              </tr>
+              <!-- Court 02 -->
+              <tr class="hover:bg-[#1c2026] transition-colors">
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#0affa1]"></span>
+                    <span class="font-headline font-bold text-white">Court 02</span>
+                  </div>
+                  <span class="font-telemetry text-xs text-[#849495]">Semifinal Game 2</span>
+                </td>
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2 text-[#dfe2eb]">
+                    <span class="font-semibold">Prawira Bandung</span>
+                    <span class="text-[#849495]">vs</span>
+                    <span class="font-semibold">Dewa United</span>
+                  </div>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="font-headline font-bold text-white">64 - 61</span>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="px-2 py-0.5 bg-[#262a31] text-[#b9cacb] font-telemetry text-xs rounded">Q3</span>
+                  <p class="font-telemetry text-xs text-[#849495] mt-0.5">07:20</p>
+                </td>
+                <td class="p-3.5 text-center">
+                  <span class="px-2 py-0.5 bg-[#262a31] text-amber-300 font-telemetry text-xs rounded">21s</span>
+                </td>
+                <td class="p-3.5 text-center font-telemetry text-xs text-[#849495]">2 : 2</td>
+                <td class="p-3.5 text-right">
+                  <button class="px-3 py-1 bg-[#262a31] text-white text-xs font-headline rounded hover:bg-[#31353c]" onclick="showToast('Court 02 terpilih')">Inspect</button>
+                </td>
+              </tr>
+              <!-- Court 03 -->
+              <tr class="hover:bg-[#1c2026] transition-colors">
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#849495]"></span>
+                    <span class="font-headline font-bold text-[#849495]">Court 03</span>
+                  </div>
+                  <span class="font-telemetry text-xs text-[#849495]">3rd Place Classification</span>
+                </td>
+                <td class="p-3.5 text-[#849495]">
+                  <span>RANS PIK vs Bali United</span>
+                </td>
+                <td class="p-3.5 text-center font-headline font-bold text-[#849495]">78 - 72</td>
+                <td class="p-3.5 text-center">
+                  <span class="px-2 py-0.5 bg-[#0a0e14] text-[#849495] font-telemetry text-xs rounded">FINAL</span>
+                </td>
+                <td class="p-3.5 text-center font-telemetry text-xs text-[#849495]">OFF</td>
+                <td class="p-3.5 text-center font-telemetry text-xs text-[#849495]">Game Over</td>
+                <td class="p-3.5 text-right">
+                  <button class="px-3 py-1 bg-[#0a0e14] text-[#849495] text-xs font-headline rounded" onclick="openDrawerWithData()">Box Score</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: REFEREE & TABLE DESK BASKETBALL CONTROLLER -->
+    <section class="space-y-6 hidden" id="view-referee">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#181c22] p-4 border border-[#3a494b] rounded">
+        <div class="flex items-center gap-3">
+          <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse-dot shadow-[0_0_8px_#fbbf24]"></span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-headline text-lg font-bold text-white">FIBA OFFICIAL TABLE DESK CONSOLE</h2>
+              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 font-telemetry text-xs rounded border border-amber-500/40">COMMISSIONER TABLE</span>
+            </div>
+            <p class="text-xs text-[#b9cacb]">Court 01 | Chief Official: Bpk. Harja Jaladri (FIBA Referee)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-1.5 bg-[#262a31] text-cyan-300 border border-[#3a494b] text-xs font-telemetry rounded" onclick="showToast('Desk Layout: Full Dual Stadium')">Stadium Dual</button>
+          <button class="px-3 py-1.5 bg-red-950/70 border border-red-500/50 text-red-300 text-xs font-headline rounded hover:bg-red-900" onclick="showToast('Buzzer Horn Aktif!')">🚨 Horn Sound</button>
+        </div>
+      </div>
+
+      <!-- Main Controller Box -->
+      <div class="w-full max-w-4xl mx-auto bg-[#0a0e14] border-2 border-[#3a494b] rounded-xl p-5 md:p-6 shadow-2xl space-y-6">
+        <!-- Clocks Section: Quarter Game Clock + 24s/14s Shot Clock -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <!-- Quarter Game Clock -->
+          <div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-lg text-center space-y-2">
+            <div class="flex items-center justify-between">
+              <button class="px-2.5 py-1 bg-amber-500/20 text-amber-300 font-headline text-xs font-bold rounded border border-amber-500/40" onclick="advanceQuarter()">
+                QUARTER: <span id="ref-quarter-label">Q4</span> ▾
+              </button>
+              <span class="font-telemetry text-xs text-[#0affa1]">10:00 FIBA PERIOD</span>
+            </div>
+            <div class="bg-[#0a0e14] border border-[#3a494b] py-3 px-4 rounded-lg glow-cyan">
+              <div class="font-headline text-4xl md:text-5xl font-bold text-white tracking-tight" id="ref-game-timer">02:45.8</div>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button class="flex-1 py-2.5 bg-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded flex items-center justify-center gap-1 active:scale-95 transition-transform" id="ref-timer-btn" onclick="toggleGameTimer()">
+                <span class="material-symbols-outlined text-sm" id="ref-timer-icon">play_arrow</span>
+                <span id="ref-timer-label">START CLOCK</span>
+              </button>
+              <button class="px-3 py-2 bg-[#262a31] border border-[#3a494b] text-white font-telemetry text-xs font-bold rounded hover:bg-[#31353c]" onclick="adjustTimer(1)">+1s</button>
+              <button class="px-3 py-2 bg-[#262a31] border border-[#3a494b] text-white font-telemetry text-xs font-bold rounded hover:bg-[#31353c]" onclick="adjustTimer(-1)">-1s</button>
+              <button class="px-3 py-2 bg-[#262a31] border border-[#3a494b] text-[#849495] font-telemetry text-xs font-bold rounded hover:text-red-400" onclick="resetGameTimer()">RST</button>
+            </div>
+          </div>
+
+          <!-- FIBA Shot Clock 24s / 14s -->
+          <div class="bg-[#181c22] border-2 border-amber-500/50 p-4 rounded-lg text-center space-y-2 glow-amber">
+            <div class="flex items-center justify-between">
+              <span class="font-telemetry text-xs font-bold text-amber-400">FIBA SHOT CLOCK</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse-dot" id="shot-pulse-dot"></span>
+            </div>
+            <div class="bg-[#0a0e14] border border-amber-500/60 py-2 px-4 rounded-lg">
+              <div class="font-headline text-5xl md:text-6xl font-bold text-amber-400 tracking-tight" id="ref-shot-clock">14</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button class="py-2.5 bg-amber-500 text-black font-headline text-xs font-bold rounded hover:bg-amber-400 active:scale-95 transition-transform shadow-[0_0_8px_rgba(245,158,11,0.3)]" onclick="resetShotClock(24)">
+                24s (FULL)
+              </button>
+              <button class="py-2.5 bg-[#31353c] text-amber-300 border border-amber-400/50 font-headline text-xs font-bold rounded hover:bg-[#353940] active:scale-95 transition-transform" onclick="resetShotClock(14)">
+                14s (O-REB)
+              </button>
+              <button class="py-2.5 bg-red-950/80 text-red-300 border border-red-500/50 font-headline text-xs font-bold rounded hover:bg-red-900 active:scale-95 transition-transform" onclick="toggleShotClockStop()">
+                <span id="ref-shot-stop-txt">STOP 24s</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Basketball Team Controllers (+1 FT, +2 FG, +3 3PT) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Team A (Home: Satria Muda) -->
+          <div class="p-4 bg-[#181c22] border-2 border-cyan-400/40 rounded-lg flex flex-col items-center">
+            <div class="w-full flex items-center justify-between pb-2 border-b border-[#3a494b]">
+              <div>
+                <span class="font-headline text-sm font-bold text-white">Satria Muda</span>
+                <span class="text-[11px] text-cyan-300 block font-telemetry">HOME SQUAD</span>
+              </div>
+              <div class="text-right">
+                <div class="flex items-center gap-1" id="dots-to-a">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#31353c] border border-[#849495]"></span>
+                </div>
+                <span class="font-telemetry text-[10px] text-[#849495]">TO: 2 REMAINING</span>
+              </div>
+            </div>
+
+            <div class="my-3 text-center">
+              <span class="font-headline text-6xl font-bold text-cyan-300" id="ref-score-a">86</span>
+              <div class="mt-1">
+                <span class="px-2 py-0.5 bg-red-950/80 border border-red-500/50 text-red-300 font-telemetry text-xs rounded font-bold" id="ref-foul-badge-a">
+                  FOULS: <span id="ref-foul-cnt-a">4</span>/5 (PENALTY BONUS)
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 w-full">
+              <button class="py-2.5 bg-[#31353c] hover:bg-[#353940] text-white font-headline text-sm font-bold rounded active:scale-95" onclick="updateScore('A', 1)">+1 FT</button>
+              <button class="py-2.5 bg-cyan-400 text-black font-headline text-sm font-bold rounded hover:bg-cyan-300 active:scale-95" onclick="updateScore('A', 2)">+2 FG</button>
+              <button class="py-2.5 bg-amber-400 text-black font-headline text-sm font-bold rounded hover:bg-amber-300 active:scale-95 shadow-[0_0_8px_rgba(251,191,36,0.3)]" onclick="updateScore('A', 3)">+3 3PT</button>
+              <button class="py-2.5 bg-[#262a31] text-red-400 font-headline text-sm font-bold rounded hover:bg-[#31353c] active:scale-95" onclick="updateScore('A', -1)">-1</button>
+            </div>
+
+            <div class="mt-2.5 w-full flex gap-2">
+              <button class="flex-1 py-1.5 bg-[#262a31] text-xs font-telemetry text-[#849495] hover:text-white rounded border border-[#3a494b]" onclick="incrementFoul('A')">+ Team Foul</button>
+              <button class="flex-1 py-1.5 bg-[#262a31] text-xs font-telemetry text-amber-400 hover:text-amber-300 rounded border border-[#3a494b]" onclick="callTimeout('A')">Call Timeout</button>
+            </div>
+          </div>
+
+          <!-- Team B (Away: Pelita Jaya) -->
+          <div class="p-4 bg-[#181c22] border-2 border-amber-500/40 rounded-lg flex flex-col items-center">
+            <div class="w-full flex items-center justify-between pb-2 border-b border-[#3a494b]">
+              <div>
+                <span class="font-headline text-sm font-bold text-white">Pelita Jaya</span>
+                <span class="text-[11px] text-amber-400 block font-telemetry">AWAY SQUAD</span>
+              </div>
+              <div class="text-right">
+                <div class="flex items-center gap-1" id="dots-to-b">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                </div>
+                <span class="font-telemetry text-[10px] text-[#849495]">TO: 3 REMAINING</span>
+              </div>
+            </div>
+
+            <div class="my-3 text-center">
+              <span class="font-headline text-6xl font-bold text-amber-300" id="ref-score-b">82</span>
+              <div class="mt-1">
+                <span class="px-2 py-0.5 bg-[#0a0e14] border border-[#3a494b] text-[#849495] font-telemetry text-xs rounded" id="ref-foul-badge-b">
+                  FOULS: <span id="ref-foul-cnt-b">3</span>/5
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 w-full">
+              <button class="py-2.5 bg-[#31353c] hover:bg-[#353940] text-white font-headline text-sm font-bold rounded active:scale-95" onclick="updateScore('B', 1)">+1 FT</button>
+              <button class="py-2.5 bg-amber-500 text-black font-headline text-sm font-bold rounded hover:bg-amber-400 active:scale-95" onclick="updateScore('B', 2)">+2 FG</button>
+              <button class="py-2.5 bg-amber-400 text-black font-headline text-sm font-bold rounded hover:bg-amber-300 active:scale-95 shadow-[0_0_8px_rgba(251,191,36,0.3)]" onclick="updateScore('B', 3)">+3 3PT</button>
+              <button class="py-2.5 bg-[#262a31] text-red-400 font-headline text-sm font-bold rounded hover:bg-[#31353c] active:scale-95" onclick="updateScore('B', -1)">-1</button>
+            </div>
+
+            <div class="mt-2.5 w-full flex gap-2">
+              <button class="flex-1 py-1.5 bg-[#262a31] text-xs font-telemetry text-[#849495] hover:text-white rounded border border-[#3a494b]" onclick="incrementFoul('B')">+ Team Foul</button>
+              <button class="flex-1 py-1.5 bg-[#262a31] text-xs font-telemetry text-amber-400 hover:text-amber-300 rounded border border-[#3a494b]" onclick="callTimeout('B')">Call Timeout</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#181c22] border border-[#3a494b] rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-400">assignment</span>
+            <span class="font-headline text-sm text-white font-semibold">FIBA Discipline &amp; Personal Foul Tracker</span>
+          </div>
+          <button class="px-4 py-2 bg-[#262a31] hover:bg-[#31353c] border border-amber-500/40 text-amber-400 font-headline text-xs font-bold rounded flex items-center gap-1.5" onclick="openFoulModal()">
+            <span class="material-symbols-outlined text-sm">front_hand</span>
+            <span>Catat Personal / Tech Foul Pemain</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PLAYOFFS BRACKET -->
+    <section class="space-y-6 hidden" id="view-bracket">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#181c22] p-4 border border-[#3a494b] rounded">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-400 text-xl">sports_basketball</span>
+            <h1 class="font-headline text-xl md:text-2xl font-bold text-white">IBL PLAYOFFS CHAMPIONSHIP BRACKET</h1>
+            <span class="px-2 py-0.5 bg-[#0affa1]/10 border border-[#0affa1] text-[#0affa1] font-telemetry text-xs rounded-full">BEST OF 3 SERIES</span>
+          </div>
+          <p class="text-xs text-[#b9cacb] mt-1">Sistem Gugur Playoffs IBL | Klik pertandingan untuk melihat rincian Box Score, PTS, REB &amp; AST.</p>
+        </div>
+        <button class="px-3 py-1.5 bg-cyan-400 text-black font-headline text-xs font-bold rounded hover:bg-cyan-300" onclick="showToast('Tautan Bracket Disalin!')">Bagikan Bracket</button>
+      </div>
+
+      <div class="bg-[#0a0e14] border border-[#3a494b] rounded-lg p-6 overflow-x-auto">
+        <div class="grid grid-cols-3 gap-8 min-w-[800px]">
+          <!-- Round 1 -->
+          <div class="space-y-4">
+            <div class="font-telemetry text-xs font-bold text-[#849495] uppercase pb-2 border-b border-[#3a494b]">FIRST ROUND (8 BESAR)</div>
+            <div class="p-3 bg-[#1c2026] border border-[#3a494b] rounded cursor-pointer hover:border-cyan-400 space-y-1.5" onclick="openDrawerWithData()">
+              <div class="flex justify-between text-[11px] font-telemetry text-[#849495]"><span>SERIES R1-A</span><span class="text-[#0affa1]">2-0</span></div>
+              <div class="flex justify-between text-xs font-bold text-white"><span>Satria Muda</span><span class="text-cyan-300">88</span></div>
+              <div class="flex justify-between text-xs text-[#849495]"><span>Tangerang Hawks</span><span>71</span></div>
+            </div>
+            <div class="p-3 bg-[#1c2026] border border-[#3a494b] rounded cursor-pointer hover:border-cyan-400 space-y-1.5" onclick="openDrawerWithData()">
+              <div class="flex justify-between text-[11px] font-telemetry text-[#849495]"><span>SERIES R1-B</span><span class="text-[#0affa1]">2-1</span></div>
+              <div class="flex justify-between text-xs font-bold text-white"><span>Prawira Bandung</span><span class="text-cyan-300">79</span></div>
+              <div class="flex justify-between text-xs text-[#849495]"><span>RANS PIK</span><span>74</span></div>
+            </div>
+            <div class="p-3 bg-[#1c2026] border border-[#3a494b] rounded cursor-pointer hover:border-cyan-400 space-y-1.5" onclick="openDrawerWithData()">
+              <div class="flex justify-between text-[11px] font-telemetry text-[#849495]"><span>SERIES R1-C</span><span class="text-[#0affa1]">2-0</span></div>
+              <div class="flex justify-between text-xs font-bold text-white"><span>Pelita Jaya</span><span class="text-cyan-300">92</span></div>
+              <div class="flex justify-between text-xs text-[#849495]"><span>Bali United</span><span>80</span></div>
+            </div>
+          </div>
+
+          <!-- Semifinals -->
+          <div class="space-y-12">
+            <div class="font-telemetry text-xs font-bold text-cyan-300 uppercase pb-2 border-b border-[#3a494b]">SEMIFINALS (BEST OF 3)</div>
+            <div class="p-3 bg-[#1c2026] border-2 border-cyan-400/60 rounded cursor-pointer hover:border-cyan-400 space-y-1.5" onclick="openDrawerWithData()">
+              <div class="flex justify-between text-[11px] font-telemetry text-[#849495]"><span>SF 1</span><span class="text-[#0affa1]">2-1</span></div>
+              <div class="flex justify-between text-xs font-bold text-white"><span>Satria Muda</span><span class="text-cyan-300">83</span></div>
+              <div class="flex justify-between text-xs text-[#849495]"><span>Prawira Bandung</span><span>79</span></div>
+            </div>
+            <div class="p-3 bg-[#1c2026] border-2 border-cyan-400/60 rounded cursor-pointer hover:border-cyan-400 space-y-1.5" onclick="openDrawerWithData()">
+              <div class="flex justify-between text-[11px] font-telemetry text-[#849495]"><span>SF 2</span><span class="text-[#0affa1]">2-1</span></div>
+              <div class="flex justify-between text-xs font-bold text-white"><span>Pelita Jaya</span><span class="text-cyan-300">87</span></div>
+              <div class="flex justify-between text-xs text-[#849495]"><span>Dewa United</span><span>81</span></div>
+            </div>
+          </div>
+
+          <!-- Grand Finals Active -->
+          <div class="space-y-4">
+            <div class="font-telemetry text-xs font-bold text-amber-400 uppercase pb-2 border-b border-[#3a494b]">GRAND FINALS (DECIDER)</div>
+            <div class="p-4 bg-[#1c2026] border-2 border-amber-400 rounded-lg cursor-pointer glow-amber space-y-3" onclick="openDrawerWithData()">
+              <div class="flex justify-between text-xs font-telemetry border-b border-[#3a494b] pb-2">
+                <span class="text-amber-400 font-bold flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot"></span> LIVE ON-AIR
+                </span>
+                <span class="text-cyan-300 font-bold">COURT 01</span>
+              </div>
+              <div class="flex justify-between items-center text-sm font-headline">
+                <span class="font-bold text-white">Satria Muda</span>
+                <span class="text-2xl font-bold text-cyan-300" id="bracket-sc-a">86</span>
+              </div>
+              <div class="flex justify-between items-center text-sm font-headline">
+                <span class="font-bold text-white">Pelita Jaya</span>
+                <span class="text-2xl font-bold text-amber-300" id="bracket-sc-b">82</span>
+              </div>
+              <div class="pt-2 border-t border-[#3a494b] flex justify-between text-[11px] font-telemetry text-[#849495]">
+                <span>Q4 02:45.8 | SHOT 14s</span>
+                <span class="text-amber-400">Box Score ➔</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: JUMBOTRON & OBS LIVE OVERLAYS -->
+    <section class="space-y-6 hidden" id="view-broadcast">
+      <div class="flex items-center justify-between bg-[#181c22] p-4 border border-[#3a494b] rounded">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-amber-400">sports_basketball</span>
+          <h2 class="font-headline text-base font-bold text-white">BASKETBALL ARENA BROADCAST SUITE</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-1.5 bg-cyan-400 text-black font-headline text-xs font-bold rounded" id="btn-show-jumbo" onclick="toggleBroadcastMode('jumbotron')">Stadium Jumbotron</button>
+          <button class="px-3 py-1.5 bg-[#262a31] text-[#b9cacb] font-headline text-xs font-bold rounded" id="btn-show-obs" onclick="toggleBroadcastMode('obs')">OBS Scorebug (24s Bug)</button>
+        </div>
+      </div>
+
+      <!-- Jumbotron View -->
+      <div class="block" id="box-jumbotron">
+        <div class="w-full bg-[#05070a] border-2 border-amber-400/40 rounded-xl p-6 md:p-10 text-center relative overflow-hidden shadow-2xl">
+          <div class="flex items-center justify-between border-b border-[#3a494b]/60 pb-3 mb-6">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse-dot"></span>
+              <span class="font-telemetry text-xs text-amber-400 font-bold">INDONESIA ARENA - JUMBOTRON CENTER SCREEN</span>
+            </div>
+            <div class="font-telemetry text-xs text-white font-bold">FIBA GRAND FINALS GAME 3</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 my-4">
+            <div>
+              <div class="w-16 h-16 rounded-full bg-cyan-400/20 border-2 border-cyan-400 mx-auto flex items-center justify-center glow-cyan mb-2">
+                <span class="material-symbols-outlined text-cyan-300 text-3xl">sports_basketball</span>
+              </div>
+              <h3 class="font-headline text-2xl font-bold text-white">SATRIA MUDA</h3>
+              <div class="font-telemetry text-xs text-cyan-300 mt-1">2 TIMEOUTS REMAINING</div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-center gap-4">
+                <span class="font-headline text-6xl md:text-7xl font-bold text-white glow-cyan" id="jumbo-sc-a">86</span>
+                <span class="font-headline text-4xl font-bold text-[#849495]">:</span>
+                <span class="font-headline text-6xl md:text-7xl font-bold text-amber-400 glow-amber" id="jumbo-sc-b">82</span>
+              </div>
+              <div class="flex items-center justify-center gap-3">
+                <div class="px-4 py-1.5 bg-[#181c22] border border-[#3a494b] rounded-full">
+                  <span class="font-headline text-xl font-bold text-[#0affa1]" id="jumbo-clk">02:45.8</span>
+                </div>
+                <div class="px-4 py-1.5 bg-[#0a0e14] border-2 border-amber-400 rounded-full glow-amber flex items-center gap-1.5">
+                  <span class="font-telemetry text-xs text-[#849495]">SHOT</span>
+                  <span class="font-headline text-xl font-bold text-amber-400" id="jumbo-shot">14</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400 mx-auto flex items-center justify-center glow-amber mb-2">
+                <span class="material-symbols-outlined text-amber-400 text-3xl">shield</span>
+              </div>
+              <h3 class="font-headline text-2xl font-bold text-amber-300">PELITA JAYA</h3>
+              <div class="font-telemetry text-xs text-amber-400 mt-1">3 TIMEOUTS REMAINING</div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-[#3a494b]/60 grid grid-cols-2 gap-4 text-left">
+            <div class="p-3 bg-[#181c22] rounded border border-[#3a494b]">
+              <div class="flex justify-between text-xs font-telemetry mb-1">
+                <span class="text-[#849495]">TEAM FOULS (SM)</span>
+                <span class="text-red-400 font-bold" id="jumbo-foul-a">4 / 5 (PENALTY BONUS)</span>
+              </div>
+              <div class="flex gap-1 h-2">
+                <span class="flex-1 rounded bg-red-500"></span>
+                <span class="flex-1 rounded bg-red-500"></span>
+                <span class="flex-1 rounded bg-red-500"></span>
+                <span class="flex-1 rounded bg-red-500"></span>
+                <span class="flex-1 rounded bg-[#262a31]"></span>
+              </div>
+            </div>
+            <div class="p-3 bg-[#181c22] rounded border border-[#3a494b]">
+              <div class="flex justify-between text-xs font-telemetry mb-1">
+                <span class="text-[#849495]">TEAM FOULS (PJ)</span>
+                <span class="text-amber-300 font-bold" id="jumbo-foul-b">3 / 5 (1 TO BONUS)</span>
+              </div>
+              <div class="flex gap-1 h-2">
+                <span class="flex-1 rounded bg-yellow-400"></span>
+                <span class="flex-1 rounded bg-yellow-400"></span>
+                <span class="flex-1 rounded bg-yellow-400"></span>
+                <span class="flex-1 rounded bg-[#262a31]"></span>
+                <span class="flex-1 rounded bg-[#262a31]"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OBS View -->
+      <div class="hidden space-y-4" id="box-obs">
+        <div class="w-full aspect-video checker-bg rounded-lg relative overflow-hidden border border-[#3a494b] flex flex-col justify-between p-6">
+          <div class="flex items-start gap-4">
+            <div class="flex items-stretch bg-[#07090C]/95 backdrop-blur-md border border-[#21262D] rounded overflow-hidden shadow-2xl">
+              <div class="px-3.5 py-2 bg-cyan-950/80 border-r border-[#21262D] flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <span class="font-headline text-xs font-bold text-white">SM</span>
+                <span class="font-telemetry text-sm font-bold text-cyan-300 px-2 py-0.5 bg-black/40 rounded" id="obs-sc-a">86</span>
+              </div>
+              <div class="px-3.5 py-2 bg-amber-950/80 border-r border-[#21262D] flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="font-headline text-xs font-bold text-amber-300">PJ</span>
+                <span class="font-telemetry text-sm font-bold text-amber-400 px-2 py-0.5 bg-black/40 rounded" id="obs-sc-b">82</span>
+              </div>
+              <div class="px-3 py-2 bg-black/70 flex items-center gap-2 border-r border-[#21262D]">
+                <span class="font-telemetry text-xs font-bold text-amber-300">Q4</span>
+                <span class="font-telemetry text-xs font-bold text-[#0affa1]" id="obs-clk">02:45.8</span>
+              </div>
+              <div class="px-3 py-2 bg-amber-950/90 flex items-center gap-1.5 glow-amber">
+                <span class="font-telemetry text-[10px] text-amber-300 font-bold">SHOT</span>
+                <span class="font-telemetry text-sm font-bold text-amber-400" id="obs-shot">14</span>
+              </div>
+            </div>
+          </div>
+          <div class="self-end px-3 py-1 bg-black/80 border border-[#21262D] rounded text-[11px] font-telemetry text-[#849495]">
+            IBL PRO 4K ALPHA FEED
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FIXED BASKETBALL QUICK DISPATCH TOOLBAR -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#0a0e14]/95 backdrop-blur-md border border-[#3a494b] px-4 py-2 rounded-full shadow-2xl flex flex-wrap items-center justify-center gap-2">
+  <span class="font-telemetry text-xs text-[#849495] hidden md:inline">BASKETBALL DISPATCH:</span>
+  <button class="px-2.5 py-1 bg-cyan-400/20 hover:bg-cyan-400 text-cyan-300 hover:text-black border border-cyan-400/40 font-headline text-xs font-bold rounded-full transition-all" onclick="simulateBasketScore('A', 1)">+1 FT (SM)</button>
+  <button class="px-2.5 py-1 bg-cyan-400/20 hover:bg-cyan-400 text-cyan-300 hover:text-black border border-cyan-400/40 font-headline text-xs font-bold rounded-full transition-all" onclick="simulateBasketScore('A', 2)">+2 FG (SM)</button>
+  <button class="px-2.5 py-1 bg-cyan-400 text-black font-headline text-xs font-bold rounded-full transition-all glow-cyan" onclick="simulateBasketScore('A', 3)">+3 3PT (SM)</button>
+  <button class="px-2.5 py-1 bg-amber-500 text-black font-headline text-xs font-bold rounded-full transition-all glow-amber" onclick="simulateBasketScore('B', 3)">+3 3PT (PJ)</button>
+  <button class="px-2.5 py-1 bg-[#262a31] hover:bg-amber-500 hover:text-black text-amber-300 border border-amber-500/40 font-headline text-xs font-bold rounded-full transition-all" onclick="resetShotClock(24)">Reset 24s</button>
+  <button class="px-2.5 py-1 bg-[#262a31] hover:bg-amber-500 hover:text-black text-amber-300 border border-amber-500/40 font-headline text-xs font-bold rounded-full transition-all" onclick="resetShotClock(14)">Reset 14s</button>
+  <button class="px-2.5 py-1 bg-red-950/80 hover:bg-red-500 text-red-300 hover:text-white border border-red-500/40 font-headline text-xs font-bold rounded-full transition-all" onclick="incrementFoul('A')">+ Foul (SM)</button>
+  <button class="px-2.5 py-1 bg-[#31353c] text-white font-headline text-xs rounded-full hover:bg-[#353940]" onclick="callTimeout('A')">Timeout 30s</button>
+</div>
+
+<!-- MODAL: CATAT FOUL PEMAIN -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" id="modal-foul">
+  <div class="bg-[#181c22] border border-[#3a494b] w-full max-w-md rounded-lg overflow-hidden shadow-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-[#3a494b] pb-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-amber-400">front_hand</span>
+        <h3 class="font-headline text-base font-bold text-white">Catat Personal / Tech Foul Pemain</h3>
+      </div>
+      <button class="text-[#849495] hover:text-white" onclick="closeFoulModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="space-y-3 text-xs">
+      <div>
+        <label class="block font-telemetry text-[#849495] mb-1">TIM PELANGGAR</label>
+        <select class="w-full bg-[#0a0e14] border border-[#3a494b] text-white px-3 py-2 rounded font-body">
+          <option>Satria Muda Jakarta (Home)</option>
+          <option>Pelita Jaya Basketball (Away)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-telemetry text-[#849495] mb-1">ROSTER PEMAIN</label>
+        <select class="w-full bg-[#0a0e14] border border-[#3a494b] text-white px-3 py-2 rounded font-body">
+          <option>#10 Arki Dikania Wisnu (SF) [3 PF]</option>
+          <option>#07 Andakara Prastawa (PG) [2 PF]</option>
+          <option>#23 Jordan Heading (SG) [1 PF]</option>
+          <option>#15 Vincent Kosasih (C) [4 PF - FOUL TROUBLE]</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-telemetry text-[#849495] mb-1">JENIS PELANGGARAN</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button class="py-2 bg-amber-500/20 border border-amber-400 text-amber-300 font-bold rounded">Personal Foul</button>
+          <button class="py-2 bg-[#262a31] border border-[#3a494b] text-white rounded">Tech Foul (T1)</button>
+          <button class="py-2 bg-[#262a31] border border-[#3a494b] text-red-400 rounded">Unsportsmanlike</button>
+        </div>
+      </div>
+    </div>
+    <div class="pt-3 border-t border-[#3a494b] flex justify-end gap-2">
+      <button class="px-4 py-1.5 text-xs text-[#849495] hover:text-white font-headline" onclick="closeFoulModal()">Batal</button>
+      <button class="px-4 py-1.5 bg-amber-500 text-black font-headline text-xs font-bold rounded glow-amber" onclick="closeFoulModal(); showToast('Foul Pemain tercatat &amp; Team Foul bertambah!');">Submit ke Meja</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER: BOX SCORE & PLAY-BY-PLAY -->
+<div class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#181c22] border-l border-[#3a494b] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between" id="drawer-boxscore">
+  <div class="overflow-y-auto">
+    <div class="p-4 border-b border-[#3a494b] flex items-center justify-between bg-[#0a0e14]">
+      <div>
+        <span class="font-telemetry text-xs text-amber-400 font-bold">IBL GRAND FINALS - GAME 3</span>
+        <h3 class="font-headline text-base text-white font-bold">Box Score &amp; Play-by-Play</h3>
+      </div>
+      <button class="text-[#849495] hover:text-white" onclick="closeDrawer()"><span class="material-symbols-outlined">close</span></button>
+    </div>
+
+    <div class="p-4 bg-[#1c2026] border-b border-[#3a494b] flex items-center justify-between text-center">
+      <div>
+        <div class="font-headline text-sm font-bold text-white">Satria Muda</div>
+        <span class="text-xs text-cyan-300 font-telemetry">HOME (2 TO)</span>
+      </div>
+      <div class="px-4 py-1.5 bg-[#0a0e14] border border-[#3a494b] rounded">
+        <span class="font-headline text-2xl font-bold text-cyan-300" id="dr-score">86 - 82</span>
+        <p class="font-telemetry text-[10px] text-amber-400 font-bold">Q4 02:45.8 | SHOT 14s</p>
+      </div>
+      <div>
+        <div class="font-headline text-sm font-bold text-amber-300">Pelita Jaya</div>
+        <span class="text-xs text-amber-400 font-telemetry">AWAY (3 TO)</span>
+      </div>
+    </div>
+
+    <div class="p-4 space-y-2 border-b border-[#3a494b]">
+      <span class="font-telemetry text-xs text-[#849495]">PLAY-BY-PLAY FEED</span>
+      <div class="space-y-1.5 text-xs">
+        <div class="p-2 bg-[#0a0e14] rounded flex justify-between">
+          <span class="text-amber-400 font-bold">Q4 01:15</span>
+          <span class="text-white">🏀 3-PT JUMPSHOT: #10 Arki Dikania (+3 pts)</span>
+        </div>
+        <div class="p-2 bg-[#0a0e14] rounded flex justify-between">
+          <span class="text-yellow-400 font-bold">Q4 02:30</span>
+          <span class="text-[#dfe2eb]">⚠️ PERSONAL FOUL (P3/T4): #07 Pratama</span>
+        </div>
+        <div class="p-2 bg-[#0a0e14] rounded flex justify-between">
+          <span class="text-[#0affa1] font-bold">Q3 04:12</span>
+          <span class="text-[#0affa1]">⚡ SLAM DUNK: #23 Jordan (+2 pts)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 space-y-2">
+      <span class="font-telemetry text-xs text-[#849495]">ROSTER STATS (PTS | REB | AST)</span>
+      <div class="space-y-1.5 text-xs">
+        <div class="p-2 bg-[#0a0e14] rounded flex justify-between">
+          <div><span class="font-bold text-white">#10 Arki Wisnu (SF)</span><span class="text-[#849495] block text-[10px]">Satria Muda</span></div>
+          <div class="font-telemetry text-right text-cyan-300 font-bold">24 PTS | 7 REB | 5 AST</div>
+        </div>
+        <div class="p-2 bg-[#0a0e14] rounded flex justify-between">
+          <div><span class="font-bold text-amber-300">#07 Andakara Prastawa (PG)</span><span class="text-[#849495] block text-[10px]">Pelita Jaya</span></div>
+          <div class="font-telemetry text-right text-amber-400 font-bold">19 PTS | 3 REB | 8 AST</div>
+        </div>
+        <div class="p-2 bg-red-950/40 border border-red-500/30 rounded flex justify-between line-through text-[#849495]">
+          <div><span>#15 Vincent Kosasih (C)</span><span class="block text-[10px] no-underline">Pelita Jaya</span></div>
+          <div class="font-telemetry text-red-400 font-bold no-underline">FOUL OUT (5 PF)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-4 bg-[#0a0e14] border-t border-[#3a494b]">
+    <button class="w-full py-2 bg-[#262a31] border border-[#3a494b] text-white font-headline text-xs font-bold rounded" onclick="closeDrawer()">Tutup Box Score</button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div class="fixed top-20 right-6 z-50 space-y-2 pointer-events-none" id="toast-container"></div>
+
+<!-- JAVASCRIPT ENGINE -->
+<script>
+let scoreA = 86;
+let scoreB = 82;
+let foulA = 4;
+let foulB = 3;
+let currentQuarter = 4;
+let timerSeconds = 2 * 60 + 45; // 02:45.8
+let timerDeciSec = 8;
+let timerInterval = null;
+let isTimerRunning = false;
+let shotClock = 14;
+let shotClockInterval = null;
+let isShotClockRunning = false;
+
+function showToast(msg) {
+  const c = document.getElementById('toast-container');
+  if (!c) return;
+  const t = document.createElement('div');
+  t.className = "px-4 py-2.5 bg-[#0a0e14]/95 border border-cyan-400/60 text-white font-telemetry text-xs rounded shadow-2xl flex items-center gap-2";
+  t.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+function switchNavTab(tabName) {
+  const tabs = ['Dashboard', 'Referee Desk', 'Bracket Tree', 'Jumbotron & OBS'];
+  tabs.forEach(t => {
+    const el = document.getElementById(`nav-${t}`);
+    if (el) {
+      if (t === tabName) {
+        el.className = "border-b-2 border-cyan-400 text-[#e0fdff] font-headline text-sm font-semibold h-full flex items-center px-4";
+      } else {
+        el.className = "text-[#b9cacb] font-headline text-sm font-semibold h-full flex items-center px-4 border-b-2 border-transparent hover:text-cyan-300";
+      }
+    }
+  });
+
+  document.getElementById('view-dashboard').classList.add('hidden');
+  document.getElementById('view-referee').classList.add('hidden');
+  document.getElementById('view-bracket').classList.add('hidden');
+  document.getElementById('view-broadcast').classList.add('hidden');
+
+  if (tabName === 'Dashboard') document.getElementById('view-dashboard').classList.remove('hidden');
+  else if (tabName === 'Referee Desk') document.getElementById('view-referee').classList.remove('hidden');
+  else if (tabName === 'Bracket Tree') document.getElementById('view-bracket').classList.remove('hidden');
+  else if (tabName === 'Jumbotron & OBS') document.getElementById('view-broadcast').classList.remove('hidden');
+}
+
+function formatClock(sec, deci) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${deci !== undefined ? deci : '0'}`;
+}
+
+function syncClocks() {
+  const str = formatClock(timerSeconds, timerDeciSec);
+  const ref = document.getElementById('ref-game-timer');
+  if (ref) ref.textContent = str;
+  const adm = document.getElementById('admin-t-clock');
+  if (adm) adm.textContent = str;
+  const jm = document.getElementById('jumbo-clk');
+  if (jm) jm.textContent = str;
+  const ob = document.getElementById('obs-clk');
+  if (ob) ob.textContent = str;
+}
+
+function syncShotClocks() {
+  const sStr = String(shotClock).padStart(2, '0');
+  const ref = document.getElementById('ref-shot-clock');
+  if (ref) ref.textContent = sStr;
+  const adm = document.getElementById('admin-t-shotclock');
+  if (adm) adm.textContent = `${shotClock}s`;
+  const met = document.getElementById('metric-shot-clock');
+  if (met) met.textContent = `${shotClock}s`;
+  const jm = document.getElementById('jumbo-shot');
+  if (jm) jm.textContent = sStr;
+  const ob = document.getElementById('obs-shot');
+  if (ob) ob.textContent = sStr;
+}
+
+function toggleGameTimer() {
+  const lbl = document.getElementById('ref-timer-label');
+  const ic = document.getElementById('ref-timer-icon');
+  const btn = document.getElementById('ref-timer-btn');
+  if (!isTimerRunning) {
+    isTimerRunning = true;
+    if (lbl) lbl.textContent = "STOP CLOCK";
+    if (ic) ic.textContent = "pause";
+    if (btn) btn.className = "flex-1 py-2.5 bg-yellow-500 text-black font-headline text-xs font-bold rounded flex items-center justify-center gap-1 active:scale-95 transition-transform";
+    timerInterval = setInterval(() => {
+      if (timerDeciSec > 0) timerDeciSec--;
+      else {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          timerDeciSec = 9;
+        } else {
+          clearInterval(timerInterval);
+          isTimerRunning = false;
+          triggerShotClockBuzzer();
+        }
+      }
+      syncClocks();
+    }, 100);
+
+    if (!isShotClockRunning) startShotClock();
+    showToast("🏀 Quarter Clock & Shot Clock: STARTED");
+  } else {
+    clearInterval(timerInterval);
+    isTimerRunning = false;
+    if (lbl) lbl.textContent = "START CLOCK";
+    if (ic) ic.textContent = "play_arrow";
+    if (btn) btn.className = "flex-1 py-2.5 bg-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded flex items-center justify-center gap-1 active:scale-95 transition-transform";
+    pauseShotClock();
+    showToast("Clock STOPPED (Whistle)");
+  }
+}
+
+function startShotClock() {
+  isShotClockRunning = true;
+  const txt = document.getElementById('ref-shot-stop-txt');
+  if (txt) txt.textContent = "STOP 24s";
+  shotClockInterval = setInterval(() => {
+    if (shotClock > 0) {
+      shotClock--;
+      syncShotClocks();
+    } else {
+      clearInterval(shotClockInterval);
+      isShotClockRunning = false;
+      triggerShotClockBuzzer();
+    }
+  }, 1000);
+}
+
+function pauseShotClock() {
+  if (shotClockInterval) clearInterval(shotClockInterval);
+  isShotClockRunning = false;
+  const txt = document.getElementById('ref-shot-stop-txt');
+  if (txt) txt.textContent = "RUN 24s";
+}
+
+function toggleShotClockStop() {
+  if (isShotClockRunning) {
+    pauseShotClock();
+    showToast("Shot Clock Paused");
+  } else {
+    startShotClock();
+    showToast("Shot Clock Running");
+  }
+}
+
+function resetShotClock(sec) {
+  shotClock = sec;
+  syncShotClocks();
+  showToast(`Shot Clock Reset ke ${sec}s ${sec === 14 ? '(Offensive Rebound)' : '(Full Possession)'}`);
+}
+
+function triggerShotClockBuzzer() {
+  showToast("🚨 SHOT CLOCK VIOLATION BUZZER! (Horn Sounded)");
+  const dot = document.getElementById('shot-pulse-dot');
+  if (dot) {
+    dot.className = "w-3 h-3 rounded-full bg-red-500 animate-ping";
+    setTimeout(() => dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse-dot", 3000);
+  }
+}
+
+function adjustTimer(d) {
+  timerSeconds = Math.max(0, timerSeconds + d);
+  syncClocks();
+}
+
+function resetGameTimer() {
+  if (isTimerRunning) toggleGameTimer();
+  timerSeconds = 10 * 60;
+  timerDeciSec = 0;
+  shotClock = 24;
+  syncClocks();
+  syncShotClocks();
+  showToast("Quarter Clock Reset ke 10:00.0 (FIBA)");
+}
+
+function advanceQuarter() {
+  currentQuarter = (currentQuarter % 4) + 1;
+  const qStr = `Q${currentQuarter}`;
+  const l = document.getElementById('ref-quarter-label');
+  if (l) l.textContent = qStr;
+  const adm = document.getElementById('admin-t-quarter');
+  if (adm) adm.textContent = qStr;
+  showToast(`Quarter diubah ke ${qStr}`);
+}
+
+function updateScore(team, pts) {
+  if (team === 'A') scoreA = Math.max(0, scoreA + pts);
+  else scoreB = Math.max(0, scoreB + pts);
+  syncScores();
+  showToast(`Poin Diperbarui: Satria Muda ${scoreA} - ${scoreB} Pelita Jaya`);
+}
+
+function simulateBasketScore(team, pts) {
+  updateScore(team, pts);
+  resetShotClock(24);
+}
+
+function syncScores() {
+  const refA = document.getElementById('ref-score-a');
+  if (refA) refA.textContent = scoreA;
+  const refB = document.getElementById('ref-score-b');
+  if (refB) refB.textContent = scoreB;
+  const adm = document.getElementById('admin-t-score');
+  if (adm) adm.textContent = `${scoreA} - ${scoreB}`;
+  const brA = document.getElementById('bracket-sc-a');
+  if (brA) brA.textContent = scoreA;
+  const brB = document.getElementById('bracket-sc-b');
+  if (brB) brB.textContent = scoreB;
+  const jmA = document.getElementById('jumbo-sc-a');
+  if (jmA) jmA.textContent = scoreA;
+  const jmB = document.getElementById('jumbo-sc-b');
+  if (jmB) jmB.textContent = scoreB;
+  const obA = document.getElementById('obs-sc-a');
+  if (obA) obA.textContent = scoreA;
+  const obB = document.getElementById('obs-sc-b');
+  if (obB) obB.textContent = scoreB;
+  const dr = document.getElementById('dr-score');
+  if (dr) dr.textContent = `${scoreA} - ${scoreB}`;
+}
+
+function incrementFoul(team) {
+  if (team === 'A') {
+    foulA++;
+    const cnt = document.getElementById('ref-foul-cnt-a');
+    if (cnt) cnt.textContent = foulA;
+    showToast(`Team Foul Satria Muda: ${foulA}`);
+  } else {
+    foulB++;
+    const cnt = document.getElementById('ref-foul-cnt-b');
+    if (cnt) cnt.textContent = foulB;
+    showToast(`Team Foul Pelita Jaya: ${foulB}`);
+  }
+}
+
+function callTimeout(team) {
+  showToast(`⏱️ TIMEOUT 30s oleh ${team === 'A' ? 'Satria Muda' : 'Pelita Jaya'}!`);
+  if (isTimerRunning) toggleGameTimer();
+}
+
+function openFoulModal() {
+  document.getElementById('modal-foul').classList.remove('hidden');
+  document.getElementById('modal-foul').classList.add('flex');
+}
+function closeFoulModal() {
+  document.getElementById('modal-foul').classList.add('hidden');
+  document.getElementById('modal-foul').classList.remove('flex');
+}
+
+function openDrawerWithData() {
+  document.getElementById('drawer-boxscore').classList.remove('translate-x-full');
+}
+function closeDrawer() {
+  document.getElementById('drawer-boxscore').classList.add('translate-x-full');
+}
+
+function toggleBroadcastMode(m) {
+  if (m === 'jumbotron') {
+    document.getElementById('box-jumbotron').classList.remove('hidden');
+    document.getElementById('box-obs').classList.add('hidden');
+    document.getElementById('btn-show-jumbo').className = "px-3 py-1.5 bg-cyan-400 text-black font-headline text-xs font-bold rounded";
+    document.getElementById('btn-show-obs').className = "px-3 py-1.5 bg-[#262a31] text-[#b9cacb] font-headline text-xs font-bold rounded";
+  } else {
+    document.getElementById('box-jumbotron').classList.add('hidden');
+    document.getElementById('box-obs').classList.remove('hidden');
+    document.getElementById('btn-show-obs').className = "px-3 py-1.5 bg-cyan-400 text-black font-headline text-xs font-bold rounded";
+    document.getElementById('btn-show-jumbo').className = "px-3 py-1.5 bg-[#262a31] text-[#b9cacb] font-headline text-xs font-bold rounded";
+  }
+}
+</script>
+
+
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

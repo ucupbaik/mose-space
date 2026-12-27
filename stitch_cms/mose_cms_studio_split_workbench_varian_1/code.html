@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mose Control Center - Modul 5.6: Studio Split Workbench &amp; Live Interactive Canvas</title>
+<!-- Google Fonts: EB Garamond & Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-high": "#2a2a2a",
+          "on-secondary-fixed": "#241a00",
+          "error-container": "#93000a",
+          "surface-container-lowest": "#0e0e0e",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed": "#91f7bf",
+          "surface-bright": "#3a3939",
+          "on-error": "#690005",
+          "on-secondary-fixed-variant": "#594400",
+          "tertiary": "#81e6b0",
+          "primary": "#f4cd76",
+          "on-primary-container": "#5b4400",
+          "on-tertiary-container": "#005334",
+          "inverse-on-surface": "#313030",
+          "on-secondary": "#3e2e00",
+          "on-primary": "#3f2e00",
+          "surface-container-low": "#1c1b1b",
+          "outline-variant": "#4d4638",
+          "secondary-fixed": "#ffdf92",
+          "on-primary-fixed": "#251a00",
+          "surface-variant": "#353534",
+          "tertiary-container": "#65ca95",
+          "on-background": "#e5e2e1",
+          "surface-dim": "#131313",
+          "background": "#131313",
+          "surface-tint": "#e7c26c",
+          "inverse-surface": "#e5e2e1",
+          "surface": "#131313",
+          "surface-container": "#201f1f",
+          "on-tertiary-fixed-variant": "#005233",
+          "error": "#ffb4ab",
+          "inverse-primary": "#765a0b",
+          "on-tertiary-fixed": "#002112",
+          "on-surface-variant": "#d0c5b3",
+          "tertiary-fixed-dim": "#75daa4",
+          "primary-fixed-dim": "#e7c26c",
+          "primary-container": "#d6b25e",
+          "on-primary-fixed-variant": "#5a4300",
+          "on-secondary-container": "#d7b969",
+          "on-surface": "#e5e2e1",
+          "secondary": "#e3c373",
+          "surface-container-highest": "#353534",
+          "primary-fixed": "#ffdf9a",
+          "on-tertiary": "#003822",
+          "secondary-fixed-dim": "#e3c373",
+          "outline": "#99907f",
+          "secondary-container": "#5e4800"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["EB Garamond"],
+          "headline-lg": ["EB Garamond"],
+          "label-md": ["Manrope"],
+          "body-sm": ["Manrope"],
+          "body-lg": ["Manrope"],
+          "label-lg": ["Manrope"],
+          "label-sm": ["Manrope"],
+          "headline-xl-mobile": ["EB Garamond"],
+          "headline-sm": ["EB Garamond"],
+          "body-md": ["Manrope"]
+        },
+        "fontSize": {
+          "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+          "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+          "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }],
+          "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+          "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+          "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    /* Custom Scrollbar for Luxury Dark Theme */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+    .gold-radial-hero {
+      background: radial-gradient(circle at top right, rgba(214, 178, 94, 0.16) 0%, rgba(14, 14, 14, 0) 70%);
+    }
+    .gold-box-shadow {
+      box-shadow: 0 0 24px -4px rgba(214, 178, 94, 0.32);
+    }
+    .gilded-border {
+      border: 1px solid rgba(214, 178, 94, 0.35);
+    }
+    .gilded-border:hover {
+      border-color: rgba(214, 178, 94, 0.7);
+    }
+</style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden min-h-screen">
+<!-- ========================================== -->
+<!-- 1. GLOBAL LEFT NAVIGATION SIDEBAR (250px) -->
+<!-- ========================================== -->
+<aside class="fixed top-0 left-0 h-full w-[250px] z-40 bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant">
+<!-- Brand Header -->
+<div>
+<div class="flex items-center gap-3 px-2 py-3 border-b border-surface-container-high/60 pb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline-lg font-bold shadow-inner">
+        M
+      </div>
+<div>
+<span class="text-headline-sm font-headline-sm tracking-tight text-on-surface flex items-center gap-1 font-bold">
+          Mose
+        </span>
+<p class="text-body-sm font-body-sm text-outline text-[11px] leading-tight">Pusat kontrol mose-official.space</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="mt-6 space-y-1.5">
+<div class="px-3 pb-2 text-[10px] tracking-widest text-outline uppercase font-label-sm font-semibold">Navigasi Utama</div>
+<!-- 1. Ringkasan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<!-- 2. Pesanan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Pesanan</span>
+</a>
+<!-- 3. Inventaris -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Inventaris</span>
+</a>
+<!-- 4. Konten Situs (CMS) - ACTIVE ITEM FOR THIS SCREEN -->
+<a class="relative flex items-center gap-3 px-4 h-11 text-on-surface bg-gradient-to-r from-primary-container/20 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary shadow-sm font-semibold border-r border-primary/20" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-primary font-medium">Konten Situs (CMS)</span>
+<span class="ml-auto w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</a>
+<!-- 5. Pelanggan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pelanggan</span>
+</a>
+<!-- 6. Laporan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Laporan</span>
+</a>
+<!-- 7. Pengaturan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Actions -->
+<div class="pt-4 border-t border-surface-container-high/60 space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors" href="#">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka situs</span>
+</span>
+<span class="text-[10px] bg-surface-container-high px-1.5 py-0.5 rounded text-outline">v5.6</span>
+</a>
+<button class="w-full flex items-center justify-between px-3 py-2 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+<span>Ganti tema</span>
+</span>
+<span class="w-2 h-2 rounded-full bg-primary/80"></span>
+</button>
+</div>
+</aside>
+<!-- ========================================== -->
+<!-- 2. TOP APP BAR & SYSTEM HEADER             -->
+<!-- ========================================== -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-6 w-[calc(100%-250px)] bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
+<!-- Left Cluster: Search & Exact Breadcrumb -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-outline">
+<span class="hover:text-on-surface cursor-pointer">Pusat Kendali Mose</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer">Konten Situs</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-medium">Visual Studio Workbench</span>
+</div>
+<div class="h-4 w-[1px] bg-surface-container-highest"></div>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-8 pl-9 pr-3 text-body-sm font-body-sm bg-surface-container-low border border-outline-variant/60 rounded-lg text-on-surface placeholder:text-outline/60 focus:border-primary focus:outline-none transition-all" placeholder="Cari blok, preset, atau token..." type="text"/>
+</div>
+</div>
+<!-- Right Cluster: Cloudflare Sync & User Profile -->
+<div class="flex items-center gap-3">
+<!-- Cloudflare Edge Sync -->
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low border border-outline-variant/50 rounded-full text-label-sm font-label-sm text-outline">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-on-surface-variant font-mono text-[11px]">Cloudflare Edge Synced</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<button class="p-2 hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Jadwal Publikasi">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</button>
+<button class="p-2 hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Integritas Keamanan">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</button>
+<button class="relative p-2 hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Notifikasi">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/60 mx-1"></div>
+<!-- Super Admin Profile -->
+<div class="flex items-center gap-3 pl-2 cursor-pointer group">
+<div class="text-right">
+<div class="text-label-md font-label-md font-semibold text-on-surface group-hover:text-primary transition-colors">Danur Wibawa</div>
+<div class="text-[10px] font-label-sm text-outline tracking-wider">Super Admin</div>
+</div>
+<div class="relative">
+<img class="w-9 h-9 rounded-full object-cover border border-primary/50 group-hover:border-primary transition-all" data-alt="Portrait of Danur Wibawa, distinguished Indonesian luxury creative director in an obsidian studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxSucI1-VSqdHFD9rxFI0D_mUMYawt-gu40cG_ETzc_c0ROvS1R_8PpDDk1t4i6P4GaKZMe7zxtr8sCLmX6y5TcmBR2fDK5FPLyvMAd8BaHp60ACa4ARI82Rx7mAOu_wlpgN5mI0BJS5WFbpHb0JE6NYVVWc4Iwy-8qvpK27ebtUIaJF32f9qtJd0j93wjlkdgUscFs7WqFaY4Ewf2JKWUKFxlkZFuknefQeQJFgAbGyjhItERLx1c"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary border-2 border-surface-container-lowest"></span>
+</div>
+</div>
+</div>
+</header>
+<!-- ========================================== -->
+<!-- 3. PAGE ACTION SUB-HEADER (BAR KONTROL)    -->
+<!-- ========================================== -->
+<div class="fixed top-16 right-0 z-20 h-16 w-[calc(100%-250px)] px-6 bg-surface-container-low/95 backdrop-blur-md border-b border-outline-variant flex items-center justify-between">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface flex items-center gap-3">
+<span>Studio Split Workbench &amp; Live Interactive Canvas</span>
+<span class="text-label-sm font-label-sm px-2.5 py-0.5 rounded-full bg-tertiary/10 text-tertiary border border-tertiary/30">
+        Modul 5.6
+      </span>
+</h1>
+</div>
+<!-- Action Buttons Cluster -->
+<div class="flex items-center gap-3">
+<!-- Live Preview Button -->
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high hover:border-outline text-label-md font-label-md transition-all">
+<span class="material-symbols-outlined text-[18px] text-outline">visibility</span>
+<span>Pratinjau Live</span>
+</button>
+<!-- Revert / Version History Snapshot -->
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high hover:border-outline text-label-md font-label-md transition-all">
+<span class="material-symbols-outlined text-[18px] text-outline">history</span>
+<span>Riwayat Versi (Snapshot)</span>
+</button>
+<!-- Publish Button (Hero Gold CTA with Cmd+S) -->
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md font-semibold hover:bg-primary transition-all gold-box-shadow shadow-md active:scale-95">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span>Publikasikan (Cmd+S)</span>
+</button>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- 4. 3-COLUMN CMS WORKSPACE CANVAS           -->
+<!-- ========================================== -->
+<main class="fixed top-32 right-0 bottom-0 w-[calc(100%-250px)] grid grid-cols-12 overflow-hidden bg-background">
+<!-- ----------------------------------------------------------------- -->
+<!-- KOLOM 1: POHON STRUKTUR BLOK & KOMPONEN LIBRARY (Width: 3 Col)   -->
+<!-- ----------------------------------------------------------------- -->
+<section class="col-span-3 h-full border-r border-outline-variant bg-surface-container-lowest flex flex-col justify-between overflow-hidden">
+<!-- Top Tabs: Struktur Halaman vs Library Blok -->
+<div>
+<div class="flex border-b border-outline-variant bg-surface-container-low">
+<button class="flex-1 py-3 text-center text-label-sm font-label-sm font-semibold text-primary border-b-2 border-primary bg-primary/5 flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+<span>Struktur Pohon</span>
+</button>
+<button class="flex-1 py-3 text-center text-label-sm font-label-sm text-outline hover:text-on-surface transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>Library Blok Siap Pakai</span>
+<span class="text-[9px] bg-primary/20 text-primary px-1.5 py-0.2 rounded-full font-mono">12+</span>
+</button>
+</div>
+<!-- Page Selector & Quota Status -->
+<div class="p-3.5 border-b border-outline-variant/60">
+<div class="flex items-center justify-between mb-1.5">
+<label class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Halaman Aktif</label>
+<span class="text-[11px] font-label-sm px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary border border-tertiary/30">Terbit</span>
+</div>
+<div class="relative">
+<button class="w-full flex items-center justify-between px-3 py-2 bg-surface-container border border-outline-variant rounded-lg text-left text-on-surface hover:border-primary/60 transition-colors">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-primary text-[18px]">home</span>
+<span class="text-label-md font-label-md font-semibold truncate">Beranda / Home [Aktif]</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">unfold_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Middle Section: Hierarki Drag-and-Drop & Indikator Tipe Blok -->
+<div class="flex-1 overflow-y-auto p-3 space-y-2">
+<div class="flex items-center justify-between px-1 py-1">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Hierarki Tata Letak</span>
+<span class="text-[11px] text-outline font-mono">6 Komponen</span>
+</div>
+<!-- Blok 1: Hero Editorial (ACTIVE / SELECTED) -->
+<div class="relative group p-2.5 rounded-xl bg-gradient-to-r from-primary/10 via-surface-container-low to-surface-container-low border-2 border-primary cursor-pointer transition-all shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface cursor-grab text-[18px]">drag_indicator</span>
+<span class="w-6 h-6 rounded bg-primary-container/20 text-primary flex items-center justify-center text-[12px] font-bold">1</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-label-md font-label-md font-semibold text-primary">Hero Editorial</h4>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-primary/20 text-primary font-mono">Hero</span>
+</div>
+<p class="text-[11px] text-outline">Fullwidth Horology Canvas</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="text-primary hover:text-on-surface p-1" title="Toggle Visibilitas">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1" title="Opsi">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 pl-9 text-[10px] text-outline-variant font-mono">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">#hero-editorial</span>
+<span>WebP Obsidian • CTA Gilded</span>
+</div>
+</div>
+<!-- Blok 2: Curated Carousel -->
+<div class="group p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-outline cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface cursor-grab text-[18px]">drag_indicator</span>
+<span class="w-6 h-6 rounded bg-surface-container text-outline flex items-center justify-center text-[12px]">2</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors">Curated Carousel</h4>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-surface-container-high text-outline font-mono">Carousel</span>
+</div>
+<p class="text-[11px] text-outline">Koleksi Terpilih Horlogerie</p>
+</div>
+</div>
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100">
+<button class="text-outline hover:text-on-surface p-1" title="Toggle Visibilitas">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Blok 3: Quote Atelier -->
+<div class="group p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-outline cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface cursor-grab text-[18px]">drag_indicator</span>
+<span class="w-6 h-6 rounded bg-surface-container text-outline flex items-center justify-center text-[12px]">3</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors">Quote Atelier</h4>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-surface-container-high text-outline font-mono">Quote</span>
+</div>
+<p class="text-[11px] text-outline">Filosofi Kemewahan Mose</p>
+</div>
+</div>
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100">
+<button class="text-outline hover:text-on-surface p-1" title="Toggle Visibilitas">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Blok 4: Spec Grid -->
+<div class="group p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-outline cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface cursor-grab text-[18px]">drag_indicator</span>
+<span class="w-6 h-6 rounded bg-surface-container text-outline flex items-center justify-center text-[12px]">4</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors">Spec Grid Presisi</h4>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-surface-container-high text-outline font-mono">Spec Grid</span>
+</div>
+<p class="text-[11px] text-outline">Kaliber &amp; Material Horologi</p>
+</div>
+</div>
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100">
+<button class="text-outline hover:text-on-surface p-1" title="Toggle Visibilitas">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Blok 5: VIP Concierge -->
+<div class="group p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-outline cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface cursor-grab text-[18px]">drag_indicator</span>
+<span class="w-6 h-6 rounded bg-surface-container text-outline flex items-center justify-center text-[12px]">5</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors">VIP Concierge</h4>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-surface-container-high text-outline font-mono">Concierge</span>
+</div>
+<p class="text-[11px] text-outline">Formulir Reservasi Privat</p>
+</div>
+</div>
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100">
+<button class="text-outline hover:text-on-surface p-1" title="Toggle Visibilitas">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Blok 6: Footer Signature -->
+<div class="group p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-outline cursor-pointer transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface cursor-grab text-[18px]">drag_indicator</span>
+<span class="w-6 h-6 rounded bg-surface-container text-outline flex items-center justify-center text-[12px]">6</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors">Footer Signature</h4>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-surface-container-high text-outline font-mono">Footer</span>
+</div>
+<p class="text-[11px] text-outline">Mose Atelier Digest &amp; Legal</p>
+</div>
+</div>
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100">
+<button class="text-outline hover:text-on-surface p-1" title="Toggle Visibilitas">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action: Library Quick Insert -->
+<div class="p-3 border-t border-outline-variant bg-surface-container-low">
+<button class="w-full py-2.5 px-4 rounded-lg border border-dashed border-primary/60 hover:border-primary text-primary bg-primary/5 hover:bg-primary/10 flex items-center justify-center gap-2 text-label-md font-label-md font-medium transition-all">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Tambah Blok dari Library (12 Preset)</span>
+</button>
+</div>
+</section>
+<!-- ----------------------------------------------------------------- -->
+<!-- KOLOM 2: VIEWPORT KANVAS INTERAKTIF (Widescreen 16:9 Cinema)      -->
+<!-- ----------------------------------------------------------------- -->
+<section class="col-span-6 h-full flex flex-col bg-surface-dim relative border-r border-outline-variant overflow-hidden">
+<!-- Top Responsive Viewport & Canvas Controls -->
+<div class="h-12 border-b border-outline-variant bg-surface-container-lowest/90 px-4 flex items-center justify-between z-10">
+<!-- Resolution Switcher: 4K/1440p, Tablet 768p, Mobile 375p -->
+<div class="flex items-center p-1 bg-surface-container rounded-lg border border-outline-variant/60">
+<button class="px-2.5 py-1 rounded bg-surface-bright text-primary text-label-sm font-label-sm flex items-center gap-1.5 shadow-sm" title="Desktop 4K / 1440p Widescreen">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+<span>Desktop 4K/1440p</span>
+</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface text-label-sm font-label-sm flex items-center gap-1 transition-colors" title="Tablet 768p">
+<span class="material-symbols-outlined text-[16px]">tablet_mac</span>
+<span>Tablet 768p</span>
+</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface text-label-sm font-label-sm flex items-center gap-1 transition-colors" title="Mobile 375p">
+<span class="material-symbols-outlined text-[16px]">smartphone</span>
+<span>Mobile 375p</span>
+</button>
+</div>
+<!-- Zoom Slider (100%), Undo/Redo & Engine Status -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-outline">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Urungkan (Undo)"><span class="material-symbols-outlined text-[18px]">undo</span></button>
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Ulangi (Redo)"><span class="material-symbols-outlined text-[18px]">redo</span></button>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<!-- Zoom Scale Slider -->
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px]">zoom_out</span>
+<input class="w-16 h-1 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="150" min="50" type="range" value="100"/>
+<span class="font-mono text-[11px] text-on-surface">100%</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-1 text-[11px] text-tertiary">
+<span class="material-symbols-outlined text-[14px]">stream</span>
+<span class="font-mono text-[11px]">Live Cinema 16:9</span>
+</div>
+</div>
+</div>
+<!-- Live Interactive Visual Rendering Frame -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col items-center">
+<!-- Mock Cinema Browser Canvas Window -->
+<div class="w-full max-w-[920px] bg-surface-container-lowest border border-outline-variant/80 rounded-xl overflow-hidden shadow-2xl relative">
+<!-- Canvas Meta Header -->
+<div class="bg-surface-container-lowest px-4 py-2 border-b border-surface-container-high flex items-center justify-between text-outline text-[11px]">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error-container/60"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container/60"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container/60"></span>
+<span class="ml-2 font-mono text-[10px] text-outline">https://mose-official.space/haute-horlogerie</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase font-mono text-primary/80">Interactive Canvas Engine • 60 FPS</span>
+</div>
+</div>
+<!-- ACTIVE EDITING BLOCK: HERO EDITORIAL (Surrounded by Gold Bounding Box) -->
+<div class="relative group/canvas-block p-1">
+<!-- Bounding Box Frame (Selected Gold Accent) -->
+<div class="absolute inset-0 border-2 border-primary pointer-events-none z-20 rounded-lg">
+<!-- Corner Anchor Points -->
+<span class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-primary border-2 border-black rounded-sm"></span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-primary border-2 border-black rounded-sm"></span>
+<span class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-primary border-2 border-black rounded-sm"></span>
+<span class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-primary border-2 border-black rounded-sm"></span>
+</div>
+<!-- Floating Quick Toolbar above Block with Quick Actions: Edit, Duplikat, Reorder, Hapus -->
+<div class="absolute -top-10 left-4 z-30 flex items-center gap-1.5 bg-surface-container-lowest border border-primary px-3 py-1 rounded-md shadow-lg text-[12px] text-on-surface">
+<span class="text-primary font-semibold flex items-center gap-1 mr-2">
+<span class="material-symbols-outlined text-[14px]">tune</span> Blok 1: Hero Editorial
+            </span>
+<button class="p-1 hover:bg-surface-container rounded text-outline hover:text-on-surface" title="Edit Properti">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button class="p-1 hover:bg-surface-container rounded text-outline hover:text-on-surface" title="Duplikat Blok">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+<button class="p-1 hover:bg-surface-container rounded text-outline hover:text-on-surface" title="Geser ke Atas (Reorder)">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+</button>
+<button class="p-1 hover:bg-surface-container rounded text-outline hover:text-on-surface" title="Geser ke Bawah (Reorder)">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</button>
+<div class="w-[1px] h-3 bg-outline-variant mx-1"></div>
+<button class="p-1 hover:bg-error-container rounded text-error" title="Hapus Blok">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+<!-- Block Visual Presentation (Haute Horlogerie Hero Cinema Frame) -->
+<div class="relative min-h-[490px] w-full rounded-md overflow-hidden bg-black flex items-center justify-center p-12 text-center">
+<!-- Background Immersive Visual Media -->
+<div class="absolute inset-0 bg-cover bg-center opacity-45" data-alt="A striking dark-mode luxury campaign visual showcasing a handcrafted haute-horlogerie timepiece resting on raw obsidian black marble. Gilded amber reflections, dramatic chiaroscuro studio lighting, warm gold metallic highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAhF5_BhBjjzn6oHZciXL94GIAIYduZSskldpllFocpnari1nUGX5MotdewOkvkCRERJiKRUkdcjbDiX5I53z-X1MOZj2cmv5Wf0bXaDg4gnkLcyPlmAUR-LDbk151WWDE9VubN4XwQqKMKQ67tqPmxbLAzojhlxtW8NWLFLBWFYzUrcEOX1lBu0xgKIhC3Axv0OhT-VJswLtUdY3KOUHjmYGhXgb47LsQoSkXxEeI2vnzCvHutFn9')"></div>
+<!-- Radial & Gradient Overlays -->
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+<div class="absolute inset-0 gold-radial-hero"></div>
+<!-- Precision Calibre Technical Micro-watermark -->
+<div class="absolute top-4 left-6 text-left font-mono text-[10px] text-outline/50 space-y-0.5 pointer-events-none">
+<p>CALIBRE : MS-9021 TOURBILLON</p>
+<p>FREQ : 28,800 VPH (4 HZ) • 72H RESERVE</p>
+</div>
+<div class="absolute top-4 right-6 text-right font-mono text-[10px] text-outline/50 space-y-0.5 pointer-events-none">
+<p>OBSIDIAN TITANIUM GRADE 5</p>
+<p>BESPOKE EDITION : 08 / 15</p>
+</div>
+<!-- Foreground Typography & Haute Horlogerie Content -->
+<div class="relative z-10 max-w-xl mx-auto space-y-4">
+<span class="text-[11px] font-label-sm uppercase tracking-[0.28em] text-primary px-3.5 py-1 rounded-full border border-primary/40 bg-primary/10 inline-block shadow-sm">
+                Atelier Mose • Haute Horlogerie 2025
+              </span>
+<h2 class="text-headline-xl font-headline-xl text-on-surface leading-tight font-serif tracking-tight text-balance">
+                Timeless Elegance Defined.
+              </h2>
+<p class="text-body-md font-body-md text-on-surface-variant/90 max-w-md mx-auto text-[14px] leading-relaxed">
+                Koleksi eksklusif hasil kurasi presisi material titanium berlapis emas obsidian. Diciptakan untuk jiwa yang menghargai dedikasi murni sebuah mahakarya.
+              </p>
+<div class="pt-4 flex items-center justify-center gap-4">
+<a class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container text-label-md font-label-md font-semibold hover:bg-primary transition-all shadow-md gold-box-shadow" href="#">
+                  Eksplorasi Koleksi
+                </a>
+<a class="px-6 py-2.5 rounded-lg border border-primary/60 text-primary hover:bg-primary/10 text-label-md font-label-md transition-all backdrop-blur-sm" href="#">
+                  Reservasi Privat
+                </a>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOCK 2: CURATED CAROUSEL (Live Interactive Preview) -->
+<div class="p-8 bg-surface-container-lowest border-t border-surface-container-high relative group">
+<!-- Hover quick actions -->
+<div class="absolute top-2 right-4 opacity-0 group-hover:opacity-100 flex items-center gap-1 bg-surface-container-high/90 px-2 py-1 rounded text-outline text-[12px] transition-all">
+<span class="text-primary text-[11px] font-medium mr-1">Curated Carousel</span>
+<button class="hover:text-on-surface p-1"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+<button class="hover:text-on-surface p-1"><span class="material-symbols-outlined text-[14px]">content_copy</span></button>
+<button class="hover:text-error p-1"><span class="material-symbols-outlined text-[14px]">delete</span></button>
+</div>
+<div class="flex justify-between items-end mb-5">
+<div>
+<span class="text-[10px] uppercase font-mono tracking-widest text-primary">Koleksi Terpilih</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Curated Haute Horlogerie</h3>
+</div>
+<span class="text-primary text-[12px] hover:underline cursor-pointer flex items-center gap-1">
+<span>Jelajahi Arsip (12 Seri)</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40 gilded-border transition-all">
+<div class="w-full h-24 bg-surface-container rounded mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Chronograph Aurum watch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4_UOIV_6LQ7YmAQyacUHlkGnPvcgSsxQ6vq7x73z0daq6HTo_fxEEGwnpZ8080eeq4DNtiLlGx7FM3zNos6J0-R6VoxSygO5f-jLrqIOVV8wGHD4QriZVE8Yl-KTEdybqeqgD74zExqKtCLC95Sp4qsrasBP7OZDCAj2nYdPZI_s6D2I1nlSrDNgrIWeF8FyBFudxiFgKtBSKC7fMH_-WcGemRDAcA3_xfVL62sNJLEQkdEWbYvqu"/>
+</div>
+<div class="text-[12px] font-semibold text-on-surface">Chronograph Aurum</div>
+<div class="text-[11px] text-primary font-mono">IDR 148.000.000</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40 gilded-border transition-all">
+<div class="w-full h-24 bg-surface-container rounded mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Atelier Clutch Onyx" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8zXjWWxRzkK7MfLoENmYlWb2uKiJ8lGN3viUNL1O4mhDgBFg6Ru7FLnWtOGU0OiMwCczRncEXDmgWJcXhgrPUhwmwbq82wATfhWb-j2VcahmmhZIigdOPmVljaDx-D1bu6IfK6_aE2iQhzlLMjz-uyDeGRVgSDStSRLjf1eq0D5YJ4lnIX_J3WP9VxlUpNziNkbIu3l2dExncSFlxi2tvNHD5xrYmzSs58FFxfqG6a-taMtSb8k9R"/>
+</div>
+<div class="text-[12px] font-semibold text-on-surface">Atelier Clutch Onyx</div>
+<div class="text-[11px] text-primary font-mono">IDR 62.500.000</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40 gilded-border transition-all">
+<div class="w-full h-24 bg-surface-container rounded mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Signet Gilded Ring" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqA74CwX5-JWMJtCuqNPMUYCBd2CPUG7u3JgEVCpC2bPyEOS6stWk6GYwXWOrX6x_zpYduzqUTxSa_hM-jGa2_hdhMIhc9BV_rvdnj26zMI-0Rs8KBdAG1G44UkQ6dcgeJtlGfAbjphYIlDMCVe6bWejNxbqiwm7XQzUbyyDHb847ROxqeR1sHP_UJMllPSESAEp4RPypvg6lzoMvTvtjVrwvQ5-pBBHfgf-QpYj7o97s9px7miwCd"/>
+</div>
+<div class="text-[12px] font-semibold text-on-surface">Signet Gilded Ring</div>
+<div class="text-[11px] text-primary font-mono">IDR 39.000.000</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40 gilded-border transition-all">
+<div class="w-full h-24 bg-surface-container rounded mb-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Essence d'Obsidienne" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCFK9ArZ1Bn41zWvq6vUmLL_SdmwDP7stsbGP_1zfx0uWG2ivGxBET3ewHik_NRm-zr-vWgqFFe2e-SxzFz7GFUhiSFAYA_6SUUhrTskxBhSjygV19yvUaB4iU8HvuTOaVYjHq8KrhpzO332nDzQAl95dOHCJdu_Lzf7LO3Qupx9CexZ6dOLNy6RIaUXzpQayYdBsa9MQYCjjsuOPaztjIETb8Yjs5dCxd5fnpAaQezzgysWMN5ecN"/>
+</div>
+<div class="text-[12px] font-semibold text-on-surface">Essence d'Obsidienne</div>
+<div class="text-[11px] text-primary font-mono">IDR 8.900.000</div>
+</div>
+</div>
+</div>
+<!-- BLOCK 3: QUOTE ATELIER (Live Preview) -->
+<div class="relative p-12 bg-surface-container-low border-t border-surface-container-high text-center group">
+<div class="absolute top-2 right-4 opacity-0 group-hover:opacity-100 flex items-center gap-1 bg-surface-container-high/90 px-2 py-1 rounded text-outline text-[12px] transition-all">
+<span class="text-primary text-[11px] font-medium mr-1">Quote Atelier</span>
+<button class="hover:text-on-surface p-1"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+<button class="hover:text-on-surface p-1"><span class="material-symbols-outlined text-[14px]">content_copy</span></button>
+</div>
+<div class="max-w-lg mx-auto space-y-3">
+<span class="text-[10px] tracking-widest uppercase text-outline font-mono">Filosofi Kemewahan</span>
+<blockquote class="text-headline-sm font-headline-sm italic text-on-surface">
+              “Bukan sekadar kemewahan yang kasat mata, melainkan keheningan dari karya yang sempurna.”
+            </blockquote>
+<cite class="block text-body-sm font-body-sm text-primary font-medium">— Mose Atelier Manifesto</cite>
+</div>
+</div>
+<!-- BLOCK 4: SPEC GRID PRESISI (Mini Live Preview) -->
+<div class="p-8 bg-surface-container-lowest border-t border-surface-container-high relative group">
+<div class="absolute top-2 right-4 opacity-0 group-hover:opacity-100 flex items-center gap-1 bg-surface-container-high/90 px-2 py-1 rounded text-outline text-[12px] transition-all">
+<span class="text-primary text-[11px] font-medium mr-1">Spec Grid</span>
+<button class="hover:text-on-surface p-1"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+</div>
+<div class="text-center max-w-sm mx-auto mb-6">
+<span class="text-[10px] uppercase font-mono tracking-widest text-primary">Spesifikasi Haute Horlogerie</span>
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Ketelitian Tanpa Kompromi</h4>
+</div>
+<div class="grid grid-cols-3 gap-3 text-center">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40">
+<div class="text-[18px] font-headline-lg font-bold text-primary font-serif">72 Jam</div>
+<div class="text-[11px] text-outline">Cadangan Daya Optimal</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40">
+<div class="text-[18px] font-headline-lg font-bold text-primary font-serif">Titanium Gr. 5</div>
+<div class="text-[11px] text-outline">Chassis Obsidian Black</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/40">
+<div class="text-[18px] font-headline-lg font-bold text-primary font-serif">COSC &amp; Poinçon</div>
+<div class="text-[11px] text-outline">Sertifikasi Presisi Jenewa</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ----------------------------------------------------------------- -->
+<!-- KOLOM 3: INSPECTOR & AI COPILOT PANEL (Width: 3 Col)              -->
+<!-- ----------------------------------------------------------------- -->
+<section class="col-span-3 h-full border-l border-outline-variant bg-surface-container-lowest flex flex-col justify-between overflow-hidden">
+<!-- Top Inspector Header & Tabs: Konten & Teks, Gaya & Tipografi, Animasi & Parallax -->
+<div>
+<div class="p-3.5 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold">Inspector &amp; AI Copilot</span>
+</div>
+<span class="text-[10px] font-mono text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded">Blok #01 • Hero</span>
+</div>
+<!-- Tab Group Required: Konten & Teks | Gaya & Tipografi | Animasi & Parallax -->
+<div class="flex border-b border-outline-variant bg-surface-container-low">
+<button class="flex-1 py-2.5 text-center text-[12px] font-label-sm font-semibold text-primary border-b-2 border-primary bg-primary/5">
+          Konten &amp; Teks
+        </button>
+<button class="flex-1 py-2.5 text-center text-[12px] font-label-sm text-outline hover:text-on-surface transition-colors">
+          Gaya &amp; Tipografi
+        </button>
+<button class="flex-1 py-2.5 text-center text-[12px] font-label-sm text-outline hover:text-on-surface transition-colors">
+          Animasi &amp; Parallax
+        </button>
+</div>
+</div>
+<!-- Scrollable Inspector Form Inputs -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- AI Copilot Assistant Banner -->
+<div class="p-3 rounded-lg bg-gradient-to-r from-primary/15 via-surface-container to-surface-container border border-primary/30 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-primary text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+<span>Mose Horology Copilot</span>
+</div>
+<span class="text-[9px] bg-primary-container text-on-primary-container px-1.5 py-0.2 rounded font-mono font-bold">GPT-4o Luxe</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Sempurnakan diksi kemewahan haute horlogerie dalam sekali klik.</p>
+<button class="w-full py-1.5 px-3 rounded bg-surface-container-high border border-primary/50 text-primary hover:bg-primary/15 text-label-sm font-medium flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+<span>Perhalus Narasi Horologi</span>
+</button>
+</div>
+<!-- Field 1: Headline (Judul Utama) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-label-sm font-label-sm text-on-surface-variant font-medium">Judul Utama (Headline)</label>
+<span class="text-[10px] text-outline font-mono">EB Garamond</span>
+</div>
+<input class="w-full px-3 py-2 bg-surface-container border border-outline-variant rounded-lg text-on-surface text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-serif" type="text" value="Timeless Elegance Defined."/>
+</div>
+<!-- Field 2: Subtitle / Narasi Editorial -->
+<div class="space-y-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant font-medium">Subtitle / Narasi Editorial Horologi</label>
+<textarea class="w-full px-3 py-2 bg-surface-container border border-outline-variant rounded-lg text-on-surface text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none leading-relaxed" rows="3">Koleksi eksklusif hasil kurasi presisi material titanium berlapis emas obsidian. Diciptakan untuk jiwa yang menghargai dedikasi murni sebuah mahakarya.</textarea>
+</div>
+<!-- Inspector Section: Gaya & Tipografi Controls -->
+<div class="space-y-2.5 pt-3 border-t border-outline-variant/60">
+<div class="flex items-center justify-between">
+<label class="text-label-sm font-label-sm text-on-surface-variant font-medium">Gaya Tipografi &amp; Kerning</label>
+<span class="text-[10px] text-primary font-mono">Serif Scale: 40px</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[12px]">
+<div class="p-2 bg-surface-container rounded-lg border border-outline-variant/60 space-y-1">
+<span class="text-outline text-[10px]">Kerning Display</span>
+<select class="w-full bg-transparent text-on-surface text-[11px] focus:outline-none">
+<option>-0.02em (Editorial Tight)</option>
+<option>0.00em (Standard)</option>
+<option>+0.05em (Expanded Luxe)</option>
+</select>
+</div>
+<div class="p-2 bg-surface-container rounded-lg border border-outline-variant/60 space-y-1">
+<span class="text-outline text-[10px]">Border Aksen</span>
+<select class="w-full bg-transparent text-on-surface text-[11px] focus:outline-none">
+<option selected="">Gilded #D6B25E</option>
+<option>Obsidian Dim 40%</option>
+<option>Tanpa Border</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Inspector Section: Media Pipeline R2 -->
+<div class="space-y-2 pt-2 border-t border-outline-variant/60">
+<div class="flex items-center justify-between">
+<label class="text-label-sm font-label-sm text-on-surface-variant font-medium">Media Latar (Cloudflare R2)</label>
+<span class="text-[10px] text-tertiary font-mono">WebP Auto-optimized</span>
+</div>
+<div class="relative rounded-lg border border-outline-variant overflow-hidden group">
+<img class="w-full h-24 object-cover" data-alt="High-resolution dark horology studio background for Mose editorial CMS banner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpjHPM-8bMvhejVS4W5zCo9Prjd7IAmnnyaxpCMOAKi0p3Wd_LNb3Kx55IEOhB0JXw1R3IiIBjo7N7VNwkS2VuvMd5sLaaoGM8Z4kB8focTrY7dtTRu7wFxhed4s8NG43pi7OxhVUoU7UAS3PAmP0zFGfIJ7DAFYQHgtyII8QEC7A8afSVnWrZ_-fN4d93Qm0ilP59LTFSMd4nUMsK_Nz2Tzk731z3oUV5UBhagDS4HMXARAebCaOj"/>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
+<button class="px-2 py-1 bg-surface-container text-on-surface text-[11px] rounded border border-outline-variant hover:border-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> Arsip R2
+            </button>
+</div>
+</div>
+</div>
+<!-- Inspector Section: Animasi & Parallax -->
+<div class="space-y-2 pt-2 border-t border-outline-variant/60">
+<label class="text-label-sm font-label-sm text-on-surface-variant font-medium">Animasi &amp; Parallax Micro-motion</label>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/50 space-y-2">
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-on-surface">Scroll Parallax Trigger</span>
+<span class="text-primary font-mono">0.35x Soft Float</span>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-on-surface">Entrance Effect</span>
+<span class="text-outline font-mono">Subtle Fade-in Blur (1200ms)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Inspector Actions -->
+<div class="p-3.5 border-t border-outline-variant bg-surface-container-low flex items-center justify-between gap-3">
+<button class="flex-1 py-2 px-3 rounded-lg border border-outline-variant text-outline hover:text-on-surface hover:border-outline text-label-md font-label-md transition-colors">
+        Reset Blok
+      </button>
+<button class="flex-1 py-2 px-3 rounded-lg bg-primary-container text-on-primary-container text-label-md font-label-md font-semibold hover:bg-primary transition-colors flex items-center justify-center gap-1 gold-box-shadow">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Terapkan</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

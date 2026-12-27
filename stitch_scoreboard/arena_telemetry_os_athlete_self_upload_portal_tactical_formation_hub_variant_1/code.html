@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arena Telemetry OS - Athlete &amp; Roster Self-Service Portal</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00373a",
+            "on-error-container": "#ffdad6",
+            "on-background": "#dfe2eb",
+            "surface-tint": "#00dce6",
+            "surface-container-low": "#181c22",
+            "surface-container": "#1c2026",
+            "tertiary-fixed": "#ffd9dc",
+            "on-error": "#690005",
+            "surface-container-high": "#262a31",
+            "on-secondary-container": "#007145",
+            "tertiary": "#fff5f5",
+            "error-container": "#93000a",
+            "on-tertiary": "#670020",
+            "inverse-on-surface": "#2d3137",
+            "on-primary-fixed": "#002022",
+            "primary-fixed": "#6ff6ff",
+            "surface-dim": "#10141a",
+            "background": "#10141a",
+            "on-surface": "#dfe2eb",
+            "inverse-surface": "#dfe2eb",
+            "surface-variant": "#31353c",
+            "surface-container-lowest": "#0a0e14",
+            "outline-variant": "#3a494b",
+            "on-secondary-fixed-variant": "#005230",
+            "primary-fixed-dim": "#00dce6",
+            "on-secondary-fixed": "#002110",
+            "inverse-primary": "#00696f",
+            "on-primary-container": "#006a70",
+            "on-tertiary-container": "#c00043",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-fixed-variant": "#910030",
+            "tertiary-container": "#ffcfd3",
+            "surface-bright": "#353940",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#54ffaa",
+            "secondary-fixed-dim": "#00e38e",
+            "secondary-container": "#0affa1",
+            "secondary": "#f5fff4",
+            "surface": "#10141a",
+            "primary-container": "#00f2fe",
+            "on-primary-fixed-variant": "#004f53",
+            "on-secondary": "#003920",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "outline": "#849495",
+            "on-tertiary-fixed": "#400011",
+            "primary": "#e0fdff",
+            "surface-container-highest": "#31353c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "label-telemetry": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "display-jumbotron": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-telemetry": ["13px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+            "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "display-jumbotron": ["72px", {"lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-scoreboard": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-scoreboard-mobile": ["32px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500"}],
+            "display-jumbotron-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-xl-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-badge": ["10px", {"lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e14;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #262a31;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3a494b;
+    }
+    .tactical-pitch {
+      background: radial-gradient(circle at center, #162529 0%, #0d161b 80%, #0a0e14 100%);
+      position: relative;
+    }
+    .tactical-pitch::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(0, 242, 254, 0.18);
+      pointer-events: none;
+    }
+    .pitch-center-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+      border: 1px solid rgba(0, 242, 254, 0.18);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .pitch-center-line {
+      position: absolute;
+      top: 50%;
+      left: 8px;
+      right: 8px;
+      height: 1px;
+      background: rgba(0, 242, 254, 0.18);
+      pointer-events: none;
+    }
+    .pitch-penalty-box-top {
+      position: absolute;
+      top: 8px;
+      left: 28%;
+      right: 28%;
+      height: 70px;
+      border-bottom: 1px solid rgba(0, 242, 254, 0.18);
+      border-left: 1px solid rgba(0, 242, 254, 0.18);
+      border-right: 1px solid rgba(0, 242, 254, 0.18);
+      pointer-events: none;
+    }
+    .pitch-penalty-box-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 28%;
+      right: 28%;
+      height: 70px;
+      border-top: 1px solid rgba(0, 242, 254, 0.18);
+      border-left: 1px solid rgba(0, 242, 254, 0.18);
+      border-right: 1px solid rgba(0, 242, 254, 0.18);
+      pointer-events: none;
+    }
+    .glow-cyan-ring {
+      box-shadow: 0 0 0 2px #00f2fe, 0 0 16px rgba(0, 242, 254, 0.65);
+    }
+    .transparency-grid {
+      background-image: linear-gradient(45deg, #181c22 25%, transparent 25%), 
+                        linear-gradient(-45deg, #181c22 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #181c22 75%), 
+                        linear-gradient(-45deg, transparent 75%, #181c22 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
+    }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-x-hidden min-h-screen flex flex-col selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- 1. TOP APP BAR (Athlete & Roster Self-Service Portal) -->
+<header class="w-full h-16 px-4 md:px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<!-- Left Identity Cluster -->
+<div class="flex items-center gap-4 md:gap-6 h-full">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-6 bg-primary-container shadow-[0_0_12px_rgba(0,242,254,0.6)]"></div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase leading-none">ARENA TELEMETRY OS</span>
+<span class="font-label-badge text-label-badge text-primary-container tracking-widest mt-1">ATHLETE &amp; ROSTER SELF-SERVICE PORTAL // PUBLIC MAGIC LINK</span>
+</div>
+</div>
+<!-- Token & Security Badges -->
+<div class="hidden xl:flex items-center gap-2 pl-4 border-l border-outline-variant">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-high border border-outline-variant">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary-container animate-ping"></span>
+<span class="font-label-telemetry text-[11px] text-secondary-container">VERIFIED TEAM TOKEN: FCB-2026-X99</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 bg-error-container/20 border border-error/40 text-error">
+<span class="material-symbols-outlined text-[14px]" data-icon="timer">timer</span>
+<span class="font-label-telemetry text-[11px]">LINK EXPIRES IN 48H (47:18:22)</span>
+</div>
+</div>
+</div>
+<!-- Right Actions Cluster -->
+<div class="flex items-center gap-3">
+<!-- Save & Sync State Badge -->
+<div class="hidden sm:flex items-center gap-2 px-2.5 py-1 bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" data-icon="cloud_done">cloud_done</span>
+<span class="font-label-telemetry text-[11px] text-on-surface">AUTOSAVED (18:42:09)</span>
+</div>
+<!-- Language Selector -->
+<div class="flex items-center bg-surface-container border border-outline-variant text-xs font-label-telemetry">
+<button class="px-2 py-1 bg-primary-container text-surface-container-lowest font-bold">EN</button>
+<button class="px-2 py-1 text-on-surface-variant hover:text-white">ES</button>
+<button class="px-2 py-1 text-on-surface-variant hover:text-white">FR</button>
+<button class="px-2 py-1 text-on-surface-variant hover:text-white">AR</button>
+</div>
+<!-- Direct Fast Submit -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-container text-surface-container-lowest font-headline-md text-xs font-bold tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_12px_rgba(0,242,254,0.4)]">
+<span class="material-symbols-outlined text-surface-container-lowest text-[16px]" data-icon="how_to_reg">how_to_reg</span>
+<span>SAVE PROFILE</span>
+</button>
+</div>
+</header>
+<!-- MAIN WORKSPACE: SPLIT GRID -->
+<div class="flex-1 flex flex-col lg:flex-row overflow-hidden bg-background">
+<!-- 2. LEFT SECTION: ATHLETE PROFILE & PHOTO UPLOADER (Cols 6) -->
+<section class="lg:w-1/2 flex flex-col border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface-container-lowest overflow-y-auto custom-scrollbar p-4 md:p-5 gap-5">
+<!-- Section Header -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container" data-icon="person_pin">person_pin</span>
+<div>
+<h2 class="font-headline-md text-sm md:text-base font-bold text-white tracking-wide">ATHLETE IDENTITY &amp; BROADCAST HEADSHOT</h2>
+<p class="font-label-telemetry text-[11px] text-outline">COMPLIANT WITH OBS LOWER-THIRDS &amp; 4K JUMBOTRON ASSET SPECS</p>
+</div>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-primary-container/10 border border-primary-container/40 text-primary-container">
+        STEP 1 OF 2
+      </span>
+</div>
+<!-- Dropzone & Live AI Verification Box -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-surface-container-low border border-outline-variant p-4 relative">
+<!-- AI Headshot Canvas / Framing Box (5 cols) -->
+<div class="md:col-span-5 flex flex-col items-center">
+<div class="w-full aspect-[4/5] bg-surface-container-lowest border-2 border-dashed border-primary-container/60 relative flex flex-col items-center justify-center overflow-hidden group">
+<!-- Background Pattern Grid (Transparency Alpha) -->
+<div class="absolute inset-0 transparency-grid opacity-60"></div>
+<!-- Sample Mock Headshot with Alpha Transparent BG -->
+<img alt="Uploaded Athlete Profile" class="relative z-10 w-full h-full object-cover object-top filter contrast-105 drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-IgAxjyfSrhy0VmT3bOzStUaXhgRhzqhcyBeqHr1LFTbx5bwse-7TY9DdnC9R2kUH4nEvBMUtuW_J8x87ah_ZbtxFRXRvNZualUlZb8XZ7bBpu_eCWoIC3s5N27L7nJF-QHLcMHY6MC6Pmm1AqFD-0r49LAia7MwdtLWt03BEp3ByY3MaO-Mo7Bdnj7OiriwjK-cDq6-xbjKSjR-3e1BifsOdN7FQHRPIWy45WVeyo2OEe2GprGmL"/>
+<!-- Framing Guide Overlay (Oval / Shoulder alignment) -->
+<div class="absolute inset-4 z-20 pointer-events-none border border-primary-container/30 rounded-[45%] flex flex-col items-center justify-between py-3">
+<span class="font-label-badge text-[8px] text-primary-container/80 tracking-widest uppercase bg-surface-container-lowest/80 px-1 border border-primary-container/20">TOP OF HEAD</span>
+<div class="w-full border-b border-dashed border-primary-container/20"></div>
+<span class="font-label-badge text-[8px] text-primary-container/80 tracking-widest uppercase bg-surface-container-lowest/80 px-1 border border-primary-container/20">CHIN &amp; SHOULDERS</span>
+</div>
+<!-- AI Status Pill Overlay -->
+<div class="absolute top-2 left-2 z-30 flex items-center gap-1 px-1.5 py-0.5 bg-surface-container-lowest/90 border border-secondary-container text-secondary-container font-label-badge text-[9px]">
+<span class="material-symbols-outlined text-[12px] text-secondary-container" data-icon="auto_awesome">auto_awesome</span>
+            AI PASSED: 99.4%
+          </div>
+<!-- Live Crop/Rotate Controls Bar Overlay -->
+<div class="absolute bottom-2 inset-x-2 z-30 flex items-center justify-center gap-1 bg-surface-container-lowest/90 border border-outline-variant p-1">
+<button class="p-1 hover:text-primary-container text-on-surface-variant transition-colors" title="Zoom In">
+<span class="material-symbols-outlined text-[16px]" data-icon="zoom_in">zoom_in</span>
+</button>
+<button class="p-1 hover:text-primary-container text-on-surface-variant transition-colors" title="Zoom Out">
+<span class="material-symbols-outlined text-[16px]" data-icon="zoom_out">zoom_out</span>
+</button>
+<button class="p-1 hover:text-primary-container text-on-surface-variant transition-colors" title="Rotate Left">
+<span class="material-symbols-outlined text-[16px]" data-icon="rotate_left">rotate_left</span>
+</button>
+<button class="p-1 hover:text-primary-container text-on-surface-variant transition-colors" title="Auto Align">
+<span class="material-symbols-outlined text-[16px]" data-icon="center_focus_strong">center_focus_strong</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between w-full mt-2 text-[11px] font-label-telemetry">
+<span class="text-outline">Alpha PNG/WebP</span>
+<span class="text-secondary-container font-bold">2048 x 2560 PX</span>
+</div>
+</div>
+<!-- Upload Actions & Validation Checklist (7 cols) -->
+<div class="md:col-span-7 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-md text-xs font-bold text-white uppercase">Headshot Inspection</span>
+<span class="font-label-badge text-[9px] px-1.5 py-0.5 bg-secondary-container/20 border border-secondary-container text-secondary-container">BROADCAST READY</span>
+</div>
+<!-- Toggle Background Removal Simulation -->
+<div class="flex items-center justify-between p-2 bg-surface-container border border-outline-variant mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="auto_fix_high">auto_fix_high</span>
+<div class="text-left">
+<span class="font-body-md text-xs font-medium text-white block">AI Alpha Matting</span>
+<span class="font-label-telemetry text-[10px] text-outline">Auto cut-out jersey background</span>
+</div>
+</div>
+<div class="w-9 h-5 bg-primary-container rounded-full p-0.5 flex items-center justify-end cursor-pointer">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-full shadow-md"></div>
+</div>
+</div>
+<!-- Automated Spec Checks List -->
+<div class="flex flex-col gap-1.5 text-xs font-label-telemetry">
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/50">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary-container text-[14px]" data-icon="check_circle">check_circle</span>
+                Min Resolution (&gt;1080x1080)
+              </span>
+<span class="text-white font-bold">2.4 MP OK</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/50">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary-container text-[14px]" data-icon="check_circle">check_circle</span>
+                Lighting &amp; Glare Neutrality
+              </span>
+<span class="text-secondary-container font-semibold">OPTIMAL (CRI 94)</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/50">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary-container text-[14px]" data-icon="check_circle">check_circle</span>
+                Alpha Transparency Channel
+              </span>
+<span class="text-secondary-container font-semibold">RGBA DETECTED</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[14px]" data-icon="verified_user">verified_user</span>
+                Facial Biometrics Match ID
+              </span>
+<span class="text-primary-container font-bold">CONFIRMED</span>
+</div>
+</div>
+</div>
+<!-- Upload Trigger Buttons -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 px-3 bg-surface-container-high border border-outline-variant hover:border-primary-container text-white font-label-telemetry text-xs flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="upload_file">upload_file</span>
+            Replace Photo
+          </button>
+<button class="py-2 px-3 bg-surface-container-high border border-outline-variant hover:border-white text-on-surface-variant hover:text-white font-label-telemetry text-xs flex items-center justify-center gap-1.5 transition-all" title="Camera Capture">
+<span class="material-symbols-outlined text-[16px]" data-icon="photo_camera">photo_camera</span>
+            Live Snapping
+          </button>
+</div>
+</div>
+</div>
+<!-- Official Athlete Roster Form Fields -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<span class="font-headline-md text-xs font-bold text-white uppercase tracking-wide">Official Matchsheet Telemetry</span>
+<span class="font-label-badge text-[10px] text-outline">FEDERATION REGISTERED</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<!-- Full Legal Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Player Full Name</label>
+<input class="bg-surface-container-lowest border border-outline-variant px-3 py-1.5 text-xs font-body-md text-white focus:outline-none focus:border-primary-container" type="text" value="Mateo Fernandez Silva"/>
+</div>
+<!-- Jersey Display Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Broadcast Jersey Name</label>
+<input class="bg-surface-container-lowest border border-outline-variant px-3 py-1.5 text-xs font-headline-md font-bold tracking-wider text-primary focus:outline-none focus:border-primary-container" type="text" value="M. SILVA"/>
+</div>
+<!-- Jersey Number -->
+<div class="flex flex-col gap-1">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Squad Kit Number</label>
+<div class="flex items-center">
+<span class="px-2.5 py-1.5 bg-surface-container-high border border-r-0 border-outline-variant text-primary-container font-headline-md text-xs font-bold">#</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-3 py-1.5 text-xs font-headline-md font-bold text-white focus:outline-none focus:border-primary-container" type="number" value="9"/>
+</div>
+</div>
+<!-- Position Selector -->
+<div class="flex flex-col gap-1">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Primary Position</label>
+<select class="bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 text-xs font-label-telemetry text-white focus:outline-none focus:border-primary-container">
+<option selected="">ST • Striker (Centre-Forward)</option>
+<option>LW • Left Winger</option>
+<option>RW • Right Winger</option>
+<option>CAM • Central Attacking Midfielder</option>
+<option>CM • Central Midfielder</option>
+<option>CDM • Defensive Midfielder</option>
+</select>
+</div>
+<!-- Dominant Foot / Hand & Physical -->
+<div class="flex flex-col gap-1">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Preferred Foot / Hand</label>
+<div class="grid grid-cols-2 gap-1 font-label-telemetry text-xs">
+<button class="py-1 bg-primary-container text-surface-container-lowest font-bold border border-primary-container">RIGHT</button>
+<button class="py-1 bg-surface-container border border-outline-variant text-outline hover:text-white">LEFT</button>
+</div>
+</div>
+<!-- Height & Weight Metric -->
+<div class="flex flex-col gap-1">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Height / Weight</label>
+<div class="grid grid-cols-2 gap-1">
+<input class="bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 text-xs font-label-telemetry text-white" type="text" value="186 cm"/>
+<input class="bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 text-xs font-label-telemetry text-white" type="text" value="82 kg"/>
+</div>
+</div>
+<!-- Nationality / Passport ID -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-badge text-[10px] text-outline uppercase tracking-wider">Nationality / FIFA ID Verification</label>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 bg-surface-container-high border border-outline-variant">
+<span class="font-label-badge text-[10px] px-1 bg-surface-container-highest text-primary font-bold">ESP</span>
+<span class="text-xs font-body-md text-white">Spain</span>
+</div>
+<input class="flex-1 bg-surface-container-lowest border border-outline-variant px-3 py-1.5 text-xs font-label-telemetry text-secondary-container" readonly="" type="text" value="FED-99218-ESP // PASSPORT VERIFIED"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Broadcast Graphics Simulation -->
+<div class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="live_tv">live_tv</span>
+<span class="font-headline-md text-xs font-bold text-white uppercase tracking-wide">Instant Broadcast Asset Previews</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-outline">OBS DSK-01 / JUMBOTRON RENDER</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+<!-- Mini Lower-Third Scorebug Overlay -->
+<div class="bg-surface-container-lowest border border-outline-variant p-2 flex items-center gap-3 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="w-10 h-10 bg-surface-container-high overflow-hidden border border-outline-variant flex-shrink-0">
+<img alt="Headshot Thumb" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgzmEuRpArsp9a7m1OboQNpZw-0qKaBNHMHCZexUOv0twZkMsM4GGCmLKv_RrhnRHqjFvb3kZ5z0hD4kIxkGIYk4_6tD-T5QV8yde9IMIKLo8SqDxo_idbdZS5qJNf-k14gRmiblM__NeTkrHmKOWsJH2KR8P60g64a36SzxTVH6q_FmVyXLBvftE5_gcrzeVm_yOYVMVEkHhs5ydYf2filrygbJ6ZKBhQzkYb0c-PxL-IA7BXihiY"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-xs font-bold text-white truncate">#9 M. SILVA</span>
+<span class="font-label-badge text-[8px] px-1 bg-primary-container/20 text-primary-container">ST</span>
+</div>
+<div class="font-label-telemetry text-[10px] text-secondary-container">GOAL SCORER • 68' (1-0)</div>
+</div>
+<span class="font-label-badge text-[8px] text-outline absolute top-1 right-2">LOWER-THIRD</span>
+</div>
+<!-- Jumbotron HUD Card Overlay -->
+<div class="bg-surface-container-lowest border border-outline-variant p-2 flex items-center justify-between relative overflow-hidden">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full border border-primary-container overflow-hidden">
+<img alt="HUD Avatar" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfoRauFPOsRlDXjlyecty_xJ8f7PiSx_NmC48_Biqk3tTPjhCP8TtEOy9pES0wWhfSYocev2xiM4omYKOV24dTNWYmpKZjqugwBu97RHXLB_fPFbZFykSA4dIfmKdjN4mdvQBqYYCAjzl8JM8EQgnutTdqqlRRmi64BuMcYwWkm1NRKhEy3se3zIZLogfxelcQXRQafSZTHGqNtnFk3zB0jIx3oZnhO00yF6ASzl3ZJypYvbwyp7nD"/>
+</div>
+<div>
+<span class="font-label-badge text-[8px] text-outline block">STRIKER • SPEED</span>
+<span class="font-headline-md text-xs font-bold text-primary">34.2 KM/H MAX</span>
+</div>
+</div>
+<span class="font-label-badge text-[8px] text-outline px-1 py-0.5 bg-surface-container">JUMBOTRON HUD</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. RIGHT SECTION: INTERACTIVE TACTICAL FORMATION & LINEUP BOARD (Cols 6) -->
+<section class="lg:w-1/2 flex flex-col bg-surface-container-low p-4 md:p-5 overflow-y-auto custom-scrollbar gap-4">
+<!-- Header with Sport & Formation Selectors -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-outline-variant pb-3 gap-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="sports_soccer">sports_soccer</span>
+<h2 class="font-headline-md text-base font-bold text-white tracking-wide">TACTICAL FORMATION VISUALIZER</h2>
+</div>
+<span class="font-label-telemetry text-xs text-outline">INTERACTIVE DRAG &amp; DROP // LIVE ROSTER SYNC</span>
+</div>
+<!-- Formation Dropdown / Toggles -->
+<div class="flex items-center gap-1.5 bg-surface-container-lowest p-1 border border-outline-variant text-xs font-label-telemetry">
+<span class="text-outline text-[11px] px-1">SYSTEM:</span>
+<button class="px-2.5 py-1 bg-primary-container text-surface-container-lowest font-bold">4-3-3 ATTACK</button>
+<button class="px-2 py-1 text-on-surface-variant hover:text-white">4-2-3-1</button>
+<button class="px-2 py-1 text-on-surface-variant hover:text-white">3-5-2</button>
+</div>
+</div>
+<!-- Pitch Graphic Board (Tactical Nodes with Glowing Ring for Current Athlete) -->
+<div class="tactical-pitch w-full h-[360px] md:h-[400px] border border-outline-variant rounded-sm relative overflow-hidden flex flex-col justify-between p-3 select-none">
+<!-- Pitch Lines Markings -->
+<div class="pitch-center-line"></div>
+<div class="pitch-center-circle"></div>
+<div class="pitch-penalty-box-top"></div>
+<div class="pitch-penalty-box-bottom"></div>
+<!-- Pitch Header Info Overlay -->
+<div class="absolute top-2 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
+<span class="font-label-badge text-[9px] text-primary-container bg-surface-container-lowest/80 px-2 py-0.5 border border-primary-container/30">
+          FC BARCELONA ELITE // MATCHDAY 24
+        </span>
+<span class="font-label-badge text-[9px] text-secondary-container bg-surface-container-lowest/80 px-2 py-0.5 border border-secondary-container/30">
+          OPPONENT GOAL ↑
+        </span>
+</div>
+<!-- FORMATION ROWS (4-3-3: Attackers, Midfielders, Defenders, Goalkeeper) -->
+<!-- Attackers Row (3) -->
+<div class="relative z-20 flex justify-around items-center pt-6 px-6">
+<!-- LW: V. Junior -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white group-hover:border-primary-container transition-all">
+<span class="font-label-telemetry">#11</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/90 px-1.5 py-0.2 border border-outline-variant">LW • Torres</span>
+</div>
+<!-- ST: CURRENT USER (Self-Assigned Position with Glowing Cyan Ring) -->
+<div class="flex flex-col items-center cursor-pointer transform -translate-y-1">
+<div class="relative">
+<!-- Glowing Ring Effect -->
+<div class="w-11 h-11 rounded-full glow-cyan-ring overflow-hidden border-2 border-primary-container relative">
+<img alt="Self Node" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy8QwbvaEtYeYoC0AlnvN3k-d__GAgAne2WxlkAeizBBFbJyiZ-AL7YqVUvfFZQ0Ro5tD6cuekFDruEdSPBwErjBg4yiGFcHjVl2Y12dB90y1T85W70rLOa7Z7w96tIKBrRoWgO2-TwdNGh4I7nMNPUw-k-TlOiWgWLoQFSw_hueM6bNll9B4b20OQI-UIuZdDF-ABISPsrNrizrHzw10mV24NmdBUog-ldzVG9d4zsq_gi9DXUd-a"/>
+</div>
+<!-- Star indicator -->
+<span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-primary-container text-surface-container-lowest rounded-full flex items-center justify-center text-[9px] font-bold">★</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-primary-container mt-1 bg-surface-container-lowest/95 px-2 py-0.5 border border-primary-container shadow-[0_0_8px_rgba(0,242,254,0.4)]">
+            #9 M. SILVA (YOU)
+          </span>
+</div>
+<!-- RW: R. Yamal -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white group-hover:border-primary-container transition-all">
+<span class="font-label-telemetry">#27</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/90 px-1.5 py-0.2 border border-outline-variant">RW • Yamal</span>
+</div>
+</div>
+<!-- Midfielders Row (3) -->
+<div class="relative z-20 flex justify-around items-center px-12">
+<!-- LCM: Pedri -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #8
+          </div>
+<span class="font-headline-md text-[9px] font-bold text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">Pedri</span>
+</div>
+<!-- CDM: De Jong -->
+<div class="flex flex-col items-center cursor-pointer group transform translate-y-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #21
+          </div>
+<span class="font-headline-md text-[9px] font-bold text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">De Jong</span>
+</div>
+<!-- RCM: Gavi -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #6
+          </div>
+<span class="font-headline-md text-[9px] font-bold text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">Gavi</span>
+</div>
+</div>
+<!-- Defenders Row (4) -->
+<div class="relative z-20 flex justify-around items-center px-4">
+<!-- LB: Balde -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #3
+          </div>
+<span class="font-headline-md text-[9px] text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">Balde</span>
+</div>
+<!-- CB: Cubarsi -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #2
+          </div>
+<span class="font-headline-md text-[9px] text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">Cubarsi</span>
+</div>
+<!-- CB: Araujo -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #4
+          </div>
+<span class="font-headline-md text-[9px] text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">Araujo</span>
+</div>
+<!-- RB: Kounde -->
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+            #23
+          </div>
+<span class="font-headline-md text-[9px] text-white mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">Kounde</span>
+</div>
+</div>
+<!-- Goalkeeper Row (1) -->
+<div class="relative z-20 flex justify-center items-center pb-2">
+<div class="flex flex-col items-center cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center text-[10px] font-bold text-secondary-container">
+            #1
+          </div>
+<span class="font-headline-md text-[9px] font-bold text-secondary-container mt-0.5 bg-surface-container-lowest/90 px-1 border border-outline-variant">GK • Ter Stegen</span>
+</div>
+</div>
+</div>
+<!-- Teammate Status Checklist & Invite Panel -->
+<div class="bg-surface-container border border-outline-variant p-3.5 flex flex-col gap-3 flex-1">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="checklist">checklist</span>
+<span class="font-headline-md text-xs font-bold text-white uppercase">Teammate Broadcast Verification Status</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-badge text-[10px]">
+<span class="text-secondary-container font-bold">STARTING XI (9/11 VERIFIED)</span>
+<span class="text-outline">•</span>
+<span class="text-on-surface-variant">SUBS (5/7)</span>
+</div>
+</div>
+<!-- Missing Teammates Alert & Quick Invite Action -->
+<div class="bg-surface-container-low border-l-4 border-error p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="warning">warning</span>
+<div>
+<span class="font-headline-md text-xs font-bold text-white block">2 Starting Players Missing Photos</span>
+<span class="font-label-telemetry text-[10px] text-outline">P. Cubarsi (#2) and J. Kounde (#23) have pending registration</span>
+</div>
+</div>
+<!-- Magic Link Copy to Messenger -->
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/30 font-label-telemetry text-[11px] flex items-center gap-1 transition-colors" title="Send WhatsApp Invite">
+<span class="material-symbols-outlined text-[14px]" data-icon="send">send</span>
+            WhatsApp Link
+          </button>
+<button class="px-2 py-1 bg-[#0088cc]/20 border border-[#0088cc]/50 text-[#0088cc] hover:bg-[#0088cc]/30 font-label-telemetry text-[11px] flex items-center gap-1 transition-colors" title="Send Telegram Invite">
+<span class="material-symbols-outlined text-[14px]" data-icon="forum">forum</span>
+            Telegram
+          </button>
+</div>
+</div>
+<!-- Compact Roster Status Table -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-label-telemetry">
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-secondary-container"></span>
+<span class="text-white font-semibold">#9 M. Silva (ST)</span>
+</div>
+<span class="text-primary-container font-bold">SELF VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-secondary-container"></span>
+<span class="text-white font-semibold">#11 F. Torres (LW)</span>
+</div>
+<span class="text-secondary-container">PHOTO APPROVED</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-error"></span>
+<span class="text-on-surface-variant font-semibold">#2 P. Cubarsi (CB)</span>
+</div>
+<span class="text-error font-bold">LINK SENT (PENDING)</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-error"></span>
+<span class="text-on-surface-variant font-semibold">#23 J. Kounde (RB)</span>
+</div>
+<span class="text-error font-bold">LINK SENT (PENDING)</span>
+</div>
+</div>
+<!-- Quick Magic Token Copy Field -->
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant p-1.5 text-xs font-label-telemetry">
+<span class="text-outline px-2 text-[11px]">PORTAL URL:</span>
+<input class="bg-transparent text-primary flex-1 focus:outline-none text-[11px] px-1" readonly="" type="text" value="https://arena.telemetry.os/portal/fcb?token=fcb-2026-x99"/>
+<button class="px-2.5 py-1 bg-surface-container-high hover:bg-surface-bright text-white border border-outline-variant transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="content_copy">content_copy</span>
+          Copy Link
+        </button>
+</div>
+</div>
+</section>
+</div>
+<!-- 4. BOTTOM TELEMETRY BAR & GLOBAL ACTIONS -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant p-3 flex flex-col md:flex-row items-center justify-between gap-3 flex-shrink-0 z-40">
+<!-- Left Telemetry Status Strip -->
+<div class="flex items-center gap-4 text-xs font-label-telemetry overflow-x-auto w-full md:w-auto">
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">ROSTER COMPLETION:</span>
+<span class="text-secondary-container font-bold">85.7% (14/18 ATHLETES)</span>
+</div>
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">BROADCAST DSK READY:</span>
+<span class="text-primary-container font-bold">OBS ENGINE 1080p60</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">REFEREE DESK QUEUE:</span>
+<span class="text-[#eab308] font-bold">WAITING ON KICKOFF SEAL</span>
+</div>
+</div>
+<!-- Right Command Buttons -->
+<div class="flex items-center gap-2 w-full md:w-auto justify-end">
+<!-- Magic Link Generator Button -->
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span>Generate Teammate QR Link</span>
+</button>
+<!-- Export Lineup Card PDF -->
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-white text-on-surface hover:text-white transition-all text-xs font-label-telemetry flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Export Official Lineup Card (PDF)</span>
+</button>
+<!-- Master Action: Submit & Sync -->
+<button class="px-4 py-1.5 bg-secondary-container text-surface-container-lowest font-headline-md text-xs font-bold tracking-wider hover:brightness-110 transition-all flex items-center gap-1.5 active:scale-[0.98] shadow-[0_0_14px_rgba(10,255,161,0.4)]">
+<span class="material-symbols-outlined text-surface-container-lowest text-sm" data-icon="sync" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span>SUBMIT &amp; SYNC TO REFEREE DESK &amp; OBS DSK</span>
+</button>
+</div>
+</footer>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arena Telemetry OS - Boxing World Championship (Layar I4)</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00373a",
+            "on-error-container": "#ffdad6",
+            "on-background": "#dfe2eb",
+            "surface-tint": "#00dce6",
+            "surface-container-low": "#181c22",
+            "surface-container": "#1c2026",
+            "tertiary-fixed": "#ffd9dc",
+            "on-error": "#690005",
+            "surface-container-high": "#262a31",
+            "on-secondary-container": "#007145",
+            "tertiary": "#fff5f5",
+            "error-container": "#93000a",
+            "on-tertiary": "#670020",
+            "inverse-on-surface": "#2d3137",
+            "on-primary-fixed": "#002022",
+            "primary-fixed": "#6ff6ff",
+            "surface-dim": "#10141a",
+            "background": "#10141a",
+            "on-surface": "#dfe2eb",
+            "inverse-surface": "#dfe2eb",
+            "surface-variant": "#31353c",
+            "surface-container-lowest": "#0a0e14",
+            "outline-variant": "#3a494b",
+            "on-secondary-fixed-variant": "#005230",
+            "primary-fixed-dim": "#00dce6",
+            "on-secondary-fixed": "#002110",
+            "inverse-primary": "#00696f",
+            "on-primary-container": "#006a70",
+            "on-tertiary-container": "#c00043",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-fixed-variant": "#910030",
+            "tertiary-container": "#ffcfd3",
+            "surface-bright": "#353940",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#54ffaa",
+            "secondary-fixed-dim": "#00e38e",
+            "secondary-container": "#0affa1",
+            "secondary": "#f5fff4",
+            "surface": "#10141a",
+            "primary-container": "#00f2fe",
+            "on-primary-fixed-variant": "#004f53",
+            "on-secondary": "#003920",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "outline": "#849495",
+            "on-tertiary-fixed": "#400011",
+            "primary": "#e0fdff",
+            "surface-container-highest": "#31353c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin-desktop": "2.5rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-telemetry": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "display-jumbotron": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-telemetry": ["13px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+            "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "display-jumbotron": ["72px", {"lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-scoreboard": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-scoreboard-mobile": ["32px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500"}],
+            "display-jumbotron-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-xl-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-badge": ["10px", {"lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e14;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #262a31;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3a494b;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.15); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-x-hidden min-h-screen flex flex-col selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- TOP APP BAR (Shared Components Exact Blueprint) -->
+<header class="w-full h-16 px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<!-- Left Identity Cluster -->
+<div class="flex items-center gap-6 h-full">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-6 bg-primary-container shadow-[0_0_12px_rgba(0,242,254,0.6)]"></div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase leading-none">ARENA TELEMETRY OS</span>
+<span class="font-label-badge text-label-badge text-primary-container tracking-widest mt-1">COMBAT SPORTS // BOXING WORLD CHAMPIONSHIP (LAYAR I4)</span>
+</div>
+</div>
+<!-- Navigation Rail Tabs -->
+<nav class="hidden md:flex items-center h-full ml-4">
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Referee Desk</a>
+<a class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 bg-surface-container-low/40" href="#">Bracket Tree</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Jumbotron &amp; OBS</a>
+</nav>
+</div>
+<!-- Right Live Telemetry & Control Actions -->
+<div class="flex items-center gap-4">
+<!-- Live Sync Telemetry Badges -->
+<div class="hidden lg:flex items-center gap-3 px-3 py-1 bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-1.5 border-r border-outline-variant pr-3">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse-subtle"></span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container">WS: 0.08ms</span>
+</div>
+<div class="flex items-center gap-1.5 border-r border-outline-variant pr-3">
+<span class="material-symbols-outlined text-outline-variant text-[15px]" data-icon="schedule">schedule</span>
+<span class="font-label-telemetry text-label-telemetry text-on-surface">SMPTE 23:59:42:14</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 bg-surface-container-highest text-primary-container border border-primary-container/30">NDI 4K 60FPS</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 bg-surface-container-highest text-on-surface-variant">REC.2020 HDR</span>
+</div>
+</div>
+<!-- Quick Trailing Actions -->
+<div class="flex items-center gap-2">
+<button class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry active:scale-[0.98]">
+<span class="material-symbols-outlined text-primary-container" data-icon="layers">layers</span>
+          Push Fight Card to OBS DSK-03
+        </button>
+<button class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-outline text-on-surface hover:text-white transition-all text-xs font-label-telemetry active:scale-[0.98]">
+<span class="material-symbols-outlined text-outline" data-icon="picture_as_pdf">picture_as_pdf</span>
+          Export WBC Bout Card (PDF)
+        </button>
+<!-- Primary Go Live Indicator Button -->
+<button class="flex items-center gap-2 px-4 py-1.5 bg-secondary-container text-surface-container-lowest font-headline-md text-headline-md font-bold tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_16px_rgba(5,255,161,0.35)]">
+<span class="material-symbols-outlined text-surface-container-lowest" data-icon="videocam" data-weight="fill" style="font-variation-settings: 'FILL' 1;">videocam</span>
+<span>GO LIVE</span>
+</button>
+<!-- Trailing Icon Cluster -->
+<div class="flex items-center border-l border-outline-variant pl-3 gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Toggle Mode">
+<span class="material-symbols-outlined" data-icon="brightness_medium">brightness_medium</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Settings">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- WORKSPACE BODY WITH DOCKED SIDEBAR -->
+<div class="flex flex-1 overflow-hidden h-[calc(100vh-4rem)]">
+<!-- LEFT SIDEBAR: SideNavBar Blueprint & Bout Routing -->
+<aside class="flex flex-col justify-between h-[calc(100vh-4rem)] w-64 border-r border-outline-variant bg-surface-container-low flex-shrink-0 select-none custom-scrollbar overflow-y-auto">
+<div class="p-4 flex flex-col gap-5">
+<!-- Header Profile / Arena Badge -->
+<div class="border-b border-outline-variant pb-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">BOUT ROUTING</span>
+<span class="px-1.5 py-0.5 bg-secondary-container/10 border border-secondary-container text-secondary-container font-label-badge text-label-badge uppercase">MCR ON-AIR</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant uppercase tracking-wider">KINGDOM ARENA, RIYADH</span>
+<span class="font-label-telemetry text-[11px] text-primary-container font-semibold">CARD: 7/8 DONE</span>
+</div>
+</div>
+<!-- Division Switcher Filter Section -->
+<div>
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider block mb-2 px-1">Weight Divisions</span>
+<div class="flex flex-col gap-1">
+<!-- Heavyweight Active -->
+<button class="w-full bg-surface-container-highest text-primary-container border-l-4 border-primary-container font-headline-md text-headline-md px-3 py-2 flex items-center justify-between text-left active:translate-x-0.5 transition-transform duration-100">
+<span class="text-xs font-semibold tracking-wide">HEAVYWEIGHT (+200 LBS)</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.2 bg-primary-container/20 text-primary-container border border-primary-container/40">4 BOUTS</span>
+</button>
+<!-- Cruiserweight -->
+<button class="w-full text-on-surface-variant font-body-md text-body-md px-3 py-2 flex items-center justify-between text-left hover:bg-surface-container-highest hover:text-primary transition-all duration-150">
+<span class="text-xs tracking-wide">CRUISERWEIGHT (200 LBS)</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.2 bg-surface-container text-outline">2 BOUTS</span>
+</button>
+<!-- Light Heavyweight -->
+<button class="w-full text-on-surface-variant font-body-md text-body-md px-3 py-2 flex items-center justify-between text-left hover:bg-surface-container-highest hover:text-primary transition-all duration-150">
+<span class="text-xs tracking-wide">LIGHT HEAVYWEIGHT (175 LBS)</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.2 bg-surface-container text-outline">2 BOUTS</span>
+</button>
+</div>
+</div>
+<!-- Sanctioning Bodies Verified Badges -->
+<div class="border-t border-outline-variant pt-3">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider block mb-2 px-1">Sanctioning Bodies</span>
+<div class="grid grid-cols-3 gap-1.5">
+<div class="px-2 py-1 bg-surface-container-lowest border border-outline-variant text-center text-xs font-label-telemetry text-primary-container font-semibold">WBC</div>
+<div class="px-2 py-1 bg-surface-container-lowest border border-outline-variant text-center text-xs font-label-telemetry text-on-surface font-semibold">WBA</div>
+<div class="px-2 py-1 bg-surface-container-lowest border border-outline-variant text-center text-xs font-label-telemetry text-on-surface font-semibold">IBF</div>
+<div class="px-2 py-1 bg-surface-container-lowest border border-outline-variant text-center text-xs font-label-telemetry text-on-surface font-semibold">WBO</div>
+<div class="px-2 py-1 bg-surface-container-lowest border border-outline-variant text-center text-xs font-label-telemetry text-[#eab308] font-semibold col-span-2">THE RING</div>
+</div>
+</div>
+<!-- Routing Modes -->
+<div class="border-t border-outline-variant pt-3">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider block mb-2 px-1">View Telemetry Feed</span>
+<div class="flex flex-col gap-1">
+<button class="flex items-center gap-2.5 px-3 py-1.5 bg-surface-container text-primary text-xs font-label-telemetry border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="account_tree">account_tree</span>
+              Progression Bracket Tree
+            </button>
+<button class="flex items-center gap-2.5 px-3 py-1.5 text-on-surface-variant hover:text-on-surface text-xs font-label-telemetry transition-colors">
+<span class="material-symbols-outlined text-outline text-base" data-icon="sports_martial_arts">sports_martial_arts</span>
+              Tale of the Tape Matrix
+            </button>
+<button class="flex items-center gap-2.5 px-3 py-1.5 text-on-surface-variant hover:text-on-surface text-xs font-label-telemetry transition-colors">
+<span class="material-symbols-outlined text-outline text-base" data-icon="medical_services">medical_services</span>
+              Medical Suspensions &amp; Cuts
+            </button>
+<button class="flex items-center gap-2.5 px-3 py-1.5 text-on-surface-variant hover:text-on-surface text-xs font-label-telemetry transition-colors">
+<span class="material-symbols-outlined text-outline text-base" data-icon="groups">groups</span>
+              Roster &amp; Corner Staff
+            </button>
+</div>
+</div>
+<!-- VAR Action Trigger -->
+<button class="w-full mt-2 py-2 px-3 bg-error-container/20 border border-error/50 hover:bg-error-container/40 text-error font-label-telemetry text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-error" data-icon="gavel">gavel</span>
+          TRIGGER VAR REVIEW
+        </button>
+</div>
+<!-- Sidebar Footer -->
+<div class="p-3 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between text-on-surface-variant text-xs">
+<button class="flex items-center gap-1.5 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="bug_report">bug_report</span>
+<span class="font-label-telemetry text-[11px]">Diagnostics</span>
+</button>
+<button class="flex items-center gap-1.5 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+<span class="font-label-telemetry text-[11px]">Lock MCR</span>
+</button>
+</div>
+</aside>
+<!-- MAIN INTERACTIVE CANVAS -->
+<main class="flex-1 flex flex-col overflow-hidden bg-background">
+<!-- TOP ANCHOR: MAIN EVENT JUMBOTRON STATUS BANNER (Tier 2 Tactical Optical Glass) -->
+<section class="bg-surface-container-lowest border-b border-outline-variant p-4 relative overflow-hidden flex-shrink-0">
+<!-- Glow accents behind scores -->
+<div class="absolute top-0 right-1/4 w-96 h-24 bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute top-0 left-1/4 w-96 h-24 bg-error/10 blur-3xl pointer-events-none"></div>
+<div class="max-w-[1720px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-4">
+<!-- Bout Metadata Tag -->
+<div class="flex flex-col gap-1 items-start w-full xl:w-auto">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-error-container text-white font-label-badge text-label-badge uppercase tracking-wider flex items-center gap-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                LIVE IN PROGRESS
+              </span>
+<span class="font-label-telemetry text-label-telemetry text-outline">BOUT 08 OF 08 • 12 ROUNDS</span>
+<span class="px-2 py-0.5 bg-[#eab308]/20 border border-[#eab308]/40 text-[#eab308] font-label-badge text-label-badge">UNDISPUTED WORLD TITLE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-white tracking-wide flex items-center gap-2">
+              UNDISPUTED WORLD HEAVYWEIGHT CHAMPIONSHIP
+              <span class="text-xs font-label-telemetry text-on-surface-variant font-normal">($150M PURSE)</span>
+</h1>
+</div>
+<!-- Fight Score Bug Dual Card -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant p-2 w-full xl:w-auto justify-between shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
+<!-- Red Corner: Tyson Fury -->
+<div class="flex items-center gap-4 px-3 py-1">
+<div class="text-right">
+<div class="flex items-center gap-2 justify-end">
+<span class="font-label-badge text-[10px] px-1 bg-surface-container-highest text-primary font-bold">GBR</span>
+<span class="font-headline-md text-headline-md font-bold text-white tracking-tight">TYSON FURY</span>
+</div>
+<div class="font-label-telemetry text-[11px] text-on-surface-variant">34-1-1, 24 KO • "THE GYPSY KING"</div>
+</div>
+<div class="bg-surface-container-lowest px-4 py-2 border-l-2 border-primary-container text-center">
+<span class="font-label-scoreboard text-3xl md:text-4xl text-white block leading-none font-bold">86</span>
+<span class="font-label-badge text-[9px] text-primary-container tracking-widest uppercase">PROJECTED</span>
+</div>
+</div>
+<!-- Central Clock & Round Pill -->
+<div class="px-4 py-1 flex flex-col items-center justify-center border-x border-outline-variant/60 min-w-[130px]">
+<span class="font-label-badge text-[11px] text-error font-bold uppercase tracking-widest flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                ROUND 10
+              </span>
+<span class="font-label-telemetry text-2xl font-bold text-white tracking-tight">01:42</span>
+<span class="font-label-telemetry text-[10px] text-outline">TIME REMAINING</span>
+</div>
+<!-- Blue Corner: Oleksandr Usyk -->
+<div class="flex items-center gap-4 px-3 py-1">
+<div class="bg-surface-container-lowest px-4 py-2 border-r-2 border-[#eab308] text-center">
+<span class="font-label-scoreboard text-3xl md:text-4xl text-white block leading-none font-bold">85</span>
+<span class="font-label-badge text-[9px] text-[#eab308] tracking-widest uppercase">PROJECTED</span>
+</div>
+<div class="text-left">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-white tracking-tight">OLEKSANDR USYK</span>
+<span class="font-label-badge text-[10px] px-1 bg-surface-container-highest text-secondary font-bold">UKR</span>
+</div>
+<div class="font-label-telemetry text-[11px] text-on-surface-variant">22-0-0, 14 KO • "THE CAT"</div>
+</div>
+</div>
+</div>
+<!-- Live Judges Consensus Status Indicator -->
+<div class="hidden 2xl:flex flex-col items-end justify-center bg-surface-container px-3 py-2 border border-outline-variant">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider">OFFICIAL STATUS FEED</span>
+<div class="font-label-telemetry text-xs text-primary-container font-semibold flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-sm text-[#eab308]" data-icon="balance">balance</span>
+              SPLIT DECISION PROJECTION
+            </div>
+<span class="font-label-telemetry text-[10px] text-error">R9 KNOCKDOWN RATIFIED (USYK DOWN)</span>
+</div>
+</div>
+</section>
+<!-- DUAL PROGRESSION WORKSPACE: BRACKET TREE & UNDERCARD RESULTS -->
+<div class="flex-1 p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-y-auto custom-scrollbar">
+<!-- LEFT/CENTER 8 COLS: RIYADH SEASON HEAVYWEIGHT TOURNAMENT BRACKET TREE -->
+<section class="lg:col-span-8 flex flex-col bg-surface-container-low border border-outline-variant p-4">
+<!-- Bracket Header Bar -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="account_tree">account_tree</span>
+<div>
+<h2 class="font-headline-md text-base font-bold text-white tracking-wide">
+                  RIYADH SEASON HEAVYWEIGHT INVITATIONAL BRACKET TREE
+                </h2>
+<p class="font-label-telemetry text-xs text-outline">
+                  8-MAN ELIMINATION SERIES // WINNER ADVANCES TO UNDISPUTED SUPREMACY
+                </p>
+</div>
+</div>
+<!-- Interactive Stage Tabs -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 border border-outline-variant text-xs font-label-telemetry">
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-white">QUARTERFINALS (4)</button>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-white">SEMIFINALS (2)</button>
+<button class="px-2.5 py-1 bg-primary-container text-surface-container-lowest font-bold">ALL STAGES</button>
+</div>
+</div>
+<!-- BRACKET FLOW DIAGRAM (3 Column Layout: QF -> SF -> FINAL) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 items-stretch">
+<!-- STAGE 1: QUARTERFINALS (4 Matches) -->
+<div class="flex flex-col justify-between gap-3">
+<div class="font-label-badge text-label-badge text-outline border-b border-outline-variant pb-1 flex justify-between">
+<span>STAGE 01: QUARTERFINALS</span>
+<span class="text-secondary-container">COMPLETED (4)</span>
+</div>
+<!-- Match QF 1 -->
+<div class="bg-surface-container border border-outline-variant p-2.5 relative hover:border-outline transition-colors">
+<span class="font-label-badge text-[9px] text-outline uppercase block mb-1">QF-1 • HEAVYWEIGHT</span>
+<!-- Boxer 1 (Winner) -->
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/40">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-secondary-container"></span>
+<span class="font-headline-md text-xs font-bold text-white">Anthony Joshua</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">GBR</span>
+</div>
+<span class="font-label-telemetry text-xs font-bold text-secondary-container">KO R2</span>
+</div>
+<!-- Boxer 2 -->
+<div class="flex items-center justify-between py-1 opacity-60">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-transparent"></span>
+<span class="font-headline-md text-xs text-on-surface-variant">Francis Ngannou</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">CMR</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">2:38</span>
+</div>
+</div>
+<!-- Match QF 2 -->
+<div class="bg-surface-container border border-outline-variant p-2.5 relative hover:border-outline transition-colors">
+<span class="font-label-badge text-[9px] text-outline uppercase block mb-1">QF-2 • HEAVYWEIGHT</span>
+<!-- Boxer 1 (Winner) -->
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/40">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-secondary-container"></span>
+<span class="font-headline-md text-xs font-bold text-white">Joseph Parker</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">NZL</span>
+</div>
+<span class="font-label-telemetry text-xs font-bold text-secondary-container">MD 12</span>
+</div>
+<!-- Boxer 2 -->
+<div class="flex items-center justify-between py-1 opacity-60">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-transparent"></span>
+<span class="font-headline-md text-xs text-on-surface-variant">Zhilei Zhang</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">CHN</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-outline">114-112</span>
+</div>
+</div>
+<!-- Match QF 3 -->
+<div class="bg-surface-container border border-outline-variant p-2.5 relative hover:border-outline transition-colors">
+<span class="font-label-badge text-[9px] text-outline uppercase block mb-1">QF-3 • HEAVYWEIGHT</span>
+<!-- Boxer 1 (Winner) -->
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/40">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-secondary-container"></span>
+<span class="font-headline-md text-xs font-bold text-white">Agit Kabayel</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">GER</span>
+</div>
+<span class="font-label-telemetry text-xs font-bold text-secondary-container">KO R7</span>
+</div>
+<!-- Boxer 2 -->
+<div class="flex items-center justify-between py-1 opacity-60">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-transparent"></span>
+<span class="font-headline-md text-xs text-on-surface-variant">Frank Sanchez</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">CUB</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">2:33</span>
+</div>
+</div>
+<!-- Match QF 4 -->
+<div class="bg-surface-container border border-outline-variant p-2.5 relative hover:border-outline transition-colors">
+<span class="font-label-badge text-[9px] text-outline uppercase block mb-1">QF-4 • HEAVYWEIGHT</span>
+<!-- Boxer 1 (Winner) -->
+<div class="flex items-center justify-between py-1 border-b border-outline-variant/40">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-secondary-container"></span>
+<span class="font-headline-md text-xs font-bold text-white">Daniel Dubois</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">GBR</span>
+</div>
+<span class="font-label-telemetry text-xs font-bold text-secondary-container">TKO R8</span>
+</div>
+<!-- Boxer 2 -->
+<div class="flex items-center justify-between py-1 opacity-60">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-transparent"></span>
+<span class="font-headline-md text-xs text-on-surface-variant">Filip Hrgovic</span>
+<span class="font-label-badge text-[9px] text-on-surface-variant">CRO</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">0:57</span>
+</div>
+</div>
+</div>
+<!-- STAGE 2: SEMIFINALS (2 Matches) -->
+<div class="flex flex-col justify-around gap-4">
+<div class="font-label-badge text-label-badge text-outline border-b border-outline-variant pb-1 flex justify-between">
+<span>STAGE 02: SEMIFINALS</span>
+<span class="text-secondary-container">COMPLETED (2)</span>
+</div>
+<!-- Semifinal 1 -->
+<div class="bg-surface-container-high border-2 border-outline-variant p-3 relative shadow-md">
+<div class="flex justify-between items-center mb-1.5">
+<span class="font-label-badge text-[9px] text-primary-container font-semibold uppercase">SF-1 • WBC ELIMINATOR</span>
+<span class="font-label-badge text-[9px] text-outline">12 ROUNDS</span>
+</div>
+<!-- Boxer 1 (Winner) -->
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary-container"></span>
+<div>
+<span class="font-headline-md text-xs font-bold text-white block leading-tight">Tyson Fury</span>
+<span class="font-label-badge text-[9px] text-primary-container">WBC CHAMPION</span>
+</div>
+</div>
+<span class="font-label-telemetry text-xs font-bold text-primary-container">UD 12</span>
+</div>
+<!-- Boxer 2 -->
+<div class="flex items-center justify-between py-1.5 opacity-50">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-transparent"></span>
+<span class="font-headline-md text-xs text-on-surface-variant">Anthony Joshua</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">116-112</span>
+</div>
+</div>
+<!-- Semifinal 2 -->
+<div class="bg-surface-container-high border-2 border-outline-variant p-3 relative shadow-md">
+<div class="flex justify-between items-center mb-1.5">
+<span class="font-label-badge text-[9px] text-[#eab308] font-semibold uppercase">SF-2 • UNIFIED ELIMINATOR</span>
+<span class="font-label-badge text-[9px] text-outline">12 ROUNDS</span>
+</div>
+<!-- Boxer 1 (Winner) -->
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-[#eab308]"></span>
+<div>
+<span class="font-headline-md text-xs font-bold text-white block leading-tight">Oleksandr Usyk</span>
+<span class="font-label-badge text-[9px] text-[#eab308]">WBA/IBF/WBO</span>
+</div>
+</div>
+<span class="font-label-telemetry text-xs font-bold text-[#eab308]">TKO R11</span>
+</div>
+<!-- Boxer 2 -->
+<div class="flex items-center justify-between py-1.5 opacity-50">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-transparent"></span>
+<span class="font-headline-md text-xs text-on-surface-variant">Joseph Parker</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">2:41</span>
+</div>
+</div>
+</div>
+<!-- STAGE 3: GRAND FINAL // UNDISPUTED TITLE (Highlighted Live Card) -->
+<div class="flex flex-col justify-center">
+<div class="font-label-badge text-label-badge text-[#eab308] border-b border-[#eab308]/40 pb-1 flex justify-between mb-2">
+<span>GRAND FINAL // UNDISPUTED</span>
+<span class="text-error font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+                  LIVE NOW
+                </span>
+</div>
+<!-- Main Event Match Card (Gold Border + Neon Aura) -->
+<div class="bg-surface-container-lowest border-2 border-[#eab308] p-4 relative shadow-[0_0_24px_rgba(234,179,8,0.25)] flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 bg-[#eab308] text-surface-container-lowest font-headline-md text-[10px] font-bold uppercase tracking-wider">
+                    UNDISPUTED WORLD TITLE
+                  </span>
+<span class="font-label-telemetry text-xs text-error font-bold">R10 • LIVE</span>
+</div>
+<!-- Finalist 1 -->
+<div class="p-2.5 bg-surface-container-low border-l-4 border-primary-container">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-sm font-bold text-white block">TYSON FURY</span>
+<span class="font-label-telemetry text-[10px] text-outline">34-1-1 • MORETTI: 86 PTS</span>
+</div>
+<span class="font-label-badge text-xs font-bold text-primary-container px-2 py-1 bg-surface-container-highest">
+                      +1 RD
+                    </span>
+</div>
+</div>
+<div class="flex items-center justify-center -my-1">
+<span class="font-label-badge text-[11px] text-outline px-2 py-0.5 bg-surface-container border border-outline-variant">VS</span>
+</div>
+<!-- Finalist 2 -->
+<div class="p-2.5 bg-surface-container-low border-l-4 border-[#eab308]">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-sm font-bold text-white block">OLEKSANDR USYK</span>
+<span class="font-label-telemetry text-[10px] text-outline">22-0-0 • FELDMAN: 85 PTS</span>
+</div>
+<span class="font-label-badge text-xs font-bold text-[#eab308] px-2 py-1 bg-surface-container-highest">
+                      R9 KD
+                    </span>
+</div>
+</div>
+<!-- Match Telemetry Micro-Bar -->
+<div class="pt-2 border-t border-outline-variant text-[11px] font-label-telemetry text-on-surface-variant flex flex-col gap-1">
+<div class="flex justify-between">
+<span>Power Punches Connected:</span>
+<span class="text-white font-semibold">Fury 78 / Usyk 94</span>
+</div>
+<div class="flex justify-between">
+<span>VAR Review Invocations:</span>
+<span class="text-white font-semibold">1 (Overturned low blow)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT 4 COLS: OFFICIAL UNDERCARD FIGHT CARD & RESULTS DISPATCH -->
+<section class="lg:col-span-4 flex flex-col bg-surface-container-low border border-outline-variant p-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="sports_score">sports_score</span>
+<div>
+<h3 class="font-headline-md text-sm font-bold text-white">OFFICIAL UNDERCARD RESULTS</h3>
+<span class="font-label-telemetry text-[11px] text-outline">COMMISSION RATIFIED DISPATCH</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-secondary-container/10 border border-secondary-container/40 text-secondary-container font-semibold">
+              7 BOUTS CERTIFIED
+            </span>
+</div>
+<!-- Fight Cards List -->
+<div class="flex flex-col gap-2.5 flex-1 overflow-y-auto custom-scrollbar pr-1">
+<!-- Card 01 -->
+<div class="bg-surface-container border border-outline-variant p-3 hover:border-outline transition-colors">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline mb-1">
+<span>CARD 01 • CRUISERWEIGHT (200 LBS)</span>
+<span class="text-secondary-container font-bold">OFFICIAL FINAL</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-xs font-bold text-white block">Jai Opetaia (AUS)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">def. Mairis Briedis (LAT)</span>
+</div>
+<div class="text-right">
+<span class="font-label-telemetry text-xs font-bold text-white">UD 12</span>
+<span class="font-label-badge text-[9px] text-[#eab308] block">IBF WORLD TITLE</span>
+</div>
+</div>
+<div class="mt-2 pt-1.5 border-t border-outline-variant/40 flex justify-between text-[10px] font-label-telemetry text-outline">
+<span>Judges: 117-111, 116-112, 116-112</span>
+<span class="text-on-surface">Compubox: 44.2%</span>
+</div>
+</div>
+<!-- Card 02 -->
+<div class="bg-surface-container border border-outline-variant p-3 hover:border-outline transition-colors">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline mb-1">
+<span>CARD 02 • LIGHT HEAVYWEIGHT (175 LBS)</span>
+<span class="text-secondary-container font-bold">OFFICIAL FINAL</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-xs font-bold text-white block">Moses Itauma (GBR)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">def. Ilja Mezencev (GER)</span>
+</div>
+<div class="text-right">
+<span class="font-label-telemetry text-xs font-bold text-secondary-container">TKO R2 (1:48)</span>
+<span class="font-label-badge text-[9px] text-primary-container block">WBO INTER-CONT</span>
+</div>
+</div>
+<div class="mt-2 pt-1.5 border-t border-outline-variant/40 flex justify-between text-[10px] font-label-telemetry text-outline">
+<span>Referee: Mark Lyson (Stoppage)</span>
+<span class="text-secondary-container">FASTEST KO #2</span>
+</div>
+</div>
+<!-- Card 03 -->
+<div class="bg-surface-container border border-outline-variant p-3 hover:border-outline transition-colors">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline mb-1">
+<span>CARD 03 • FEATHERWEIGHT (126 LBS)</span>
+<span class="text-secondary-container font-bold">OFFICIAL FINAL</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-xs font-bold text-white block">Nick Ball (GBR)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">def. Raymond Ford (USA)</span>
+</div>
+<div class="text-right">
+<span class="font-label-telemetry text-xs font-bold text-white">SD 12</span>
+<span class="font-label-badge text-[9px] text-[#eab308] block">WBA WORLD TITLE</span>
+</div>
+</div>
+<div class="mt-2 pt-1.5 border-t border-outline-variant/40 flex justify-between text-[10px] font-label-telemetry text-outline">
+<span>Judges: 115-113, 113-115, 115-113</span>
+<span class="text-error font-semibold">TIGHTEST MARGIN</span>
+</div>
+</div>
+<!-- Card 04 -->
+<div class="bg-surface-container border border-outline-variant p-3 hover:border-outline transition-colors">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline mb-1">
+<span>CARD 04 • CO-MAIN HEAVYWEIGHT</span>
+<span class="text-secondary-container font-bold">OFFICIAL FINAL</span>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-xs font-bold text-white block">Martin Bakole (COD)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">def. Jared Anderson (USA)</span>
+</div>
+<div class="text-right">
+<span class="font-label-telemetry text-xs font-bold text-secondary-container">KO R5 (2:07)</span>
+<span class="font-label-badge text-[9px] text-outline block">WBO ELIMINATOR</span>
+</div>
+</div>
+<div class="mt-2 pt-1.5 border-t border-outline-variant/40 flex justify-between text-[10px] font-label-telemetry text-outline">
+<span>3 Knockdowns Recorded</span>
+<span class="text-white">Heavyweight Rank #4</span>
+</div>
+</div>
+</div>
+<!-- Commission Ratification Seal & Scorecard Modal Button -->
+<div class="mt-3 pt-3 border-t border-outline-variant bg-surface-container-lowest p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#eab308] text-lg" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div>
+<span class="font-headline-md text-xs text-white block leading-tight">WBC COMMISSION SEAL</span>
+<span class="font-label-telemetry text-[10px] text-outline">Mauricio Sulaimán Ratified</span>
+</div>
+</div>
+<button class="px-2.5 py-1 bg-surface-container-high border border-outline-variant hover:border-primary-container text-primary-container font-label-telemetry text-xs flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="table_view">table_view</span>
+              Judges Scorecards
+            </button>
+</div>
+</section>
+</div>
+<!-- BOTTOM TELEMETRY & MCR BROADCAST HOTKEYS -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant p-3 flex flex-col md:flex-row items-center justify-between gap-3 flex-shrink-0">
+<!-- Live Tournament Telemetry Strip -->
+<div class="flex items-center gap-6 text-xs font-label-telemetry overflow-x-auto w-full md:w-auto">
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">TOTAL CARD KOs:</span>
+<span class="text-white font-bold">5 / 7 BOUTS (71.4%)</span>
+</div>
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">FASTEST STOPPAGE:</span>
+<span class="text-secondary-container font-bold">0:48 R1 (Itauma)</span>
+</div>
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">AVG CONNECT RATE:</span>
+<span class="text-primary-container font-bold">38.4% COMPUBOX</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">GLOBAL PPV STREAMS:</span>
+<span class="text-[#eab308] font-bold">4.82M CONCURRENT</span>
+</div>
+</div>
+<!-- MCR Master Action Hotkeys -->
+<div class="flex items-center gap-2 w-full md:w-auto justify-end">
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="sync">sync</span>
+            Sync Ringside Desk (Desk I1)
+          </button>
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[#eab308] text-sm" data-icon="tv">tv</span>
+            Switch to Jumbotron Output (Layar I3)
+          </button>
+<button class="px-3 py-1.5 bg-primary-container text-surface-container-lowest font-headline-md text-xs font-bold hover:brightness-110 transition-all flex items-center gap-1.5 active:scale-[0.98] shadow-[0_0_12px_rgba(0,242,254,0.3)]">
+<span class="material-symbols-outlined text-surface-container-lowest text-sm" data-icon="bolt">bolt</span>
+            Trigger Champion Post-Fight Graphic
+          </button>
+</div>
+</footer>
+</main>
+</div>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

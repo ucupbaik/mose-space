@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_27 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_27" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_27');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js Interactive 3D PC Rig Assembly & Spatial Canvas
+// Designed for BuildCores 3D Builder Workspace
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+// Scene, Camera, Renderer
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0a0e17, 0.0012);
+
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.set(28, 20, 36);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x182030, 1.8);
+scene.add(ambientLight);
+
+const mainSpot = new THREE.DirectionalLight(0xffffff, 2.2);
+mainSpot.position.set(25, 45, 30);
+mainSpot.castShadow = true;
+scene.add(mainSpot);
+
+// Cyberpunk / Rig Accent lights
+const pinkGlow = new THREE.PointLight(0xfa005e, 3.5, 40);
+pinkGlow.position.set(2, 6, 4);
+scene.add(pinkGlow);
+
+const cyanGlow = new THREE.PointLight(0x00d2ff, 3.2, 45);
+cyanGlow.position.set(-6, -2, 8);
+scene.add(cyanGlow);
+
+const emeraldAccent = new THREE.PointLight(0x10b981, 2.0, 30);
+emeraldAccent.position.set(0, 12, -8);
+scene.add(emeraldAccent);
+
+// Master Rig Group
+const rigGroup = new THREE.Group();
+scene.add(rigGroup);
+
+// Materials
+const chassisFrameMat = new THREE.MeshStandardMaterial({
+  color: 0x111622,
+  metalness: 0.85,
+  roughness: 0.35
+});
+
+const glassMat = new THREE.MeshPhysicalMaterial({
+  color: 0x00d2ff,
+  metalness: 0.1,
+  roughness: 0.1,
+  transmission: 0.85,
+  transparent: true,
+  opacity: 0.35,
+  reflectivity: 0.9
+});
+
+const pcbMat = new THREE.MeshStandardMaterial({
+  color: 0x0d131f,
+  metalness: 0.5,
+  roughness: 0.6
+});
+
+const metalDarkMat = new THREE.MeshStandardMaterial({
+  color: 0x222733,
+  metalness: 0.9,
+  roughness: 0.2
+});
+
+const pinkGlowMat = new THREE.MeshBasicMaterial({ color: 0xfa005e });
+const cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x00d2ff });
+
+// 1. Chassis Outer Cage (HYTE Y70 Dual Chamber Aesthetic)
+// Base & Top plate
+const baseGeom = new THREE.BoxGeometry(22, 1.2, 28);
+const chassisBase = new THREE.Mesh(baseGeom, chassisFrameMat);
+chassisBase.position.y = -10;
+rigGroup.add(chassisBase);
+
+const topGeom = new THREE.BoxGeometry(22, 1.2, 28);
+const chassisTop = new THREE.Mesh(topGeom, chassisFrameMat);
+chassisTop.position.y = 12;
+rigGroup.add(chassisTop);
+
+// Vertical Pillars
+const pillarGeom = new THREE.BoxGeometry(1.2, 22, 1.2);
+const p1 = new THREE.Mesh(pillarGeom, chassisFrameMat);
+p1.position.set(-10.2, 1, -13.2);
+const p2 = new THREE.Mesh(pillarGeom, chassisFrameMat);
+p2.position.set(-10.2, 1, 13.2);
+const p3 = new THREE.Mesh(pillarGeom, chassisFrameMat);
+p3.position.set(10.2, 1, -13.2);
+rigGroup.add(p1, p2, p3);
+
+// Panoramic Tempered Glass Side & Front panels
+const glassSideGeom = new THREE.BoxGeometry(0.3, 21.6, 27);
+const sideGlass = new THREE.Mesh(glassSideGeom, glassMat);
+sideGlass.position.set(10.5, 1, 0);
+rigGroup.add(sideGlass);
+
+const glassFrontGeom = new THREE.BoxGeometry(21.4, 21.6, 0.3);
+const frontGlass = new THREE.Mesh(glassFrontGeom, glassMat);
+frontGlass.position.set(0, 1, 13.5);
+rigGroup.add(frontGlass);
+
+// 2. Motherboard Tray & PCB (ASUS ROG Maximus Z790 Hero)
+const moboGeom = new THREE.BoxGeometry(1.0, 16, 14);
+const mobo = new THREE.Mesh(moboGeom, pcbMat);
+mobo.position.set(-7, 2, -2);
+rigGroup.add(mobo);
+
+// VRM Heatsinks & I/O Shroud
+const vrmTopGeom = new THREE.BoxGeometry(2.2, 2.5, 9);
+const vrmTop = new THREE.Mesh(vrmTopGeom, metalDarkMat);
+vrmTop.position.set(-5.5, 8.5, -2);
+rigGroup.add(vrmTop);
+
+const vrmLeftGeom = new THREE.BoxGeometry(2.2, 8, 2.5);
+const vrmLeft = new THREE.Mesh(vrmLeftGeom, metalDarkMat);
+vrmLeft.position.set(-5.5, 4, -7.5);
+rigGroup.add(vrmLeft);
+
+// CPU Socket & AIO Coldplate Block (TRYX Panorama 360 with curved screen)
+const aioPumpGeom = new THREE.CylinderGeometry(2.4, 2.4, 2.8, 32);
+aioPumpGeom.rotateZ(Math.PI / 2);
+const aioPump = new THREE.Mesh(aioPumpGeom, metalDarkMat);
+aioPump.position.set(-4.5, 3.5, -2);
+rigGroup.add(aioPump);
+
+// Pump Curved Screen Glow
+const pumpScreenGeom = new THREE.CylinderGeometry(2.42, 2.42, 1.4, 16, 1, true, 0, Math.PI);
+pumpScreenGeom.rotateZ(Math.PI / 2);
+pumpScreenGeom.rotateX(Math.PI / 2);
+const pumpScreen = new THREE.Mesh(pumpScreenGeom, cyanGlowMat);
+pumpScreen.position.set(-4.2, 3.5, -2);
+rigGroup.add(pumpScreen);
+
+// Flexible Braided AIO Water Tubes (Bézier Curve)
+const tubeCurve1 = new THREE.CubicBezierCurve3(
+  new THREE.Vector3(-4.5, 4.2, -1.2),
+  new THREE.Vector3(-1.0, 8.0, -1.0),
+  new THREE.Vector3(-2.0, 10.5, 0.0),
+  new THREE.Vector3(0.0, 11.2, 2.0)
+);
+const tubeGeom1 = new THREE.TubeGeometry(tubeCurve1, 24, 0.45, 8, false);
+const tubeMesh1 = new THREE.Mesh(tubeGeom1, chassisFrameMat);
+rigGroup.add(tubeMesh1);
+
+const tubeCurve2 = new THREE.CubicBezierCurve3(
+  new THREE.Vector3(-4.5, 2.8, -1.2),
+  new THREE.Vector3(-1.0, 7.0, -0.2),
+  new THREE.Vector3(-2.0, 10.0, 1.0),
+  new THREE.Vector3(0.0, 11.2, 3.4)
+);
+const tubeGeom2 = new THREE.TubeGeometry(tubeCurve2, 24, 0.45, 8, false);
+const tubeMesh2 = new THREE.Mesh(tubeGeom2, chassisFrameMat);
+rigGroup.add(tubeMesh2);
+
+// 3. Top 360mm Radiator + 3x 120mm ARGB Exhaust Fans
+const radGeom = new THREE.BoxGeometry(7, 1.5, 19);
+const radMesh = new THREE.Mesh(radGeom, metalDarkMat);
+radMesh.position.set(0, 10.8, 0);
+rigGroup.add(radMesh);
+
+// 3 ARGB Fan Rings on Top
+for (let i = -1; i <= 1; i++) {
+  const fanRingGeom = new THREE.TorusGeometry(2.3, 0.25, 8, 28);
+  fanRingGeom.rotateX(Math.PI / 2);
+  const fanRing = new THREE.Mesh(fanRingGeom, pinkGlowMat);
+  fanRing.position.set(0, 9.8, i * 5.8);
+  rigGroup.add(fanRing);
+}
+
+// 4. DDR5 RAM Sticks (G.Skill Trident Z5 RGB - Dual Channel)
+for (let r = 0; r < 2; r++) {
+  const ramGeom = new THREE.BoxGeometry(0.4, 3.2, 4.8);
+  const ramStick = new THREE.Mesh(ramGeom, metalDarkMat);
+  ramStick.position.set(-5.5, 3.8, 1.8 + r * 1.0);
+  rigGroup.add(ramStick);
+
+  // RGB Light Diffuser Bar
+  const diffuserGeom = new THREE.BoxGeometry(0.45, 0.4, 4.8);
+  const diffuser = new THREE.Mesh(diffuserGeom, pinkGlowMat);
+  diffuser.position.set(-5.5, 5.5, 1.8 + r * 1.0);
+  rigGroup.add(diffuser);
+}
+
+// 5. Huge GPU (NVIDIA RTX 4090 Founders / ROG Strix Triple Fan)
+// Vertical Mounted with Riser
+const gpuBodyGeom = new THREE.BoxGeometry(4.2, 7.8, 18);
+const gpuBody = new THREE.Mesh(gpuBodyGeom, metalDarkMat);
+gpuBody.position.set(1.5, -3.2, -0.5);
+rigGroup.add(gpuBody);
+
+// GPU Backplate Accent
+const gpuBackplateGeom = new THREE.BoxGeometry(0.2, 7.8, 18);
+const gpuBackplate = new THREE.Mesh(gpuBackplateGeom, chassisFrameMat);
+gpuBackplate.position.set(-0.6, -3.2, -0.5);
+rigGroup.add(gpuBackplate);
+
+// Triple GPU Fans with Glowing Hubs
+for (let f = -1; f <= 1; f++) {
+  const gpuFanRingGeom = new THREE.TorusGeometry(2.0, 0.2, 8, 24);
+  gpuFanRingGeom.rotateY(Math.PI / 2);
+  const gpuFanRing = new THREE.Mesh(gpuFanRingGeom, cyanGlowMat);
+  gpuFanRing.position.set(3.7, -3.2, -0.5 + f * 5.2);
+  rigGroup.add(gpuFanRing);
+
+  // Fan Blade spinner disk
+  const bladeGeom = new THREE.CylinderGeometry(1.8, 1.8, 0.1, 8);
+  bladeGeom.rotateZ(Math.PI / 2);
+  const fanBlade = new THREE.Mesh(bladeGeom, chassisFrameMat);
+  fanBlade.position.set(3.6, -3.2, -0.5 + f * 5.2);
+  rigGroup.add(fanBlade);
+}
+
+// GPU 12VHPWR 90-Degree Power Cable
+const cableCurve = new THREE.CubicBezierCurve3(
+  new THREE.Vector3(1.5, 0.8, -2),
+  new THREE.Vector3(1.5, 2.5, -2),
+  new THREE.Vector3(-4.0, 0.0, -2),
+  new THREE.Vector3(-8.0, -6.0, -2)
+);
+const cableGeom = new THREE.TubeGeometry(cableCurve, 20, 0.35, 8, false);
+const cableMesh = new THREE.Mesh(cableGeom, pinkGlowMat);
+rigGroup.add(cableMesh);
+
+// 6. Sub-Millimeter Spatial Bounding Box & Raycast Caliper Visualizer
+const bboxWireGeom = new THREE.BoxGeometry(22.8, 22.8, 28.8);
+const bboxEdges = new THREE.EdgesGeometry(bboxWireGeom);
+const bboxLineMat = new THREE.LineBasicMaterial({
+  color: 0x00d2ff,
+  transparent: true,
+  opacity: 0.35
+});
+const bboxWireframe = new THREE.LineSegments(bboxEdges, bboxLineMat);
+bboxWireframe.position.y = 1;
+rigGroup.add(bboxWireframe);
+
+// 3D Spatial Caliper measurement line across GPU clearance
+const caliperPoints = [
+  new THREE.Vector3(1.5, -7.5, -9.5),
+  new THREE.Vector3(1.5, -7.5, 8.5)
+];
+const caliperGeom = new THREE.BufferGeometry().setFromPoints(caliperPoints);
+const caliperMat = new THREE.LineDashedMaterial({
+  color: 0xfa005e,
+  dashSize: 0.8,
+  gapSize: 0.4,
+  linewidth: 2
+});
+const caliperLine = new THREE.Line(caliperGeom, caliperMat);
+caliperLine.computeLineDistances();
+rigGroup.add(caliperLine);
+
+// Floating Dust & Thermal CFD Airflow Particles
+const particleCount = 180;
+const particleGeom = new THREE.BufferGeometry();
+const particlePos = new Float32Array(particleCount * 3);
+const particleVelocities = [];
+
+for (let p = 0; p < particleCount; p++) {
+  particlePos[p * 3] = (Math.random() - 0.5) * 18;
+  particlePos[p * 3 + 1] = (Math.random() - 0.5) * 20;
+  particlePos[p * 3 + 2] = (Math.random() - 0.5) * 22;
+  particleVelocities.push({
+    x: (Math.random() - 0.5) * 0.04,
+    y: Math.random() * 0.08 + 0.02, // Upward convection
+    z: (Math.random() - 0.5) * 0.04
+  });
+}
+particleGeom.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+const particleMat = new THREE.PointsMaterial({
+  color: 0x00d2ff,
+  size: 0.35,
+  transparent: true,
+  opacity: 0.75,
+  blending: THREE.AdditiveBlending
+});
+const particleSystem = new THREE.Points(particleGeom, particleMat);
+rigGroup.add(particleSystem);
+
+// Ground Grid Platform
+const gridHelper = new THREE.GridHelper(60, 40, 0xfa005e, 0x1f2937);
+gridHelper.position.y = -10.2;
+scene.add(gridHelper);
+
+// Interactive Mouse Orbit & Pan
+let isDragging = false;
+let previousMousePosition = { x: 0, y: 0 };
+let targetRotationY = -0.65;
+let targetRotationX = 0.25;
+
+container.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  const deltaX = e.clientX - previousMousePosition.x;
+  const deltaY = e.clientY - previousMousePosition.y;
+
+  targetRotationY += deltaX * 0.007;
+  targetRotationX = Math.max(-0.6, Math.min(0.8, targetRotationX + deltaY * 0.007));
+
+  previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+
+// Touch controls for mobile/tablets
+container.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    isDragging = true;
+    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+});
+window.addEventListener('touchend', () => {
+  isDragging = false;
+});
+window.addEventListener('touchmove', (e) => {
+  if (!isDragging || e.touches.length !== 1) return;
+  const deltaX = e.touches[0].clientX - previousMousePosition.x;
+  const deltaY = e.touches[0].clientY - previousMousePosition.y;
+  targetRotationY += deltaX * 0.007;
+  targetRotationX = Math.max(-0.6, Math.min(0.8, targetRotationX + deltaY * 0.007));
+  previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+});
+
+// Resize Listener
+window.addEventListener('resize', () => {
+  const newWidth = container.clientWidth || window.innerWidth;
+  const newHeight = container.clientHeight || window.innerHeight;
+  camera.aspect = newWidth / newHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(newWidth, newHeight);
+});
+
+// Animation Loop
+let clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  // Smooth orbit damping
+  rigGroup.rotation.y += (targetRotationY - rigGroup.rotation.y) * 0.06;
+  rigGroup.rotation.x += (targetRotationX - rigGroup.rotation.x) * 0.06;
+
+  // Gentle floating idle breathing
+  if (!isDragging) {
+    targetRotationY += 0.0015;
+  }
+  rigGroup.position.y = Math.sin(elapsedTime * 1.5) * 0.35;
+
+  // ARGB pulse modulation
+  const pinkIntensity = 2.8 + Math.sin(elapsedTime * 3.0) * 0.8;
+  pinkGlow.intensity = pinkIntensity;
+  const cyanIntensity = 2.6 + Math.cos(elapsedTime * 2.5) * 0.7;
+  cyanGlow.intensity = cyanIntensity;
+
+  // Animate thermal convection particles
+  const positions = particleSystem.geometry.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    positions[i * 3 + 1] += particleVelocities[i].y;
+    positions[i * 3] += particleVelocities[i].x;
+    positions[i * 3 + 2] += particleVelocities[i].z;
+
+    // Reset if escaped top exhaust
+    if (positions[i * 3 + 1] > 11.5) {
+      positions[i * 3 + 1] = -9.5;
+      positions[i * 3] = (Math.random() - 0.5) * 16;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
+    }
+  }
+  particleSystem.geometry.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_27 -->
+</body>
+</html>

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mose - Akses Kunci API &amp; Batasan Permintaan (5.14) | Mose Control Center</title>
+<!-- Google Fonts: EB Garamond (Headlines) & Manrope (UI & Data) & JetBrains Mono for Keys -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#99907f",
+            "on-secondary-fixed": "#241a00",
+            "surface-tint": "#e7c26c",
+            "surface": "#131313",
+            "surface-container-low": "#1c1b1b",
+            "surface-container-highest": "#353534",
+            "surface-container-high": "#2a2a2a",
+            "on-primary-container": "#5b4400",
+            "primary-fixed-dim": "#e7c26c",
+            "surface-dim": "#131313",
+            "inverse-surface": "#e5e2e1",
+            "primary": "#f4cd76",
+            "tertiary-fixed-dim": "#75daa4",
+            "secondary-container": "#5e4800",
+            "on-background": "#e5e2e1",
+            "on-secondary": "#3e2e00",
+            "primary-container": "#d6b25e",
+            "on-error-container": "#ffdad6",
+            "primary-fixed": "#ffdf9a",
+            "on-secondary-fixed-variant": "#594400",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#002112",
+            "background": "#131313",
+            "tertiary-fixed": "#91f7bf",
+            "inverse-on-surface": "#313030",
+            "tertiary-container": "#65ca95",
+            "error-container": "#93000a",
+            "tertiary": "#81e6b0",
+            "secondary": "#e3c373",
+            "on-surface-variant": "#d0c5b3",
+            "on-primary-fixed-variant": "#5a4300",
+            "surface-container": "#201f1f",
+            "inverse-primary": "#765a0b",
+            "surface-variant": "#353534",
+            "on-surface": "#e5e2e1",
+            "on-tertiary": "#003822",
+            "on-primary-fixed": "#251a00",
+            "on-primary": "#3f2e00",
+            "surface-bright": "#3a3939",
+            "secondary-fixed-dim": "#e3c373",
+            "on-error": "#690005",
+            "secondary-fixed": "#ffdf92",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary-fixed-variant": "#005233",
+            "on-tertiary-container": "#005334",
+            "outline-variant": "#4d4638",
+            "on-secondary-container": "#d7b969"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["EB Garamond", "serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "headline-xl-mobile": ["EB Garamond", "serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "headline-lg": ["EB Garamond", "serif"],
+            "headline-xl": ["EB Garamond", "serif"],
+            "label-lg": ["Manrope", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom refined scrollbar for high-end luxury feel */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2929;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d6b25e;
+    }
+    .gold-glow {
+      box-shadow: 0 0 16px -2px rgba(214, 178, 94, 0.28);
+    }
+    .gold-glow-subtle {
+      box-shadow: 0 0 24px -6px rgba(214, 178, 94, 0.12);
+    }
+    .gold-radial-card {
+      background: radial-gradient(120% 120% at 0% 0%, rgba(214, 178, 94, 0.12) 0%, rgba(14, 14, 14, 0.95) 70%);
+    }
+    .gold-border-highlight {
+      border-color: #4d4638;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary font-body-md overflow-x-hidden">
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT: SideNavBar (Mose Control Center Standard Shell)        -->
+<!-- ========================================================================= -->
+<aside class="fixed top-0 left-0 h-screen w-[250px] z-40 bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant">
+<!-- Brand & Workspace Monogram -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline-lg shadow-sm">
+<span class="font-bold tracking-tighter">M</span>
+</div>
+<div class="flex flex-col">
+<div class="text-headline-lg font-headline-lg tracking-tight text-on-surface flex items-center gap-1.5">
+<span>Mose</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+</div>
+<span class="text-[11px] font-body-sm text-outline tracking-tight truncate max-w-[155px]">Pusat kontrol mose-official.space</span>
+</div>
+</div>
+<!-- Main Navigation Cluster -->
+<nav class="flex flex-col gap-1.5">
+<!-- Item 1: Ringkasan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#ringkasan">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<!-- Item 2: Pesanan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#pesanan">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Pesanan</span>
+</a>
+<!-- Item 3: Inventaris -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#inventaris">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Inventaris</span>
+</a>
+<!-- Item 4: Pelanggan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#pelanggan">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pelanggan</span>
+</a>
+<!-- Item 5: Laporan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#laporan">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Laporan</span>
+</a>
+<!-- Item 6: Pengaturan (ACTIVE Destination) -->
+<div class="flex flex-col gap-1 mt-1">
+<a class="relative flex items-center gap-3 px-4 h-11 text-on-surface bg-gradient-to-r from-primary/15 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary" href="#pengaturan">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="font-semibold text-primary">Pengaturan</span>
+</a>
+<!-- Sub-navigation tree for Pengaturan -->
+<div class="ml-5 pl-4 border-l border-outline-variant/60 flex flex-col gap-1 my-1">
+<a class="py-1.5 px-2 rounded text-[12px] font-label-md text-primary font-semibold bg-surface-container/60 flex items-center justify-between" href="#5.14">
+<span>Kunci API &amp; Batasan (5.14)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</a>
+<a class="py-1.5 px-2 rounded text-[12px] font-label-md text-outline hover:text-on-surface transition-colors" href="#5.15">
+              Log Aktivitas &amp; Audit (5.15)
+            </a>
+<a class="py-1.5 px-2 rounded text-[12px] font-label-md text-outline hover:text-on-surface transition-colors" href="#5.12">
+              Email &amp; Konfirmasi (5.12)
+            </a>
+<a class="py-1.5 px-2 rounded text-[12px] font-label-md text-outline hover:text-on-surface transition-colors" href="#5.3">
+              Pengaturan Gateway (5.3)
+            </a>
+<a class="py-1.5 px-2 rounded text-[12px] font-label-md text-outline hover:text-on-surface transition-colors" href="#5.5">
+              Akun &amp; RBAC (5.5)
+            </a>
+</div>
+</div>
+</nav>
+</div>
+<!-- Sidebar Bottom Utilities & Hardware Trust Seal -->
+<div class="flex flex-col gap-3 pt-3 border-t border-outline-variant/70">
+<!-- Hardware HSM Status Badge -->
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/60 flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-[10px] font-mono uppercase tracking-wider text-outline">Enkripsi HSM FIPS 140-2</span>
+</div>
+<div class="text-[11px] font-body-sm text-on-surface-variant flex items-center justify-between">
+<span>Level 3 Hardware Key</span>
+<span class="text-tertiary font-medium">Active</span>
+</div>
+</div>
+<!-- JSON Immutable Footer Links -->
+<div class="flex items-center justify-between text-outline text-label-sm px-1">
+<a class="flex items-center gap-1.5 hover:text-on-surface transition-colors" href="https://mose-official.space" target="_blank">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Buka situs</span>
+</a>
+<button class="flex items-center gap-1.5 hover:text-on-surface transition-colors" id="themeToggle" title="Beralih skema warna">
+<span class="material-symbols-outlined text-[16px]">dark_mode</span>
+<span>Ganti tema</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT: TopNavBar (Fixed Glass Horizontal Header)               -->
+<!-- ========================================================================= -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-6 w-[calc(100%-250px)] bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+<!-- Left Area: Breadcrumbs & Global Search (on_left) -->
+<div class="flex items-center gap-6">
+<div class="hidden xl:flex items-center gap-2 text-label-sm text-outline">
+<span>Pusat Kendali Mose</span>
+<span class="text-outline-variant">/</span>
+<span>Pengaturan Sistem</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-medium">Kunci API &amp; Batasan (5.14)</span>
+</div>
+<!-- Global Search Command Bar -->
+<div class="relative w-80 lg:w-96">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="w-full h-9 pl-9 pr-12 text-[12px] font-body-sm bg-surface-container-low border border-outline-variant/80 rounded-lg text-on-surface placeholder-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all" placeholder="Cari token API, client ID, endpoint, atau IP whitelist... (Cmd+K)" type="text"/>
+<kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 text-[10px] font-mono text-outline bg-surface-container border border-outline-variant rounded">⌘K</kbd>
+</div>
+</div>
+<!-- Right Area: Trailing Icon Actions, Real-time Clock, & User Profile -->
+<div class="flex items-center gap-4">
+<!-- KMS HSM Status Pill -->
+<div class="hidden lg:flex items-center gap-2 px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant font-mono text-[11px]">KMS HSM: Terhubung (Rotasi 90 Hari)</span>
+</div>
+<!-- Precision Time Display -->
+<div class="hidden md:flex items-center gap-1.5 text-label-sm text-outline font-mono">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="text-[11px]" id="liveClock">15:42:10 WIB (UTC+7)</span>
+</div>
+<!-- Action Icons (schedule, shield, notifications) -->
+<div class="flex items-center gap-1">
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors relative" title="Pemeriksaan Keamanan Perisai">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</button>
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors relative" title="Notifikasi Keamanan Sistem">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+</div>
+<div class="h-5 w-[1px] bg-outline-variant"></div>
+<!-- User Profile Action Cluster -->
+<div class="flex items-center gap-3 pl-1">
+<div class="text-right hidden sm:block">
+<div class="text-label-md font-semibold text-on-surface leading-tight">Danur Wibawa</div>
+<div class="text-[11px] font-label-sm text-primary flex items-center justify-end gap-1">
+<span>Super Admin</span>
+<span class="text-outline text-[9px]">• Lead Architect</span>
+</div>
+</div>
+<div class="relative">
+<img class="w-9 h-9 rounded-lg object-cover border border-outline-variant ring-1 ring-primary/20" data-alt="An authoritative executive portrait of an Indonesian lead cybersecurity architect in a sharp obsidian suit, captured in dramatic cinematic rim lighting against a luxury horology atelier background with warm gilded golden reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_h7rOAsF0vQYE_Sff8H_5WnbnRCKHsgUNHo8FLYe8WvpVxCL38cPNoGTHnNh2pN-vT4yqE5r1Afm2p0d-_BXQGG8Guf9Mq6Q8r2Xl3AQyjt81BW04hf5w-JCIeI7vUSDV-NnGEzYVEN1a67frrh_Ei872UvMU4FRrW1aWfzrUBymyKcPlKk-48SDSO0-pPHbkI-lvJUDoZao2tzkaKcG6PSNFBNEaLDaHD4uT897rIHpofzp-coMC"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-tertiary rounded-full border-2 border-surface-container-lowest"></span>
+</div>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MAIN EXECUTIVE CANVAS (Offset 250px Rail & 64px Header)                   -->
+<!-- ========================================================================= -->
+<main class="ml-[250px] pt-20 p-8 min-h-screen space-y-8 max-w-[1720px]">
+<!-- Executive Title & Action Ribbon -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-outline-variant/60">
+<div class="space-y-2 max-w-4xl">
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest text-primary bg-primary/10 border border-primary/30">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            SPESIFIKASI 5.14 • KEAMANAN PENGEMBANG &amp; GATEWAY
+          </span>
+<span class="text-label-sm text-outline font-mono">v1.4 REST &amp; GRAPHQL</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl tracking-tight text-on-surface">
+          Akses Kunci API &amp; Batasan Permintaan
+        </h1>
+<p class="font-body-md text-body-md text-outline leading-relaxed max-w-3xl">
+          Manajemen otentikasi REST &amp; GraphQL API (v1.4), rotasi secret key terenkripsi Hardware Security Module (HSM), pembagian izin (<span class="text-on-surface-variant font-mono text-[12px]">scope matrix</span>), serta penegakan pembatasan laju trafik (<span class="text-on-surface-variant font-mono text-[12px]">Token Bucket DDoS Shield</span>).
+        </p>
+</div>
+<!-- Action Ribbon -->
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="h-10 px-4 rounded-lg border border-outline-variant text-on-surface hover:border-primary/50 hover:bg-surface-container-high transition-all text-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Dokumentasi OpenAPI</span>
+</button>
+<button class="h-10 px-4 rounded-lg border border-outline-variant text-on-surface hover:border-primary/50 hover:bg-surface-container-high transition-all text-label-md flex items-center gap-2" id="btnPingLatency">
+<span class="material-symbols-outlined text-[18px]">network_ping</span>
+<span>Uji Latensi Endpoint</span>
+</button>
+<button class="h-10 px-5 rounded-lg bg-primary-container text-on-primary font-semibold hover:bg-primary transition-all text-label-md flex items-center gap-2 gold-glow shadow-sm active:scale-95" id="btnCreateKey">
+<span class="material-symbols-outlined text-[18px]">key</span>
+<span>+ Buat Kunci API Baru</span>
+</button>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- BENTO GRID: 4 KEY OPERATIONAL METRICS                                    -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- Metric 1: Permintaan Aktif (Gilded Hero) -->
+<div class="gold-radial-card border border-outline-variant/80 rounded-xl p-5 relative overflow-hidden transition-all hover:border-primary/50">
+<div class="flex items-center justify-between text-outline text-label-sm mb-3">
+<span class="font-mono uppercase text-[11px] tracking-wider text-outline">TOTAL PERMINTAAN (24 JAM)</span>
+<span class="material-symbols-outlined text-primary text-[20px]">swap_vert</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">4.821.904</span>
+<span class="text-[12px] font-mono text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+            +18.4%
+          </span>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 text-[11px] font-mono text-outline space-y-1">
+<div class="flex justify-between items-center">
+<span class="text-tertiary">99.94% 200 OK</span>
+<span class="text-secondary">0.05% 429 Throttle</span>
+<span class="text-error">0.01% 401 Auth</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-tertiary" style="width: 99.94%"></div>
+<div class="h-full bg-secondary" style="width: 0.05%"></div>
+<div class="h-full bg-error" style="width: 0.01%"></div>
+</div>
+</div>
+</div>
+<!-- Metric 2: Kunci Terdaftar -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-5 relative transition-all hover:border-outline">
+<div class="flex items-center justify-between text-outline text-label-sm mb-3">
+<span class="font-mono uppercase text-[11px] tracking-wider text-outline">KUNCI API TERDAFTAR</span>
+<span class="material-symbols-outlined text-primary text-[20px]">vpn_key</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">6</span>
+<span class="text-headline-sm font-headline-sm text-outline">Kunci Aktif</span>
+</div>
+<p class="text-[12px] font-body-sm text-outline mt-1">
+          2 Sandbox • 4 Produksi Terisolasi
+        </p>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-mono text-tertiary bg-tertiary/10 border border-tertiary/30">
+            Zero Leak Detected
+          </span>
+<span class="text-[11px] text-outline font-body-sm">Vault v1.12 Sync</span>
+</div>
+</div>
+<!-- Metric 3: Beban Kuota Rate Limit Global -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-5 relative transition-all hover:border-outline">
+<div class="flex items-center justify-between text-outline text-label-sm mb-3">
+<span class="font-mono uppercase text-[11px] tracking-wider text-outline">KUOTA RATE LIMIT GLOBAL</span>
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">2.450</span>
+<span class="text-body-sm text-outline font-mono">/ 10.000 req/min</span>
+</div>
+<div class="mt-3 space-y-1.5">
+<div class="flex justify-between text-[11px] font-mono">
+<span class="text-outline">Utilisasi Kapasitas</span>
+<span class="text-primary font-semibold">24.5%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden p-[1px]">
+<div class="h-full bg-gradient-to-r from-primary/80 to-primary rounded-full transition-all duration-500" style="width: 24.5%"></div>
+</div>
+<div class="text-[10px] font-body-sm text-outline flex justify-between">
+<span>Batas VIP Lelang: 50k req/min</span>
+<span class="text-tertiary font-mono">Normal</span>
+</div>
+</div>
+</div>
+<!-- Metric 4: Pemeriksaan Kredensial Kritis -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 rounded-xl p-5 relative transition-all hover:border-outline">
+<div class="flex items-center justify-between text-outline text-label-sm mb-3">
+<span class="font-mono uppercase text-[11px] tracking-wider text-outline">KREDENSIAL &amp; IP DRIFT</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">verified_user</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">0</span>
+<span class="text-headline-sm font-headline-sm text-outline">Pelanggaran IP</span>
+</div>
+<p class="text-[12px] font-body-sm text-outline mt-1">
+          Signature HMAC-SHA256 100% Valid
+        </p>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between text-[11px] font-mono text-outline">
+<span class="flex items-center gap-1 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Node Geneva OK
+          </span>
+<span class="flex items-center gap-1 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Node Jakarta OK
+          </span>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MAIN SECTION 1: DAFTAR KUNCI API & TOKEN PENGEMBANG                      -->
+<!-- ========================================================================= -->
+<section class="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl overflow-hidden shadow-sm">
+<!-- Header Toolbar: Tabs & Filter -->
+<div class="p-5 border-b border-outline-variant/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<!-- Interactive Environment Tabs -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl border border-outline-variant/40">
+<button class="px-3.5 py-1.5 rounded-lg text-label-md font-semibold text-on-surface bg-surface-container border border-outline-variant/50 text-primary">
+            Semua Kunci (6)
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg text-label-md font-medium text-outline hover:text-on-surface transition-colors">
+            Lingkungan Produksi (4)
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg text-label-md font-medium text-outline hover:text-on-surface transition-colors">
+            Sandbox / Staging (2)
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg text-label-md font-medium text-outline hover:text-on-surface transition-colors">
+            Kunci Dicabut (8)
+          </button>
+</div>
+<!-- Filter & Search Controls -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+</span>
+<input class="h-9 pl-8 pr-3 text-[12px] bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder-outline focus:outline-none focus:border-primary" placeholder="Saring nama kunci..." type="text"/>
+</div>
+<button class="h-9 px-3 border border-outline-variant hover:border-primary/50 text-outline hover:text-on-surface rounded-lg text-label-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Konfigurasi Kolom</span>
+</button>
+</div>
+</div>
+<!-- High-Precision Key Management Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 text-[11px] font-mono uppercase tracking-wider text-outline bg-surface-container-lowest">
+<th class="py-3.5 px-6 font-semibold">Nama Kunci &amp; Klien</th>
+<th class="py-3.5 px-4 font-semibold">Lingkungan</th>
+<th class="py-3.5 px-4 font-semibold">Client ID &amp; Token Rahasia</th>
+<th class="py-3.5 px-4 font-semibold">Ruang Lingkup (Scopes)</th>
+<th class="py-3.5 px-4 font-semibold">Rate Limit Tier</th>
+<th class="py-3.5 px-4 font-semibold">Aktivitas Terakhir &amp; IP Asal</th>
+<th class="py-3.5 px-6 font-semibold text-right">Tindakan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-body-sm">
+<!-- ROW 1: Mose Storefront Public API -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface flex items-center gap-1.5">
+<span>Mose Storefront Public API v1</span>
+<span class="material-symbols-outlined text-[14px] text-tertiary" title="Tervalidasi FIPS HSM">verified</span>
+</div>
+<div class="text-[11px] font-mono text-outline">ID: key_live_09af8103c8</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-label-sm font-semibold border border-tertiary/30 text-tertiary bg-tertiary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Produksi (Live)
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="text-outline text-[10px]">PK:</span>
+<code>pk_live_REDACTED_DEMO_KEY</code>
+<button class="copy-btn text-outline hover:text-primary transition-colors" data-copy="pk_live_REDACTED_DEMO_KEY" title="Salin Kunci Publik">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="text-outline text-[10px]">SK:</span>
+<code class="secret-token">sk_live_••••••••••••94f2</code>
+<button class="toggle-secret-btn text-outline hover:text-primary transition-colors" data-real="sk_live_REDACTED_DEMO_KEY" title="Tampilkan Secret">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1 max-w-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">koleksi:read</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">pesanan:create</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline text-[10px] font-mono">+3 scope</span>
+</div>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<span class="text-primary font-medium">Haute Horlogerie</span>
+<div class="text-[11px] text-outline">1.000 req/menit</div>
+</td>
+<td class="py-4 px-4 font-mono text-[11px] text-outline">
+<div class="text-tertiary">2 detik lalu</div>
+<div class="text-[10px] text-on-surface-variant">103.147.9.22 (Jakarta Edge)</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Rotasi Kunci HSM">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Salin Endpoint Base">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+<button class="p-1.5 text-outline hover:text-error hover:bg-surface-container rounded transition-colors" title="Cabut Kunci (Revoke)">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: Mobile App VIP Concierge iOS/Android -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface flex items-center gap-1.5">
+<span>Mobile App VIP Concierge iOS/Android</span>
+<span class="material-symbols-outlined text-[14px] text-primary" title="Private Collector App">diamond</span>
+</div>
+<div class="text-[11px] font-mono text-outline">ID: key_live_55bc2990d1</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-label-sm font-semibold border border-tertiary/30 text-tertiary bg-tertiary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Produksi (Live)
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="text-outline text-[10px]">PK:</span>
+<code>pk_live_REDACTED_DEMO_KEY</code>
+<button class="copy-btn text-outline hover:text-primary transition-colors" data-copy="pk_live_REDACTED_DEMO_KEY" title="Salin">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="text-outline text-[10px]">SK:</span>
+<code class="secret-token">sk_live_••••••••••••83b1</code>
+<button class="toggle-secret-btn text-outline hover:text-primary transition-colors" data-real="sk_live_REDACTED_DEMO_KEY" title="Tampilkan Secret">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1 max-w-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">pelanggan:vip_read</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">escrow:verify</span>
+</div>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<span class="text-primary font-medium">Bespoke Private</span>
+<div class="text-[11px] text-outline">5.000 req/menit</div>
+</td>
+<td class="py-4 px-4 font-mono text-[11px] text-outline">
+<div class="text-tertiary">14 detik lalu</div>
+<div class="text-[10px] text-on-surface-variant">178.197.234.12 (Geneva Node)</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Rotasi Kunci HSM">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Salin Endpoint Base">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+<button class="p-1.5 text-outline hover:text-error hover:bg-surface-container rounded transition-colors" title="Cabut Kunci">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: Midtrans & Xendit Webhook Ingestor -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface flex items-center gap-1.5">
+<span>Midtrans &amp; Xendit Webhook Ingestor</span>
+</div>
+<div class="text-[11px] font-mono text-outline">ID: key_live_901a55fe44</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-label-sm font-semibold border border-tertiary/30 text-tertiary bg-tertiary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Produksi (Live)
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="text-outline text-[10px]">PK:</span>
+<code>pk_live_REDACTED_DEMO_KEY</code>
+<button class="copy-btn text-outline hover:text-primary transition-colors" data-copy="pk_live_REDACTED_DEMO_KEY" title="Salin">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="text-outline text-[10px]">SK:</span>
+<code class="secret-token">sk_live_••••••••••••10ab</code>
+<button class="toggle-secret-btn text-outline hover:text-primary transition-colors" data-real="sk_live_REDACTED_DEMO_KEY" title="Tampilkan">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1 max-w-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">webhook:manage</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">escrow:verify</span>
+</div>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<span class="text-secondary font-medium">Webhook Unlimited</span>
+<div class="text-[11px] text-outline">Burst 10.000 req</div>
+</td>
+<td class="py-4 px-4 font-mono text-[11px] text-outline">
+<div class="text-tertiary">1 menit lalu</div>
+<div class="text-[10px] text-on-surface-variant">103.147.9.44 (Gateway Secure)</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Rotasi Kunci HSM">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Salin Endpoint Base">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+<button class="p-1.5 text-outline hover:text-error hover:bg-surface-container rounded transition-colors" title="Cabut Kunci">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: Swiss Horology Vault Sync (Geneva FreePort) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">watch</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface flex items-center gap-1.5">
+<span>Swiss Horology Vault Sync (Geneva FreePort)</span>
+</div>
+<div class="text-[11px] font-mono text-outline">ID: key_live_geneva_vault</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-label-sm font-semibold border border-tertiary/30 text-tertiary bg-tertiary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Produksi (Live)
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="text-outline text-[10px]">PK:</span>
+<code>pk_live_REDACTED_DEMO_KEY</code>
+<button class="copy-btn text-outline hover:text-primary transition-colors" data-copy="pk_live_REDACTED_DEMO_KEY" title="Salin">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="text-outline text-[10px]">SK:</span>
+<code class="secret-token">sk_live_••••••••••••33e7</code>
+<button class="toggle-secret-btn text-outline hover:text-primary transition-colors" data-real="sk_live_REDACTED_DEMO_KEY" title="Tampilkan">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1 max-w-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">vault:custody_sync</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">sertifikat:verify</span>
+</div>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<span class="text-primary font-medium">Bespoke Private</span>
+<div class="text-[11px] text-outline">5.000 req/menit</div>
+</td>
+<td class="py-4 px-4 font-mono text-[11px] text-outline">
+<div class="text-tertiary">3 menit lalu</div>
+<div class="text-[10px] text-on-surface-variant">178.197.234.88 (Swiss Dedicated)</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Rotasi Kunci HSM">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Salin Endpoint Base">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+<button class="p-1.5 text-outline hover:text-error hover:bg-surface-container rounded transition-colors" title="Cabut Kunci">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: Sandbox Testing - Sotheby's Auction Bridge -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface flex items-center gap-1.5">
+<span>Partner Eksternal: Sotheby's Auction Bridge</span>
+</div>
+<div class="text-[11px] font-mono text-outline">ID: key_test_sothebys_bridge</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-label-sm font-semibold border border-secondary/30 text-secondary bg-secondary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Sandbox (Uji Coba)
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="text-outline text-[10px]">PK:</span>
+<code>pk_test_REDACTED_DEMO_KEY</code>
+<button class="copy-btn text-outline hover:text-primary transition-colors" data-copy="pk_test_REDACTED_DEMO_KEY" title="Salin">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="text-outline text-[10px]">SK:</span>
+<code class="secret-token">sk_test_••••••••••••5501</code>
+<button class="toggle-secret-btn text-outline hover:text-primary transition-colors" data-real="sk_test_REDACTED_DEMO_KEY" title="Tampilkan">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1 max-w-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">lelang:bid_stream</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">koleksi:read</span>
+</div>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<span class="text-outline font-medium">Developer Staging</span>
+<div class="text-[11px] text-outline">250 req/menit</div>
+</td>
+<td class="py-4 px-4 font-mono text-[11px] text-outline">
+<div>1 jam lalu</div>
+<div class="text-[10px] text-on-surface-variant">151.101.65.140 (London Test)</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Rotasi Kunci">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Salin Base URL">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+<button class="p-1.5 text-outline hover:text-error hover:bg-surface-container rounded transition-colors" title="Hapus Kunci">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 6: Internal Analytics & BI Pipeline -->
+<tr class="hover:bg-surface-container-low/40 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface flex items-center gap-1.5">
+<span>Internal Analytics &amp; Clickhouse Data Lake</span>
+</div>
+<div class="text-[11px] font-mono text-outline">ID: key_test_bi_ingestion</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-label-sm font-semibold border border-secondary/30 text-secondary bg-secondary/10">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Sandbox (Uji Coba)
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="text-outline text-[10px]">PK:</span>
+<code>pk_test_REDACTED_DEMO_KEY</code>
+<button class="copy-btn text-outline hover:text-primary transition-colors" data-copy="pk_test_REDACTED_DEMO_KEY" title="Salin">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="text-outline text-[10px]">SK:</span>
+<code class="secret-token">sk_test_••••••••••••99fa</code>
+<button class="toggle-secret-btn text-outline hover:text-primary transition-colors" data-real="sk_test_REDACTED_DEMO_KEY" title="Tampilkan">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1 max-w-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-mono border border-outline-variant/60">analytics:telemetry_write</span>
+</div>
+</td>
+<td class="py-4 px-4 font-mono text-[12px]">
+<span class="text-outline font-medium">Developer Staging</span>
+<div class="text-[11px] text-outline">250 req/menit</div>
+</td>
+<td class="py-4 px-4 font-mono text-[11px] text-outline">
+<div>4 jam lalu</div>
+<div class="text-[10px] text-on-surface-variant">13.250.12.8 (AWS SG Pipeline)</div>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Rotasi Kunci">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary hover:bg-surface-container rounded transition-colors" title="Salin Base URL">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+<button class="p-1.5 text-outline hover:text-error hover:bg-surface-container rounded transition-colors" title="Hapus Kunci">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination & Key Summary -->
+<div class="p-4 border-t border-outline-variant/60 flex items-center justify-between text-label-sm text-outline">
+<div class="flex items-center gap-2">
+<span>Menampilkan 6 dari 6 kunci kredensial aktif</span>
+<span class="text-outline-variant">•</span>
+<span class="text-tertiary flex items-center gap-1 font-mono text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Semua token diverifikasi via ECDSA P-384
+          </span>
+</div>
+<div class="flex items-center gap-2 font-mono text-[11px]">
+<span class="text-on-surface-variant">Kapasitas Kunci HSM:</span>
+<span class="text-primary">6 / 50 Terpakai (12%)</span>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MAIN SECTION 2: SPLIT WORKBENCH                                          -->
+<!-- Left Panel (60%): Real-Time Rate Limit Traffic Chart                      -->
+<!-- Right Panel (40%): Rate Limiting Policy Engine Config                     -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- LEFT PANEL (60% / 7 Cols): Telemetry & Traffic Chart -->
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+<div>
+<!-- Panel Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant/60">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+                Beban Permintaan &amp; Penegakan Kuota (Rolling 60 Menit)
+              </h2>
+<p class="text-body-sm text-outline mt-0.5">
+                Pemantauan latensi P95/P99 dan pemblokiran otomatis lonjakan bot lelang.
+              </p>
+</div>
+<!-- Chart Legend -->
+<div class="flex items-center gap-3 text-[11px] font-mono">
+<span class="flex items-center gap-1.5 text-primary">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+                Trafik 200 OK
+              </span>
+<span class="flex items-center gap-1.5 text-tertiary">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>
+                Cache Hit
+              </span>
+<span class="flex items-center gap-1.5 text-error">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span>
+                Ditolak 429
+              </span>
+</div>
+</div>
+<!-- Real-Time Metrics Strip -->
+<div class="grid grid-cols-3 gap-3 my-4">
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div class="text-[10px] font-mono text-outline uppercase">P95 Latensi</div>
+<div class="text-headline-sm font-headline-sm text-tertiary font-semibold">18 ms</div>
+<div class="text-[10px] text-outline">Target SLA: &lt; 45ms</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div class="text-[10px] font-mono text-outline uppercase">P99 Latensi</div>
+<div class="text-headline-sm font-headline-sm text-primary font-semibold">42 ms</div>
+<div class="text-[10px] text-outline">Swiss Engine Handshake</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<div class="text-[10px] font-mono text-outline uppercase">Puncak Tertinggi 1 Jam</div>
+<div class="text-headline-sm font-headline-sm text-on-surface font-semibold">3.820 req/m</div>
+<div class="text-[10px] text-primary truncate">Patek Philippe Aquanaut Drop</div>
+</div>
+</div>
+<!-- High-End Editorial SVG Traffic Chart -->
+<div class="relative w-full h-64 mt-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-3 flex flex-col justify-end overflow-hidden">
+<!-- Background Hairline Gridlines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none p-4 opacity-30">
+<div class="border-b border-dashed border-outline-variant w-full flex justify-between text-[9px] font-mono text-outline">
+<span>4.000 req/m (Burst Limit)</span>
+<span>4.000</span>
+</div>
+<div class="border-b border-dashed border-outline-variant w-full flex justify-between text-[9px] font-mono text-outline">
+<span>3.000 req/m</span>
+<span>3.000</span>
+</div>
+<div class="border-b border-dashed border-outline-variant w-full flex justify-between text-[9px] font-mono text-outline">
+<span>2.000 req/m</span>
+<span>2.000</span>
+</div>
+<div class="border-b border-dashed border-outline-variant w-full flex justify-between text-[9px] font-mono text-outline">
+<span>1.000 req/m</span>
+<span>1.000</span>
+</div>
+</div>
+<!-- SVG Data Visual Curves -->
+<svg class="w-full h-48 z-10 overflow-visible" preserveaspectratio="none" viewbox="0 0 700 180">
+<defs>
+<lineargradient id="goldGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#d6b25e" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#d6b25e" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="emeraldGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#81e6b0" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#81e6b0" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Filled Area Under Gold Curve -->
+<path d="M 0,140 Q 60,135 120,110 T 240,90 T 360,40 T 480,85 T 600,60 T 700,50 L 700,180 L 0,180 Z" fill="url(#goldGradient)"></path>
+<!-- 200 OK Normal Gold Line -->
+<path d="M 0,140 Q 60,135 120,110 T 240,90 T 360,40 T 480,85 T 600,60 T 700,50" fill="none" stroke="#d6b25e" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Cache Hit Line (Emerald) -->
+<path d="M 0,160 Q 60,155 120,145 T 240,135 T 360,105 T 480,120 T 600,110 T 700,95" fill="none" stroke="#81e6b0" stroke-dasharray="3 3" stroke-width="1.8"></path>
+<!-- 429 Throttle Spike (Crimson / Error) -->
+<path d="M 330,180 L 350,150 L 360,70 L 370,165 L 390,180" fill="none" stroke="#ffb4ab" stroke-width="2"></path>
+<!-- Indicator Pin at Highest Peak -->
+<circle class="animate-pulse" cx="360" cy="40" fill="#f4cd76" r="4.5" stroke="#0e0e0e" stroke-width="2"></circle>
+</svg>
+<!-- Time markers on X-Axis -->
+<div class="flex justify-between text-[10px] font-mono text-outline pt-2 border-t border-outline-variant/30 mt-1">
+<span>60 menit lalu (14:45)</span>
+<span>45 menit lalu (15:00)</span>
+<span>30 menit lalu (15:15)</span>
+<span>15 menit lalu (15:30)</span>
+<span class="text-primary font-semibold">Sekarang (15:45)</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between text-[11px] font-mono text-outline">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+            Algoritma: Token Bucket (Refill Period: 100ms)
+          </span>
+<button class="text-primary hover:underline flex items-center gap-1">
+<span>Buka Audit Log Lengkap</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- RIGHT PANEL (40% / 5 Cols): Policy Engine Configuration -->
+<div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+<div>
+<!-- Header -->
+<div class="pb-4 border-b border-outline-variant/60 flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+                Konfigurasi Kebijakan Laju (Rate Limiting)
+              </h2>
+<p class="text-body-sm text-outline mt-0.5">
+                Perlindungan DDoS Lapis 7 &amp; Penalti Brute-Force Kredensial.
+              </p>
+</div>
+<span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+</div>
+<!-- Configuration Form Controls -->
+<form class="space-y-4 my-5" id="rateLimitForm" onsubmit="event.preventDefault();">
+<!-- Mode Selector -->
+<div>
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-1.5">
+                Model Algoritma Pembatasan
+              </label>
+<select class="w-full h-10 px-3 text-[13px] bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:outline-none">
+<option selected="">Token Bucket Algoritma (Disarankan untuk Trafik Fluktuatif Lelang)</option>
+<option>Leaky Bucket Algoritma (Aliran Konstan)</option>
+<option>Fixed Window Counter (Kompabilitas Warisan)</option>
+<option>Sliding Window Log (Presisi Tinggi Swiss Vault)</option>
+</select>
+</div>
+<!-- Capacity Slider / Inputs -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-mono text-outline mb-1">
+                  Kapasitas Bucket Maksimum
+                </label>
+<div class="relative">
+<input class="w-full h-10 px-3 text-[13px] font-mono bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:outline-none" type="number" value="50000"/>
+<span class="absolute right-2.5 top-2.5 text-[10px] font-mono text-outline">Token</span>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-mono text-outline mb-1">
+                  Laju Pengisian (Refill Rate)
+                </label>
+<div class="relative">
+<input class="w-full h-10 px-3 text-[13px] font-mono bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:outline-none" type="number" value="500"/>
+<span class="absolute right-2.5 top-2.5 text-[10px] font-mono text-outline">Req/Detik</span>
+</div>
+</div>
+</div>
+<!-- Toggles for HTTP Headers -->
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-between">
+<div class="space-y-0.5 pr-2">
+<div class="text-label-md font-semibold text-on-surface">Kirim Header Respons Kuota</div>
+<div class="text-[11px] font-body-sm text-outline">Sertakan <code class="text-primary text-[10px]">X-RateLimit-Limit</code> &amp; <code class="text-primary text-[10px]">X-RateLimit-Remaining</code> di Header</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary-fixed after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+<!-- Action on Limit Exceeded -->
+<div>
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-1.5">
+                Tindakan Saat Kuota Habis
+              </label>
+<select class="w-full h-10 px-3 text-[13px] bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:border-primary focus:outline-none">
+<option selected="">Tolak dengan HTTP 429 &amp; Beri Rekomendasi Retry-After (Default)</option>
+<option>Tunda Permintaan (Queue Throttling hingga 3.000ms)</option>
+<option>Jatuhkan Koneksi TCP (Silent Drop untuk IP Mencurigakan)</option>
+</select>
+</div>
+<!-- Brute Force Auto-Penalty -->
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-start justify-between gap-3">
+<div class="space-y-0.5">
+<div class="text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span>Penalti Brute-Force Kredensial</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-error/15 text-error">Shield</span>
+</div>
+<div class="text-[11px] font-body-sm text-outline">
+                  Blokir IP otomatis selama 15 menit jika terjadi 50+ percobaan Unauthorized 401 berturut-turut.
+                </div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer mt-0.5">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary-fixed after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+</form>
+</div>
+<!-- Submit Button -->
+<div class="pt-3 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-[11px] font-mono text-outline">Simpan langsung ke Redis Cluster</span>
+<button class="h-10 px-5 rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary-container transition-all text-label-md flex items-center gap-2 gold-glow shadow-sm" id="btnSavePolicy">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan Konfigurasi (Cmd+S)</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- BOTTOM SECTION: IP WHITELISTING & WEBHOOK SIGNATURE ENCLAVE              -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- LEFT: Trusted IP CIDR Whitelist (6 Cols) -->
+<div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/60">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">lan</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+                Whitelist Alamat IP &amp; Subnet CIDR
+              </h2>
+<p class="text-body-sm text-outline">Akses hanya diizinkan melalui saluran data yang terverifikasi.</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-tertiary bg-tertiary/10 border border-tertiary/30">
+            Enforced
+          </span>
+</div>
+<!-- IP Whitelist List -->
+<div class="space-y-3 my-4" id="cidrList">
+<!-- Item 1: Jakarta CDN -->
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[13px] text-on-surface font-semibold">103.147.9.0/24</span>
+<span class="px-2 py-0.2 rounded text-[10px] font-mono bg-surface-container text-tertiary border border-outline-variant">Jakarta Edge CDN</span>
+</div>
+<div class="text-[11px] font-body-sm text-outline">Latency: 4ms • Node Utama Transaksi Mose ID</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<button class="text-outline hover:text-error transition-colors p-1" title="Hapus Subnet">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Geneva Vault -->
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[13px] text-on-surface font-semibold">178.197.234.0/24</span>
+<span class="px-2 py-0.2 rounded text-[10px] font-mono bg-surface-container text-primary border border-outline-variant">Swiss Freeport Vault</span>
+</div>
+<div class="text-[11px] font-body-sm text-outline">Dedicated TLS 1.3 Tunnel • Sertifikat Fisik Jam Tangan</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<button class="text-outline hover:text-error transition-colors p-1" title="Hapus Subnet">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 3: AWS SG Private Subnet -->
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[13px] text-on-surface font-semibold">13.250.12.0/24</span>
+<span class="px-2 py-0.2 rounded text-[10px] font-mono bg-surface-container text-outline border border-outline-variant">AWS SG VPC Peering</span>
+</div>
+<div class="text-[11px] font-body-sm text-outline">Direct Connect 10Gbps • Backup Escrow Database</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<button class="text-outline hover:text-error transition-colors p-1" title="Hapus Subnet">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Add New CIDR Input Group -->
+<div class="pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<input class="flex-1 h-9 px-3 text-[12px] font-mono bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary" id="inputNewCidr" placeholder="Tambah CIDR baru (cth: 202.158.40.0/24)..." type="text"/>
+<button class="h-9 px-4 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:text-primary hover:border-primary/50 text-label-sm font-semibold transition-colors flex items-center gap-1.5" id="btnAddCidr">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Tambah</span>
+</button>
+</div>
+</div>
+<!-- RIGHT: Webhook Signature Enclave (HMAC-SHA512) (6 Cols) -->
+<div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/60">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">webhook</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+                  Enkripsi Webhook Secret (HMAC-SHA256)
+                </h2>
+<p class="text-body-sm text-outline">Tanda tangan kriptografi untuk payload callback pembayaran perbankan.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">security</span>
+</div>
+<!-- Secret Value & Actions -->
+<div class="my-4 space-y-3">
+<div>
+<label class="block text-[11px] font-mono text-outline mb-1">
+                Global Signing Secret (Header: <code class="text-primary">X-Mose-Signature</code>)
+              </label>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-10 px-3 bg-surface-container-low border border-outline-variant rounded-lg font-mono text-[12px] text-primary flex items-center justify-between">
+<span id="webhookSecretText">whsec_89df20a8412c9b66a0149e83cfbb9240</span>
+<span class="text-[10px] text-outline uppercase font-mono">256-bit</span>
+</div>
+<button class="copy-btn h-10 px-3 rounded-lg border border-outline-variant hover:border-primary text-outline hover:text-on-surface transition-colors flex items-center justify-center" data-copy="whsec_89df20a8412c9b66a0149e83cfbb9240" title="Salin Secret">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="h-10 px-3 rounded-lg border border-outline-variant hover:border-primary text-outline hover:text-primary transition-colors flex items-center justify-center" id="btnRotateWebhook" title="Rotasi Kunci Webhook Sekarang">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+</button>
+</div>
+</div>
+<!-- Retry Policy Matrix -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/60">
+<div class="text-[10px] font-mono text-outline">KEBIJAKAN PENGIRIMAN ULANG</div>
+<div class="text-label-md font-semibold text-on-surface mt-0.5">Exponential Backoff</div>
+<div class="text-[11px] text-outline font-body-sm">Maksimal 5 kali percobaan (1m, 5m, 15m, 1j, 6j)</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/60">
+<div class="text-[10px] font-mono text-outline">STATUS TIMEOUT HANDSHAKE</div>
+<div class="text-label-md font-semibold text-tertiary mt-0.5">5.000 ms Max Latency</div>
+<div class="text-[11px] text-outline font-body-sm">Auto-circuit breaker jika gagal &gt; 10%</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between text-[11px] font-mono text-outline">
+<span>Terkahir dirotasi: 12 hari yang lalu oleh Danur Wibawa</span>
+<a class="text-primary hover:underline flex items-center gap-1" href="#test-webhook">
+<span>Kirim Test Ping Payload</span>
+<span class="material-symbols-outlined text-[14px]">send</span>
+</a>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- FOOTER CONSENSUS & ATTESTATION                                           -->
+<!-- ========================================================================= -->
+<footer class="pt-6 pb-8 border-t border-outline-variant/50 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px] font-mono text-outline">
+<div class="flex flex-wrap items-center gap-3">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+          Standar Kriptografi: NIST SP 800-57 Part 1 &amp; ISO/IEC 27001:2022
+        </span>
+<span class="text-outline-variant">•</span>
+<span>Node Konsensus: <code class="text-primary">jkt-01.mose-official.space</code></span>
+</div>
+<div class="flex items-center gap-4">
+<span>Versi Gateway: <span class="text-on-surface">v1.14.2 Enterprise</span></span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          Latensi Inti: 14ms
+        </span>
+</div>
+</footer>
+</main>
+<!-- ========================================================================= -->
+<!-- MODAL: BUAT KUNCI API BARU (INTERACTIVE OVERLAY)                         -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" id="modalCreateKey">
+<div class="w-full max-w-xl bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-2xl space-y-6">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">key</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Terbitkan Kunci Kredensial Baru</h3>
+<p class="text-body-sm text-outline">Kunci privat dibuat di dalam Hardware Security Module (HSM).</p>
+</div>
+</div>
+<button class="p-1.5 text-outline hover:text-on-surface rounded-lg" id="btnCloseModal">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<div>
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Nama Identitas Klien / Aplikasi</label>
+<input class="w-full h-10 px-3 text-[13px] bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary" placeholder="e.g., Christie's Auction Sync Bridge..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Lingkungan Penerbitan</label>
+<select class="w-full h-10 px-3 text-[13px] bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary">
+<option>Produksi (Live Environment)</option>
+<option>Sandbox / Developer Staging</option>
+</select>
+</div>
+<div>
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Tingkat Kuota Permintaan</label>
+<select class="w-full h-10 px-3 text-[13px] bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-primary">
+<option>Haute Horlogerie (1.000 req/min)</option>
+<option>Bespoke Private (5.000 req/min)</option>
+<option>Webhook Unlimited (10.000 Burst)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Pemberian Izin Ruang Lingkup (Scopes)</label>
+<div class="grid grid-cols-2 gap-2 text-[12px] font-mono p-3 bg-surface-container-low border border-outline-variant rounded-lg max-h-32 overflow-y-auto">
+<label class="flex items-center gap-2 text-on-surface">
+<input checked="" class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span>koleksi:read</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface">
+<input checked="" class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span>pesanan:create</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span>escrow:verify</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span>pelanggan:vip_read</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span>vault:custody_sync</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span>webhook:manage</span>
+</label>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-start gap-2.5 text-[11px] text-outline">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0">info</span>
+<span>Secret key hanya akan ditampilkan satu kali saat digenerate. Kunci privat dienkripsi menggunakan kurva elliptic P-384.</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+<button class="h-10 px-4 rounded-lg border border-outline-variant text-outline hover:text-on-surface text-label-md" id="btnCancelModal" type="button">
+            Batalkan
+          </button>
+<button class="h-10 px-5 rounded-lg bg-primary-container text-on-primary font-semibold hover:bg-primary text-label-md gold-glow" id="btnGenerateKeyConfirm" type="button">
+            Generate &amp; Enkripsi Kunci
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TOAST NOTIFICATION (FEEDBACK FOR COPY / ACTIONS)                         -->
+<!-- ========================================================================= -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-highest border border-primary/40 text-on-surface shadow-2xl" id="toastNotification">
+<span class="material-symbols-outlined text-primary text-[20px]" id="toastIcon">check_circle</span>
+<span class="text-label-md" id="toastMessage">Teks berhasil disalin ke papan klip</span>
+</div>
+<!-- ========================================================================= -->
+<!-- INLINE LIGHTWEIGHT JAVASCRIPT MICRO-INTERACTIONS                          -->
+<!-- ========================================================================= -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Precision Clock Generator (UTC+7 WIB)
+      function updateClock() {
+        const now = new Date();
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        const clockEl = document.getElementById('liveClock');
+        if (clockEl) {
+          clockEl.innerText = `${hrs}:${mins}:${secs} WIB (UTC+7)`;
+        }
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      // 2. Toast Notification Trigger
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      let toastTimer = null;
+
+      function showToast(msg, icon = 'check_circle') {
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toastIcon.innerText = icon;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 3000);
+      }
+
+      // 3. Clipboard Copy Functionality
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const textToCopy = btn.getAttribute('data-copy');
+          if (textToCopy) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+              showToast(`Disalin: ${textToCopy.substring(0, 20)}...`);
+            }).catch(() => {
+              showToast(`Gagal menyalin kredensial`, 'error');
+            });
+          }
+        });
+      });
+
+      // 4. Reveal / Mask Secret Token Toggle
+      document.querySelectorAll('.toggle-secret-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const parent = btn.parentElement;
+          const codeEl = parent.querySelector('.secret-token');
+          const realSecret = btn.getAttribute('data-real');
+          const icon = btn.querySelector('.material-symbols-outlined');
+
+          if (codeEl.innerText.includes('••••')) {
+            codeEl.innerText = realSecret;
+            codeEl.classList.add('text-primary');
+            icon.innerText = 'visibility_off';
+            showToast('Secret key ditampilkan sementara (Peringatan Keamanan)', 'shield');
+          } else {
+            codeEl.innerText = 'sk_live_••••••••••••' + realSecret.slice(-4);
+            codeEl.classList.remove('text-primary');
+            icon.innerText = 'visibility';
+          }
+        });
+      });
+
+      // 5. Modal Create Key Interactions
+      const modal = document.getElementById('modalCreateKey');
+      const btnOpenCreate = document.getElementById('btnCreateKey');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const btnCancelModal = document.getElementById('btnCancelModal');
+      const btnConfirmGen = document.getElementById('btnGenerateKeyConfirm');
+
+      function openModal() {
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeModal() {
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      if (btnOpenCreate) btnOpenCreate.addEventListener('click', openModal);
+      if (btnCloseModal) btnCloseModal.addEventListener('click', closeModal);
+      if (btnCancelModal) btnCancelModal.addEventListener('click', closeModal);
+
+      if (btnConfirmGen) {
+        btnConfirmGen.addEventListener('click', () => {
+          closeModal();
+          showToast('Kunci API baru berhasil dibuat via HSM ECDSA P-384!', 'vpn_key');
+        });
+      }
+
+      // 6. Whitelist Subnet Addition
+      const btnAddCidr = document.getElementById('btnAddCidr');
+      const inputCidr = document.getElementById('inputNewCidr');
+      const cidrList = document.getElementById('cidrList');
+
+      if (btnAddCidr && inputCidr && cidrList) {
+        btnAddCidr.addEventListener('click', () => {
+          const val = inputCidr.value.trim();
+          if (!val) {
+            showToast('Masukkan alamat CIDR yang valid', 'error');
+            return;
+          }
+          const div = document.createElement('div');
+          div.className = 'p-3 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center justify-between transition-all';
+          div.innerHTML = `
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[13px] text-on-surface font-semibold">${val}</span>
+                <span class="px-2 py-0.2 rounded text-[10px] font-mono bg-surface-container text-primary border border-outline-variant">Custom Node</span>
+              </div>
+              <div class="text-[11px] font-body-sm text-outline">Diverifikasi Baru Saja • Sinkronisasi Antar Node</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+              <button class="text-outline hover:text-error transition-colors p-1" title="Hapus Subnet" onclick="this.closest('.p-3').remove();">
+                <span class="material-symbols-outlined text-[16px]">close</span>
+              </button>
+            </div>
+          `;
+          cidrList.appendChild(div);
+          inputCidr.value = '';
+          showToast(`Subnet ${val} ditambahkan ke IP Whitelist!`);
+        });
+      }
+
+      // 7. Simulated Latency Ping Test
+      const btnPing = document.getElementById('btnPingLatency');
+      if (btnPing) {
+        btnPing.addEventListener('click', () => {
+          btnPing.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Menguji Latensi...</span>`;
+          setTimeout(() => {
+            btnPing.innerHTML = `<span class="material-symbols-outlined text-[18px]">network_ping</span><span>Uji Latensi Endpoint</span>`;
+            showToast('Latensi: Jakarta Edge (4ms), Geneva Vault (28ms), AWS SG (11ms)', 'network_check');
+          }, 600);
+        });
+      }
+
+      // 8. Policy Save Simulation
+      const btnSavePolicy = document.getElementById('btnSavePolicy');
+      if (btnSavePolicy) {
+        btnSavePolicy.addEventListener('click', () => {
+          showToast('Kebijakan Rate Limit berhasil disinkronkan ke Redis Core Cluster!', 'verified');
+        });
+      }
+
+      // 9. Rotate Webhook Secret
+      const btnRotateWhk = document.getElementById('btnRotateWebhook');
+      const whkText = document.getElementById('webhookSecretText');
+      if (btnRotateWhk && whkText) {
+        btnRotateWhk.addEventListener('click', () => {
+          const rand = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+            .map(b => b.toString(16).padStart(2, '0')).join('');
+          const newSecret = 'whsec_' + rand;
+          whkText.innerText = newSecret;
+          showToast('Global Webhook Secret berhasil dirotasi secara aman!', 'sync_saved_locally');
+        });
+      }
+
+      // 10. Theme Toggle Stub
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          showToast('Sistem dikunci pada mode Horology Dark Obsidian untuk integritas estetika Mose.', 'nightlight');
+        });
+      }
+    });
+  </script>
+</body></html>

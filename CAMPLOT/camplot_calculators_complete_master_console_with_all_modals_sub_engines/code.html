@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Calculators - Master Optical &amp; Physics Calibration Center</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#00311f",
+            "on-primary-container": "#6a4800",
+            "surface": "#131315",
+            "on-primary": "#432c00",
+            "surface-container-highest": "#353437",
+            "tertiary-container": "#43d1f0",
+            "outline": "#9c8f7c",
+            "on-surface-variant": "#d4c4b0",
+            "primary-fixed-dim": "#f9bc54",
+            "on-tertiary-fixed-variant": "#004e5c",
+            "inverse-on-surface": "#313032",
+            "on-tertiary-fixed": "#001f26",
+            "surface-container-high": "#2a2a2c",
+            "inverse-surface": "#e5e1e4",
+            "background": "#131315",
+            "surface-panel": "#101014",
+            "surface-container": "#201f22",
+            "amber-dim": "#D97706",
+            "surface-tint": "#f9bc54",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#003640",
+            "surface-bright": "#39393b",
+            "surface-dim": "#131315",
+            "telemetry-text": "#A5A29B",
+            "inverse-primary": "#7f5700",
+            "error": "#ffb4ab",
+            "amber-glow": "#F59E0B",
+            "surface-element": "#18181B",
+            "outline-variant": "#504536",
+            "primary-fixed": "#ffdead",
+            "primary-container": "#f2b64f",
+            "on-background": "#e5e1e4",
+            "on-primary-fixed-variant": "#604100",
+            "error-container": "#93000a",
+            "secondary-container": "#00a572",
+            "surface-container-low": "#1c1b1e",
+            "on-surface": "#e5e1e4",
+            "on-primary-fixed": "#281900",
+            "on-error": "#690005",
+            "tertiary": "#96e9ff",
+            "on-secondary-fixed": "#002113",
+            "primary": "#ffd698",
+            "border-active": "#3F3F46",
+            "secondary": "#4edea3",
+            "surface-container-lowest": "#0e0e10",
+            "on-secondary": "#003824",
+            "tertiary-fixed": "#acedff",
+            "on-secondary-fixed-variant": "#005236",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-fixed-dim": "#4edea3",
+            "border-subtle": "#27272A",
+            "surface-variant": "#353437",
+            "tally-rec": "#EF4444",
+            "tertiary-fixed-dim": "#4cd7f6",
+            "optic-white": "#F1EEE6",
+            "surface-base": "#08080A",
+            "on-tertiary-container": "#005766"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "margin-mobile": "0.75rem",
+            "space-lg": "1.25rem",
+            "gutter-mobile": "0.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-md": ["Geist", "sans-serif"],
+            "timecode": ["JetBrains Mono", "monospace"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Geist", "sans-serif"],
+            "headline-lg-mobile": ["Space Grotesk", "sans-serif"],
+            "headline-xl": ["Space Grotesk", "sans-serif"],
+            "label-telemetry-lg": ["JetBrains Mono", "monospace"],
+            "headline-xl-mobile": ["Space Grotesk", "sans-serif"],
+            "body-sm": ["Geist", "sans-serif"],
+            "label-telemetry-sm": ["JetBrains Mono", "monospace"],
+            "headline-md": ["Space Grotesk", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-telemetry-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-telemetry-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .amber-glow-box {
+      box-shadow: 0 0 16px -2px rgba(245, 158, 11, 0.28);
+    }
+    .amber-border-glow {
+      border-color: #f2b64f;
+      box-shadow: 0 0 8px rgba(242, 182, 79, 0.4);
+    }
+    .grid-lines {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(39, 39, 42, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 39, 42, 0.45) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-optic-white min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- ==================== TOP BAR FROM JSON SHARED COMPONENT ==================== -->
+<header class="bg-surface-panel border-b border-border-subtle docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Left Brand & Version -->
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2" href="#">
+<div class="w-7 h-7 rounded-lg bg-surface-element border border-primary-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-optic-white tracking-tight">CamPlot</span>
+</a>
+<span class="bg-surface-element border border-border-subtle text-primary px-1.5 py-0.5 rounded text-label-telemetry-sm font-label-telemetry-sm tracking-wider uppercase">
+          PRO v2.5
+        </span>
+</div>
+<!-- Navigation Links from JSON (Calculators is ACTIVE) -->
+<nav class="hidden md:flex items-center space-x-6">
+<a class="text-telemetry-text font-label-telemetry-sm tracking-widest uppercase hover:text-optic-white pb-1 transition-colors duration-150" href="#">Creator</a>
+<a class="text-telemetry-text font-label-telemetry-sm tracking-widest uppercase hover:text-optic-white pb-1 transition-colors duration-150" href="#">Viewfinder</a>
+<a class="text-primary border-b-2 border-primary font-label-telemetry-sm tracking-widest uppercase pb-1" href="#">Calculators</a>
+<a class="text-telemetry-text font-label-telemetry-sm tracking-widest uppercase hover:text-optic-white pb-1 transition-colors duration-150" href="#">Pricing</a>
+</nav>
+<!-- Trailing Action Controls -->
+<div class="flex items-center gap-3">
+<button class="p-1.5 text-telemetry-text hover:text-primary transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+<button class="text-telemetry-text hover:text-optic-white text-body-sm font-body-sm px-2.5 py-1">
+          Sign In
+        </button>
+<button class="bg-primary-container text-on-primary-container font-headline-md font-bold text-[13px] px-3.5 py-1.5 rounded hover:bg-amber-glow transition-colors duration-150 shadow-sm active:scale-[0.98]">
+          Launch Studio
+        </button>
+</div>
+</div>
+</header>
+<!-- ==================== REALTIME PRODUCTION SLATE & TELEMETRY STRIP ==================== -->
+<section class="bg-surface-panel border-b border-border-subtle px-6 py-2">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-label-telemetry-sm font-label-telemetry-sm">
+<!-- Diagnostic & Project Pill -->
+<div class="flex items-center flex-wrap gap-2">
+<div class="flex items-center gap-2 bg-surface-element border border-border-subtle px-2.5 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-telemetry-text">PROJ: <span class="text-optic-white font-semibold">DUNE PART TWO</span></span>
+<span class="text-border-active">|</span>
+<span class="text-telemetry-text">SETUP: <span class="text-optic-white">SCENE 42 INT. ORNITHOPTER</span></span>
+<span class="text-border-active">|</span>
+<span class="text-primary font-semibold">CAM A: ARRI ALEXA 35 (STAGE B)</span>
+</div>
+<div class="hidden xl:flex items-center gap-2 text-telemetry-text text-[10px] pl-2 border-l border-border-subtle">
+<span>CORE: <span class="text-secondary">Metal Raytrace</span></span>
+<span>•</span>
+<span>LATENCY: <span class="text-secondary">0.0ms</span></span>
+<span>•</span>
+<span>CACHE: <span class="text-optic-white">100% Offline Active</span></span>
+<span>•</span>
+<span>SYNC: <span class="text-secondary">Creator Link</span></span>
+</div>
+</div>
+<!-- Quick Actions / Unit Controls -->
+<div class="flex items-center gap-2">
+<div class="inline-flex bg-surface-base border border-border-subtle p-0.5 rounded">
+<button class="px-2 py-0.5 text-[11px] font-bold rounded bg-primary-container text-on-primary-container">FT / IN</button>
+<button class="px-2 py-0.5 text-[11px] text-telemetry-text hover:text-optic-white">METRIC</button>
+</div>
+<button class="bg-surface-element border border-border-subtle hover:border-border-active text-telemetry-text hover:text-optic-white px-2 py-1 rounded text-label-telemetry-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Reset Dials</span>
+</button>
+<button class="bg-surface-element border border-border-subtle hover:border-border-active text-telemetry-text hover:text-optic-white px-2 py-1 rounded text-label-telemetry-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">ios_share</span>
+<span>Export DIT Pack</span>
+</button>
+<button class="bg-surface-element border border-primary-container/40 text-primary hover:bg-primary-container hover:text-on-primary-container px-2 py-1 rounded text-label-telemetry-sm flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px]">difference</span>
+<span>Batch Compare</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ==================== 5-INSTRUMENT MILLED TOP BAR ==================== -->
+<section class="bg-surface border-b border-border-subtle px-6 py-2.5">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+<!-- Tool 01 (Active) -->
+<div class="bg-surface-element border border-primary-container/80 rounded p-2 relative overflow-hidden amber-glow-box">
+<div class="absolute top-0 right-0 left-0 h-[2px] bg-primary-container"></div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-telemetry-sm font-label-telemetry-sm text-primary uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            01 DOF &amp; HYPERFOCAL
+          </span>
+<span class="text-[9px] bg-primary-container/20 text-primary px-1 rounded uppercase">Live</span>
+</div>
+<div class="flex justify-between items-baseline font-label-telemetry-sm">
+<span class="text-body-sm text-telemetry-text">CoC: 0.029mm</span>
+<span class="text-optic-white font-bold text-label-telemetry-lg">Δ 0.47 FT</span>
+</div>
+</div>
+<!-- Tool 02 -->
+<div class="bg-surface-element border border-border-subtle hover:border-border-active rounded p-2 transition-colors">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            02 STORAGE &amp; RUNTIME
+          </span>
+<span class="text-[9px] text-secondary">2TB DRIVE</span>
+</div>
+<div class="flex justify-between items-baseline font-label-telemetry-sm">
+<span class="text-body-sm text-telemetry-text">154 MB/s 4.6K</span>
+<span class="text-secondary font-bold text-label-telemetry-lg">03:14:28</span>
+</div>
+</div>
+<!-- Tool 03 -->
+<div class="bg-surface-element border border-border-subtle hover:border-border-active rounded p-2 transition-colors">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            03 EXPOSURE INTERLOCK
+          </span>
+<span class="text-[9px] text-primary">TRIPLE LOCK</span>
+</div>
+<div class="flex justify-between items-baseline font-label-telemetry-sm">
+<span class="text-body-sm text-telemetry-text">T2.8 / 180° / 800</span>
+<span class="text-primary font-bold text-label-telemetry-lg">ND 0.9 (±0.0)</span>
+</div>
+</div>
+<!-- Tool 04 -->
+<div class="bg-surface-element border border-border-subtle hover:border-border-active rounded p-2 transition-colors">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-dim"></span>
+            04 SOLAR / LUNAR SCOUT
+          </span>
+<span class="text-[9px] text-amber-dim">JORDAN</span>
+</div>
+<div class="flex justify-between items-baseline font-label-telemetry-sm">
+<span class="text-body-sm text-telemetry-text">Sun Alt: 16.8°</span>
+<span class="text-optic-white font-bold text-label-telemetry-lg">GOLD 18:24</span>
+</div>
+</div>
+<!-- Tool 05 -->
+<div class="bg-surface-element border border-border-subtle hover:border-border-active rounded p-2 col-span-2 md:col-span-1 transition-colors">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            05 SENSOR COMPARATOR
+          </span>
+<span class="text-[9px] text-tertiary">4:3 OG</span>
+</div>
+<div class="flex justify-between items-baseline font-label-telemetry-sm">
+<span class="text-body-sm text-telemetry-text">ARRI 65 vs S35</span>
+<span class="text-tertiary font-bold text-label-telemetry-lg">1.47x CROP</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MAIN WORKBENCH: DOF & HYPERFOCAL ENGINE ==================== -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 space-y-6">
+<!-- Optical Depth of Field Command Center -->
+<div class="bg-surface-panel border border-border-subtle rounded p-5 space-y-5">
+<div class="flex flex-col md:flex-row md:items-center justify-between border-b border-border-subtle pb-3 gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-headline-md font-headline-md font-bold text-optic-white tracking-tight">
+              Optical Depth of Field &amp; Hyperfocal Engine
+            </h2>
+<span class="bg-primary-container/20 text-primary border border-primary/30 text-label-telemetry-sm px-2 py-0.5 rounded uppercase">
+              RAY-TRACE SOLVER
+            </span>
+</div>
+<p class="text-body-sm font-body-sm text-telemetry-text">
+            Exact geometrical blur disc calculation based on Circle of Confusion criterion (0.029mm standard cinema target).
+          </p>
+</div>
+<!-- Sensor Gate Selector Tabs -->
+<div class="flex items-center gap-1 bg-surface-base p-1 rounded border border-border-subtle">
+<button class="px-2.5 py-1 text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text hover:text-optic-white">
+            Full Frame (36x24)
+          </button>
+<button class="px-2.5 py-1 text-label-telemetry-sm font-label-telemetry-sm bg-primary-container text-on-primary-container font-bold rounded shadow">
+            Super 35 4:3 (24.89x18.66)
+          </button>
+<button class="px-2.5 py-1 text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text hover:text-optic-white">
+            ARRI LF/65
+          </button>
+<button class="px-2.5 py-1 text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text hover:text-optic-white">
+            Super 16
+          </button>
+</div>
+</div>
+<!-- Dial Controls & Parameter Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Parameter 1: Focal Length -->
+<div class="bg-surface-element border border-border-subtle rounded p-3 space-y-2">
+<div class="flex justify-between items-center text-label-telemetry-sm">
+<span class="text-telemetry-text uppercase font-semibold">Focal Length</span>
+<span class="text-primary font-bold text-label-telemetry-lg">35.0 mm Prime</span>
+</div>
+<input class="w-full accent-primary bg-surface-base h-1.5 rounded cursor-pointer" max="200" min="14" type="range" value="35"/>
+<div class="flex justify-between text-[10px] text-telemetry-text font-label-telemetry-sm">
+<span>14mm</span>
+<span>24mm</span>
+<span class="text-primary font-bold">35mm</span>
+<span>50mm</span>
+<span>85mm</span>
+<span>135mm</span>
+<span>200mm</span>
+</div>
+</div>
+<!-- Parameter 2: Iris Aperture -->
+<div class="bg-surface-element border border-border-subtle rounded p-3 space-y-2">
+<div class="flex justify-between items-center text-label-telemetry-sm">
+<span class="text-telemetry-text uppercase font-semibold">Iris Aperture</span>
+<span class="text-primary font-bold text-label-telemetry-lg">f/2.0 [T2.1]</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-surface-base border border-border-subtle text-telemetry-text hover:text-optic-white">1.4</button>
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-primary-container text-on-primary-container font-bold border border-primary-container shadow">2.0</button>
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-surface-base border border-border-subtle text-telemetry-text hover:text-optic-white">2.8</button>
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-surface-base border border-border-subtle text-telemetry-text hover:text-optic-white">4.0</button>
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-surface-base border border-border-subtle text-telemetry-text hover:text-optic-white">5.6</button>
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-surface-base border border-border-subtle text-telemetry-text hover:text-optic-white">8.0</button>
+<button class="py-1 text-center text-label-telemetry-sm rounded bg-surface-base border border-border-subtle text-telemetry-text hover:text-optic-white">11</button>
+</div>
+<div class="text-[10px] text-telemetry-text flex justify-between font-label-telemetry-sm">
+<span>Wide Open: f/1.2</span>
+<span>Stop: 1/3 EV fine click</span>
+</div>
+</div>
+<!-- Parameter 3: Focus Distance -->
+<div class="bg-surface-element border border-border-subtle rounded p-3 space-y-2">
+<div class="flex justify-between items-center text-label-telemetry-sm">
+<span class="text-telemetry-text uppercase font-semibold">Subject Focus Plane</span>
+<span class="text-primary font-bold text-label-telemetry-lg">4' 0" (1.22 m)</span>
+</div>
+<input class="w-full accent-primary bg-surface-base h-1.5 rounded cursor-pointer" max="50" min="1" type="range" value="4"/>
+<div class="flex justify-between text-[10px] text-telemetry-text font-label-telemetry-sm">
+<span>MOD: 1.2 ft</span>
+<span class="text-primary font-bold">4.0 FT</span>
+<span>10 FT</span>
+<span>25 FT</span>
+<span>INF (∞)</span>
+</div>
+</div>
+</div>
+<!-- Critical Telemetry Readout Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-surface-element border border-border-subtle p-3 rounded">
+<span class="text-telemetry-text text-label-telemetry-sm uppercase">Near Focus Limit</span>
+<div class="text-headline-md font-headline-md font-bold text-optic-white mt-1">3' 9"</div>
+<div class="text-label-telemetry-sm text-telemetry-text">1.15 meters</div>
+</div>
+<div class="bg-surface-element border border-border-subtle p-3 rounded">
+<span class="text-telemetry-text text-label-telemetry-sm uppercase">Far Focus Limit</span>
+<div class="text-headline-md font-headline-md font-bold text-optic-white mt-1">4' 3"</div>
+<div class="text-label-telemetry-sm text-telemetry-text">1.29 meters</div>
+</div>
+<div class="bg-surface-element border border-primary/50 p-3 rounded bg-primary/5">
+<span class="text-primary text-label-telemetry-sm uppercase font-semibold">Total Depth of Field</span>
+<div class="text-headline-md font-headline-md font-bold text-primary mt-1">0.47 FT</div>
+<div class="text-label-telemetry-sm text-primary/80">5.64 IN (0.14 m)</div>
+</div>
+<div class="bg-surface-element border border-border-subtle p-3 rounded">
+<span class="text-telemetry-text text-label-telemetry-sm uppercase">Hyperfocal Distance</span>
+<div class="text-headline-md font-headline-md font-bold text-optic-white mt-1">67' 1"</div>
+<div class="text-label-telemetry-sm text-telemetry-text">20.45 meters (Sharp to ∞)</div>
+</div>
+</div>
+<!-- Focus Falloff Vector Projection Visualizer -->
+<div class="bg-surface-base border border-border-subtle rounded p-4 relative overflow-hidden grid-lines">
+<div class="flex items-center justify-between mb-3 text-label-telemetry-sm font-label-telemetry-sm">
+<span class="text-telemetry-text uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary">grain</span>
+            Optical Blur Circle &amp; Falloff Curve (42% Front / 58% Rear Ratio)
+          </span>
+<span class="text-primary">Optical Scale: 1 unit = 0.50 ft</span>
+</div>
+<!-- Geometric Focus Ray Canvas Simulation -->
+<div class="h-32 w-full relative flex items-center border border-border-subtle/70 rounded bg-[#08080A]">
+<!-- Camera Sensor Origin -->
+<div class="absolute left-4 top-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-3 h-14 bg-surface-container-highest border border-primary rounded-sm flex items-center justify-center">
+<span class="text-[8px] text-primary -rotate-90 font-label-telemetry-sm">S35</span>
+</div>
+<span class="text-[9px] font-label-telemetry-sm text-telemetry-text mt-1">GATE 0.0'</span>
+</div>
+<!-- Ray Cone Lines -->
+<div class="absolute left-8 right-12 h-20 pointer-events-none opacity-40">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polygon fill="rgba(242, 182, 79, 0.08)" points="0,50 35,28 35,72" stroke="rgba(242, 182, 79, 0.4)" stroke-width="0.5"></polygon>
+<polygon fill="rgba(242, 182, 79, 0.03)" points="35,28 100,5 100,95 35,72" stroke="rgba(242, 182, 79, 0.2)" stroke-dasharray="2 2" stroke-width="0.5"></polygon>
+</svg>
+</div>
+<!-- Plane of Sharp Focus at 4' 0" -->
+<div class="absolute left-[38%] top-0 bottom-0 w-[2px] bg-primary shadow-[0_0_8px_#f2b64f] flex flex-col justify-between items-center z-10">
+<span class="text-[9px] font-label-telemetry-sm bg-primary text-on-primary px-1 rounded-b font-bold">4.0' CRITICAL FOCUS</span>
+<div class="w-4 h-4 rounded-full border border-primary bg-surface-base flex items-center justify-center text-[10px] text-primary">✦</div>
+<span class="text-[9px] font-label-telemetry-sm text-primary pb-1">SUBJECT EYE</span>
+</div>
+<!-- Near Limit Line -->
+<div class="absolute left-[34%] top-2 bottom-2 w-[1px] border-l border-dashed border-secondary flex items-end">
+<span class="text-[8px] font-label-telemetry-sm text-secondary bg-surface-panel px-1">NEAR 3'9"</span>
+</div>
+<!-- Far Limit Line -->
+<div class="absolute left-[44%] top-2 bottom-2 w-[1px] border-l border-dashed border-secondary flex items-end">
+<span class="text-[8px] font-label-telemetry-sm text-secondary bg-surface-panel px-1">FAR 4'3"</span>
+</div>
+<!-- Background Subject in Blur Bokeh -->
+<div class="absolute left-[70%] top-1/2 -translate-y-1/2 flex flex-col items-center opacity-60">
+<div class="w-8 h-8 rounded-full border border-border-active bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-telemetry-text">person</span>
+</div>
+<span class="text-[9px] font-label-telemetry-sm text-telemetry-text mt-1">TALENT B (7'0" - BOKEH 18px)</span>
+</div>
+<!-- DOF Depth Span Bracket -->
+<div class="absolute left-[34%] right-[56%] top-1/2 -translate-y-1/2 h-8 bg-primary/15 border-y border-primary/40 pointer-events-none"></div>
+</div>
+<div class="flex justify-between items-center mt-2 text-[10px] font-label-telemetry-sm text-telemetry-text">
+<span>FRONT DEPTH: 2.37 IN (42%)</span>
+<span class="text-optic-white">RAY DISK DIAMETER: 28.6 µm</span>
+<span>REAR DEPTH: 3.27 IN (58%)</span>
+</div>
+</div>
+</div>
+<!-- ==================== COMPLETE SUITE OF ALL SUB-ENGINES & MODAL POPUPS (ALL SIMULTANEOUSLY OPENED) ==================== -->
+<div class="space-y-4">
+<div class="flex items-center justify-between border-b border-border-subtle pb-2">
+<h3 class="text-headline-md font-headline-md font-bold text-optic-white tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+          Active Calibration Sub-Engines &amp; Modal Inspectors (Simultaneous Open State)
+        </h3>
+<span class="text-label-telemetry-sm font-label-telemetry-sm text-telemetry-text">
+          ALL 5 DOCKABLE MODALS ANCHORED
+        </span>
+</div>
+<!-- Bento Grid for All 5 Opened Modals -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<!-- ==================== MODAL A: MEDIA & RUNTIME RESOLVER ==================== -->
+<div class="bg-surface-panel border border-border-active rounded p-4 space-y-3 shadow-lg relative">
+<div class="flex justify-between items-center border-b border-border-subtle pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h4 class="text-body-md font-headline-md font-bold text-optic-white">
+                MODAL A: Media &amp; Runtime Quick Inspector &amp; Bitrate Resolver
+              </h4>
+</div>
+<span class="text-[10px] font-label-telemetry-sm bg-surface-element border border-border-subtle px-1.5 py-0.5 rounded text-secondary">
+              ONLINE
+            </span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-label-telemetry-sm font-label-telemetry-sm">
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">CAMERA &amp; SENSOR</span>
+<span class="text-optic-white font-bold">ALEXA 35 (4.6K)</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">RECORDING CODEC</span>
+<span class="text-optic-white font-bold">ProRes 4444 XQ</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">MAGAZINE MEDIA</span>
+<span class="text-optic-white font-bold">Codex 2TB Drive</span>
+</div>
+</div>
+<!-- Capacity Bar -->
+<div class="space-y-1.5 bg-surface-element p-3 rounded border border-border-subtle">
+<div class="flex justify-between text-label-telemetry-sm font-label-telemetry-sm">
+<span class="text-telemetry-text">USED: <span class="text-optic-white font-bold">440 GB (22%)</span></span>
+<span class="text-secondary font-bold">HEADROOM: 1,560 GB (78%)</span>
+</div>
+<div class="w-full h-3 bg-surface-base rounded overflow-hidden flex">
+<div class="bg-amber-dim h-full w-[22%]"></div>
+<div class="bg-secondary/30 h-full w-[78%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-telemetry-sm">
+<span class="text-telemetry-text">REMAINING RUNTIME:</span>
+<span class="text-headline-md font-timecode font-bold text-secondary">03:14:28 @ 24.00 fps</span>
+</div>
+</div>
+<!-- Comparative Codec Table -->
+<div class="overflow-x-auto border border-border-subtle rounded">
+<table class="w-full text-left text-label-telemetry-sm font-label-telemetry-sm">
+<thead class="bg-surface-element text-telemetry-text text-[10px] uppercase border-b border-border-subtle">
+<tr>
+<th class="p-1.5">Codec Preset</th>
+<th class="p-1.5">Data Rate</th>
+<th class="p-1.5">Runtime / 2TB</th>
+<th class="p-1.5 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle text-body-sm">
+<tr class="bg-primary/5 text-optic-white">
+<td class="p-1.5 font-bold text-primary">ProRes 4444 XQ (Current)</td>
+<td class="p-1.5">154 MB/s</td>
+<td class="p-1.5">03h 14m 28s</td>
+<td class="p-1.5 text-right text-primary font-bold">ACTIVE</td>
+</tr>
+<tr class="text-telemetry-text">
+<td class="p-1.5">ARRIRAW 4.6K OpenGate</td>
+<td class="p-1.5">278 MB/s</td>
+<td class="p-1.5">01h 48m 12s</td>
+<td class="p-1.5 text-right">Ready</td>
+</tr>
+<tr class="text-telemetry-text">
+<td class="p-1.5">Apple ProRes 422 HQ</td>
+<td class="p-1.5">72 MB/s</td>
+<td class="p-1.5">06h 52m 40s</td>
+<td class="p-1.5 text-right">Ready</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- ==================== MODAL B: 4-GEAR EXPOSURE INTERLOCK RESOLVER ==================== -->
+<div class="bg-surface-panel border border-border-active rounded p-4 space-y-3 shadow-lg relative">
+<div class="flex justify-between items-center border-b border-border-subtle pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h4 class="text-body-md font-headline-md font-bold text-optic-white">
+                MODAL B: 4-Gear Exposure Interlock Resolver &amp; EV Compensator
+              </h4>
+</div>
+<span class="text-[10px] font-label-telemetry-sm bg-primary/20 text-primary border border-primary/40 px-1.5 py-0.5 rounded">
+              ±0.0 EV EXACT
+            </span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-label-telemetry-sm font-label-telemetry-sm">
+<!-- Gear 1 -->
+<div class="bg-surface-element border border-border-subtle p-2 rounded">
+<div class="flex items-center justify-between text-telemetry-text text-[10px]">
+<span>GEAR 1: ISO</span>
+<span class="material-symbols-outlined text-[13px] text-amber-dim">lock</span>
+</div>
+<div class="text-optic-white font-bold text-headline-md mt-1">800</div>
+<span class="text-[9px] text-secondary">Native Base A</span>
+</div>
+<!-- Gear 2 -->
+<div class="bg-surface-element border border-border-subtle p-2 rounded">
+<div class="flex items-center justify-between text-telemetry-text text-[10px]">
+<span>GEAR 2: SHUTTER</span>
+<span class="material-symbols-outlined text-[13px] text-amber-dim">lock</span>
+</div>
+<div class="text-optic-white font-bold text-headline-md mt-1">180.0°</div>
+<span class="text-[9px] text-telemetry-text">1/48.0 sec</span>
+</div>
+<!-- Gear 3 -->
+<div class="bg-surface-element border border-border-subtle p-2 rounded">
+<div class="flex items-center justify-between text-telemetry-text text-[10px]">
+<span>GEAR 3: IRIS</span>
+<span class="material-symbols-outlined text-[13px] text-amber-dim">lock</span>
+</div>
+<div class="text-optic-white font-bold text-headline-md mt-1">T 2.8</div>
+<span class="text-[9px] text-telemetry-text">f/2.8 sharp</span>
+</div>
+<!-- Gear 4 Floating -->
+<div class="bg-surface-element border border-primary/80 p-2 rounded amber-glow-box">
+<div class="flex items-center justify-between text-primary text-[10px]">
+<span>GEAR 4: ND</span>
+<span class="material-symbols-outlined text-[13px] text-primary">auto_mode</span>
+</div>
+<div class="text-primary font-bold text-headline-md mt-1">ND 0.9</div>
+<span class="text-[9px] text-primary font-semibold">-3.0 Stops Exact</span>
+</div>
+</div>
+<!-- Deviation Meter & Lighting Ambient -->
+<div class="bg-surface-element p-3 rounded border border-border-subtle space-y-2">
+<div class="flex justify-between items-center text-label-telemetry-sm font-label-telemetry-sm">
+<span class="text-telemetry-text">AMBIENT ILLUMINANCE: <span class="text-optic-white font-bold">5,000 Lux (Exterior Skylight)</span></span>
+<span class="text-primary font-bold">CALCULATED EV: 12.3</span>
+</div>
+<!-- Visual EV Deviation Scale -->
+<div class="relative h-6 bg-surface-base rounded flex items-center px-2 border border-border-subtle">
+<div class="w-full flex justify-between text-[9px] font-label-telemetry-sm text-telemetry-text z-0">
+<span>-3 EV</span>
+<span>-2</span>
+<span>-1</span>
+<span class="text-primary font-bold">0.0 BALANCED</span>
+<span>+1</span>
+<span>+2</span>
+<span>+3 EV</span>
+</div>
+<!-- Balance Pointer -->
+<div class="absolute left-1/2 -translate-x-1/2 w-2 h-4 bg-primary rounded-sm shadow-[0_0_6px_#f2b64f]"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] font-label-telemetry-sm">
+<div class="flex items-center gap-2">
+<span class="text-telemetry-text">Mode:</span>
+<button class="px-1.5 py-0.5 bg-surface-panel border border-border-subtle text-primary rounded">T-Stops</button>
+<button class="px-1.5 py-0.5 text-telemetry-text hover:text-optic-white">f-Stops</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-telemetry-text">Angle:</span>
+<button class="px-1.5 py-0.5 bg-surface-panel border border-border-subtle text-primary rounded">180° Angle</button>
+<button class="px-1.5 py-0.5 text-telemetry-text hover:text-optic-white">1/sec</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== MODAL C: SOLAR / LUNAR EPHEMERIS & SHADOW RULER ==================== -->
+<div class="bg-surface-panel border border-border-active rounded p-4 space-y-3 shadow-lg relative">
+<div class="flex justify-between items-center border-b border-border-subtle pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-dim"></span>
+<h4 class="text-body-md font-headline-md font-bold text-optic-white">
+                MODAL C: Solar / Lunar Ephemeris &amp; Shadow Ruler Scout
+              </h4>
+</div>
+<span class="text-[10px] font-label-telemetry-sm bg-surface-element border border-border-subtle px-1.5 py-0.5 rounded text-amber-dim">
+              GPS LOCK: 30.16°N 35.43°E
+            </span>
+</div>
+<div class="grid grid-cols-2 gap-3 text-label-telemetry-sm font-label-telemetry-sm">
+<!-- Sun Data -->
+<div class="bg-surface-element p-3 rounded border border-border-subtle space-y-1">
+<div class="flex items-center justify-between text-telemetry-text">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-amber-glow">wb_sunny</span> SOLAR DISK</span>
+<span class="text-primary font-bold">16.8° LOW</span>
+</div>
+<div class="text-[12px] text-optic-white">Azimuth: <span class="font-bold">254.2° WSW</span></div>
+<div class="text-[11px] text-amber-glow font-semibold">Golden Hour: 18:24 - 19:08 (44m)</div>
+<div class="text-[10px] text-telemetry-text">Civil Twilight Horizon: 19:32 GMT+3</div>
+</div>
+<!-- Lunar Data -->
+<div class="bg-surface-element p-3 rounded border border-border-subtle space-y-1">
+<div class="flex items-center justify-between text-telemetry-text">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-tertiary">bedtime</span> LUNAR DISK</span>
+<span class="text-tertiary font-bold">78% WANING</span>
+</div>
+<div class="text-[12px] text-optic-white">Moon Altitude: <span class="font-bold">42.1° ENE</span></div>
+<div class="text-[11px] text-tertiary">Ambient Moon Fill: 0.035 Lux</div>
+<div class="text-[10px] text-telemetry-text">Moonrise: 21:14 // Moonset: 08:40</div>
+</div>
+</div>
+<!-- Interactive Shadow Ruler Widget -->
+<div class="bg-surface-element border border-border-subtle p-3 rounded space-y-2">
+<div class="flex justify-between items-center text-label-telemetry-sm font-label-telemetry-sm">
+<span class="text-telemetry-text uppercase font-semibold">Interactive Shadow Throw Ruler</span>
+<span class="text-primary font-bold">Multiplier: 3.40x Height</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-base p-2 rounded border border-border-subtle text-label-telemetry-sm font-label-telemetry-sm">
+<div class="w-1/3">
+<span class="text-[10px] text-telemetry-text block">OBSTRUCTION HEIGHT</span>
+<span class="text-optic-white font-bold text-headline-md">8.0 FT</span>
+<span class="text-[10px] text-telemetry-text block">Solid Flag / Diffuser</span>
+</div>
+<div class="text-primary font-bold text-headline-md">→</div>
+<div class="w-2/3">
+<span class="text-[10px] text-telemetry-text block">CAST SHADOW LENGTH (GROUND THROW)</span>
+<span class="text-primary font-bold text-headline-md">27.2 FT</span>
+<span class="text-[10px] text-secondary block">Clear of Camera B Frame at 30.0 FT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== MODAL D: 1:1 PHYSICAL SENSOR GATE & ASPECT ==================== -->
+<div class="bg-surface-panel border border-border-active rounded p-4 space-y-3 shadow-lg relative">
+<div class="flex justify-between items-center border-b border-border-subtle pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<h4 class="text-body-md font-headline-md font-bold text-optic-white">
+                MODAL D: 1:1 Physical Sensor Gate &amp; Aspect Comparator
+              </h4>
+</div>
+<span class="text-[10px] font-label-telemetry-sm bg-tertiary/20 text-tertiary border border-tertiary/30 px-1.5 py-0.5 rounded">
+              OPEN GATE 4:3
+            </span>
+</div>
+<!-- Sensor Visual Box Comparison -->
+<div class="bg-surface-base border border-border-subtle rounded p-3 flex flex-col items-center justify-center relative min-h-[140px]">
+<!-- ARRI 65 Sensor Box -->
+<div class="w-72 h-28 border border-dashed border-tertiary/50 relative flex items-start justify-end p-1">
+<span class="text-[9px] font-label-telemetry-sm text-tertiary">ARRI 65 (54.12 x 25.58 mm)</span>
+<!-- Full Frame 35 Box -->
+<div class="absolute inset-x-8 inset-y-3 border border-dashed border-telemetry-text flex items-start justify-end p-1">
+<span class="text-[9px] font-label-telemetry-sm text-telemetry-text">FF35 (36.00 x 24.00 mm)</span>
+<!-- Super 35 Active Gate -->
+<div class="absolute inset-x-5 inset-y-2 border-2 border-primary bg-primary/10 flex items-center justify-center">
+<span class="text-[10px] font-label-telemetry-sm text-primary font-bold bg-surface-panel px-1 border border-primary/40">
+                    S35 (24.89 x 18.66 mm) ACTIVE
+                  </span>
+</div>
+</div>
+</div>
+<div class="text-[10px] font-label-telemetry-sm text-telemetry-text mt-2">
+              Scale 1:1 Physical Silicon Area Overlay
+            </div>
+</div>
+<!-- Metrics Row -->
+<div class="grid grid-cols-3 gap-2 text-label-telemetry-sm font-label-telemetry-sm">
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">EQUIVALENT FOV</span>
+<span class="text-optic-white font-bold">51.4mm FF Eq</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">CROP COEFFICIENT</span>
+<span class="text-primary font-bold">1.47x vs ARRI 65</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">ANAMORPHIC SQUEEZE</span>
+<span class="text-secondary font-bold">2.00x De-squeeze</span>
+</div>
+</div>
+</div>
+<!-- ==================== MODAL E: DIT FIELD METADATA MANIFEST & SLATE HASH POPUP (FULL WIDTH AT BOTTOM OF STACK) ==================== -->
+<div class="bg-surface-panel border border-border-active rounded p-4 space-y-3 shadow-lg relative lg:col-span-2">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border-subtle pb-2 gap-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<h4 class="text-body-md font-headline-md font-bold text-optic-white">
+                MODAL E: DIT Field Metadata Manifest &amp; Slate Hash Certification
+              </h4>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-telemetry-sm font-label-telemetry-sm bg-primary-container text-on-primary-container font-bold px-2 py-0.5 rounded">
+                SLATE HASH: #CP-84920-B
+              </span>
+<span class="text-[10px] font-label-telemetry-sm text-secondary bg-surface-element border border-secondary/40 px-1.5 py-0.5 rounded">
+                CERTIFIED BY FRASER ASC
+              </span>
+</div>
+</div>
+<!-- Metadata Field Grid -->
+<div class="grid grid-cols-2 md:grid-cols-6 gap-2 text-label-telemetry-sm font-label-telemetry-sm">
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">SCENE // TAKE</span>
+<span class="text-optic-white font-bold">SCENE 42A // TK 03</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">WHITE BALANCE</span>
+<span class="text-optic-white font-bold">3200K (+0.0 CC)</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">LENS SERIAL</span>
+<span class="text-optic-white font-bold">Cooke-S4-#9281</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">MONITOR LUT</span>
+<span class="text-primary font-bold">ARRI_LogC4_709</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">TIMECODE</span>
+<span class="text-secondary font-timecode font-bold">14:28:49:18</span>
+</div>
+<div class="bg-surface-element p-2 rounded border border-border-subtle">
+<span class="text-telemetry-text block text-[10px]">SYNC PULSE</span>
+<span class="text-optic-white font-bold">LTC Genlock Lock</span>
+</div>
+</div>
+<!-- Operational Actions -->
+<div class="flex flex-wrap items-center justify-between pt-2 border-t border-border-subtle gap-2">
+<div class="flex items-center gap-2 text-body-sm text-telemetry-text">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span>Hardware Handshake with Sound Cart #02 Active</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-element border border-border-subtle hover:border-border-active text-optic-white px-3 py-1.5 rounded text-label-telemetry-sm font-label-telemetry-sm flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy RAW JSON</span>
+</button>
+<button class="bg-surface-element border border-border-subtle hover:border-border-active text-optic-white px-3 py-1.5 rounded text-label-telemetry-sm font-label-telemetry-sm flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[15px]">print</span>
+<span>Print DIT Card PDF</span>
+</button>
+<button class="bg-primary-container text-on-primary-container font-headline-md font-bold text-[12px] px-3.5 py-1.5 rounded hover:bg-amber-glow transition-all flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[15px]">sync_alt</span>
+<span>Push Values to CamPlot Creator Setup</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- ==================== FOOTER FROM JSON SHARED COMPONENT ==================== -->
+<footer class="bg-surface-base border-t border-border-subtle docked full-width bottom mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 py-8 max-w-7xl mx-auto gap-4">
+<!-- Brand & Copyright -->
+<div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+<span class="text-headline-md font-headline-md font-bold text-optic-white">CamPlot</span>
+<span class="text-body-sm font-body-sm text-telemetry-text">
+          © 2025 CamPlot Systems. Optical Telemetry &amp; Multicam Staging Architecture.
+        </span>
+</div>
+<!-- Footer Links Array from JSON -->
+<div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2">
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Plot Engine</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Sensor FOV Database</a>
+<a class="text-primary font-label-telemetry-sm uppercase transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Lens Calculators</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Multicam Switcher</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Crew Manifest</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Security &amp; Cloud</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Documentation</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Release Notes</a>
+</div>
+</div>
+</footer>
+</body></html>

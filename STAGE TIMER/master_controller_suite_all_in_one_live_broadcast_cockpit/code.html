@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stagetimer Master Controller Production Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #060e20; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #80d5cb; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#0b1326",
+            "on-secondary-fixed": "#001e2c",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed": "#ffdbce",
+            "on-secondary-container": "#00374d",
+            "surface-border": "#334155",
+            "on-primary-fixed-variant": "#00504a",
+            "outline-variant": "#3e4947",
+            "primary-container": "#0f766e",
+            "on-tertiary-fixed": "#370e00",
+            "surface-card-hover": "#334155",
+            "secondary-fixed": "#c4e7ff",
+            "surface-container-highest": "#2d3449",
+            "status-critical": "#EF4444",
+            "inverse-primary": "#006a63",
+            "primary-fixed-dim": "#80d5cb",
+            "background": "#0b1326",
+            "status-warning-bg": "#451A03",
+            "on-tertiary-fixed-variant": "#72361b",
+            "surface-variant": "#2d3449",
+            "surface-bright": "#31394d",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#171f33",
+            "surface-container-lowest": "#060e20",
+            "surface-tint": "#80d5cb",
+            "surface-container-high": "#222a3d",
+            "secondary": "#7bd0ff",
+            "tertiary-container": "#9c573a",
+            "on-secondary-fixed-variant": "#004c69",
+            "secondary-fixed-dim": "#7bd0ff",
+            "inverse-surface": "#dae2fd",
+            "secondary-container": "#00a6e0",
+            "surface-base": "#0B0F19",
+            "on-error": "#690005",
+            "on-primary": "#003733",
+            "on-background": "#dae2fd",
+            "surface-container-low": "#131b2e",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "text-primary": "#F8FAFC",
+            "status-running-bg": "#052E16",
+            "on-primary-fixed": "#00201d",
+            "primary-fixed": "#9cf2e8",
+            "on-primary-container": "#a3faef",
+            "text-secondary": "#94A3B8",
+            "on-tertiary-container": "#ffe5db",
+            "status-running": "#22C55E",
+            "inverse-on-surface": "#283044",
+            "status-critical-bg": "#450A0A",
+            "on-surface-variant": "#bdc9c6",
+            "primary": "#80d5cb",
+            "on-secondary": "#00354a",
+            "tertiary-fixed-dim": "#ffb598",
+            "status-warning": "#F59E0B",
+            "text-muted": "#64748B",
+            "surface-card": "#1E293B",
+            "surface": "#0b1326",
+            "outline": "#889391",
+            "tertiary": "#ffb598",
+            "on-tertiary": "#552007"
+          },
+          fontFamily: {
+            "headline-xl": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "label-mono-md": ["JetBrains Mono", "monospace"],
+            "label-mono-sm": ["JetBrains Mono", "monospace"],
+            "timer-display-xl": ["JetBrains Mono", "monospace"],
+            "timer-display-lg": ["JetBrains Mono", "monospace"],
+            "timer-display-mobile": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-base font-body-md text-on-surface min-h-screen selection:bg-primary/30 selection:text-primary">
+<!-- ===================================================================== -->
+<!-- 1. TOP NAVIGATION BAR (PRODUCTION COCKPIT HEADER)                     -->
+<!-- ===================================================================== -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-dim/95 backdrop-blur-xl border-b border-surface-border/60 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<div class="h-16 w-full px-4 flex items-center justify-between gap-3">
+<!-- Brand & Stage Title & Master Live Indicator -->
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center gap-2 shrink-0">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shadow-[0_0_12px_rgba(128,213,203,0.3)]">
+<span class="material-symbols-outlined text-primary text-[20px]">timer</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-mono-md text-[13px] tracking-wider text-primary font-bold uppercase leading-none">STAGETIMER</span>
+<span class="font-label-mono-sm text-[9px] text-text-muted tracking-widest leading-tight">MASTER SUITE</span>
+</div>
+</div>
+<div class="h-6 w-px bg-surface-border shrink-0 hidden sm:block"></div>
+<div class="flex items-center gap-2 min-w-0">
+<h1 class="font-headline-md text-sm md:text-base text-text-primary truncate font-semibold">
+            Global Tech Summit 2025 - Main Stage
+          </h1>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-status-running-bg border border-status-running/30 text-status-running font-label-mono-sm text-[11px] shrink-0">
+<span class="w-2 h-2 rounded-full bg-status-running animate-pulse"></span>
+<span class="font-bold">LIVE CONTROLLER</span>
+</div>
+</div>
+</div>
+<!-- Quick View Navigation Tabs -->
+<nav class="hidden xl:flex items-center gap-1 shrink-0 bg-surface-container-lowest/80 p-1 rounded-xl border border-surface-border/40">
+<button class="px-3.5 py-1.5 bg-primary-container text-on-primary-container font-label-mono-sm text-[12px] font-bold rounded-lg shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span> Controller
+        </button>
+<button class="px-3.5 py-1.5 text-text-secondary hover:text-on-surface hover:bg-surface-card font-label-mono-sm text-[12px] rounded-lg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">view_timeline</span> Rundown
+        </button>
+<button class="px-3.5 py-1.5 text-text-secondary hover:text-on-surface hover:bg-surface-card font-label-mono-sm text-[12px] rounded-lg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span> Displays
+        </button>
+<button class="px-3.5 py-1.5 text-text-secondary hover:text-on-surface hover:bg-surface-card font-label-mono-sm text-[12px] rounded-lg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Flash Messages
+        </button>
+<button class="px-3.5 py-1.5 text-text-secondary hover:text-on-surface hover:bg-surface-card font-label-mono-sm text-[12px] rounded-lg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">settings</span> Settings
+        </button>
+</nav>
+<!-- Right Controls: Master TOD, StreamDeck, Share Modal Trigger, Viewer Screens Dropdown, PIN Badge -->
+<div class="flex items-center gap-2 shrink-0">
+<!-- Master Time of Day -->
+<div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-card border border-surface-border/60">
+<span class="material-symbols-outlined text-secondary text-[16px]">schedule</span>
+<span class="font-label-mono-sm text-[11px] text-text-secondary">TOD</span>
+<span class="font-label-mono-md text-[13px] text-text-primary font-bold tracking-tight" id="top-tod-clock">11:45:53</span>
+<span class="font-label-mono-sm text-[10px] text-text-muted">WIB</span>
+</div>
+<!-- Stream Deck Live Sync Status -->
+<div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-card border border-surface-border/60">
+<span class="material-symbols-outlined text-primary text-[16px]">sync_alt</span>
+<span class="font-label-mono-sm text-[11px] text-text-secondary">STREAMDECK</span>
+<span class="w-2 h-2 rounded-full bg-status-running"></span>
+</div>
+<!-- Share Links Dropdown Modal Trigger -->
+<div class="relative">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-surface-border/60 text-text-primary hover:text-on-surface transition-colors" id="share-menu-toggle" onclick="toggleDropdown('share-dropdown')">
+<span class="material-symbols-outlined text-[16px] text-primary">share</span>
+<span class="font-body-sm text-[12px] font-semibold hidden sm:inline">Share Links</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">expand_more</span>
+</button>
+<!-- Share Links Dropdown Menu -->
+<div class="hidden absolute right-0 mt-2 w-72 bg-surface-container-high border border-surface-border rounded-xl shadow-2xl p-3 z-50 flex-col gap-2" id="share-dropdown">
+<div class="flex items-center justify-between pb-1 border-b border-surface-border/40">
+<span class="font-label-mono-sm text-[11px] text-text-muted uppercase font-bold">Broadcast Links</span>
+<span class="font-label-mono-sm text-[10px] text-status-running">PIN: 4892</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between bg-surface-card p-2 rounded-lg">
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] text-text-primary font-semibold">Stage Screen URL</span>
+<span class="text-[10px] text-text-muted font-mono truncate">stagetimer.io/r/GTS-25?screen=stage</span>
+</div>
+<button class="p-1 rounded bg-surface-dim hover:bg-primary-container text-primary" onclick="copyToClipboard('https://stagetimer.io/r/GTS-25?screen=stage')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-surface-card p-2 rounded-lg">
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] text-text-primary font-semibold">Moderator / Green Room</span>
+<span class="text-[10px] text-text-muted font-mono truncate">stagetimer.io/r/GTS-25?screen=mod</span>
+</div>
+<button class="p-1 rounded bg-surface-dim hover:bg-primary-container text-primary" onclick="copyToClipboard('https://stagetimer.io/r/GTS-25?screen=mod')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-surface-card p-2 rounded-lg">
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] text-text-primary font-semibold">OBS Alpha Browser Overlay</span>
+<span class="text-[10px] text-text-muted font-mono truncate">stagetimer.io/r/GTS-25?screen=obs-alpha</span>
+</div>
+<button class="p-1 rounded bg-surface-dim hover:bg-primary-container text-primary" onclick="copyToClipboard('https://stagetimer.io/r/GTS-25?screen=obs-alpha')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Viewer Screens Dropdown Menu -->
+<div class="relative">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-surface-border/60 text-secondary hover:text-on-surface transition-colors" onclick="toggleDropdown('viewer-dropdown')">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+<span class="font-body-sm text-[12px] font-semibold hidden sm:inline">Viewer Screens</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-64 bg-surface-container-high border border-surface-border rounded-xl shadow-2xl p-2 z-50 flex-col gap-1" id="viewer-dropdown">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-card text-text-primary hover:text-primary transition-colors text-body-sm" href="#" target="_blank">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">tv</span> Stage Confidence Monitor</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">open_in_new</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-card text-text-primary hover:text-primary transition-colors text-body-sm" href="#" target="_blank">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">visibility</span> Moderator Teleprompter</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">open_in_new</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-card text-text-primary hover:text-primary transition-colors text-body-sm" href="#" target="_blank">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">layers</span> OBS Lower-Third (Alpha RGBA)</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Settings Cog -->
+<button aria-label="Settings" class="p-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-surface-border/60 text-text-secondary hover:text-on-surface transition-colors" onclick="showToast('Rundown &amp; Network Settings Opened')" type="button">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+<div class="h-6 w-px bg-surface-border shrink-0"></div>
+<!-- Operator Profile & Controller PIN Badge -->
+<div class="flex items-center gap-2 bg-surface-card px-2 py-1 rounded-lg border border-surface-border/60">
+<div class="relative flex items-center">
+<div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary text-[12px]">
+              OP
+            </div>
+<span class="absolute -bottom-1 -right-1 px-1 py-0.2 rounded bg-primary-container text-on-primary-container font-label-mono-sm text-[8px] uppercase font-bold">PRO</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-text-primary leading-tight">Master OP</span>
+<span class="text-[9px] font-label-mono-sm text-primary font-bold">PIN: 4892</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- ===================================================================== -->
+<!-- 2. MASTER TELEMETRY & MASTER TRANSPORT CONTROL RIBBON                  -->
+<!-- ===================================================================== -->
+<main class="w-full pt-16 bg-surface-base min-h-screen">
+<div class="flex flex-col w-full">
+<section class="w-full bg-surface-container-lowest border-b border-surface-border/80 px-4 py-2.5 shadow-2xl">
+<div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+<!-- Room Telemetry & Monospace Timecode Cluster -->
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<!-- Room Code Badge -->
+<div class="flex items-center gap-2.5 bg-surface-container-high px-3 py-2 rounded-xl border border-surface-border/50">
+<div class="relative flex items-center justify-center w-8 h-8 rounded-lg bg-surface-dim border border-primary/30">
+<span class="material-symbols-outlined text-primary text-[20px]">sensors</span>
+<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-status-running animate-ping"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-mono-sm text-[12px] text-primary uppercase font-bold tracking-wider">ROOM #GTS-25</span>
+<span class="font-label-mono-sm text-[10px] px-1.5 py-0.2 rounded bg-primary/20 text-primary font-semibold">SYNC 60FPS</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono-sm text-text-muted text-[11px]">
+<span>OBS DOCK #1</span>
+<span>•</span>
+<span class="text-secondary font-mono">PIN: 4892</span>
+</div>
+</div>
+</div>
+<!-- Master Timecode Clocks -->
+<div class="flex items-center gap-3 bg-surface-container px-3.5 py-2 rounded-xl border border-surface-border/50">
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-[10px] text-text-muted uppercase">LOCAL TOD</span>
+<span class="font-label-mono-md text-[13px] text-text-primary font-bold tracking-tight" id="master-tod-clock">11:45:53</span>
+</div>
+<div class="h-6 w-px bg-surface-border/60 mx-0.5"></div>
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-[10px] text-text-muted uppercase">WIB BROADCAST</span>
+<span class="font-label-mono-md text-[13px] text-secondary font-bold tracking-tight">14:39:00</span>
+</div>
+<div class="h-6 w-px bg-surface-border/60 mx-0.5"></div>
+<div class="flex flex-col">
+<span class="font-label-mono-sm text-[10px] text-text-muted uppercase">RUN DELTA</span>
+<span class="inline-flex items-center gap-1 font-label-mono-sm text-[11px] text-status-running font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-running"></span> +00:00 ON PACE
+                </span>
+</div>
+</div>
+<!-- Timer Status Mode Selector (Normal, Wrap Up 1m, Overtime Red Alert) -->
+<div class="hidden lg:flex items-center gap-1 bg-surface-container-high/90 p-1.5 rounded-xl border border-surface-border/50">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card transition-colors font-label-mono-sm text-[11px]" id="mode-normal-badge" onclick="setTimerColorMode('normal')">
+<span class="w-2 h-2 rounded-full bg-status-running"></span>
+<span class="uppercase font-semibold">Normal</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-status-warning-bg text-status-warning border border-status-warning/40 shadow-[0_0_12px_rgba(245,158,11,0.3)] font-label-mono-sm text-[11px] font-bold" id="mode-wrap-badge" onclick="setTimerColorMode('warning')">
+<span class="w-2 h-2 rounded-full bg-status-warning animate-pulse"></span>
+<span class="uppercase">Wrap Up (1m)</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-text-muted hover:text-status-critical hover:bg-surface-card transition-colors font-label-mono-sm text-[11px]" id="mode-overtime-badge" onclick="setTimerColorMode('critical')">
+<span class="w-2 h-2 rounded-full bg-status-critical"></span>
+<span class="uppercase font-semibold">Overtime Red</span>
+</button>
+<div class="h-4 w-px bg-surface-border mx-1"></div>
+<!-- Audio Chime Armed Badge -->
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card hover:bg-surface-card-hover text-tertiary border border-surface-border/50 transition-colors" id="chime-toggle-btn" onclick="toggleChimeState()">
+<span class="material-symbols-outlined text-[14px]">notifications_active</span>
+<span class="font-label-mono-sm text-[11px] font-semibold" id="chime-state-label">Dante Armed</span>
+</button>
+</div>
+</div>
+<!-- Master Timer Center LED Display with Milliseconds & Direct Transport Control Matrix -->
+<div class="flex flex-wrap items-center justify-between xl:justify-end gap-3">
+<!-- Giant Counter HUD LED Display (Live Timecode with Milliseconds/Seconds) -->
+<div class="flex items-center gap-4 bg-status-warning-bg/90 border border-status-warning/50 px-4 py-1.5 rounded-xl shadow-[0_0_24px_rgba(245,158,11,0.25)]" id="hud-timer-container">
+<div class="flex flex-col items-start">
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-status-warning animate-ping" id="hud-ping-dot"></span>
+<span class="font-label-mono-sm text-[11px] text-status-warning uppercase font-bold tracking-wider" id="hud-timer-title">CUE #2 LIVE COUNTDOWN</span>
+</div>
+<div class="flex items-baseline gap-1">
+<!-- Big LED Countdown Timecode -->
+<span class="font-timer-display-lg text-[44px] md:text-[56px] leading-none text-status-warning font-black tracking-tight drop-shadow-[0_0_18px_rgba(245,158,11,0.5)]" id="master-primary-timer">00:55</span>
+<!-- Milliseconds ticker -->
+<span class="font-label-mono-md text-[18px] text-status-warning/80 font-bold" id="master-primary-millis">.64</span>
+<span class="font-label-mono-sm text-text-muted text-[11px] uppercase ml-1">rem</span>
+</div>
+</div>
+<!-- Quick Time Adjusters (+1m, -1m, mode toggle) -->
+<div class="flex flex-col gap-1 border-l border-surface-border/40 pl-3">
+<div class="flex items-center bg-surface-dim/80 p-0.5 rounded border border-surface-border/40">
+<button class="px-2 py-0.5 rounded text-[10px] font-label-mono-sm font-bold bg-primary-container text-on-primary-container" id="btn-mode-rem">REM</button>
+<button class="px-2 py-0.5 rounded text-[10px] font-label-mono-sm text-text-muted hover:text-on-surface" id="btn-mode-elap">ELAP</button>
+</div>
+<div class="grid grid-cols-2 gap-1">
+<button class="px-2 py-1 rounded bg-surface-card hover:bg-surface-card-hover text-[11px] font-label-mono-sm font-bold text-text-primary border border-surface-border/40" onclick="adjustMasterTimer(-60)">-1m</button>
+<button class="px-2 py-1 rounded bg-surface-card hover:bg-surface-card-hover text-[11px] font-label-mono-sm font-bold text-text-primary border border-surface-border/40" onclick="adjustMasterTimer(60)">+1m</button>
+</div>
+</div>
+</div>
+<!-- Master Transport Buttons Matrix -->
+<div class="flex items-center gap-2">
+<!-- Play / Pause / Hold Button -->
+<button class="flex items-center gap-2 px-4 py-3 rounded-xl bg-status-warning hover:brightness-110 text-surface-container-lowest font-headline-md text-sm font-black transition-transform active:scale-95 shadow-[0_0_18px_rgba(245,158,11,0.4)]" id="btn-master-playpause">
+<span class="material-symbols-outlined text-[20px]" id="icon-master-playpause" style="font-variation-settings: 'FILL' 1;">pause</span>
+<span id="label-master-pause">HOLD</span>
+</button>
+<!-- Next Cue Trigger -->
+<button class="flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-surface-card hover:bg-surface-card-hover border border-surface-border/70 text-text-primary font-headline-md text-sm font-semibold transition-colors" id="btn-master-next" onclick="triggerNextCue()">
+<span class="material-symbols-outlined text-[18px]">skip_next</span>
+<span class="hidden sm:inline">NEXT CUE</span>
+</button>
+<!-- Reset Cue Button -->
+<button class="p-3 rounded-xl bg-surface-card hover:bg-surface-card-hover border border-surface-border/70 text-text-secondary hover:text-error transition-colors" id="btn-master-reset" onclick="resetCurrentCue()" title="Reset Current Cue (25:00)">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+<!-- Stage Blackout Screen Trigger -->
+<button class="p-3 rounded-xl bg-surface-card hover:bg-status-critical-bg border border-surface-border/70 text-text-muted hover:text-status-critical transition-colors" id="btn-master-blackout" onclick="toggleScreenBlackout()" title="Emergency Screen Blackout">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+<!-- Instant Flash Trigger -->
+<button class="flex items-center gap-1.5 px-3 py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-md text-sm font-bold hover:brightness-110 shadow-[0_0_14px_rgba(128,213,203,0.3)] transition-all" onclick="quickFlashAlert('PLEASE WRAP UP IN 1 MIN')">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="hidden md:inline">FLASH STAGE</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- =================================================================== -->
+<!-- 4-COLUMN HIGH-DENSITY MASTER PRODUCTION WORKSPACE                     -->
+<!-- =================================================================== -->
+<div class="w-full grid grid-cols-1 md:grid-cols-12 gap-3.5 p-3.5">
+<!-- ================================================================= -->
+<!-- COLUMN 1 (SPAN 3): MULTI-CUE SHOW RUNDOWN TIMELINE QUEUE          -->
+<!-- ================================================================= -->
+<aside class="md:col-span-12 lg:col-span-3 flex flex-col gap-3 bg-surface-container-low border border-surface-border/60 p-3 rounded-xl shadow-lg">
+<div class="flex items-center justify-between pb-1 border-b border-surface-border/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">view_timeline</span>
+<h2 class="font-headline-md text-sm uppercase tracking-wide text-text-primary font-bold">Show Rundown</h2>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-mono-sm text-[11px] px-2 py-0.5 rounded bg-surface-card text-text-secondary border border-surface-border/40">5 CUES</span>
+<button class="p-1 rounded bg-surface-card hover:bg-surface-card-hover text-text-muted hover:text-on-surface" title="Reorder / Settings">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Rundown Quick Metrics -->
+<div class="grid grid-cols-3 gap-1.5 bg-surface-container-lowest p-2 rounded-lg border border-surface-border/40 text-center">
+<div>
+<p class="font-label-mono-sm text-[10px] text-text-muted uppercase">TOTAL RUN</p>
+<p class="font-label-mono-md text-[13px] text-text-primary font-bold">01:10:00</p>
+</div>
+<div>
+<p class="font-label-mono-sm text-[10px] text-text-muted uppercase">ELAPSED</p>
+<p class="font-label-mono-md text-[13px] text-status-running font-bold">29:00</p>
+</div>
+<div>
+<p class="font-label-mono-sm text-[10px] text-text-muted uppercase">EST. WRAP</p>
+<p class="font-label-mono-md text-[13px] text-secondary font-bold">15:20:00</p>
+</div>
+</div>
+<!-- Cue Items Queue List -->
+<div class="flex flex-col gap-2 overflow-y-auto max-h-[580px] pr-0.5" id="rundown-queue">
+<!-- CUE #1: Finished -->
+<div class="group relative flex items-center justify-between p-2.5 rounded-lg bg-surface-dim/70 border border-surface-border/40 opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-text-muted text-[16px] cursor-grab">drag_indicator</span>
+<span class="font-label-mono-sm text-[11px] text-text-muted font-bold">#1</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-[13px] font-medium text-text-primary truncate line-through">Keynote Intro &amp; House Rules</span>
+<span class="font-label-mono-sm text-[10px] text-text-muted">Host MC • Finished on time</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-mono-sm text-[12px] text-text-muted">05:00</span>
+<span class="material-symbols-outlined text-status-running text-[16px]">check_circle</span>
+</div>
+</div>
+<!-- CUE #2: CURRENT LIVE CUE (Active Highlight) -->
+<div class="relative flex flex-col p-2.5 rounded-lg bg-gradient-to-r from-status-warning-bg/90 via-surface-card to-surface-card border border-status-warning/60 shadow-[0_0_16px_rgba(245,158,11,0.2)]">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-warning animate-ping"></span>
+<span class="font-label-mono-sm text-[10px] text-status-warning font-black uppercase tracking-wider">LIVE ON STAGE • CUE #2</span>
+</div>
+<span class="font-label-mono-sm text-[10px] px-1.5 py-0.5 rounded bg-status-warning-bg border border-status-warning/50 text-status-warning font-bold">WARN 01:00</span>
+</div>
+<div class="flex items-start justify-between gap-2 mt-1">
+<div class="flex items-start gap-2 min-w-0">
+<span class="material-symbols-outlined text-text-muted text-[16px] cursor-grab mt-0.5">drag_indicator</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-[13px] font-bold text-text-primary truncate">Keynote: The Future of AI</span>
+<span class="font-body-sm text-[11px] text-primary truncate">Dr. Elena Vance • VP Technology</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-timer-display-mobile text-[16px] text-status-warning font-bold" id="queue-cue2-time">00:55</span>
+<span class="font-label-mono-sm text-[10px] text-text-muted">Total: 25:00</span>
+</div>
+</div>
+<!-- Quick cue triggers inline -->
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-surface-border/40 px-1 text-[11px]">
+<span class="font-label-mono-sm text-[10px] text-text-muted">Companion: /cue/2</span>
+<div class="flex items-center gap-1">
+<button class="px-1.5 py-0.5 rounded bg-surface-container hover:bg-surface-card-hover text-[10px] font-label-mono-sm text-text-primary border border-surface-border/30" onclick="adjustMasterTimer(-15)">-15s</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container hover:bg-surface-card-hover text-[10px] font-label-mono-sm text-text-primary border border-surface-border/30" onclick="adjustMasterTimer(15)">+15s</button>
+<button class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[11px] font-label-mono-sm font-semibold" onclick="showToast('Cue #2 loaded in Inspector')">Inspect</button>
+</div>
+</div>
+</div>
+<!-- CUE #3: Next On Deck -->
+<div class="group relative flex items-center justify-between p-2.5 rounded-lg bg-surface-card border border-surface-border/60 hover:bg-surface-card-hover transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-text-muted text-[16px] cursor-grab">drag_indicator</span>
+<span class="font-label-mono-sm text-[11px] text-secondary font-bold">#3</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-[13px] font-semibold text-text-primary truncate">Audience Q&amp;A Session</span>
+<span class="font-label-mono-sm text-[9px] px-1 py-0.2 rounded bg-secondary/20 text-secondary font-bold">ON DECK</span>
+</div>
+<span class="font-label-mono-sm text-[10px] text-text-muted">Slido Live Audience Screen • Floor Mics</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-mono-sm text-[12px] text-text-primary font-semibold">10:00</span>
+<button class="p-1 rounded bg-surface-container hover:bg-primary-container text-text-muted hover:text-on-primary-container transition-colors" onclick="showToast('Cue #3 triggered')" title="Trigger Immediately">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- CUE #4: Panel Discussion -->
+<div class="group relative flex items-center justify-between p-2.5 rounded-lg bg-surface-dim border border-surface-border/40 hover:bg-surface-card transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-text-muted text-[16px] cursor-grab">drag_indicator</span>
+<span class="font-label-mono-sm text-[11px] text-text-muted font-bold">#4</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-[13px] font-medium text-text-primary truncate">Panel: Scaling Generative AI</span>
+<span class="font-label-mono-sm text-[10px] text-text-muted">4 Panelists • Green Room Standby</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-mono-sm text-[12px] text-text-muted">25:00</span>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-card-hover text-text-muted hover:text-text-primary transition-colors" onclick="showToast('Cue #4 selected')" title="Trigger Immediately">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- CUE #5: Closing Remarks -->
+<div class="group relative flex items-center justify-between p-2.5 rounded-lg bg-surface-dim border border-surface-border/40 hover:bg-surface-card transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-text-muted text-[16px] cursor-grab">drag_indicator</span>
+<span class="font-label-mono-sm text-[11px] text-text-muted font-bold">#5</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-[13px] font-medium text-text-primary truncate">Closing Remarks &amp; Wrap</span>
+<span class="font-label-mono-sm text-[10px] text-text-muted">Production Wrap &amp; Credits Roll</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-mono-sm text-[12px] text-text-muted">05:00</span>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-card-hover text-text-muted hover:text-text-primary transition-colors" onclick="showToast('Cue #5 selected')" title="Trigger Immediately">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Add New Cue Form -->
+<div class="mt-auto pt-2 bg-surface-container-lowest p-2.5 rounded-lg border border-surface-border/40 flex flex-col gap-2">
+<span class="font-label-mono-sm text-[11px] text-text-secondary uppercase font-semibold">+ Add Rundown Cue</span>
+<div class="flex items-center gap-1.5">
+<input class="w-full bg-surface-card border border-surface-border/60 px-2.5 py-1.5 rounded text-[12px] text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary" id="new-cue-title" placeholder="Title (e.g. Fireside Chat)" type="text"/>
+<input class="w-16 bg-surface-card border border-surface-border/60 px-1.5 py-1.5 rounded font-label-mono-sm text-[11px] text-text-primary text-center font-bold focus:outline-none focus:ring-1 focus:ring-primary" id="new-cue-duration" type="text" value="15:00"/>
+<button class="px-2.5 py-1.5 rounded bg-primary text-on-primary font-bold hover:brightness-110 transition-all shrink-0" onclick="addNewCue()">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ================================================================= -->
+<!-- COLUMN 2 (SPAN 3): ACTIVE CUE INSPECTOR & OSC AUTOMATION          -->
+<!-- ================================================================= -->
+<section class="md:col-span-12 lg:col-span-3 flex flex-col gap-3 bg-surface-container-low border border-surface-border/60 p-3 rounded-xl shadow-lg">
+<div class="flex items-center justify-between pb-1 border-b border-surface-border/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">edit_note</span>
+<h2 class="font-headline-md text-sm uppercase tracking-wide text-text-primary font-bold">Cue Inspector</h2>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-mono-sm text-[10px] px-2 py-0.5 rounded bg-primary/20 text-primary font-bold border border-primary/30">CUE #2 (ACTIVE)</span>
+</div>
+</div>
+<!-- Presenter Identity Header Card -->
+<div class="bg-surface-card border border-surface-border/60 p-3 rounded-xl flex items-center gap-3">
+<img alt="Portrait of Dr. Elena Vance" class="w-12 h-12 rounded-xl object-cover ring-2 ring-primary/40 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQFm7cIdAuJ-sw8NngVgzh5giIFi4yZwahFC0pBnaJJ0rA2D8BbXYF5LpbAg-S6TrNtEkvX1Cz6YJzqxET3_oyIvRbocGsUA-48DDMywKZ8dXS_lcvO6oN0oM81NlJlvH40jlXqbCPiEXbVDstdnSn2zMVaDz_U7p-lh3VRF8HFzHjCJPdffPr2lP0N44PXIhSPogyuji6T5TE_sVJ266NTXK2K3q2cHP2IjGU69ridmKhUiVdNhO7sw"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-[13px] font-bold text-text-primary truncate">Dr. Elena Vance</span>
+<span class="material-symbols-outlined text-primary text-[14px]">verified</span>
+</div>
+<span class="font-body-sm text-[11px] text-text-secondary truncate">VP Technology • Anthropic Systems</span>
+<span class="font-label-mono-sm text-[10px] text-status-running font-semibold">Stage Audio: Mic #03 (Lav)</span>
+</div>
+</div>
+<!-- Cue Parameter Form -->
+<div class="flex flex-col gap-2.5 text-body-sm overflow-y-auto max-h-[580px] pr-1">
+<div>
+<label class="font-label-mono-sm text-[11px] text-text-muted uppercase font-semibold">Cue Presentation Title</label>
+<input class="w-full mt-1 bg-surface-card border border-surface-border/60 px-3 py-1.5 rounded-lg text-[13px] text-text-primary focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Keynote: The Future of AI in Enterprise"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="font-label-mono-sm text-[10px] text-text-muted uppercase font-semibold">Allocated Time</label>
+<div class="flex items-center mt-1 bg-surface-card border border-surface-border/60 px-2.5 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-text-muted text-[16px] mr-1.5">timer</span>
+<input class="w-full bg-transparent font-label-mono-md text-[13px] text-text-primary font-bold focus:outline-none" type="text" value="25:00"/>
+</div>
+</div>
+<div>
+<label class="font-label-mono-sm text-[10px] text-status-warning uppercase font-semibold">Amber Threshold</label>
+<div class="flex items-center mt-1 bg-surface-card border border-surface-border/60 px-2.5 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-status-warning text-[16px] mr-1.5">warning</span>
+<input class="w-full bg-transparent font-label-mono-md text-[13px] text-status-warning font-bold focus:outline-none" type="text" value="01:00 rem"/>
+</div>
+</div>
+</div>
+<div>
+<label class="font-label-mono-sm text-[10px] text-text-muted uppercase font-semibold">Overtime Policy &amp; Actions</label>
+<select class="w-full mt-1 bg-surface-card border border-surface-border/60 px-3 py-2 rounded-lg text-[12px] text-text-primary focus:outline-none focus:ring-1 focus:ring-primary">
+<option selected="">Count UP in Flashing Red (Standard Broadcast)</option>
+<option>Hard Stop at 00:00 (Blackout Screen)</option>
+<option>Soft Stop (Hold 00:00 &amp; Dante Audio Alert)</option>
+</select>
+</div>
+<div>
+<label class="font-label-mono-sm text-[10px] text-text-muted uppercase font-semibold">Stage Prompter / Speaker Private Note</label>
+<textarea class="w-full mt-1 bg-surface-card border border-surface-border/60 p-2 rounded-lg text-[12px] text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary" rows="2">Remember to announce the open-source release on slide 14. Q&amp;A follows immediately.</textarea>
+</div>
+<!-- OSC / Bitfocus Companion Automation Hook -->
+<div class="bg-surface-container-lowest border border-surface-border/60 p-2.5 rounded-xl flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] text-primary uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">terminal</span> Bitfocus Companion / OSC
+                </span>
+<span class="font-label-mono-sm text-[10px] text-status-running font-bold">PORT 9000</span>
+</div>
+<div class="flex items-center bg-surface-card px-2 py-1 rounded text-label-mono-sm text-text-secondary text-[11px] border border-surface-border/40">
+<span class="text-text-muted select-none">OSC: </span>
+<span class="text-text-primary font-mono select-all truncate">/stagetimer/cue/2/trigger</span>
+</div>
+<p class="text-[10px] text-text-muted leading-tight">Sends feedback payload to ATEM Switcher &amp; ProPresenter upon cue trigger.</p>
+</div>
+<!-- Action Buttons Row -->
+<div class="flex items-center gap-2 pt-1 mt-auto">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-headline-md text-[13px] font-bold transition-colors" onclick="showToast('Cue configuration updated')">
+<span class="material-symbols-outlined text-[16px]">save</span> Save Changes
+              </button>
+<button class="p-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-surface-border/60 text-text-secondary hover:text-text-primary transition-colors" onclick="showToast('Cue duplicated as #3')" title="Duplicate Cue">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-card hover:bg-status-critical-bg border border-surface-border/60 text-text-muted hover:text-status-critical transition-colors" onclick="showToast('Cue deleted from rundown')" title="Delete Cue">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ================================================================= -->
+<!-- COLUMN 3 (SPAN 3): LIVE STAGE CONFIDENCE MONITOR PIP (MULTIVIEW)  -->
+<!-- ================================================================= -->
+<section class="md:col-span-12 lg:col-span-3 flex flex-col gap-3 bg-surface-container-low border border-surface-border/60 p-3 rounded-xl shadow-lg">
+<div class="flex items-center justify-between pb-1 border-b border-surface-border/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">desktop_windows</span>
+<h2 class="font-headline-md text-sm uppercase tracking-wide text-text-primary font-bold">Stage Mirror PiP</h2>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-0.5 rounded border border-surface-border/40">
+<button class="px-2 py-0.5 rounded text-[10px] font-label-mono-sm bg-primary text-on-primary font-bold">DSK 1</button>
+<button class="px-2 py-0.5 rounded text-[10px] font-label-mono-sm text-text-muted hover:text-on-surface">AGENDA</button>
+<button class="px-2 py-0.5 rounded text-[10px] font-label-mono-sm text-text-muted hover:text-on-surface">OBS-KEY</button>
+</div>
+</div>
+<!-- Real-Time Replicated Confidence Monitor Box (16:9 Broadcast Aspect) -->
+<div class="relative w-full aspect-video bg-[#000000] border-2 border-surface-border/80 rounded-xl overflow-hidden shadow-2xl flex flex-col justify-between p-3 select-none" id="stage-mirror-screen">
+<!-- Mirrored Stage Header Info -->
+<div class="flex items-center justify-between text-text-muted text-[10px] font-label-mono-sm">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-warning animate-pulse"></span>
+<span class="text-status-warning font-bold uppercase">STAGE MONITOR #01 (DSK)</span>
+</div>
+<span class="text-text-primary" id="pip-tod-clock">11:45:53 TOD</span>
+</div>
+<!-- Stage Large Timer & Active Speaker Name -->
+<div class="flex flex-col items-center justify-center my-auto text-center">
+<span class="font-timer-display-lg text-[42px] md:text-[50px] leading-none text-status-warning font-black tracking-tight drop-shadow-[0_0_20px_rgba(245,158,11,0.6)]" id="pip-master-timer">00:55</span>
+<span class="font-body-md text-[12px] text-text-primary font-bold truncate max-w-[90%] mt-1">Dr. Elena Vance • Anthropic Systems</span>
+</div>
+<!-- Operator Flash Message Banner (Mirrored) -->
+<div class="bg-status-warning text-surface-container-lowest px-2.5 py-1 rounded-md shadow-lg animate-pulse flex items-center justify-between" id="pip-flash-banner"><div class="flex items-center gap-1.5 min-w-0"><span class="material-symbols-outlined text-[15px] font-bold shrink-0">warning</span><span class="font-label-mono-sm text-[10px] font-black uppercase tracking-wide truncate" id="pip-flash-text">[OPERATOR]: PLEASE WRAP UP IN 1 MIN</span></div><span class="material-symbols-outlined text-[13px] shrink-0">volume_up</span></div>
+<!-- Mirrored Stage Next Cue Indicator -->
+<div class="flex items-center justify-between pt-1 text-[10px] text-text-muted border-t border-surface-border/40">
+<span class="truncate">UP NEXT: Audience Q&amp;A Session</span>
+<span class="font-label-mono-sm text-primary font-bold">10:00</span>
+</div>
+</div>
+<!-- Connected Hardware Stage Displays Routing List -->
+<div class="flex flex-col gap-2 pt-1">
+<span class="font-label-mono-sm text-[11px] text-text-muted uppercase font-bold">Connected External Displays</span>
+<div class="flex items-center justify-between bg-surface-card border border-surface-border/50 p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-running text-[16px]">tv</span>
+<div class="flex flex-col">
+<span class="text-[12px] font-semibold text-text-primary">Confidence Monitor (Center Stage)</span>
+<span class="text-[10px] font-label-mono-sm text-text-muted">HDMI 1 • 3840x2160@60 • 0ms lag</span>
+</div>
+</div>
+<span class="font-label-mono-sm text-[10px] text-status-running font-bold px-1.5 py-0.5 rounded bg-status-running-bg border border-status-running/30">ONLINE</span>
+</div>
+<div class="flex items-center justify-between bg-surface-card border border-surface-border/50 p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-running text-[16px]">tv</span>
+<div class="flex flex-col">
+<span class="text-[12px] font-semibold text-text-primary">Lectern Teleprompter Display</span>
+<span class="text-[10px] font-label-mono-sm text-text-muted">NDI Stream • Low Latency</span>
+</div>
+</div>
+<span class="font-label-mono-sm text-[10px] text-status-running font-bold px-1.5 py-0.5 rounded bg-status-running-bg border border-status-running/30">ONLINE</span>
+</div>
+<div class="flex items-center justify-between bg-surface-card border border-surface-border/50 p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">podcasts</span>
+<div class="flex flex-col">
+<span class="text-[12px] font-semibold text-text-primary">OBS Transparent Browser Source</span>
+<span class="text-[10px] font-label-mono-sm text-text-muted">RGBA Keyed • Alpha Channel OK</span>
+</div>
+</div>
+<span class="font-label-mono-sm text-[10px] text-secondary font-bold px-1.5 py-0.5 rounded bg-secondary/10 border border-secondary/30">ALPHA OK</span>
+</div>
+</div>
+<!-- Quick Dedicated Fullscreen Pop-out Button -->
+<a class="mt-auto flex items-center justify-center gap-2 py-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-surface-border/60 text-secondary font-label-mono-sm text-[12px] font-semibold transition-colors" href="#" target="_blank">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Open Dedicated Fullscreen Stage URL</span>
+</a>
+</section>
+<!-- ================================================================= -->
+<!-- COLUMN 4 (SPAN 3): DIRECTOR & HARDWARE ACTION HUB                 -->
+<!-- ================================================================= -->
+<section class="md:col-span-12 lg:col-span-3 flex flex-col gap-3 bg-surface-container-low border border-surface-border/60 p-3 rounded-xl shadow-lg">
+<div class="flex items-center justify-between pb-1 border-b border-surface-border/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">cell_tower</span>
+<h2 class="font-headline-md text-sm uppercase tracking-wide text-text-primary font-bold">Director &amp; Hardware</h2>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-running"></span>
+<span class="font-label-mono-sm text-[10px] text-text-secondary font-semibold">STREAMDECK LIVE</span>
+</div>
+</div>
+<!-- FLASH MESSAGE COMPOSER & PRESETS -->
+<div class="bg-surface-card border border-surface-border/60 p-2.5 rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] text-text-muted uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-status-warning text-[15px]">bolt</span> Flash Message Alert
+              </span>
+<label class="flex items-center gap-1.5 cursor-pointer">
+<input checked="" class="accent-primary rounded h-3.5 w-3.5" id="strobe-checkbox" type="checkbox"/>
+<span class="text-[10px] font-label-mono-sm text-text-muted font-semibold">Strobe Halo</span>
+</label>
+</div>
+<!-- Instant Preset 1-Click Buttons Matrix -->
+<div class="grid grid-cols-2 gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-dim hover:bg-surface-card-hover text-status-warning font-label-mono-sm text-[10px] font-bold text-left truncate border border-surface-border/40" onclick="quickFlashAlert('WRAP UP IN 1 MIN')">
+                • WRAP UP IN 1 M...
+              </button>
+<button class="px-2 py-1 rounded bg-surface-dim hover:bg-surface-card-hover text-status-critical font-label-mono-sm text-[10px] font-bold text-left truncate border border-surface-border/40" onclick="quickFlashAlert('TIME IS UP / EXIT')">
+                • TIME UP / EXIT
+              </button>
+<button class="px-2 py-1 rounded bg-surface-dim hover:bg-surface-card-hover text-text-primary font-label-mono-sm text-[10px] text-left truncate border border-surface-border/40" onclick="quickFlashAlert('MIC CLOSER PLEASE')">
+                • MIC CLOSER
+              </button>
+<button class="px-2 py-1 rounded bg-surface-dim hover:bg-surface-card-hover text-secondary font-label-mono-sm text-[10px] text-left truncate border border-surface-border/40" onclick="quickFlashAlert('LOOK AT CAMERA 2')">
+                • LOOK AT CAM 2
+              </button>
+<button class="col-span-2 px-2 py-1 rounded bg-surface-dim hover:bg-surface-card-hover text-text-primary font-label-mono-sm text-[10px] text-left truncate border border-surface-border/40" onclick="quickFlashAlert('AUDIENCE Q&amp;A NEXT')">
+                • AUDIENCE Q&amp;A NEXT (FLOOR READY)
+              </button>
+</div>
+<!-- Flash Input Field & Dispatch Button -->
+<div class="flex items-center gap-1.5 mt-0.5">
+<input class="w-full bg-surface-dim border border-surface-border/50 px-2.5 py-1.5 rounded text-[12px] text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary" id="custom-flash-input" placeholder="Type custom on-screen flash..." type="text"/>
+<button class="px-3 py-1.5 rounded bg-status-warning hover:brightness-110 text-surface-container-lowest font-headline-md text-[12px] font-black shrink-0" onclick="sendCustomFlash()">
+                SEND
+              </button>
+</div>
+</div>
+<!-- AUDIO CHIMES & SOUND EFFECTS TRIGGER SUITE -->
+<div class="bg-surface-card border border-surface-border/60 p-2.5 rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] text-text-muted uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[15px]">volume_up</span> Stage Audio Chimes
+              </span>
+<span class="font-label-mono-sm text-[10px] text-status-running font-semibold">Dante Out 1-2</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-dim hover:bg-primary-container text-text-primary hover:text-on-primary-container transition-colors border border-surface-border/40" onclick="triggerAudioFeedback('Chime 1')">
+<span class="material-symbols-outlined text-[16px]">notifications</span>
+<span class="font-label-mono-sm text-[9px] mt-1 font-semibold">CHIME 1</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-dim hover:bg-primary-container text-text-primary hover:text-on-primary-container transition-colors border border-surface-border/40" onclick="triggerAudioFeedback('Bell')">
+<span class="material-symbols-outlined text-[16px]">campaign</span>
+<span class="font-label-mono-sm text-[9px] mt-1 font-semibold">BELL</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-dim hover:bg-primary-container text-text-primary hover:text-on-primary-container transition-colors border border-surface-border/40" onclick="triggerAudioFeedback('Gong')">
+<span class="material-symbols-outlined text-[16px]">graphic_eq</span>
+<span class="font-label-mono-sm text-[9px] mt-1 font-semibold">GONG</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-dim hover:bg-status-critical-bg text-status-critical transition-colors border border-surface-border/40" onclick="triggerAudioFeedback('Alarm Buzzer')">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span class="font-label-mono-sm text-[9px] mt-1 font-bold">ALARM</span>
+</button>
+</div>
+</div>
+<!-- STREAM DECK XL 32-KEY ACTIVE PROFILE PREVIEW -->
+<div class="bg-surface-card border border-surface-border/60 p-2.5 rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] text-text-muted uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[15px]">grid_view</span> Stream Deck XL
+              </span>
+<span class="font-label-mono-sm text-[10px] text-primary font-bold">PAGE 1: MAIN</span>
+</div>
+<!-- 4x8 Mini Key Interactive Simulation -->
+<div class="grid grid-cols-8 gap-1 bg-surface-container-lowest p-2 rounded-lg border border-surface-border/40">
+<button class="aspect-square rounded bg-status-running/40 border border-status-running/40 flex items-center justify-center text-[9px] font-label-mono-sm text-text-primary font-bold hover:brightness-120" onclick="showToast('StreamDeck: PLAY executed')">PLAY</button>
+<button class="aspect-square rounded bg-status-warning/40 border border-status-warning/40 flex items-center justify-center text-[9px] font-label-mono-sm text-text-primary font-bold hover:brightness-120" onclick="showToast('StreamDeck: PAUSE executed')">PAUS</button>
+<button class="aspect-square rounded bg-surface-card border border-surface-border/40 flex items-center justify-center text-[9px] font-label-mono-sm text-text-muted hover:text-text-primary" onclick="adjustMasterTimer(60)">+1M</button>
+<button class="aspect-square rounded bg-surface-card border border-surface-border/40 flex items-center justify-center text-[9px] font-label-mono-sm text-text-muted hover:text-text-primary" onclick="adjustMasterTimer(-60)">-1M</button>
+<button class="aspect-square rounded bg-surface-card border border-surface-border/40 flex items-center justify-center text-[9px] font-label-mono-sm text-text-muted hover:text-text-primary" onclick="triggerNextCue()">NEXT</button>
+<button class="aspect-square rounded bg-status-critical/30 border border-status-critical/40 flex items-center justify-center text-[9px] font-label-mono-sm text-text-primary hover:brightness-120" onclick="toggleScreenBlackout()">BLCK</button>
+<button class="aspect-square rounded bg-primary-container border border-primary/40 flex items-center justify-center text-[9px] font-label-mono-sm text-on-primary-container font-bold hover:brightness-120" onclick="quickFlashAlert('FLASH TRIGGER')">FLSH</button>
+<button class="aspect-square rounded bg-surface-card border border-surface-border/40 flex items-center justify-center text-[9px] font-label-mono-sm text-secondary hover:brightness-120" onclick="triggerAudioFeedback('Chime 1')">CHM</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card">C1</button>
+<button class="aspect-square rounded bg-status-warning text-[8px] text-surface-dim font-bold flex items-center justify-center ring-1 ring-status-warning">C2*</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card">C3</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card">C4</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card">C5</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card" onclick="resetCurrentCue()">RST</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card">LOK</button>
+<button class="aspect-square rounded bg-surface-dim text-[8px] text-text-muted flex items-center justify-center hover:bg-surface-card">CFG</button>
+</div>
+</div>
+<!-- BROADCAST HUB & DIRECT LINKS COPY -->
+<div class="mt-auto bg-surface-container-lowest border border-surface-border/60 p-2.5 rounded-xl flex flex-col gap-2">
+<span class="font-label-mono-sm text-[11px] text-text-secondary uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">share</span> Broadcast Links &amp; QR
+            </span>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between bg-surface-card border border-surface-border/40 px-2 py-1 rounded">
+<span class="text-[10px] text-text-muted truncate font-label-mono-sm">stagetimer.io/r/GTS-25?screen=stage</span>
+<button class="p-1 rounded bg-surface-dim hover:bg-primary-container text-text-secondary hover:text-on-primary-container shrink-0" onclick="copyToClipboard('https://stagetimer.io/r/GTS-25?screen=stage')">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-surface-card border border-surface-border/40 px-2 py-1 rounded">
+<span class="text-[10px] text-secondary truncate font-label-mono-sm">stagetimer.io/r/GTS-25?screen=obs-alpha</span>
+<button class="p-1 rounded bg-surface-dim hover:bg-primary-container text-text-secondary hover:text-on-primary-container shrink-0" onclick="copyToClipboard('https://stagetimer.io/r/GTS-25?screen=obs-alpha')">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-border/40 text-[11px] font-label-mono-sm">
+<span class="text-text-muted">Security: PIN #4892 Active</span>
+<span class="text-status-running font-bold">E2EE Verified</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- ===================================================================== -->
+<!-- FOOTER STATUS STRIP                                                   -->
+<!-- ===================================================================== -->
+<footer class="w-full bg-surface-dim border-t border-surface-border/60 mt-auto">
+<div class="w-full px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-label-mono-sm text-[11px]">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-running"></span>
+<span class="text-text-secondary uppercase">WebSocket Connected</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5 text-text-muted">
+<span>Latency:</span>
+<span class="text-primary font-semibold">14ms</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5 text-text-muted">
+<span>Target:</span>
+<span class="text-on-surface font-semibold">OBS Dock #1</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-text-muted">© 2025 Stagetimer Master Room</span>
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>E2EE Active</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- TOAST NOTIFICATION CONTAINER (MICRO-INTERACTIONS) -->
+<div class="fixed bottom-12 right-6 bg-surface-card border border-primary/40 text-text-primary px-4 py-2.5 rounded-xl shadow-2xl transition-all transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2 z-50" id="master-toast">
+<span class="material-symbols-outlined text-primary text-[18px]" id="toast-icon">check_circle</span>
+<span class="font-body-sm text-[12px] font-semibold" id="toast-message">Action processed</span>
+</div>
+<!-- INTERACTIVE APPLICATION LOGIC -->
+<script>
+    // Live TOD Simulators
+    function updateClocks() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const secs = String(now.getSeconds()).padStart(2, '0');
+      const timeStr = `${hrs}:${mins}:${secs}`;
+      
+      const topClock = document.getElementById('top-tod-clock');
+      const masterClock = document.getElementById('master-tod-clock');
+      const pipClock = document.getElementById('pip-tod-clock');
+      
+      if (topClock) topClock.innerText = timeStr;
+      if (masterClock) masterClock.innerText = timeStr;
+      if (pipClock) pipClock.innerText = `${timeStr} TOD`;
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    // High-Precision Master Countdown Simulator with Milliseconds
+    let totalSeconds = 58;
+    let millis = 64;
+    let isRunning = true;
+    let isBlackout = false;
+    let chimeArmed = true;
+    let activeMode = 'warning'; // 'normal', 'warning', 'critical'
+
+    function formatDigits(sec) {
+      const sign = sec < 0 ? "-" : "";
+      const abs = Math.abs(sec);
+      const m = String(Math.floor(abs / 60)).padStart(2, '0');
+      const s = String(abs % 60).padStart(2, '0');
+      return `${sign}${m}:${s}`;
+    }
+
+    function renderDisplay() {
+      const primaryTimer = document.getElementById('master-primary-timer');
+      const primaryMillis = document.getElementById('master-primary-millis');
+      const pipTimer = document.getElementById('pip-master-timer');
+      const queueTimer = document.getElementById('queue-cue2-time');
+
+      const formatted = formatDigits(totalSeconds);
+      if (primaryTimer) primaryTimer.innerText = formatted;
+      if (pipTimer) pipTimer.innerText = formatted;
+      if (queueTimer) queueTimer.innerText = formatted;
+      if (primaryMillis) primaryMillis.innerText = `.${String(millis).padStart(2, '0')}`;
+    }
+
+    // Millisecond loop & second dec
+    setInterval(() => {
+      if (isRunning) {
+        millis -= 4;
+        if (millis < 0) {
+          millis = 99;
+          totalSeconds--;
+          if (totalSeconds <= 0) {
+            setTimerColorMode('critical');
+          }
+          renderDisplay();
+        }
+        const primaryMillis = document.getElementById('master-primary-millis');
+        if (primaryMillis) {
+          primaryMillis.innerText = `.${String(Math.abs(millis)).padStart(2, '0')}`;
+        }
+      }
+    }, 40);
+
+    // Quick Adjustment Functions
+    window.adjustMasterTimer = function(sec) {
+      totalSeconds += sec;
+      renderDisplay();
+      showToast(`Timer adjusted by ${sec > 0 ? '+' : ''}${sec}s`);
+    };
+
+    // Play / Pause Toggle
+    const playPauseBtn = document.getElementById('btn-master-playpause');
+    const playPauseLabel = document.getElementById('label-master-pause');
+    const playPauseIcon = document.getElementById('icon-master-playpause');
+
+    if (playPauseBtn) {
+      playPauseBtn.addEventListener('click', () => {
+        isRunning = !isRunning;
+        if (isRunning) {
+          playPauseLabel.innerText = "HOLD";
+          playPauseIcon.innerText = "pause";
+          showToast("Master Timer Resumed");
+        } else {
+          playPauseLabel.innerText = "RESUME";
+          playPauseIcon.innerText = "play_arrow";
+          showToast("Master Timer Held (Paused)");
+        }
+      });
+    }
+
+    // Mode Color Swapping
+    window.setTimerColorMode = function(mode) {
+      activeMode = mode;
+      const primaryTimer = document.getElementById('master-primary-timer');
+      const pipTimer = document.getElementById('pip-master-timer');
+      const hudPing = document.getElementById('hud-ping-dot');
+      const hudContainer = document.getElementById('hud-timer-container');
+
+      // reset classes
+      primaryTimer.classList.remove('text-status-running', 'text-status-warning', 'text-status-critical', 'animate-pulse');
+      pipTimer.classList.remove('text-status-running', 'text-status-warning', 'text-status-critical', 'animate-pulse');
+      hudPing.classList.remove('bg-status-running', 'bg-status-warning', 'bg-status-critical');
+
+      if (mode === 'normal') {
+        primaryTimer.classList.add('text-status-running');
+        pipTimer.classList.add('text-status-running');
+        hudPing.classList.add('bg-status-running');
+      } else if (mode === 'warning') {
+        primaryTimer.classList.add('text-status-warning');
+        pipTimer.classList.add('text-status-warning');
+        hudPing.classList.add('bg-status-warning');
+      } else if (mode === 'critical') {
+        primaryTimer.classList.add('text-status-critical', 'animate-pulse');
+        pipTimer.classList.add('text-status-critical', 'animate-pulse');
+        hudPing.classList.add('bg-status-critical');
+      }
+      showToast(`Timer state switched to ${mode.toUpperCase()}`);
+    };
+
+    // Next Cue Trigger
+    window.triggerNextCue = function() {
+      totalSeconds = 600; // 10:00 for Q&A
+      setTimerColorMode('normal');
+      document.getElementById('hud-timer-title').innerText = "CUE #3 AUDIENCE Q&A";
+      showToast("Triggered NEXT CUE: Audience Q&A");
+    };
+
+    // Reset Current Cue
+    window.resetCurrentCue = function() {
+      totalSeconds = 1500; // 25:00
+      millis = 0;
+      setTimerColorMode('normal');
+      renderDisplay();
+      showToast("Reset Cue #2 to 25:00");
+    };
+
+    // Screen Blackout
+    window.toggleScreenBlackout = function() {
+      isBlackout = !isBlackout;
+      const stageScreen = document.getElementById('stage-mirror-screen');
+      if (isBlackout) {
+        stageScreen.style.opacity = '0.05';
+        showToast("STAGE BLACKOUT ACTIVATED");
+      } else {
+        stageScreen.style.opacity = '1';
+        showToast("Stage display restored");
+      }
+    };
+
+    // Chime Toggle
+    window.toggleChimeState = function() {
+      chimeArmed = !chimeArmed;
+      const label = document.getElementById('chime-state-label');
+      if (chimeArmed) {
+        label.innerText = "Dante Armed";
+        showToast("Audio Chimes Armed");
+      } else {
+        label.innerText = "Muted";
+        showToast("Audio Chimes Muted");
+      }
+    };
+
+    // Flash Messaging
+    window.quickFlashAlert = function(msg) {
+      const banner = document.getElementById('pip-flash-banner');
+      const text = document.getElementById('pip-flash-text');
+      if (banner && text) {
+        text.innerText = `[OPERATOR]: ${msg}`;
+        banner.classList.remove('hidden');
+      }
+      showToast(`FLASH SENT: "${msg}"`);
+    };
+
+    window.sendCustomFlash = function() {
+      const input = document.getElementById('custom-flash-input');
+      if (input && input.value.trim() !== "") {
+        quickFlashAlert(input.value.trim());
+        input.value = "";
+      }
+    };
+
+    // Audio Trigger
+    window.triggerAudioFeedback = function(soundName) {
+      showToast(`Audio: ${soundName} dispatched via Dante Out 1-2`);
+    };
+
+    // Dropdown Toggles
+    window.toggleDropdown = function(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    };
+
+    // Add New Cue
+    window.addNewCue = function() {
+      const titleInput = document.getElementById('new-cue-title');
+      const durInput = document.getElementById('new-cue-duration');
+      if (titleInput && titleInput.value.trim() !== '') {
+        showToast(`Added new cue: "${titleInput.value.trim()}" (${durInput.value})`);
+        titleInput.value = '';
+      }
+    };
+
+    // Clipboard copy helper
+    window.copyToClipboard = function(text) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+      showToast("Copied link to clipboard!");
+    };
+
+    // Toast UI notification
+    function showToast(msg) {
+      const toast = document.getElementById('master-toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (toast && toastMsg) {
+        toastMsg.innerText = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2200);
+      }
+    }
+  </script>
+</body></html>

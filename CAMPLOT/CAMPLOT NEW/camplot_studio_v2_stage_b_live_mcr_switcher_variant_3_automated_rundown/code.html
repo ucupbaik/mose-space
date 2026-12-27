@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Stage B Automated Rundown Conductor &amp; Showcaller Macro Timeline</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#00dbe9",
+            "secondary-fixed": "#5bffa0",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#2c3039",
+            "surface-bright": "#353942",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "inverse-primary": "#006970",
+            "on-background": "#dfe2ee",
+            "surface-container-high": "#262a33",
+            "on-secondary-fixed-variant": "#00522b",
+            "primary-fixed": "#7df4ff",
+            "outline-variant": "#3b494b",
+            "on-secondary": "#00391c",
+            "on-primary-container": "#006970",
+            "on-surface": "#dfe2ee",
+            "secondary": "#d0ffda",
+            "surface-variant": "#31353e",
+            "tertiary-container": "#ffcecc",
+            "surface-container-low": "#181c24",
+            "on-primary": "#00363a",
+            "surface-tint": "#00dbe9",
+            "on-secondary-fixed": "#00210e",
+            "tertiary": "#fff4f3",
+            "surface-container": "#1c2028",
+            "on-secondary-container": "#006c3b",
+            "primary": "#dbfcff",
+            "inverse-surface": "#dfe2ee",
+            "surface": "#0f131c",
+            "on-primary-fixed": "#002022",
+            "outline": "#849495",
+            "on-primary-fixed-variant": "#004f54",
+            "secondary-container": "#07f68e",
+            "surface-dim": "#0f131c",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-container": "#c00029",
+            "on-tertiary-fixed-variant": "#92001d",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#410007",
+            "secondary-fixed-dim": "#00e382",
+            "surface-container-highest": "#31353e",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#0a0e16",
+            "on-tertiary": "#680012",
+            "primary-container": "#00f0ff",
+            "tertiary-fixed": "#ffdad8",
+            "background": "#0f131c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-sm": "0.375rem",
+            "margin-mobile": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "1.5rem",
+            "margin": "0.75rem",
+            "gutter-mobile": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-tally": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "label-timecode": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2d4a;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 36, 66, 0.8)); }
+      50% { opacity: 0.4; }
+    }
+    .pulse-record {
+      animation: pulse-red 1.2s infinite;
+    }
+    @keyframes playhead-glow {
+      0%, 100% { opacity: 0.9; box-shadow: 0 0 10px rgba(0, 240, 255, 0.8); }
+      50% { opacity: 0.6; box-shadow: 0 0 4px rgba(0, 240, 255, 0.4); }
+    }
+    .playhead-line {
+      animation: playhead-glow 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased overflow-x-hidden select-none font-body-sm">
+<!-- ========================================================================================= -->
+<!-- TOP MASTER BROADCAST APP BAR -->
+<!-- ========================================================================================= -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant fixed top-0 left-0 right-0 z-50">
+<!-- Left: Brand & Stage Flag -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+<span class="bg-surface-container-high text-primary-container px-1 py-0.5 rounded text-label-data-sm font-label-data-sm uppercase tracking-wider border border-outline-variant">VARIANT 3 • CONDUCTOR</span>
+</div>
+<!-- Live Stage Flag & Status Badge -->
+<div class="hidden sm:flex items-center gap-space-xs pl-space-md border-l border-outline-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+<div class="flex flex-col">
+<span class="text-label-tally font-label-tally text-amber-400 leading-none">STAGE B: SHOW RUNNER ACTIVE</span>
+<span class="text-label-data-sm font-label-data-sm text-primary-container leading-tight">CHRONO-CORE: EP 1 // CUE 01.0 PLAYING</span>
+</div>
+</div>
+</div>
+<!-- Center: Primary Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>MCR Switcher</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>2D Stage</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>3D Viewfinder</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>PTZ Telemetry</span>
+</a>
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-headline-sm text-headline-sm flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[15px]">auto_videotracking</span>
+<span>Shot Rundown Conductor</span>
+</a>
+</nav>
+<!-- Right: Master Clock, Sync Status & Production Triggers -->
+<div class="flex items-center gap-space-md">
+<!-- Master SMPTE Timecode -->
+<div class="hidden xl:flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1 border border-outline-variant rounded">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant">TC:</span>
+<span class="text-label-timecode font-label-timecode text-primary-fixed tracking-wider">07:15:28:14</span>
+<span class="text-label-data-sm font-label-data-sm text-amber-400 bg-amber-950/60 px-1 border border-amber-800 rounded">DF</span>
+<span class="text-outline-variant">|</span>
+<span class="text-label-data-sm font-label-data-sm text-secondary-fixed flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">lock</span> ST 2059 PTP: LOCKED
+        </span>
+</div>
+<!-- Conductor Macro Control Buttons -->
+<div class="flex items-center gap-space-xs">
+<button class="bg-primary-container/20 hover:bg-primary-container/30 text-primary-container border border-primary-container/60 px-2 py-1 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider active:scale-[0.99] transition-none flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span>
+          RESET TIMELINE
+        </button>
+<button class="bg-secondary-container hover:bg-secondary-fixed text-surface border border-secondary-container px-2.5 py-1 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider active:scale-[0.99] transition-none shadow-[0_0_10px_rgba(0,245,141,0.4)] flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">play_circle</span>
+          ARM MACRO STACK
+        </button>
+<!-- Master Recording Badge -->
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-red-500/50">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600 pulse-record"></span>
+<span class="text-label-data-sm font-label-data-sm text-red-400 font-bold uppercase">REC [PRORES]</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ========================================================================================= -->
+<!-- LEFT SLIM MODULAR DOCK NAV -->
+<!-- ========================================================================================= -->
+<aside class="fixed left-0 top-12 bottom-0 w-56 z-40 flex flex-col justify-between py-space-sm border-r border-outline-variant bg-surface-container-low hidden lg:flex">
+<div>
+<div class="px-space-md pb-space-sm border-b border-outline-variant">
+<div class="flex items-center gap-space-xs text-headline-sm font-headline-sm font-bold text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[18px]">view_in_ar</span>
+<span>STAGE B: VOL-01</span>
+</div>
+<p class="text-label-data-sm font-label-data-sm text-on-surface-variant uppercase mt-0.5">TIMELINE CONDUCTOR</p>
+</div>
+<!-- Navigation Tabs -->
+<nav class="mt-space-sm flex flex-col">
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+<span class="text-label-data-sm font-label-data-sm">Stage Plot 2D</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span class="text-label-data-sm font-label-data-sm">Virtual Frustum</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+<span class="text-label-data-sm font-label-data-sm">PTZ Telemetry</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+<span class="text-label-data-sm font-label-data-sm">Multiview Tally</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-primary-container bg-surface-container border-l-2 border-primary-container font-bold transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">format_list_numbered</span>
+<span class="text-label-data-sm font-label-data-sm">Rundown Conductor</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+<span class="text-label-data-sm font-label-data-sm">Macro Triggers</span>
+</a>
+</nav>
+<!-- Show Timing Summary Widget -->
+<div class="mx-space-md mt-space-md p-space-xs bg-surface-container-lowest border border-outline-variant rounded">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant">SHOW PROGRESS</span>
+<span class="text-[9px] font-label-data-sm text-secondary-fixed bg-green-950/70 px-1 rounded border border-green-700/50">ON SCHEDULE</span>
+</div>
+<div class="mt-1.5 space-y-1">
+<div class="flex justify-between text-label-data-sm font-label-data-sm">
+<span class="text-outline">Planned Rundown</span>
+<span class="text-on-surface">14 Cues / 42:00</span>
+</div>
+<div class="flex justify-between text-label-data-sm font-label-data-sm">
+<span class="text-outline">Elapsed Time</span>
+<span class="text-primary-container font-bold">12:44</span>
+</div>
+<div class="flex justify-between text-label-data-sm font-label-data-sm">
+<span class="text-outline">Auto Advance</span>
+<span class="text-secondary-fixed">ENABLED (ARMED)</span>
+</div>
+</div>
+</div>
+<!-- Auto-trigger safety interlocking indicator -->
+<div class="mx-space-md mt-space-sm p-space-xs bg-surface-container-high/40 border border-outline-variant/60 rounded">
+<div class="flex items-center gap-1.5 text-[10px] text-amber-300 font-label-data-sm">
+<span class="material-symbols-outlined text-[14px]">gavel</span>
+<span>SHOWCALLER LOCKOUT</span>
+</div>
+<div class="text-[9px] text-outline mt-0.5">Spacebar mapped to TAKE NEXT CUE</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="border-t border-outline-variant pt-space-xs">
+<div class="px-space-md py-1 text-[9px] font-label-data-sm text-outline border-t border-outline-variant/40 flex justify-between">
+<span>CAMPLOT SHOWRUNNER</span>
+<span class="text-primary-container">NODE-B PRIMARY</span>
+</div>
+</div>
+</aside>
+<!-- ========================================================================================= -->
+<!-- MAIN INTERFACE VIEWPORT (Between Left Nav and Right Cue Stack) -->
+<!-- ========================================================================================= -->
+<main class="lg:pl-56 xl:pr-80 pt-12 pb-14 min-h-screen bg-surface-container-lowest">
+<div class="p-space-sm space-y-space-sm">
+<!-- ========================================================================================= -->
+<!-- SECTION 1: UPPER SPLIT VIEWPORT - DUAL PROGRAM & PREVIEW WITH TELEPROMPTER & CLOCKS -->
+<!-- ========================================================================================= -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-sm">
+<!-- PGM OUT (CAM 01 CRANE - LIVE ON AIR) -->
+<div class="bg-surface-container-low border-2 border-red-500 rounded p-1 shadow-[0_0_14px_rgba(255,36,66,0.35)] relative flex flex-col">
+<!-- Header Strip -->
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-lowest/90 border-b border-red-500/40 text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-2">
+<span class="bg-red-600 text-white font-label-tally px-1.5 py-0.5 rounded tracking-widest text-[10px] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> PGM LIVE
+              </span>
+<span class="font-bold text-on-surface">CAM 01: 30ft Technocrane</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant">ARRI Alexa 35 • 21mm</span>
+</div>
+<!-- Countdown Clock to Next Cue -->
+<div class="flex items-center gap-2">
+<span class="text-red-400 bg-red-950/80 px-1.5 py-0.5 border border-red-800 rounded font-label-timecode text-label-data-sm">
+                CUE REMAINING: -02:18
+              </span>
+<span class="text-secondary-fixed">STYPE: LOCKED</span>
+</div>
+</div>
+<!-- Video Viewport Frame with ICVFX Render -->
+<div class="relative w-full aspect-video bg-black overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="Cinematic production monitor feed from an ARRI Alexa 35 camera capturing a live sci-fi cryo chamber virtual production stage. A massive curved LED volume displays high-tech glowing cryogenic pods with deep blue and electric cyan luminescence. In the foreground, an actor dressed in an astronaut suit looks toward the light. A crisp high-contrast broadcast crosshair overlay sits in the center with technical frame guides and tally red border markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK4rbbx0eGuXT1aT4BtH7vJCpOxrOuUTWGGtNJRIU2reKUyIOEaw9cP2sW2-KAjCp5jzMpmuCQb6zTFKYolOo-1DQZOr5xIovWqahBKpzuwXho1L_f3dAb9NbA4elA6IitWmqatpMy3RevJK4XaByQy43UTMTQuT0z0Hk5K_fgaCdkRt8Asgi-6oGFY83bTGpcboWzPS3xCv0Ty2b49XN1Ud5ih-HltmIDq-Lz0a5nzN00GmgwMrPt"/>
+<!-- Broadcast Heads-Up Display Overlays -->
+<div class="absolute inset-0 pointer-events-none p-2 flex flex-col justify-between">
+<!-- Safe Action / Title Hairline Guides -->
+<div class="absolute inset-4 border border-white/20 border-dashed"></div>
+<!-- Reticle -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-6 h-6 border-t border-b border-primary-container/80"></div>
+<div class="h-6 w-6 border-l border-r border-primary-container/80 absolute"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-red-500"></div>
+</div>
+<!-- Active Talent Teleprompter Overlay -->
+<div class="self-center mt-2 bg-black/85 backdrop-blur-md border border-cyan-500/50 px-3 py-1.5 rounded-lg max-w-[85%] text-center pointer-events-none">
+<div class="text-[9px] font-label-data-sm text-primary-container uppercase font-bold tracking-wider mb-0.5">TALENT PROMPTER • CUE 01.0 (ACTOR 1 - MARK ALPHA)</div>
+<p class="text-[12px] font-body-md text-white font-medium italic leading-snug">"The cryogenic core stabilization sequence has begun... Initiate protocol Theta immediately."</p>
+</div>
+<!-- Bottom Left Stats HUD -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant p-1 rounded max-w-max text-[9px] font-label-data-sm text-on-surface space-y-0.5">
+<div class="text-red-400 font-bold">CURRENT CUE: 01.0 COLD TEASER</div>
+<div>LENS ENC: 21.2mm | FOCUS DIST: 11' 4"</div>
+</div>
+</div>
+</div>
+<!-- Bottom Cue Status Readout -->
+<div class="px-space-sm py-1 bg-surface-container-lowest flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant border-t border-outline-variant">
+<span class="text-red-400 font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-red-600"></span>
+              ACTIVE AUTOMATION MACRO: [CRANE_SWEEP_IN_CHAMBER_V03]
+            </span>
+<span class="text-outline">AUTO TRANSITION IN: 02:18</span>
+</div>
+</div>
+<!-- PVW NEXT (CAM 02 PEDESTAL - PREVIEW ARMED) -->
+<div class="bg-surface-container-low border-2 border-secondary-container rounded p-1 shadow-[0_0_12px_rgba(0,245,141,0.28)] relative flex flex-col">
+<!-- Header Strip -->
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-lowest/90 border-b border-secondary-container/40 text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container text-surface font-label-tally px-1.5 py-0.5 rounded tracking-widest text-[10px] flex items-center gap-1 font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-surface"></span> PVW NEXT
+              </span>
+<span class="font-bold text-on-surface">CAM 02: Motorized Pedestal</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant">RED V-Raptor • Cooke 50mm</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-secondary-fixed bg-green-950/70 px-1.5 py-0.5 border border-green-700/50 rounded font-label-timecode text-label-data-sm">
+                TRANSITION QUEUED
+              </span>
+<span class="text-primary-container">MO-SYS: 24/24</span>
+</div>
+</div>
+<!-- Video Viewport Frame with Preview Render -->
+<div class="relative w-full aspect-video bg-black overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="Technical preview video monitor view from a RED V-Raptor 8K digital cinema camera mounted on a motorized studio pedestal. The scene frames actor Mark Beta standing before a glowing sci-fi holographic terminal interface on an LED volume stage. Cyan lighting ribbons trace the control console while soft emerald and carbon ambient tones envelop the background environment. A green preview broadcast overlay frame surrounds the composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm-S6WkVn7BDfqG5y7dP0KkjbviLJd0wMYhEABqIVI1IBcWYA9agI_vgDgSK54m9EG6pvTBncdTIZeiEAvjDuDYvB0ehu8ACmlxXdoZS9Jcs4BAQSUYe4xU5YzaXHfi2EF6_ew1fpp8tbGOQ5E81Bw7kcjABaPi07o7x-HQHoTMIKAI85h-Pj0HyvDvQFOc36KQY6-epHgJMWc1DloiXb0cC9lpFzWQi9-3YvnBcLyb8Z4d_Qw95Vz"/>
+<!-- Broadcast Heads-Up Display Overlays -->
+<div class="absolute inset-0 pointer-events-none p-2 flex flex-col justify-between">
+<!-- Safe Title Guides -->
+<div class="absolute inset-4 border border-secondary-container/30 border-dashed"></div>
+<!-- Reticle -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-4 h-4 border border-secondary-fixed/70"></div>
+</div>
+<!-- Upcoming Cue Prompter Preview -->
+<div class="self-center mt-2 bg-black/85 backdrop-blur-md border border-secondary-fixed/40 px-3 py-1.5 rounded-lg max-w-[85%] text-center pointer-events-none">
+<div class="text-[9px] font-label-data-sm text-secondary-fixed uppercase font-bold tracking-wider mb-0.5">NEXT TELEPROMPTER • CUE 02.0 (ACTOR 2 - MARK BETA)</div>
+<p class="text-[12px] font-body-md text-white font-medium italic leading-snug">"Pressure breach in Sector 4. The containment field is failing at ninety percent capacity!"</p>
+</div>
+<!-- Bottom Left Stats HUD -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant p-1 rounded max-w-max text-[9px] font-label-data-sm text-on-surface space-y-0.5">
+<div class="text-secondary-fixed font-bold">ARMED FOR CUE: 02.0 ACTOR DIALOG</div>
+<div>PEDESTAL TARGET: MARK BETA (TERMINAL)</div>
+</div>
+</div>
+</div>
+<!-- Bottom Cue Standby Readout -->
+<div class="px-space-sm py-1 bg-surface-container-lowest flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant border-t border-outline-variant">
+<span class="text-secondary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+              PRESET: DVE DISSOLVE 1.0s + NDISPLAY WORLD STREAMING SHIFT
+            </span>
+<span class="text-primary-container">AUDIO ROUTE: MICS 1&amp;2 AUTO-DUCK</span>
+</div>
+</div>
+</section>
+<!-- ========================================================================================= -->
+<!-- SECTION 2: MULTI-TRACK BROADCAST TIMELINE & AUTOMATION CONDUCTOR (LOWER HALF) -->
+<!-- ========================================================================================= -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-space-sm flex flex-col space-y-space-xs">
+<!-- Timeline Bar Header: Controls & Transport -->
+<div class="flex flex-wrap items-center justify-between pb-space-xs border-b border-outline-variant gap-2">
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary-container text-[20px]">auto_videotracking</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Automated Cue Sequencing &amp; Macro Timeline</span>
+</div>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-[10px] font-label-data-sm text-primary-container border border-outline-variant">
+            ACTIVE PLAYHEAD: CUE 01.0 (00:42 / 03:00)
+          </span>
+</div>
+<!-- Timeline Playback Transport Buttons -->
+<div class="flex items-center gap-1.5">
+<button class="p-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded border border-outline-variant" title="Jump to Beginning">
+<span class="material-symbols-outlined text-[16px]">first_page</span>
+</button>
+<button class="p-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded border border-outline-variant" title="Previous Cue">
+<span class="material-symbols-outlined text-[16px]">skip_previous</span>
+</button>
+<button class="px-2.5 py-1 bg-secondary-container text-surface rounded text-[11px] font-label-tally font-bold flex items-center gap-1 shadow-[0_0_8px_rgba(0,245,141,0.5)]" title="Play / Pause Timeline">
+<span class="material-symbols-outlined text-[15px]">pause</span>
+<span>PLAYING</span>
+</button>
+<button class="p-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded border border-outline-variant" title="Next Cue">
+<span class="material-symbols-outlined text-[16px]">skip_next</span>
+</button>
+<button class="p-1 bg-surface-container hover:bg-surface-container-high text-on-surface rounded border border-outline-variant" title="Stop &amp; Rewind Cue">
+<span class="material-symbols-outlined text-[16px]">stop</span>
+</button>
+<div class="h-4 w-px bg-outline-variant mx-1"></div>
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant">ZOOM:</span>
+<button class="px-1.5 py-0.5 bg-surface-container text-[10px] font-label-data-sm border border-outline-variant rounded">1x</button>
+<button class="px-1.5 py-0.5 bg-primary-container/20 text-primary-container text-[10px] font-label-data-sm border border-primary-container rounded font-bold">2x</button>
+</div>
+</div>
+<!-- Synchronized Timeline Viewport (Multi-track) -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded overflow-x-auto min-h-[260px] select-none">
+<!-- Time Ruler Header -->
+<div class="flex items-center h-7 bg-surface-container border-b border-outline-variant text-[9px] font-label-data-sm text-outline min-w-[900px]">
+<div class="w-48 px-2 shrink-0 border-r border-outline-variant font-bold text-on-surface flex items-center justify-between">
+<span>TRACK AUTOMATION</span>
+<span class="text-primary-container">SMPTE TC</span>
+</div>
+<div class="flex-1 flex justify-between px-4 font-mono">
+<span>00:00:00</span>
+<span>00:00:30</span>
+<span class="text-primary-container font-bold">00:00:42 [NOW]</span>
+<span>00:01:00</span>
+<span>00:01:30</span>
+<span>00:02:00</span>
+<span>00:02:30</span>
+<span>00:03:00 [TRANSITION]</span>
+<span>00:03:30</span>
+<span>00:04:00</span>
+<span>00:04:30</span>
+<span>00:05:00</span>
+</div>
+</div>
+<!-- Container for Tracks and the Global Scrub/Playhead -->
+<div class="relative min-w-[900px]">
+<!-- Glowing Playhead Line at 28% Progress (00:42 within 03:00) -->
+<div class="absolute top-0 bottom-0 left-[28%] w-0.5 bg-primary-container z-30 playhead-line pointer-events-none">
+<!-- Playhead Handle Pin -->
+<div class="absolute -top-6 -left-2 bg-primary-container text-on-primary-container text-[8px] font-label-tally px-1 py-0.5 rounded shadow flex items-center gap-0.5 font-bold">
+<span class="material-symbols-outlined text-[10px]">arrow_drop_down</span> 00:42
+          </div>
+</div>
+<!-- TRACK 1: Video Switcher Bus (Cut / Dissolve Cues) -->
+<div class="flex items-center h-10 border-b border-outline-variant/50 hover:bg-surface-container-low/40">
+<div class="w-48 px-2 shrink-0 border-r border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[14px] text-red-500">videocam</span>
+<span class="font-bold">VIDEO SWITCHER BUS</span>
+</div>
+<span class="text-[8px] bg-red-950 text-red-400 px-1 rounded">M/E 1</span>
+</div>
+<div class="flex-1 relative h-full flex items-center px-1">
+<!-- Segment 1: CAM 01 Active Crane Sweep -->
+<div class="absolute left-0 w-[58%] h-7 bg-red-950/80 border border-red-500/80 rounded flex items-center px-2 justify-between text-[9px] font-label-data-sm text-white shadow-sm overflow-hidden">
+<div class="flex items-center gap-1 truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+<span class="font-bold">CAM 01 [CRANE HERO SWEEP]</span>
+<span class="text-red-300">PGM DIRECT</span>
+</div>
+<span class="text-red-300 font-mono">00:00 - 03:00</span>
+</div>
+<!-- Transition Diamond Marker -->
+<div class="absolute left-[58%] -ml-2.5 z-20 w-5 h-5 bg-amber-400 rotate-45 border border-black flex items-center justify-center shadow" title="DVE Warp Dissolve: 1.0s">
+<span class="rotate-[-45deg] text-[7px] text-black font-extrabold">DVE</span>
+</div>
+<!-- Segment 2: CAM 02 Queued Pedestal Shot -->
+<div class="absolute left-[58%] w-[42%] h-7 bg-secondary-container/20 border border-secondary-fixed/60 rounded flex items-center px-3 justify-between text-[9px] font-label-data-sm text-secondary-fixed shadow-sm overflow-hidden">
+<div class="flex items-center gap-1 truncate">
+<span class="font-bold">CAM 02 [PEDESTAL DIALOG MARK]</span>
+<span class="text-outline">CUT CUE 02.0</span>
+</div>
+<span class="text-outline font-mono">03:00 - 05:20</span>
+</div>
+</div>
+</div>
+<!-- TRACK 2: Unreal nDisplay Level Streaming / World Shift -->
+<div class="flex items-center h-10 border-b border-outline-variant/50 hover:bg-surface-container-low/40">
+<div class="w-48 px-2 shrink-0 border-r border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[14px] text-primary-container">view_in_ar</span>
+<span class="font-bold">nDISPLAY / WORLD SHIFT</span>
+</div>
+<span class="text-[8px] bg-cyan-950 text-cyan-300 px-1 rounded">NODE-01</span>
+</div>
+<div class="flex-1 relative h-full flex items-center px-1">
+<!-- Segment 1: Cryo Core Chamber Environment -->
+<div class="absolute left-0 w-[58%] h-7 bg-cyan-950/70 border border-cyan-500/70 rounded flex items-center px-2 justify-between text-[9px] font-label-data-sm text-cyan-200 overflow-hidden">
+<span class="truncate font-bold">LEVEL: SciFi_CryoBay_Int_Active (Sub-level CryoPods_Lit)</span>
+<span class="text-[8px] bg-cyan-900/60 px-1 rounded">60 FPS LOCKED</span>
+</div>
+<!-- Streaming Trigger Event Trigger Point -->
+<div class="absolute left-[55%] z-20 -top-1 bottom-1 w-1 bg-amber-400 border-l border-r border-black" title="Trigger Pre-Stream: Terminal Corridor"></div>
+<!-- Segment 2: Terminal Corridor Streaming -->
+<div class="absolute left-[58%] w-[42%] h-7 bg-surface-container-high border border-outline-variant rounded flex items-center px-2 justify-between text-[9px] font-label-data-sm text-on-surface overflow-hidden">
+<span class="truncate">PRE-LOAD: CommandTerminal_SectorB (Vol Frustum Offset: +1.2m)</span>
+<span class="text-outline font-mono">WARM CACHE OK</span>
+</div>
+</div>
+</div>
+<!-- TRACK 3: DSK AR Lower-Third & HUD Graphics -->
+<div class="flex items-center h-10 border-b border-outline-variant/50 hover:bg-surface-container-low/40">
+<div class="w-48 px-2 shrink-0 border-r border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[14px] text-amber-400">layers</span>
+<span class="font-bold">DSK AR / HUD OVERLAYS</span>
+</div>
+<span class="text-[8px] bg-amber-950 text-amber-300 px-1 rounded">DSK 1&amp;2</span>
+</div>
+<div class="flex-1 relative h-full flex items-center px-1">
+<!-- Segment 1: Lower Third Bug -->
+<div class="absolute left-0 w-[20%] h-7 bg-amber-950/60 border border-amber-500/70 rounded flex items-center px-2 text-[9px] font-label-data-sm text-amber-200 truncate">
+              DSK 1: "CHRONO-CORE REVEAL"
+            </div>
+<!-- Segment 2: Holographic HUD Analysis -->
+<div class="absolute left-[22%] w-[36%] h-7 bg-primary-container/20 border border-primary-container/70 rounded flex items-center px-2 text-[9px] font-label-data-sm text-primary-container truncate font-bold">
+              DSK 2: HERO AR RETICLE &amp; CRYO GAUGES
+            </div>
+<!-- Segment 3: Actor Mark Graphic Cue -->
+<div class="absolute left-[62%] w-[38%] h-7 bg-surface-container border border-outline-variant/60 rounded flex items-center px-2 text-[9px] font-label-data-sm text-outline truncate">
+              QUEUED: DSK 2 "COMMANDER DR. VANCE // BIO-STATUS CRITICAL"
+            </div>
+</div>
+</div>
+<!-- TRACK 4: Shure Axient Automix & Mic Ducking -->
+<div class="flex items-center h-10 border-b border-outline-variant/50 hover:bg-surface-container-low/40">
+<div class="w-48 px-2 shrink-0 border-r border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed">graphic_eq</span>
+<span class="font-bold">SHURE AXIENT AUTOMIX</span>
+</div>
+<span class="text-[8px] bg-green-950 text-green-300 px-1 rounded">DANTE 16</span>
+</div>
+<div class="flex-1 relative h-full flex items-center px-1">
+<!-- Audio Level 1 -->
+<div class="absolute left-0 w-[58%] h-7 bg-surface-container-high/60 border border-secondary-fixed/40 rounded flex items-center px-2 justify-between text-[9px] font-label-data-sm text-secondary-fixed">
+<span class="truncate">MIC 01 (ASTRONAUT LAV): ACTIVE -14dB • SOUNDSCAPE SFX DUCK -6dB</span>
+<span class="text-[8px] text-outline">PTP SYNC</span>
+</div>
+<!-- Audio Cue 2 Duck -->
+<div class="absolute left-[58%] w-[42%] h-7 bg-surface-container-high/60 border border-secondary-fixed/40 rounded flex items-center px-2 justify-between text-[9px] font-label-data-sm text-secondary-fixed">
+<span class="truncate">CROSS-FADE: MIC 02 (MARK BETA DIALOG) BOOST +3dB • REVERB SEND 1</span>
+<span class="text-[8px] text-outline">AUTO CUE</span>
+</div>
+</div>
+</div>
+<!-- TRACK 5: Stage DMX Lighting Look & Strobe -->
+<div class="flex items-center h-10 hover:bg-surface-container-low/40">
+<div class="w-48 px-2 shrink-0 border-r border-outline-variant flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[14px] text-amber-400">wb_incandescent</span>
+<span class="font-bold">STAGE DMX LOOK / STROBE</span>
+</div>
+<span class="text-[8px] bg-amber-950 text-amber-300 px-1 rounded">ART-NET</span>
+</div>
+<div class="flex-1 relative h-full flex items-center px-1">
+<!-- Light Cue 1 -->
+<div class="absolute left-0 w-[50%] h-7 bg-amber-950/40 border border-amber-600/50 rounded flex items-center px-2 text-[9px] font-label-data-sm text-amber-300 truncate">
+              CUE DMX 101: "DEEP CRYO BLUE PULSE + ROE CEILING AMBIENT 40%"
+            </div>
+<!-- Strobe Burst Trigger at 02:45 -->
+<div class="absolute left-[50%] w-[8%] h-7 bg-amber-500 border border-white rounded flex items-center justify-center text-[8px] font-label-tally text-black font-extrabold shadow">
+              STROBE
+            </div>
+<!-- Light Cue 2 -->
+<div class="absolute left-[58%] w-[42%] h-7 bg-red-950/40 border border-red-500/50 rounded flex items-center px-2 text-[9px] font-label-data-sm text-red-300 truncate">
+              CUE DMX 102: "ALARM RED WASH + TERMINAL EMERALD ACCENTS"
+            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro Macro Execution Status Strip -->
+<div class="flex flex-wrap items-center justify-between px-space-xs pt-1 text-label-data-sm font-label-data-sm text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span class="text-secondary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+            MACRO SEQUENCE ENGINE: ARMED (5 BUSES INTERLOCKED)
+          </span>
+<span class="text-outline">NEXT SYNC DISPATCH: 00:02:18</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">TRIGGER PROTOCOL:</span>
+<span class="text-primary-container font-bold">OSC / MIDI / SMPTE-LTC HYBRID</span>
+</div>
+</div>
+</section>
+<!-- ========================================================================================= -->
+<!-- SECTION 3: SYSTEM HEALTH TELEMETRY BANNER -->
+<!-- ========================================================================================= -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-space-xs grid grid-cols-2 sm:grid-cols-4 gap-space-sm text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">network_check</span>
+<div>
+<span class="text-outline block text-[9px]">ST 2110-20 BANDWIDTH</span>
+<span class="text-on-surface font-bold text-[11px]">48.2 Gbps / 100G LINK</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">hard_drive</span>
+<div>
+<span class="text-outline block text-[9px]">QNAP NVMe MASTER INGEST</span>
+<span class="text-secondary-fixed font-bold text-[11px]">WRITING: ProRes 4444 XQ</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">graphic_eq</span>
+<div>
+<span class="text-outline block text-[9px]">DANTE AUDIO BUS</span>
+<span class="text-on-surface font-bold text-[11px]">16-CH PTP SYNC NOMINAL</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-400 text-[18px]">bolt</span>
+<div>
+<span class="text-outline block text-[9px]">STAGE DMX LIGHTING BRIDGE</span>
+<span class="text-amber-400 font-bold text-[11px]">ART-NET ARMED • UNIVERSE 4</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- ========================================================================================= -->
+<!-- RIGHT RAIL: STAGE B RUNDOWN CUE STACK (Cues 01.0 - 05.0) -->
+<!-- ========================================================================================= -->
+<aside class="fixed right-0 top-12 bottom-14 w-80 z-40 bg-surface-container-low border-l border-outline-variant flex flex-col justify-between hidden xl:flex">
+<!-- Header -->
+<div class="px-space-md py-space-sm border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">playlist_play</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Stage B Rundown Stack</span>
+</div>
+<span class="text-[9px] font-label-data-sm bg-primary-container/20 text-primary-container px-1.5 py-0.5 rounded border border-primary-container/40">5 CUES QUEUED</span>
+</div>
+<div class="flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant mt-1">
+<span>EPISODE 1: "PROMETHEUS DRIFT"</span>
+<span class="text-secondary-fixed">AUTO-ADVANCE ON</span>
+</div>
+</div>
+<!-- Scrollable Cue Cards Stack -->
+<div class="flex-1 overflow-y-auto p-space-sm space-y-space-xs">
+<!-- CUE 01.0 (CURRENT LIVE CUE) -->
+<div class="bg-red-950/40 border-2 border-red-500 rounded p-space-xs relative shadow-[0_0_10px_rgba(255,36,66,0.3)]">
+<div class="flex items-center justify-between text-[10px] font-label-tally">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+<span class="text-red-400 font-extrabold">CUE 01.0 • ON AIR</span>
+</div>
+<span class="bg-red-600 text-white px-1.5 py-0.2 rounded text-[8px]">ACTIVE NOW</span>
+</div>
+<div class="text-[12px] font-headline-sm font-bold text-white mt-1">Cold Teaser: Holographic Core Reveal</div>
+<div class="text-[10px] text-on-surface-variant mt-0.5">Hero Crane sweep across cryogenic chamber; Dr. Vance opening monologue.</div>
+<!-- Cue Telemetry Mini Grid -->
+<div class="mt-2 grid grid-cols-2 gap-1 text-[9px] font-label-data-sm bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/60">
+<div><span class="text-outline">DUR:</span> <span class="text-on-surface font-bold">03:00</span></div>
+<div><span class="text-outline">ELAPSED:</span> <span class="text-red-400 font-bold">00:42</span></div>
+<div><span class="text-outline">CAM:</span> <span class="text-primary-container">CAM 01 (Crane)</span></div>
+<div><span class="text-outline">REMAIN:</span> <span class="text-amber-400 font-bold">-02:18</span></div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high h-1 rounded mt-1.5 overflow-hidden">
+<div class="bg-red-500 h-full" style="width: 23%"></div>
+</div>
+</div>
+<!-- CUE 02.0 (ARMED NEXT CUE) -->
+<div class="bg-secondary-container/10 border-2 border-secondary-container rounded p-space-xs relative shadow-[0_0_10px_rgba(0,245,141,0.25)]">
+<div class="flex items-center justify-between text-[10px] font-label-tally">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-secondary-fixed font-bold">CUE 02.0 • ARMED NEXT</span>
+</div>
+<span class="bg-secondary-container text-surface px-1.5 py-0.2 rounded text-[8px] font-bold">STANDBY</span>
+</div>
+<div class="text-[12px] font-headline-sm font-bold text-on-surface mt-1">Actor Dialog: Terminal Station</div>
+<div class="text-[10px] text-on-surface-variant mt-0.5">Motorized pedestal tracking Mark Beta at control deck. Hologram HUD AR layer in.</div>
+<!-- Cue Details Grid -->
+<div class="mt-2 grid grid-cols-2 gap-1 text-[9px] font-label-data-sm bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/60">
+<div><span class="text-outline">DUR:</span> <span class="text-on-surface">02:20</span></div>
+<div><span class="text-outline">AUTO-IN:</span> <span class="text-secondary-fixed font-bold">T-02:18</span></div>
+<div><span class="text-outline">CAM:</span> <span class="text-secondary-fixed">CAM 02 (Pedestal)</span></div>
+<div><span class="text-outline">TRANS:</span> <span class="text-primary-container">DVE WARP 1.0s</span></div>
+</div>
+<div class="mt-1 flex items-center justify-between text-[8px] font-label-data-sm text-secondary-fixed">
+<span>MACROS READY: nDisplay Shift + Dante Duck</span>
+<span class="material-symbols-outlined text-[13px]">done_all</span>
+</div>
+</div>
+<!-- CUE 03.0 -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline rounded p-space-xs relative">
+<div class="flex items-center justify-between text-[10px] font-label-tally">
+<span class="text-on-surface-variant font-bold">CUE 03.0 • QUEUED</span>
+<span class="text-outline text-[9px] font-mono">05:20</span>
+</div>
+<div class="text-[12px] font-headline-sm font-bold text-on-surface mt-0.5">Trinity Chase: Airlock Breach</div>
+<div class="text-[10px] text-outline mt-0.5">Steadicam Trinity dynamic walk through airlock tunnel; red warning strobe look.</div>
+<div class="mt-1.5 flex justify-between text-[9px] font-label-data-sm text-outline border-t border-outline-variant/40 pt-1">
+<span>CAM 03 (Venice 2)</span>
+<span>DMX Strobe • Cue 102</span>
+</div>
+</div>
+<!-- CUE 04.0 -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline rounded p-space-xs relative">
+<div class="flex items-center justify-between text-[10px] font-label-tally">
+<span class="text-on-surface-variant font-bold">CUE 04.0 • QUEUED</span>
+<span class="text-outline text-[9px] font-mono">08:45</span>
+</div>
+<div class="text-[12px] font-headline-sm font-bold text-on-surface mt-0.5">High-Angle Observation: Volume Reset</div>
+<div class="text-[10px] text-outline mt-0.5">Tower PTZ overview of full stage; LED ceiling shift to planetary orbit vista.</div>
+<div class="mt-1.5 flex justify-between text-[9px] font-label-data-sm text-outline border-t border-outline-variant/40 pt-1">
+<span>CAM 04 (Panasonic UE150)</span>
+<span>nDisplay World Swap</span>
+</div>
+</div>
+<!-- CUE 05.0 -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline rounded p-space-xs relative opacity-75">
+<div class="flex items-center justify-between text-[10px] font-label-tally">
+<span class="text-on-surface-variant font-bold">CUE 05.0 • QUEUED</span>
+<span class="text-outline text-[9px] font-mono">11:10</span>
+</div>
+<div class="text-[12px] font-headline-sm font-bold text-on-surface mt-0.5">Synthetic Virtual Fly-Through</div>
+<div class="text-[10px] text-outline mt-0.5">Pure Unreal Engine 5 CineCam hero frustum orbital render of exterior ship hull.</div>
+<div class="mt-1.5 flex justify-between text-[9px] font-label-data-sm text-outline border-t border-outline-variant/40 pt-1">
+<span>CAM 05 (UE5 Frustum)</span>
+<span>Full Screen CG PGM</span>
+</div>
+</div>
+</div>
+<!-- Right Rail Footnote & Emergency Manual Override Block -->
+<div class="p-space-sm border-t border-outline-variant bg-surface-container-lowest space-y-1.5">
+<div class="flex items-center justify-between text-label-data-sm font-label-data-sm">
+<span class="text-outline">SHOW TIMER:</span>
+<span class="text-primary-container font-mono font-bold">42:00 TARGET</span>
+</div>
+<button class="w-full py-2 bg-red-950/80 hover:bg-red-900 text-red-300 border border-red-700/80 rounded flex items-center justify-center gap-1.5 text-label-data-sm font-label-data-sm font-bold tracking-wider active:scale-[0.98] transition-none" onclick="alert('HOLD: Automation paused. Conductor switched to Full Manual Switcher Mode.')">
+<span class="material-symbols-outlined text-[16px]">front_hand</span>
+<span>HOLD / EMERGENCY OVERRIDE</span>
+</button>
+</div>
+</aside>
+<!-- ========================================================================================= -->
+<!-- DOCKED BOTTOM SHOWCALLER EXECUTION BAR -->
+<!-- ========================================================================================= -->
+<footer class="fixed bottom-0 left-0 right-0 h-14 bg-surface-container-lowest border-t border-outline-variant z-50 flex items-center justify-between px-space-md lg:pl-60 xl:pr-84">
+<!-- Live vs Queued Quick Tally Tag -->
+<div class="flex items-center gap-space-md overflow-hidden">
+<div class="flex items-center gap-space-xs bg-red-950/70 border border-red-600/80 px-2.5 py-1 rounded text-label-data-sm font-label-data-sm">
+<span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+<span class="text-red-400 font-bold">LIVE: CUE 01.0</span>
+<span class="text-on-surface font-headline-sm text-[12px] truncate max-w-[120px] sm:max-w-none">Cold Teaser (Cryo Reveal)</span>
+<span class="text-primary-fixed bg-surface-container px-1 py-0.5 rounded text-[9px]">00:42 / 03:00</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] hidden sm:inline">arrow_forward</span>
+<div class="hidden md:flex items-center gap-space-xs bg-secondary-container/10 border border-secondary-container/40 px-2.5 py-1 rounded text-label-data-sm font-label-data-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="text-secondary-fixed font-bold">ARMED: CUE 02.0</span>
+<span class="text-on-surface truncate">Actor Dialog Mark Beta</span>
+<span class="text-amber-400 text-[9px] bg-amber-950/70 px-1 py-0.5 rounded border border-amber-700/50">AUTO-IN: 02:18</span>
+</div>
+</div>
+<!-- Primary Showcaller Fire Triggers -->
+<div class="flex items-center gap-space-xs">
+<!-- HUGE ONE-CLICK "TAKE NEXT CUE" BUTTON (SPACEBAR MAPPED) -->
+<button class="bg-secondary-container hover:bg-secondary-fixed text-surface px-4 py-2 rounded text-label-data-sm font-label-data-sm font-extrabold tracking-wider active:scale-[0.98] transition-none flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,245,141,0.5)] border border-secondary-fixed" title="Execute Next Cue Automation Stack (Shortcut: Spacebar)">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span class="hidden sm:inline">TAKE NEXT CUE</span>
+<span class="text-[10px] bg-surface/30 px-1 py-0.5 rounded text-surface font-mono font-normal hidden lg:inline">[SPACEBAR]</span>
+</button>
+<!-- Emergency Cut Take Button -->
+<button class="bg-error-container hover:bg-red-700 text-tertiary px-3 py-2 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider active:scale-[0.98] transition-none flex items-center gap-1 shadow-[0_0_8px_rgba(255,36,66,0.5)] border border-error" title="Hard Cut to Armed Source">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>CUT / PGM</span>
+</button>
+<!-- Stage Volume Blackout Safety -->
+<button class="p-2 bg-black hover:bg-red-950 text-red-500 hover:text-red-400 border border-red-700 rounded text-label-data-sm font-label-data-sm flex items-center gap-1" onclick="alert('SAFETY ALERT: Stage B LED Volume Emergency Blackout Triggered!')" title="Master LED Blackout">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+<span class="hidden 2xl:inline">BLACKOUT</span>
+</button>
+</div>
+</footer>
+<!-- Keyboard Shortcut Support for Showcaller -->
+<script>
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        const takeBtn = document.querySelector('button[title*="Take Next Cue"]');
+        if (takeBtn) {
+          takeBtn.click();
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const originalTransform = btn.style.transform;
+          btn.style.transform = 'scale(0.97)';
+          setTimeout(() => {
+            btn.style.transform = originalTransform;
+          }, 60);
+        });
+      });
+    });
+  </script>
+</body></html>

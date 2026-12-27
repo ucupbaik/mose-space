@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AeroStudio Planner - DMX Auto-Patching Wizard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom theme configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#0f131c",
+            "surface-variant": "#31353e",
+            "secondary-fixed-dim": "#ffb86b",
+            "primary-container": "#00e5ff",
+            "tertiary": "#ffeac0",
+            "on-surface-variant": "#bac9cc",
+            "primary": "#c3f5ff",
+            "primary-fixed-dim": "#00daf3",
+            "on-primary": "#00363d",
+            "on-secondary-fixed-variant": "#683d00",
+            "tertiary-fixed-dim": "#f3bf26",
+            "background": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-background": "#dfe2ee",
+            "on-surface": "#dfe2ee",
+            "inverse-primary": "#006875",
+            "secondary-fixed": "#ffdcbc",
+            "on-secondary-container": "#583300",
+            "surface-container-low": "#181c24",
+            "inverse-surface": "#dfe2ee",
+            "secondary-container": "#ed9000",
+            "on-secondary-fixed": "#2c1700",
+            "surface-bright": "#353942",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#6f5500",
+            "surface-tint": "#00daf3",
+            "on-tertiary": "#3e2e00",
+            "surface-container-highest": "#31353e",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#251a00",
+            "on-primary-container": "#00626e",
+            "on-tertiary-fixed-variant": "#594400",
+            "on-primary-fixed": "#001f24",
+            "error": "#ffb4ab",
+            "outline": "#849396",
+            "tertiary-container": "#fec931",
+            "secondary": "#ffb86b",
+            "surface-container": "#1c2028",
+            "surface-container-lowest": "#0a0e16",
+            "on-primary-fixed-variant": "#004f58",
+            "error-container": "#93000a",
+            "inverse-on-surface": "#2c3039",
+            "on-secondary": "#492900",
+            "surface": "#0f131c",
+            "primary-fixed": "#9cf0ff",
+            "outline-variant": "#3b494c",
+            "tertiary-fixed": "#ffdf96"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "gutter": "0.5rem",
+            "space-lg": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-xs": ["JetBrains Mono"],
+            "headline-xl": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "code-sm": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+            "headline-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-lg": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-xs": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "400" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+      display: inline-block;
+    }
+    
+    /* Technical Grid Pattern Overlay */
+    .bg-cad-grid {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(59, 73, 76, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 73, 76, 0.15) 1px, transparent 1px);
+    }
+    
+    /* Precision Glow */
+    .glow-cyan {
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.28);
+    }
+    .glow-cyan-subtle {
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.15);
+    }
+    .glow-amber {
+      box-shadow: 0 0 14px rgba(237, 144, 0, 0.35);
+    }
+
+    /* Custom scrollbar for dense technical panels */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f131c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #31353e;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body-md antialiased h-screen w-screen overflow-hidden select-none flex flex-col justify-between">
+<!-- ================================================================================= -->
+<!-- BACKGROUND CAD WORKSPACE LAYER (Contextual Studio Quad-View Simulation)           -->
+<!-- ================================================================================= -->
+<div class="fixed inset-0 pointer-events-none opacity-40 bg-cad-grid flex flex-col z-0">
+<div class="h-12 border-b border-outline-variant/40 bg-surface-container-low/80 flex items-center px-4 justify-between">
+<div class="flex items-center gap-3">
+<span class="text-label-md font-label-md font-bold tracking-tight text-primary">AeroStudio Planner</span>
+<span class="text-label-xs font-label-xs px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">Stage Alpha // Quad-View</span>
+</div>
+<div class="text-label-xs font-label-xs text-outline font-code-sm">GRID 100mm | SMPTE 24FPS | DMX UNIVERSE 02 ACTIVE</div>
+</div>
+<div class="flex-1 grid grid-cols-2 grid-rows-2 gap-1 p-1 bg-surface-container-lowest">
+<div class="border border-outline-variant/30 rounded relative flex items-center justify-center bg-surface-container-lowest/60">
+<span class="absolute top-2 left-2 text-label-xs font-label-xs text-outline">VIEWPORT TOP (ORTHO XZ)</span>
+<div class="w-64 h-48 border border-dashed border-outline-variant/40 flex items-center justify-center">
+<span class="text-label-xs font-label-xs text-outline">TRUSS RIG ALPHA - 12x FIXTURES</span>
+</div>
+</div>
+<div class="border border-outline-variant/30 rounded relative flex items-center justify-center bg-surface-container-lowest/60">
+<span class="absolute top-2 left-2 text-label-xs font-label-xs text-outline">PERSPECTIVE 3D (RENDER)</span>
+</div>
+<div class="border border-outline-variant/30 rounded relative flex items-center justify-center bg-surface-container-lowest/60">
+<span class="absolute top-2 left-2 text-label-xs font-label-xs text-outline">FRONT ELEVATION (XY)</span>
+</div>
+<div class="border border-outline-variant/30 rounded relative flex items-center justify-center bg-surface-container-lowest/60">
+<span class="absolute top-2 left-2 text-label-xs font-label-xs text-outline">PATCH MATRIX MATRIX-UNIV-02</span>
+</div>
+</div>
+</div>
+<!-- ================================================================================= -->
+<!-- MODAL BACKDROP (TASK-FOCUSED WIZARD SCREEN)                                       -->
+<!-- ================================================================================= -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center p-3 lg:p-6">
+<!-- MODAL CONTAINER (Level 3 Elevation CAD Console Frame) -->
+<div class="relative w-full max-w-[1440px] h-[942px] max-h-[960px] bg-surface-container-low border border-primary-container/40 rounded shadow-2xl flex flex-col overflow-hidden glow-cyan-subtle">
+<!-- SUB-PIXEL TECHNICAL TOP ACCENT LINE -->
+<div class="h-[2px] w-full bg-gradient-to-r from-transparent via-primary-container to-transparent opacity-80"></div>
+<!-- ============================================================================= -->
+<!-- MODAL HEADER SECTION & PROGRESS BAR                                           -->
+<!-- ============================================================================= -->
+<header class="px-space-md py-space-sm bg-surface-container border-b border-outline-variant/60 flex flex-col gap-space-sm flex-shrink-0">
+<!-- Top Title Row with Controls -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-md text-headline-md tracking-tight text-on-surface font-semibold">AUTO-PATCH FIXTURE WIZARD</h1>
+<span class="px-2 py-0.5 rounded bg-primary-container/20 border border-primary-container/40 text-primary font-label-xs text-label-xs font-semibold tracking-wider">
+                  STEP 3 OF 3: RDM AUTO-ASSIGN
+                </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant/60 text-secondary font-label-xs text-label-xs">
+                  UNIVERSE 02
+                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span>Real-time RDM discovery, bi-directional UID binding &amp; physical fixture sync</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span class="font-code-sm text-label-xs text-primary-container">sACN / Art-Net Node [192.168.10.45]</span>
+</p>
+</div>
+</div>
+<!-- Top-Right Actions -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded border border-outline-variant/40 text-label-xs font-label-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="text-on-surface font-code-sm">PORT 2: ONLINE (DMX512-A)</span>
+</div>
+<button class="h-8 w-8 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/60 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">help</span>
+</button>
+<button class="h-8 w-8 rounded bg-surface-container-high hover:bg-error/20 border border-outline-variant/60 text-on-surface-variant hover:text-error flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Multi-Step Progress Ribbon -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<!-- Step 1: Completed -->
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded bg-surface-container-lowest/80 border border-outline-variant/40 opacity-75">
+<div class="w-5 h-5 rounded-full bg-emerald-950 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">STEP 1: SELECT PROFILE</span>
+<span class="font-code-sm text-[10px] text-emerald-400 truncate">Maverick Storm 2 (52ch)</span>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded bg-surface-container-lowest/80 border border-outline-variant/40 opacity-75">
+<div class="w-5 h-5 rounded-full bg-emerald-950 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">STEP 2: ADDRESSING</span>
+<span class="font-code-sm text-[10px] text-emerald-400 truncate">Ch 385–488 Allocated</span>
+</div>
+</div>
+<!-- Step 3: Active Focus -->
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded bg-surface-container-high border border-primary-container text-primary shadow-sm relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-0.5 bg-primary-container"></div>
+<div class="w-5 h-5 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center text-primary-container text-xs relative">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping absolute"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-xs text-label-xs font-semibold text-primary truncate tracking-wider">STEP 3: RDM AUTO-ASSIGN</span>
+<span class="font-code-sm text-[10px] text-on-primary-container truncate font-medium">DISCOVERY ACTIVE • 4 MATCHED</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ============================================================================= -->
+<!-- MAIN BODY: TWO BALANCED TECHNICAL COLUMNS                                     -->
+<!-- ============================================================================= -->
+<main class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-outline-variant/50">
+<!-- =========================================================================== -->
+<!-- LEFT COLUMN (Cols 1-7): RDM SCANNER & DISCOVERED PHYSICAL NODES             -->
+<!-- =========================================================================== -->
+<section class="lg:col-span-7 flex flex-col h-full overflow-hidden bg-surface-container-lowest/30">
+<!-- Scanner Status & Global Scan Bar -->
+<div class="p-space-sm bg-surface-container border-b border-outline-variant/40 flex flex-col gap-2 flex-shrink-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">radar</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">LIVE RDM DISCOVERY SCANNER</span>
+</div>
+<div class="flex items-center gap-2 font-code-sm text-label-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant/40">Scan Cycle: 142ms</span>
+<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">SYNC: 100% (4/4 Matched)</span>
+</div>
+</div>
+<!-- Command Action Row -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/60 text-primary font-label-xs text-label-xs flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Re-scan Network</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/60 text-secondary font-label-xs text-label-xs flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]">flash_on</span>
+<span>Identify All (Flash White)</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-xs font-label-xs text-on-surface-variant">Filter:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/50 text-primary-fixed font-code-sm text-[10px]">
+                  ANSI E1.20 RDM Compliant
+                </span>
+</div>
+</div>
+</div>
+<!-- Scrollable Discovered Fixture Cards Container -->
+<div class="flex-1 overflow-y-auto p-space-sm space-y-2.5">
+<!-- CARD 1: Chauvet Maverick Storm 2 BeamWash #1 (MATCHED & READY) -->
+<div class="bg-surface-container-low border border-primary-container/60 rounded p-3 transition-all hover:border-primary-container relative">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-primary-container/20 border border-primary-container flex items-center justify-center text-primary-container font-code-sm text-xs font-bold">
+                    #1
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Chauvet Maverick Storm 2 BeamWash #1</h2>
+<span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/60 text-emerald-300 font-label-xs text-[10px] font-bold">
+                        MATCHED &amp; READY
+                      </span>
+</div>
+<div class="font-code-sm text-label-xs text-on-surface-variant flex items-center gap-3 mt-0.5">
+<span>UID: <span class="text-primary font-semibold">0x2a14:0094b1a2</span></span>
+<span>SN: SN-MS2-2024-8841</span>
+<span>FW: v2.4.1 (Latest)</span>
+</div>
+</div>
+</div>
+<!-- DMX Target Mapping Badge -->
+<div class="text-right">
+<span class="text-[10px] font-label-xs text-outline uppercase block">Target DMX Allocation</span>
+<span class="font-code-sm text-label-md font-bold text-primary-container">Ch 385 → 436 <span class="text-xs text-on-surface-variant font-normal">(52ch)</span></span>
+</div>
+</div>
+<!-- Live Hardware Telemetry Scrubber Bar -->
+<div class="grid grid-cols-4 gap-2 mt-3 pt-2 border-t border-outline-variant/40 font-code-sm text-label-xs">
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">TEMP</span>
+<span class="text-emerald-400 font-medium">38.4°C</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">FAN</span>
+<span class="text-on-surface font-medium">42% (Quiet)</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">AC VOLT</span>
+<span class="text-on-surface font-medium">228.4 V</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">RDM QOS</span>
+<span class="text-emerald-400 font-medium">99.8%</span>
+</div>
+</div>
+<!-- Interactive Card Controls -->
+<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-1.5 text-label-xs font-label-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-primary-container font-medium">Auto-Bind Confirmed via RDM PID 0x00F0</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2 py-1 rounded bg-secondary-container text-on-surface font-label-xs text-label-xs flex items-center gap-1 glow-amber font-semibold">
+<span class="material-symbols-outlined text-[14px]">flare</span>
+<span>Identify / Flash Rig</span>
+</button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/50 text-on-surface font-label-xs text-label-xs">
+                    Swap Target Slot
+                  </button>
+</div>
+</div>
+</div>
+<!-- CARD 2: Chauvet Maverick Storm 2 BeamWash #2 (MATCHED & READY) -->
+<div class="bg-surface-container-low border border-outline-variant/60 hover:border-primary-container/60 rounded p-3 transition-all relative">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-primary font-code-sm text-xs font-bold">
+                    #2
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Chauvet Maverick Storm 2 BeamWash #2</h2>
+<span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/60 text-emerald-300 font-label-xs text-[10px] font-bold">
+                        MATCHED &amp; READY
+                      </span>
+</div>
+<div class="font-code-sm text-label-xs text-on-surface-variant flex items-center gap-3 mt-0.5">
+<span>UID: <span class="text-primary font-semibold">0x2a14:0094b1b5</span></span>
+<span>SN: SN-MS2-2024-8842</span>
+<span>FW: v2.4.1</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-label-xs text-outline uppercase block">Target DMX Allocation</span>
+<span class="font-code-sm text-label-md font-bold text-primary-container">Ch 437 → 488 <span class="text-xs text-on-surface-variant font-normal">(52ch)</span></span>
+</div>
+</div>
+<!-- Telemetry -->
+<div class="grid grid-cols-4 gap-2 mt-3 pt-2 border-t border-outline-variant/40 font-code-sm text-label-xs">
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">TEMP</span>
+<span class="text-emerald-400 font-medium">40.1°C</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">FAN</span>
+<span class="text-on-surface font-medium">46% (Auto)</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">AC VOLT</span>
+<span class="text-on-surface font-medium">227.9 V</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">RDM QOS</span>
+<span class="text-emerald-400 font-medium">100.0%</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-1.5 text-label-xs font-label-xs text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>Physical Pan/Tilt Zero Calibrated</span>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/50 text-on-surface font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">flare</span>
+<span>Identify / Flash</span>
+</button>
+</div>
+</div>
+<!-- CARD 3: Chauvet Maverick Storm 2 BeamWash #3 (STANDBY SYNC / BUFFERED) -->
+<div class="bg-surface-container-low border border-outline-variant/60 hover:border-primary-container/60 rounded p-3 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-on-surface font-code-sm text-xs font-bold">
+                    #3
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Chauvet Maverick Storm 2 BeamWash #3</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest border border-outline-variant text-secondary font-label-xs text-[10px] font-semibold">
+                        STANDBY SYNC
+                      </span>
+</div>
+<div class="font-code-sm text-label-xs text-on-surface-variant flex items-center gap-3 mt-0.5">
+<span>UID: <span class="text-primary font-semibold">0x2a14:0094b204</span></span>
+<span>SN: SN-MS2-2024-8843</span>
+<span>FW: v2.4.1</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-label-xs text-secondary uppercase block">Staged Range</span>
+<span class="font-code-sm text-label-md font-bold text-secondary">Ch 489 → 512 <span class="text-[10px] text-secondary font-normal">(Buffered 24ch)</span></span>
+</div>
+</div>
+<!-- Telemetry -->
+<div class="grid grid-cols-4 gap-2 mt-3 pt-2 border-t border-outline-variant/40 font-code-sm text-label-xs">
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">TEMP</span>
+<span class="text-emerald-400 font-medium">37.0°C</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">FAN</span>
+<span class="text-on-surface font-medium">38% (Low)</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">AC VOLT</span>
+<span class="text-on-surface font-medium">228.1 V</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">RDM QOS</span>
+<span class="text-emerald-400 font-medium">98.4%</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-1.5 text-label-xs font-label-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[14px]">info</span>
+<span class="text-secondary">Universe 02 Cap: Pending Split to Univ 03 for Remaining 28ch</span>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/50 text-on-surface font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">flare</span>
+<span>Identify / Flash</span>
+</button>
+</div>
+</div>
+<!-- CARD 4: Chauvet Maverick Storm 2 BeamWash #4 (STANDBY SYNC) -->
+<div class="bg-surface-container-low border border-outline-variant/60 hover:border-primary-container/60 rounded p-3 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-container-high border border-outline-variant/60 flex items-center justify-center text-on-surface font-code-sm text-xs font-bold">
+                    #4
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Chauvet Maverick Storm 2 BeamWash #4</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest border border-outline-variant text-secondary font-label-xs text-[10px] font-semibold">
+                        STANDBY SYNC
+                      </span>
+</div>
+<div class="font-code-sm text-label-xs text-on-surface-variant flex items-center gap-3 mt-0.5">
+<span>UID: <span class="text-primary font-semibold">0x2a14:0094b221</span></span>
+<span>SN: SN-MS2-2024-8844</span>
+<span>FW: v2.4.1</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-label-xs text-outline uppercase block">Target DMX Allocation</span>
+<span class="font-code-sm text-label-md font-bold text-on-surface-variant">Staged • Univ 03: 001</span>
+</div>
+</div>
+<!-- Telemetry -->
+<div class="grid grid-cols-4 gap-2 mt-3 pt-2 border-t border-outline-variant/40 font-code-sm text-label-xs">
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">TEMP</span>
+<span class="text-emerald-400 font-medium">36.8°C</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">FAN</span>
+<span class="text-on-surface font-medium">35% (Silent)</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">AC VOLT</span>
+<span class="text-on-surface font-medium">228.3 V</span>
+</div>
+<div class="bg-surface-container-lowest/80 p-1.5 rounded border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant">RDM QOS</span>
+<span class="text-emerald-400 font-medium">100.0%</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-1.5 text-label-xs font-label-xs text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>RDM Bi-directional Handshake Confirmed</span>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant/50 text-on-surface font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">flare</span>
+<span>Identify / Flash</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================== -->
+<!-- RIGHT COLUMN (Cols 8-12): BI-DIRECTIONAL CONFIGURATION & SYNC VERIFICATION   -->
+<!-- =========================================================================== -->
+<section class="lg:col-span-5 flex flex-col h-full overflow-hidden bg-surface-container-low/60">
+<div class="p-space-sm bg-surface-container border-b border-outline-variant/40 flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">sync_alt</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">CONFIG &amp; HARDWARE VERIFICATION</span>
+</div>
+<span class="font-code-sm text-label-xs text-primary-fixed bg-surface-container-high px-2 py-0.5 rounded border border-outline-variant/40">
+              PROTOCOL: ESTA / ANSI E1.20
+            </span>
+</div>
+<div class="flex-1 overflow-y-auto p-space-sm space-y-3">
+<!-- CARD 1: AUTO-ASSIGN DMX CONFIG TO RDM HARDWARE -->
+<div class="bg-surface-container border border-outline-variant/60 rounded p-space-sm">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">settings_ethernet</span>
+<h3 class="font-headline-sm text-body-lg text-on-surface font-semibold">AUTO-ASSIGN DMX CONFIG TO RDM HARDWARE</h3>
+</div>
+<span class="text-label-xs font-label-xs text-primary-container font-code-sm">PID: DMX_START_ADDRESS</span>
+</div>
+<!-- Interactive Visual Topology Node Diagram -->
+<div class="bg-surface-container-lowest p-2.5 rounded border border-outline-variant/40 mb-3 font-code-sm text-label-xs">
+<div class="flex items-center justify-between">
+<!-- Software virtual node -->
+<div class="flex flex-col items-center p-2 rounded bg-surface-container-high border border-primary-container/40 text-center w-28">
+<span class="material-symbols-outlined text-primary-container text-[18px]">desktop_windows</span>
+<span class="text-primary font-bold text-[10px] mt-0.5">AeroStudio</span>
+<span class="text-[9px] text-on-surface-variant">Virtual Studio</span>
+</div>
+<!-- Bidirectional data flow arrows with pulsing indicator -->
+<div class="flex-1 flex flex-col items-center px-2">
+<div class="w-full flex items-center justify-center gap-1">
+<div class="h-[1px] flex-1 bg-primary-container/40"></div>
+<span class="material-symbols-outlined text-primary-container text-[14px]">swap_horiz</span>
+<div class="h-[1px] flex-1 bg-primary-container/40"></div>
+</div>
+<span class="text-[9px] text-primary-container mt-0.5">RDM Bi-directional Bus (sACN)</span>
+<span class="text-[8px] text-outline">TX: Ch Map • RX: Sensor Telemetry</span>
+</div>
+<!-- Physical moving head fixtures -->
+<div class="flex flex-col items-center p-2 rounded bg-surface-container-high border border-outline-variant text-center w-28">
+<span class="material-symbols-outlined text-secondary text-[18px]">light</span>
+<span class="text-on-surface font-bold text-[10px] mt-0.5">Physical Rig</span>
+<span class="text-[9px] text-emerald-400">4 Nodes Synced</span>
+</div>
+</div>
+</div>
+<!-- Options Toggles -->
+<div class="space-y-2">
+<label class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low hover:bg-surface-container-highest/50 border border-outline-variant/30 cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded border-outline bg-surface-container-lowest text-primary-container focus:ring-0 focus:ring-offset-0 h-4 w-4" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Push DMX Start Address to Physical Fixture via RDM PID</span>
+<span class="font-code-sm text-[11px] text-on-surface-variant">Overwrites hardware front-panel address switches automatically upon commit</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low hover:bg-surface-container-highest/50 border border-outline-variant/30 cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded border-outline bg-surface-container-lowest text-primary-container focus:ring-0 focus:ring-offset-0 h-4 w-4" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Lock DMX Mode (Standard 52-Channel Full RGBW + Dual Zone FX)</span>
+<span class="font-code-sm text-[11px] text-on-surface-variant">Matches Virtual Stage profile geometry and pixel mapping</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low hover:bg-surface-container-highest/50 border border-outline-variant/30 cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded border-outline bg-surface-container-lowest text-primary-container focus:ring-0 focus:ring-offset-0 h-4 w-4" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Force Pan/Tilt Invert Check (Truss Inverted: Enabled)</span>
+<span class="font-code-sm text-[11px] text-on-surface-variant">Detects inverted overhead mounting and syncs encoder flip</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-2 rounded bg-surface-container-low hover:bg-surface-container-highest/50 border border-outline-variant/30 cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 rounded border-outline bg-surface-container-lowest text-primary-container focus:ring-0 focus:ring-offset-0 h-4 w-4" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Sync Curve Profile (Linear Studio Dimmer Curve)</span>
+<span class="font-code-sm text-[11px] text-on-surface-variant">Standardizes gamma curve response across all stage cameras</span>
+</div>
+</label>
+</div>
+</div>
+<!-- CARD 2: RDM HARDWARE ERROR & SENSOR HEALTH CHECK -->
+<div class="bg-surface-container border border-outline-variant/60 rounded p-space-sm">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-400 text-[16px]">health_and_safety</span>
+<h3 class="font-headline-sm text-body-lg text-on-surface font-semibold">RDM HARDWARE ERROR &amp; SENSOR HEALTH CHECK</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-label-xs text-[10px] font-bold">
+                  DIAGNOSTICS PASSED
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-2 font-code-sm text-label-xs">
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/30">
+<span class="text-on-surface-variant block text-[10px]">Error Log</span>
+<span class="text-emerald-400 font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    0 Faults across 4 Fixtures
+                  </span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/30">
+<span class="text-on-surface-variant block text-[10px]">Thermal Status</span>
+<span class="text-emerald-400 font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">device_thermostat</span>
+                    Nominal (37°C – 40.1°C)
+                  </span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/30">
+<span class="text-on-surface-variant block text-[10px]">Line Voltage</span>
+<span class="text-on-surface font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                    228V AC ±1.5% Stable
+                  </span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/30">
+<span class="text-on-surface-variant block text-[10px]">RDM Response Latency</span>
+<span class="text-primary-container font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">speed</span>
+                    12.4 ms (0 Packet Loss)
+                  </span>
+</div>
+</div>
+</div>
+<!-- CARD 3: PHYSICAL IDENTIFY MATRIX (RIG FLASH TEST) -->
+<div class="bg-surface-container border border-outline-variant/60 rounded p-space-sm">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">grid_view</span>
+<h3 class="font-headline-sm text-body-lg text-on-surface font-semibold">PHYSICAL IDENTIFY MATRIX (RIG FLASH TEST)</h3>
+</div>
+<span class="text-label-xs font-label-xs text-on-surface-variant">Live Spatial Trigger</span>
+</div>
+<!-- 4 Interactive Tile Matrix -->
+<div class="grid grid-cols-4 gap-2">
+<!-- Tile 1: Flashing Active -->
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container-highest border border-secondary text-secondary glow-amber relative">
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span class="font-code-sm font-bold text-xs">#1</span>
+<span class="font-code-sm text-[10px] text-on-surface">385–436</span>
+<span class="text-[9px] font-label-xs text-secondary font-bold uppercase mt-1">FLASHING</span>
+</button>
+<!-- Tile 2: Idle Ready -->
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container-lowest hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="font-code-sm font-bold text-xs">#2</span>
+<span class="font-code-sm text-[10px] text-on-surface">437–488</span>
+<span class="text-[9px] font-label-xs text-outline uppercase mt-1">IDLE READY</span>
+</button>
+<!-- Tile 3: Staged Ready -->
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container-lowest hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="font-code-sm font-bold text-xs">#3</span>
+<span class="font-code-sm text-[10px] text-on-surface">489–512</span>
+<span class="text-[9px] font-label-xs text-outline uppercase mt-1">STAGED</span>
+</button>
+<!-- Tile 4: Staged Ready -->
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container-lowest hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="font-code-sm font-bold text-xs">#4</span>
+<span class="font-code-sm text-[10px] text-on-surface">U03:001</span>
+<span class="text-[9px] font-label-xs text-outline uppercase mt-1">STAGED</span>
+</button>
+</div>
+<!-- Operator Helper Note -->
+<div class="mt-2.5 p-2 rounded bg-surface-container-lowest border border-outline-variant/30 flex items-start gap-2">
+<span class="material-symbols-outlined text-primary-container text-[16px] mt-0.5">tips_and_updates</span>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">
+                  Blinking LED indicator and Pan/Tilt nod are currently active on physical rig for stage technician sightline verification.
+                </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ============================================================================= -->
+<!-- BOTTOM MODAL ACTION BAR                                                       -->
+<!-- ============================================================================= -->
+<footer class="h-14 px-space-md bg-surface-container border-t border-outline-variant/60 flex items-center justify-between flex-shrink-0">
+<!-- Left Action: Back to Step 2 -->
+<button class="px-space-md py-1.5 rounded bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>&lt; Back to Step 2: Addressing</span>
+</button>
+<!-- Middle Action: Commissioning Log Export -->
+<div class="hidden sm:flex items-center gap-2">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/40 text-on-surface-variant hover:text-primary font-label-xs text-label-xs flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]">file_download</span>
+<span>Export RDM Commissioning Log (.csv / .json)</span>
+</button>
+</div>
+<!-- Right Primary Action: Commit & Complete Patch -->
+<div class="flex items-center gap-3">
+<div class="hidden md:flex flex-col text-right font-code-sm text-label-xs">
+<span class="text-emerald-400 font-semibold">Universe 02 Ready</span>
+<span class="text-outline text-[10px]">104 Channels Commencing Write</span>
+</div>
+<button class="px-space-lg py-2 rounded bg-primary-container hover:bg-primary-fixed text-on-primary font-label-md text-label-md font-bold flex items-center gap-2 glow-cyan transition-all transform active:scale-98">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>CONFIRM, WRITE RDM TO FIXTURES &amp; COMPLETE PATCH</span>
+</button>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Signal Patch Matrix &amp; MCR Routing Hub (SMPTE ST 2059-2)</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#181c24",
+            "surface-tint": "#00dbe9",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#006c3b",
+            "on-tertiary": "#680012",
+            "primary-fixed-dim": "#00dbe9",
+            "surface-variant": "#31353e",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#002022",
+            "primary-container": "#00f0ff",
+            "primary-fixed": "#7df4ff",
+            "primary": "#dbfcff",
+            "secondary": "#d0ffda",
+            "surface-container": "#1c2028",
+            "on-tertiary-fixed-variant": "#92001d",
+            "secondary-fixed-dim": "#00e382",
+            "secondary-fixed": "#5bffa0",
+            "on-background": "#dfe2ee",
+            "on-primary-fixed-variant": "#004f54",
+            "surface-dim": "#0f131c",
+            "on-error": "#690005",
+            "on-surface": "#dfe2ee",
+            "background": "#0f131c",
+            "outline": "#849495",
+            "surface": "#0f131c",
+            "on-surface-variant": "#b9cacb",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00522b",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "on-primary-container": "#006970",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#2c3039",
+            "on-secondary-fixed": "#00210e",
+            "surface-bright": "#353942",
+            "inverse-surface": "#dfe2ee",
+            "on-tertiary-container": "#c00029",
+            "on-tertiary-fixed": "#410007",
+            "tertiary": "#fff4f3",
+            "on-primary": "#00363a",
+            "tertiary-fixed": "#ffdad8",
+            "on-secondary": "#00391c",
+            "secondary-container": "#07f68e",
+            "tertiary-container": "#ffcecc",
+            "inverse-primary": "#006970",
+            "outline-variant": "#3b494b",
+            "surface-container-lowest": "#0a0e16",
+            "surface-container-highest": "#31353e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "gutter": "0.5rem",
+            "space-sm": "0.375rem",
+            "margin-mobile": "0.5rem",
+            "margin": "0.75rem",
+            "space-lg": "1rem",
+            "gutter-mobile": "0.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-tally": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "label-timecode": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1c2028;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3b494b;
+    }
+    /* Simulated 19" rack ears & chassis screws */
+    .rack-screw {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #849495 25%, #1c2028 85%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+      position: relative;
+    }
+    .rack-screw::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 1px;
+      width: 5px;
+      height: 1px;
+      background: #0a0e16;
+    }
+    /* Matrix Crosspoint Pins */
+    .bnc-jack {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0a0e16 35%, #262a33 60%, #3b494b 90%);
+      border: 1px solid #3b494b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.1s ease;
+      cursor: pointer;
+    }
+    .bnc-jack:hover {
+      border-color: #00f0ff;
+      box-shadow: 0 0 6px rgba(0,240,255,0.5);
+    }
+    .bnc-connected-clock {
+      background: radial-gradient(circle, #00f0ff 40%, #006970 85%);
+      box-shadow: 0 0 7px #00f0ff;
+      border-color: #dbfcff;
+    }
+    .bnc-connected-sync {
+      background: radial-gradient(circle, #07f68e 40%, #006c3b 85%);
+      box-shadow: 0 0 7px #07f68e;
+      border-color: #d0ffda;
+    }
+    .bnc-connected-primary {
+      background: radial-gradient(circle, #ff5252 40%, #93000a 85%);
+      box-shadow: 0 0 7px #ff5252;
+      border-color: #ffb4ab;
+    }
+    .bnc-connected-backup {
+      background: radial-gradient(circle, #ffb300 40%, #8c5b00 85%);
+      box-shadow: 0 0 7px #ffb300;
+      border-color: #ffe082;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface select-none overflow-x-hidden min-h-screen flex flex-col font-body-md antialiased">
+<!-- ================================================================= -->
+<!-- 1. TOP MASTER BAR (Standard Master Console Navigation)           -->
+<!-- ================================================================= -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+<!-- Brand / Studio Identity -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary text-[9px] font-label-data-sm tracking-widest border border-outline-variant">ROUTING·MATRIX·HUB</span>
+</div>
+<!-- Stage & PTP Status Flag -->
+<div class="hidden lg:flex items-center gap-space-sm pl-space-md border-l border-outline-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse shadow-[0_0_8px_#07f68e]"></span>
+<span class="text-label-data-sm font-label-data-sm text-secondary tracking-wider">STAGE A: VOL-01</span>
+<span class="text-outline-variant font-label-data-sm">|</span>
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant uppercase">SMPTE ST 2059-2 VERIFIED</span>
+<span class="text-outline-variant font-label-data-sm">|</span>
+<span class="text-label-timecode font-label-timecode text-primary-container">01:35:10:00</span>
+<span class="px-1 py-0.2 bg-surface-container-high rounded text-on-surface text-[10px] font-label-data-sm">59.94p</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg h-full">
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">MCR Switcher</a>
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">2D Stage</a>
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">3D Viewfinder</a>
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-headline-sm" href="#">Interactive Matrix Patchbay</a>
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">Shot Rundown</a>
+</nav>
+<!-- Trailing Master Actions & Direct Switcher Return -->
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-low border border-secondary-container/40 rounded">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-label-tally font-label-tally text-secondary tracking-wider">PTP LOCKED</span>
+</div>
+<!-- One-click Return to Switcher CTA -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-container hover:bg-primary-fixed text-on-primary-fixed font-headline-sm text-[12px] font-bold rounded shadow-[0_0_12px_rgba(0,240,255,0.35)] active:scale-[0.98]">
+<span class="material-symbols-outlined text-[15px]" data-icon="grid_view">grid_view</span>
+<span>RETURN TO LIVE MCR SWITCHER</span>
+</button>
+<!-- Hardware Status Profile Icon -->
+<div class="w-7 h-7 rounded bg-surface-variant border border-outline-variant flex items-center justify-center text-primary-container text-label-data-sm font-label-data-sm font-bold" title="Director Profile">
+      MCR
+    </div>
+</div>
+</header>
+<!-- ================================================================= -->
+<!-- SUB-HEADER: MEINBERG M1000 GPS MASTER & SIGNAL DOMAIN RIBBON      -->
+<!-- ================================================================= -->
+<div class="w-full bg-surface-container-lowest border-b border-outline-variant px-space-md py-1.5 flex flex-wrap items-center justify-between gap-2 text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-on-secondary-container text-secondary font-label-tally rounded text-[9px] border border-secondary-container/50 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+        MEINBERG M1000 GPS GRANDMASTER LOCKED
+      </span>
+<span class="text-on-surface font-semibold uppercase tracking-wide">16×16 Physical &amp; Virtual Crossbar Router</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant">
+<span>JITTER DETENT: <span class="text-secondary font-mono font-bold">0.000µs</span></span>
+<span>•</span>
+<span>PTP CLOCK DRIFT: <span class="text-secondary font-bold">±0.001ns</span></span>
+<span>•</span>
+<span>FPGA CORE REV: <span class="text-primary-container font-mono font-bold">v3.42-ST2059</span></span>
+</div>
+</div>
+<!-- Legend & Mode Indicators -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 text-[10px] font-label-data-sm bg-surface-container-low px-2 py-0.5 rounded border border-outline-variant/60">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#ff5252]"></span> Primary Red</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#ffb300]"></span> Backup Amb</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Clock Cyan</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary-container"></span> Sync Green</span>
+</div>
+<button class="px-2 py-1 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[13px]" data-icon="cable">cable</span>
+      RE-PROBE ROUTING CABLES
+    </button>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- MAIN WORKSPACE: MATRIX ROUTING HUB + FPGA LATENCY DRAWER         -->
+<!-- ================================================================= -->
+<main class="flex-1 w-full bg-surface-dim p-2 sm:p-3 overflow-y-auto custom-scrollbar flex flex-col gap-3">
+<!-- ============================================================= -->
+<!-- TOP SECTION: 16x16 PHYSICAL SIGNAL PATCH MATRIX               -->
+<!-- ============================================================= -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-lg overflow-hidden flex flex-col">
+<!-- 19" Rack Unit Header -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-3">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-outline font-bold tracking-wider">PATCH-BAY 01 [RU 1-6]</span>
+<h1 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide">
+          16×16 MATRIX SIGNAL PATCHWAY (BNC / PTPv2 ST 2059-2 / GENLOCK / ST 2110-20)
+        </h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[9px] font-label-tally border border-secondary-container/40">
+          16 IN × 16 OUT ACTIVE
+        </span>
+<button class="px-2 py-0.5 bg-surface-container-low hover:bg-surface-variant text-[10px] text-primary rounded border border-outline-variant font-mono">
+          DEFAULT ROUTE PRESET
+        </button>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Matrix Grid Board -->
+<div class="p-3 bg-surface-container-low/50 overflow-x-auto custom-scrollbar">
+<div class="min-w-[1100px]">
+<!-- Table Column Headers (16 Output Destinations) -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 text-[9px] font-label-data-sm text-outline mb-1 text-center items-center">
+<div class="text-left font-bold text-[10px] text-on-surface-variant pl-2">SOURCES \ DESTINATIONS</div>
+<!-- 16 Destinations -->
+<div class="bg-surface-container py-1 px-0.5 rounded text-on-surface font-semibold border border-outline-variant/40 truncate" title="CAM 01 SDI-IN">CAM01-SDI</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-on-surface font-semibold border border-outline-variant/40 truncate" title="CAM 02 SDI-IN">CAM02-SDI</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-on-surface font-semibold border border-outline-variant/40 truncate" title="CAM 03 SDI-IN">CAM03-SDI</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-on-surface font-semibold border border-outline-variant/40 truncate" title="CAM 04 SDI-IN">CAM04-SDI</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-on-surface font-semibold border border-outline-variant/40 truncate" title="CAM 05 SDI-IN">CAM05-SDI</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-primary-container font-semibold border border-primary-container/40 truncate" title="CAM 01 GENLOCK REF">CAM01-REF</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-primary-container font-semibold border border-primary-container/40 truncate" title="CAM 02 GENLOCK REF">CAM02-REF</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-primary-container font-semibold border border-primary-container/40 truncate" title="CAM 03 GENLOCK REF">CAM03-REF</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-primary-container font-semibold border border-primary-container/40 truncate" title="CAM 04 GENLOCK REF">CAM04-REF</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-primary-container font-semibold border border-primary-container/40 truncate" title="CAM 05 GENLOCK REF">CAM05-REF</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-secondary font-semibold border border-secondary-container/40 truncate" title="BROMPTON SX40 (PRIMARY)">BROM-PRI</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-secondary font-semibold border border-secondary-container/40 truncate" title="BROMPTON SX40 (HOT BACKUP)">BROM-BCK</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-secondary font-semibold border border-secondary-container/40 truncate" title="nDisplay NODE 01">nDISP-01</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-secondary font-semibold border border-outline-variant/40 truncate" title="nDisplay NODE 02">nDISP-02</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-secondary font-semibold border border-outline-variant/40 truncate" title="nDisplay NODE 03">nDISP-03</div>
+<div class="bg-surface-container py-1 px-0.5 rounded text-secondary font-semibold border border-outline-variant/40 truncate" title="nDisplay NODE 04">nDISP-04</div>
+</div>
+<!-- Matrix 16 Rows of Sources -->
+<div class="space-y-1">
+<!-- Row 1: CAM 01 Cooke 35 BNC -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-on-surface">01. CAM 01 (Cooke)</span>
+<span class="text-[8px] font-mono text-outline">BNC-1</span>
+</div>
+<!-- 16 Cross-pins (Col 1 Connected Primary Red) -->
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="Patched: CAM 01 -&gt; CAM01-SDI (Latency: 33.18ms)"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup" title="Patched Aux Monitor to nDisplay 01"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 2: CAM 02 RED Komodo BNC -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-on-surface">02. CAM 02 (Komodo)</span>
+<span class="text-[8px] font-mono text-outline">BNC-2</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="Patched: CAM 02 -&gt; CAM02-SDI (Latency: 33.20ms)"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 3: CAM 03 ARRI 24mm BNC -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-on-surface">03. CAM 03 (ARRI 24)</span>
+<span class="text-[8px] font-mono text-outline">BNC-3</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="Patched: CAM 03 -&gt; CAM03-SDI (Latency: 33.16ms)"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 4: CAM 04 Canon PTZ BNC -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-on-surface">04. CAM 04 (Canon PTZ)</span>
+<span class="text-[8px] font-mono text-primary-container">FIFO-BUF</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="Patched: CAM 04 -&gt; CAM04-SDI (Buffer: 25.60ms)"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 5: CAM 05 Sony FX9 BNC -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-on-surface">05. CAM 05 (FX9 Standby)</span>
+<span class="text-[8px] font-mono text-outline">BNC-5</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup" title="Patched Standby: CAM 05 -&gt; CAM05-SDI"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 6: Meinberg PTP Master Clock Domain -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-primary-container/30 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-primary-container">06. PTPv2 ST 2059 DOMAIN</span>
+<span class="text-[8px] font-mono text-secondary">GPS-0</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to CAM01"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to CAM02"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to CAM03"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to CAM04"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to CAM05"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to Brompton SX40 Primary"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock" title="PTP Phase locked to Brompton SX40 Backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 7: Genlock Blackburst / Tri-Level Sync Master -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-secondary-container/30 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-secondary">07. TRI-LEVEL GENLOCK REF</span>
+<span class="text-[8px] font-mono text-outline">GEN-A</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync" title="Tri-Level Sync committed to CAM01"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync" title="Tri-Level Sync committed to CAM02"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync" title="Tri-Level Sync committed to CAM03"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync" title="Tri-Level Sync committed to CAM04"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync" title="Tri-Level Sync committed to CAM05"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync" title="Tri-Level Sync committed to Brompton"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<!-- Row 8: ST 2110-20 Video Stream Core -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40 text-[10px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate">
+<span class="font-bold text-on-surface">08. ST 2110-20 CORE TX</span>
+<span class="text-[8px] font-mono text-outline">100GbE</span>
+</div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="ST2110 Stream -&gt; nDisplay NODE-01"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="ST2110 Stream -&gt; nDisplay NODE-02"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="ST2110 Stream -&gt; nDisplay NODE-03"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary" title="ST2110 Stream -&gt; nDisplay NODE-04"></div></div>
+</div>
+<!-- Row 9-16: Auxiliary & Extended Routing Channels -->
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">09. BROMPTON PGM-RET</span><span class="font-mono text-[8px] text-outline">FIB-1</span></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">10. OPTICAL FLASH TEST</span><span class="font-mono text-[8px] text-outline">STROBE</span></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">11. MO-SYS TRACKING DATA</span><span class="font-mono text-[8px] text-outline">UDP-1</span></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">12. MOTIVE OPTICAL RIG</span><span class="font-mono text-[8px] text-outline">UDP-2</span></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">13. STYPE CRANE TELEM</span><span class="font-mono text-[8px] text-outline">CAN-1</span></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-clock"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">14. AUX MCR FEED PGM</span><span class="font-mono text-[8px] text-outline">BNC-A</span></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-primary"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">15. TALLY BUS MASTER</span><span class="font-mono text-[8px] text-outline">TSL-5</span></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-sync"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+<div class="grid grid-cols-[180px_repeat(16,1fr)] gap-1 items-center bg-surface-container-lowest/60 px-2 py-0.5 rounded border border-outline-variant/30 text-[9px]">
+<div class="flex items-center justify-between pr-2 border-r border-outline-variant/40 truncate"><span class="text-outline">16. TEST PATTERN GEN</span><span class="font-mono text-[8px] text-outline">CB-75</span></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack bnc-connected-backup"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+<div class="flex justify-center"><div class="bnc-jack"></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Matrix Bottom Status Bar -->
+<div class="h-6 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-3 text-[9px] font-mono text-outline">
+<div class="flex items-center gap-2">
+<span class="text-secondary font-bold">CROSSBAR STATUS: ACTIVE LOCK</span>
+<span>•</span>
+<span>TOTAL PATCHED CROSSLINKS: 27 / 256</span>
+</div>
+<div class="flex items-center gap-3">
+<span>HOLD SHIFT TO UNPATCH</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- MIDDLE SECTION: VISUAL PATCH CABLE STATUS WITH READOUTS       -->
+<!-- ============================================================= -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+<!-- CABLE STATUS STRIP (Active Patchways) -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded shadow flex flex-col justify-between">
+<div class="h-8 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-primary-container" data-icon="cable">cable</span>
+<h2 class="text-headline-sm text-[12px] uppercase font-bold text-on-surface">ACTIVE PHYSICAL &amp; OPTICAL PATCH CORDS</h2>
+</div>
+<span class="text-[9px] font-mono text-secondary">ALL 5 CAMERAS HARMONIZED</span>
+</div>
+<div class="p-3 space-y-2 font-label-data-sm text-[10px]">
+<!-- Cable 1: CAM 01 Cooke -->
+<div class="flex items-center justify-between p-2 bg-surface-container rounded border-l-4 border-l-[#ff5252] border border-outline-variant/60">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-[#ff5252]/20 text-[#ff5252] text-[9px] font-bold rounded">PRIMARY RED</span>
+<span class="font-bold text-on-surface">CAM 01 (Cooke 35) → MCR PGM MATRIX</span>
+<span class="text-outline text-[9px]">Belden 1694A BNC</span>
+</div>
+<div class="flex items-center gap-3 font-mono">
+<span class="text-outline">COMP: <span class="text-on-surface font-bold">+0.00ms</span></span>
+<span class="text-primary-container">33.18ms</span>
+<span class="text-secondary font-bold">LOCKED</span>
+</div>
+</div>
+<!-- Cable 2: CAM 02 RED Komodo -->
+<div class="flex items-center justify-between p-2 bg-surface-container rounded border-l-4 border-l-[#ff5252] border border-outline-variant/60">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-[#ff5252]/20 text-[#ff5252] text-[9px] font-bold rounded">PRIMARY RED</span>
+<span class="font-bold text-on-surface">CAM 02 (RED Komodo) → MCR PVW MATRIX</span>
+<span class="text-outline text-[9px]">Belden 1694A BNC</span>
+</div>
+<div class="flex items-center gap-3 font-mono">
+<span class="text-outline">COMP: <span class="text-on-surface font-bold">-0.02ms</span></span>
+<span class="text-primary-container">33.20ms</span>
+<span class="text-secondary font-bold">LOCKED</span>
+</div>
+</div>
+<!-- Cable 3: CAM 04 Canon PTZ with FIFO Buffer Dial -->
+<div class="flex items-center justify-between p-2 bg-surface-container rounded border-l-4 border-l-primary-container border border-outline-variant/60">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-primary-container/20 text-primary-container text-[9px] font-bold rounded">CLOCK CYAN</span>
+<span class="font-bold text-on-surface">CAM 04 (Canon PTZ) → FIFO ALIGN BUFFER</span>
+<span class="text-outline text-[9px]">Cat6A EtherCON ST 2059</span>
+</div>
+<div class="flex items-center gap-3 font-mono">
+<span class="text-outline">COMP: <span class="text-primary-container font-bold">+7.60ms</span></span>
+<span class="text-primary-container">25.60ms</span>
+<span class="text-secondary font-bold">ALIGNED</span>
+</div>
+</div>
+<!-- Cable 4: Brompton Tessera SX40 Genlock Wall -->
+<div class="flex items-center justify-between p-2 bg-surface-container rounded border-l-4 border-l-secondary-container border border-outline-variant/60">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-secondary-container/20 text-secondary text-[9px] font-bold rounded">SYNC GREEN</span>
+<span class="font-bold text-on-surface">BROMPTON TESSERA SX40 → LED WALL SYNC</span>
+<span class="text-outline text-[9px]">SMPTE ST 2059 Tri-Level</span>
+</div>
+<div class="flex items-center gap-3 font-mono">
+<span class="text-outline">EXP WINDOW: <span class="text-secondary font-bold">+3.12ms</span></span>
+<span class="text-secondary">59.94Hz</span>
+<span class="text-secondary font-bold">GENLOCKED</span>
+</div>
+</div>
+</div>
+<div class="px-3 py-1.5 bg-surface-container-high/60 border-t border-outline-variant flex items-center justify-between text-[9px] font-mono text-outline">
+<span>ROUTING DELAY SUM: 0.0000ms</span>
+<span class="text-primary-container">PHASE COHERENCE: 0.9998</span>
+</div>
+</div>
+<!-- SIGNAL PROTOCOL & REFERENCE HEALTH -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow flex flex-col justify-between">
+<div class="h-8 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-secondary" data-icon="hub">hub</span>
+<h2 class="text-headline-sm text-[12px] uppercase font-bold text-on-surface">CLOCK REFERENCE DOMAIN</h2>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+</div>
+<div class="p-3 space-y-2 text-[10px] font-label-data-sm">
+<div class="p-2 bg-surface-container rounded border border-outline-variant/50 space-y-1">
+<div class="flex justify-between text-outline">
+<span>MASTER CLOCK SOURCE</span>
+<span class="text-on-surface font-bold">Meinberg M1000 GPS</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>PTP PROFILE</span>
+<span class="text-primary-container font-mono font-bold">SMPTE ST 2059-2:2015</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>GRANDMASTER IDENTITY</span>
+<span class="text-on-surface font-mono">00:19:B7:FF:FE:23:4A:10</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>STEP RATE / DRIFT</span>
+<span class="text-secondary font-mono font-bold">0.000µs / ±0.001ns</span>
+</div>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded border border-outline-variant space-y-1 text-[9px]">
+<div class="flex justify-between text-on-surface-variant">
+<span>Blackburst Ref Offset</span>
+<span class="font-mono text-secondary font-bold">0.00 lines</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Tri-Level Sync Amplitude</span>
+<span class="font-mono text-on-surface font-bold">600mV p-p (NOMINAL)</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>FPGA Memory Buffer Checksum</span>
+<span class="font-mono text-primary-container font-bold">0x9AF84C12</span>
+</div>
+</div>
+<button class="w-full py-1.5 px-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] font-semibold rounded border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary" data-icon="sync">sync</span>
+          RESYNC ALL CLOCK DOMAINS
+        </button>
+</div>
+<div class="px-3 py-1 bg-surface-container-high/60 border-t border-outline-variant text-[8px] font-mono text-outline flex justify-between">
+<span>DOMAIN 0: LOCKED</span>
+<span>PRIORITY 1: 128</span>
+</div>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- BOTTOM SECTION: FPGA TUNING DRAWER & QUICK-NUDGE DIALS       -->
+<!-- ============================================================= -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-lg overflow-hidden flex flex-col">
+<!-- Drawer Title Bar -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-3">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-outline font-bold tracking-wider">DRAWER 02 [RU 7-10]</span>
+<h2 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide">
+          FPGA REAL-TIME JITTER BUFFER &amp; LATENCY TUNING DRAWER
+        </h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary-container text-[9px] font-label-tally border border-primary-container/40">
+          DSP TUNING: ONLINE
+        </span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Tuning Drawer Content: Camera Channels Delay Quick-Nudge and Commit -->
+<div class="p-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3 bg-surface-container-low/40">
+<!-- Channel 1: CAM 01 Cooke 35 -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-bold text-on-surface text-[11px]">CAM 01 · COOKE 35</span>
+<span class="text-[9px] font-mono text-secondary">33.18ms</span>
+</div>
+<!-- FIFO Gauge Bar -->
+<div>
+<div class="flex justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>FIFO BUFFER DEPTH</span>
+<span class="text-secondary font-bold">64% (SAFE)</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden border border-outline-variant/40">
+<div class="h-full bg-secondary-container" style="width: 64%;"></div>
+</div>
+</div>
+<!-- Quick-Nudge Buttons -->
+<div class="flex items-center justify-between gap-1 pt-1">
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">-0.01</button>
+<span class="text-[10px] font-mono text-primary-container px-1 font-bold">±0.00</span>
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">+0.01</button>
+</div>
+</div>
+<!-- Channel 2: CAM 02 RED Komodo -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-bold text-on-surface text-[11px]">CAM 02 · KOMODO</span>
+<span class="text-[9px] font-mono text-secondary">33.20ms</span>
+</div>
+<div>
+<div class="flex justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>FIFO BUFFER DEPTH</span>
+<span class="text-secondary font-bold">58% (SAFE)</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden border border-outline-variant/40">
+<div class="h-full bg-secondary-container" style="width: 58%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-1 pt-1">
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">-0.01</button>
+<span class="text-[10px] font-mono text-primary-container px-1 font-bold">-0.02</span>
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">+0.01</button>
+</div>
+</div>
+<!-- Channel 3: CAM 03 ARRI 24mm -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-bold text-on-surface text-[11px]">CAM 03 · ARRI 24</span>
+<span class="text-[9px] font-mono text-secondary">33.16ms</span>
+</div>
+<div>
+<div class="flex justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>FIFO BUFFER DEPTH</span>
+<span class="text-secondary font-bold">72% (SAFE)</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden border border-outline-variant/40">
+<div class="h-full bg-secondary-container" style="width: 72%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-1 pt-1">
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">-0.01</button>
+<span class="text-[10px] font-mono text-primary-container px-1 font-bold">+0.00</span>
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">+0.01</button>
+</div>
+</div>
+<!-- Channel 4: CAM 04 Canon PTZ (Harmonized FIFO) -->
+<div class="p-2.5 bg-surface-container rounded border border-primary-container/40 flex flex-col justify-between space-y-2 shadow-[0_0_8px_rgba(0,240,255,0.15)]">
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary-container text-[11px]">CAM 04 · CANON PTZ</span>
+<span class="text-[9px] font-mono text-primary-container font-bold">25.60ms</span>
+</div>
+<div>
+<div class="flex justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>FIFO BUFFER (EXTRA DELAY)</span>
+<span class="text-primary-container font-bold">+7.60ms</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden border border-outline-variant/40">
+<div class="h-full bg-primary-container" style="width: 82%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-1 pt-1">
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">-0.01</button>
+<span class="text-[10px] font-mono text-secondary px-1 font-bold">+7.60</span>
+<button class="flex-1 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-mono font-bold rounded border border-outline-variant">+0.01</button>
+</div>
+</div>
+<!-- Channel 5: Master Hardware Commit Module -->
+<div class="p-2.5 bg-surface-container rounded border border-secondary-container/40 flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-bold text-secondary text-[11px]">FPGA REGISTERS</span>
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+</div>
+<div class="text-[9px] text-outline font-mono leading-tight">
+          LATCH BUS: 0x9AF84C12<br/>
+          STATUS: READY TO COMMIT
+        </div>
+<!-- PUSH TO HARDWARE BUTTON -->
+<button class="w-full py-2 bg-secondary-container hover:bg-secondary text-on-secondary-container font-headline-sm text-[11px] font-bold rounded shadow-[0_0_10px_rgba(7,246,142,0.3)] flex items-center justify-center gap-1 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[15px]" data-icon="memory">memory</span>
+<span>PUSH TO HARDWARE</span>
+</button>
+</div>
+</div>
+<!-- Drawer Chassis Footer Screw Strip -->
+<div class="h-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-3">
+<div class="rack-screw"></div>
+<span class="text-[8px] font-mono text-outline">DSP JITTER BUFFER MODULE / REV 2.4</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+</main>
+<!-- ================================================================= -->
+<!-- MASTER BOTTOM FOOTER BAR (Real-Time Diagnostic Ribbon)           -->
+<!-- ================================================================= -->
+<footer class="h-8 bg-surface-container-lowest border-t border-outline-variant px-space-md flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant z-40">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-semibold">ST 2110-20 Clean Sync:</span>
+<span class="text-secondary font-bold">NOMINAL</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="hidden sm:flex items-center gap-1">
+<span class="text-outline">Meinberg M1000 IP:</span>
+<span class="text-on-surface font-mono">192.168.100.1</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">PTP Jitter Detent:</span>
+<span class="text-secondary font-mono font-bold">0.000µs</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="hidden md:flex items-center gap-1">
+<span class="text-outline">Matrix Routing:</span>
+<span class="text-primary-container font-semibold">16×16 VIRTUAL &amp; PHYSICAL CROSSBAR</span>
+</div>
+<span class="text-outline-variant hidden md:inline">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Rack System:</span>
+<span class="text-on-surface">MCR-01-PATCHBAY</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Matrix Health:</span>
+<span class="text-secondary font-bold">100% COMMITTED</span>
+</div>
+</div>
+</footer>
+</body></html>

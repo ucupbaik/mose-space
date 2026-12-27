@@ -1,0 +1,732 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS - Basketball Suite OBS Live Broadcast</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#00dce6",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#002110",
+            "surface-container-high": "#262a31",
+            "background": "#10141a",
+            "on-error-container": "#ffdad6",
+            "secondary": "#f5fff4",
+            "error": "#ffb4ab",
+            "surface": "#10141a",
+            "primary-fixed": "#6ff6ff",
+            "on-tertiary-fixed-variant": "#910030",
+            "tertiary-fixed": "#ffd9dc",
+            "inverse-on-surface": "#2d3137",
+            "surface-container-lowest": "#0a0e14",
+            "surface-dim": "#10141a",
+            "surface-container-highest": "#31353c",
+            "error-container": "#93000a",
+            "on-primary": "#00373a",
+            "tertiary": "#fff5f5",
+            "on-primary-fixed": "#002022",
+            "on-tertiary": "#670020",
+            "secondary-container": "#0affa1",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-fixed": "#400011",
+            "surface-bright": "#353940",
+            "on-primary-fixed-variant": "#004f53",
+            "outline-variant": "#3a494b",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "primary": "#e0fdff",
+            "inverse-surface": "#dfe2eb",
+            "primary-fixed-dim": "#00dce6",
+            "on-secondary-fixed-variant": "#005230",
+            "on-secondary": "#003920",
+            "surface-variant": "#31353c",
+            "primary-container": "#00f2fe",
+            "secondary-fixed": "#54ffaa",
+            "outline": "#849495",
+            "surface-container": "#1c2026",
+            "on-primary-container": "#006a70",
+            "on-tertiary-container": "#c00043",
+            "on-background": "#dfe2eb",
+            "secondary-fixed-dim": "#00e38e",
+            "surface-container-low": "#181c22",
+            "on-surface": "#dfe2eb",
+            "tertiary-container": "#ffcfd3",
+            "on-secondary-container": "#007145",
+            "inverse-primary": "#00696f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "margin-desktop": "2.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-badge": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"],
+            "headline-xl": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "label-telemetry": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "display-jumbotron": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "label-badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+            "display-jumbotron-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-scoreboard-mobile": ["32px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-scoreboard": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }],
+            "label-telemetry": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-jumbotron": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .checkerboard-bg {
+      background-image: linear-gradient(45deg, #181c22 25%, transparent 25%), 
+                        linear-gradient(-45deg, #181c22 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #181c22 75%), 
+                        linear-gradient(-45deg, transparent 75%, #181c22 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.9); }
+    }
+    .animate-pulse-live {
+      animation: pulse-live 1.5s ease-in-out infinite;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 16px rgba(5, 255, 161, 0.3);
+    }
+    .glow-red {
+      box-shadow: 0 0 24px rgba(255, 51, 102, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col font-body-md selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- ==================== SHARED TOPNAVBAR COMPONENT ==================== -->
+<header class="w-full h-16 px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<!-- Brand & Meta -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase">ARENA TELEMETRY OS</span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container-highest text-primary-container border border-outline-variant font-label-badge text-label-badge uppercase">
+          BASKETBALL PRO LEAGUE // FINALS 2026 PGM
+        </span>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center h-16 ml-4">
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+          Dashboard
+        </a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+          Referee Desk
+        </a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+          Bracket Tree
+        </a>
+<!-- Active Tab per intent: Jumbotron & OBS -->
+<a class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 bg-surface-container-high/40" href="#">
+          Jumbotron &amp; OBS
+        </a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<!-- WebSocket Sync -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-live"></span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container">WebSocket Sync &lt;10ms</span>
+</div>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-1 border-x border-outline-variant px-2">
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-150" title="Camera Sources">
+<span class="material-symbols-outlined" style="font-size: 20px;">videocam</span>
+</button>
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-150" title="Toggle Display Gamma">
+<span class="material-symbols-outlined" style="font-size: 20px;">brightness_medium</span>
+</button>
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-150" title="Studio Settings">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+</button>
+</div>
+<!-- Primary Action: Go Live -->
+<button class="px-5 py-2 rounded-DEFAULT bg-primary-container text-on-primary-fixed font-headline-md text-headline-md font-bold flex items-center gap-2 glow-cyan hover:opacity-95 active:scale-[0.98] transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest animate-ping"></span>
+        Go Live
+      </button>
+</div>
+</header>
+<!-- Sub-Header & Broadcast Feed Selector -->
+<div class="w-full bg-surface-container-low border-b border-outline-variant px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
+<!-- Breadcrumb & Spec -->
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">layers</span>
+<span class="font-label-telemetry text-label-telemetry text-on-surface-variant">BASKETBALL SUITE &gt; OBS BROADCAST LIVE OVERLAY (LAYAR A2) | 1080p60 NDI / SDI KEY+FILL</span>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container-high text-primary font-label-badge text-label-badge border border-outline-variant">KEY CHANNEL ACTIVE</span>
+</div>
+<!-- Quick Preview Viewport Switches -->
+<div class="flex items-center gap-1.5 bg-surface-container-lowest p-1 rounded-DEFAULT border border-outline-variant">
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-surface-container-highest text-primary-container border border-primary-container flex items-center gap-1.5 transition-all" id="btn-feed-sim" onclick="setPreviewMode('sim')">
+<span class="material-symbols-outlined" style="font-size: 14px;">videocam</span>
+        Simulated 16:9 Camera Feed
+      </button>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5" id="btn-feed-chroma" onclick="setPreviewMode('chroma')">
+<span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+        Chroma Green Screen (#00FF00)
+      </button>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5" id="btn-feed-alpha" onclick="setPreviewMode('alpha')">
+<span class="material-symbols-outlined" style="font-size: 14px;">grid_view</span>
+        Transparent Checkerboard Alpha
+      </button>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5" id="btn-feed-clean" onclick="setPreviewMode('clean')">
+<span class="material-symbols-outlined" style="font-size: 14px;">visibility_off</span>
+        Clean Feed (No HUD)
+      </button>
+</div>
+<!-- Live HUD Action Triggers -->
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-label-telemetry text-xs rounded-DEFAULT flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">dashboard_customize</span>
+        Toggle Top Scorebug DSK
+      </button>
+<button class="px-3 py-1.5 bg-error-container/30 border border-error text-error font-label-telemetry text-xs rounded-DEFAULT flex items-center gap-1.5 hover:bg-error-container/50 transition-all">
+<span class="material-symbols-outlined" style="font-size: 16px;">alarm</span>
+        Trigger Shot Clock Buzzer Alert
+      </button>
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-label-telemetry text-xs rounded-DEFAULT flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-secondary-container" style="font-size: 16px;">replay</span>
+        Instant Replay In/Out
+      </button>
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-label-telemetry text-xs rounded-DEFAULT flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">picture_in_picture</span>
+        PIP Free Throw Camera
+      </button>
+</div>
+</div>
+<!-- ==================== MAIN BROADCAST WORKSPACE ==================== -->
+<main class="flex-1 p-6 space-y-6 max-w-[1920px] mx-auto w-full">
+<!-- 16:9 MAIN MONITOR DISPLAY -->
+<section class="relative w-full aspect-[16/9] max-h-[640px] rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex flex-col justify-between shadow-2xl group">
+<!-- Video / Background Canvas (Simulated Camera Feed) -->
+<div class="absolute inset-0 z-0 bg-cover bg-center transition-all duration-300" data-alt="A dynamic wide-angle broadcast view of an indoor professional basketball championship final on a polished hardwood court with intense stadium spotlights, cheering blurred crowd in arena tier seating, vivid LED perimeter ribbons glowing in cyan and orange, with athletes in action near the three-point arc. Cinematic high-contrast broadcast camera perspective." id="preview-viewport-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvUsJl9zNyRhVo5RYuKR333ZL827Yt6jvLXa8BxTwcZYF6Zu1vDgZ5_CxyrKdDVv97k6j0DQq-J_Tqq5BJ4ddkghbW1V98Msr9tMGVN0Cix_sC17F9exnd-lS8KKv3X5pj4qSjpe7Da-ufYqmARBSdYnVLaRt9oULt0VrgVKMa6SaVARphgHaUC1aUhtivAYUwbOaacoqY2j-XcBwKo9OWI5R_Sk73HLpMFSWeH8ITrr_4jmBGNfgK')">
+<!-- Camera Info Overlay Stamp (Telemetry Burn-in) -->
+<div class="absolute top-4 left-4 z-10 font-label-telemetry text-xs text-primary/80 bg-surface-container-lowest/80 px-3 py-1 rounded-DEFAULT border border-outline-variant/60 backdrop-blur-md flex items-center gap-3">
+<span class="flex items-center gap-1.5 text-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-live"></span>
+            CAM 01 // MAIN HARD COURT 4K
+          </span>
+<span class="text-outline">|</span>
+<span>SHUTTER 1/120</span>
+<span class="text-outline">|</span>
+<span>SMPTE: 02:44:12:18</span>
+</div>
+<div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+<div class="px-3 py-1 rounded-DEFAULT bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant font-label-badge text-label-badge text-primary-container flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">router</span>
+            NDI-HX 1080p59.94 ACTIVE
+          </div>
+</div>
+<!-- Simulated Free Throw Inset PIP (Picture-In-Picture) -->
+<div class="absolute top-16 right-6 w-48 aspect-video rounded-DEFAULT border-2 border-primary-container bg-surface-container-lowest shadow-2xl overflow-hidden hidden md:block">
+<div class="relative w-full h-full bg-cover bg-center" data-alt="A focused television close-up telephoto broadcast angle of a focused basketball player standing at the free-throw line preparing to shoot, sweat glistening under bright arena rafters, holding basketball with both hands with high visual concentration and dramatic stadium lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDebXZx-9g7WEVhZn6Ju8UXlvOl2kTXDt9VPBhy7Z3otpm40l4N-sP3GRtufWnDIlhmcS6gZUk9BEm_YRPvShQkZWW4LoKN06beggx2BrARvUi36O9x-tuSKI-KwgcZHps9oDzo5i0nR9mYKgy_VVOHfeCHR_6DG3XGIvRl1rJq5BGbuMSSUOBKb6F7e1CFgst0WCTayX5I5JuGpbpHi3zgVTSXNtuangUE5462LBLfyFBpvH4vrrQH')">
+<div class="absolute bottom-1 left-1.5 bg-surface-container-lowest/90 px-1.5 py-0.5 rounded-DEFAULT text-[9px] font-label-telemetry text-primary-container font-bold">
+              PIP: FT LINE CAM 03
+            </div>
+</div>
+</div>
+</div>
+<!-- ======================================================= -->
+<!-- BROADCAST OVERLAY GRAPHICS HUD (LAYAR A2 SCOREBUG)     -->
+<!-- ======================================================= -->
+<div class="relative z-20 w-full h-full p-6 flex flex-col justify-end pointer-events-none transition-opacity duration-200" id="broadcast-hud-container">
+<!-- Scorebug & Lower-Third Container Docked Bottom/Mid-Lower -->
+<div class="w-full max-w-4xl mx-auto flex flex-col items-center gap-0 pointer-events-auto">
+<!-- TOP MAIN SCOREBUG BAR -->
+<div class="w-full bg-surface-container-lowest/95 border-t-2 border-x border-b border-primary-container/80 rounded-t-lg backdrop-blur-xl shadow-2xl flex items-stretch h-20 overflow-hidden">
+<!-- LEFT TEAM: PELITA JAYA (PJ) -->
+<div class="flex-1 flex items-center justify-between px-6 bg-gradient-to-r from-cyan-950/60 to-transparent relative">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-primary-container glow-cyan"></div>
+<div class="flex items-center gap-4">
+<!-- Team Logo Graphic Badge -->
+<div class="w-12 h-12 rounded-DEFAULT bg-surface-container border border-primary-container/40 flex items-center justify-center font-headline-lg font-bold text-primary-container shadow-inner">
+                  PJ
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-lg text-headline-lg font-bold tracking-tight text-white">PELITA JAYA</span>
+<span class="px-1.5 py-0.2 rounded-DEFAULT bg-primary-container/20 text-primary-container font-label-badge text-label-badge border border-primary-container/40">SEED #1</span>
+</div>
+<!-- Team Fouls & Timeouts -->
+<div class="flex items-center gap-3 mt-0.5">
+<!-- Fouls: 4 filled out of 5 (Bonus reached) -->
+<div class="flex items-center gap-1">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant">FLS:</span>
+<div class="flex gap-0.5">
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-amber-400"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-amber-400"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-amber-400"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-amber-400"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-surface-container-highest border border-outline-variant"></span>
+</div>
+<span class="font-label-badge text-[9px] px-1 bg-amber-400/20 text-amber-300 font-bold ml-1 rounded-DEFAULT border border-amber-400/40">BONUS</span>
+</div>
+<!-- Timeouts Remaining (2/3) -->
+<div class="flex items-center gap-1 border-l border-outline-variant pl-2.5">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant">T.O:</span>
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container glow-cyan"></span>
+<span class="w-2 h-2 rounded-full bg-primary-container glow-cyan"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PJ Score -->
+<div class="font-label-scoreboard text-label-scoreboard font-bold text-white tracking-tighter tabular-nums px-3">
+                88
+              </div>
+</div>
+<!-- CENTER NEUTRAL CLOCK & SHOT CLOCK CORE -->
+<div class="w-56 bg-surface-container-lowest border-x border-outline-variant flex flex-col items-center justify-center px-3 relative">
+<!-- Period Indicator & Possession Arrow -->
+<div class="flex items-center justify-between w-full px-2">
+<span class="font-headline-md text-xs font-bold text-primary-container tracking-wider">PERIOD 4</span>
+<!-- Poss Arrow pointing right (SM) -->
+<div class="flex items-center gap-1 font-label-telemetry text-[10px] text-on-surface-variant">
+<span>POSS</span>
+<span class="material-symbols-outlined text-secondary-container" style="font-size: 14px; font-variation-settings: 'FILL' 1;">arrow_right_alt</span>
+</div>
+</div>
+<!-- Game Clock Main -->
+<div class="flex items-center gap-2 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-live"></span>
+<span class="font-label-scoreboard-mobile text-label-scoreboard-mobile font-bold text-white tracking-tight tabular-nums">02:45.8</span>
+</div>
+<!-- Dedicated Digital Shot Clock Well -->
+<div class="flex items-center justify-center gap-1.5 w-full bg-surface-container-high/60 rounded-DEFAULT py-0.5 border border-outline-variant/60 mt-0.5">
+<span class="font-label-telemetry text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">SHOT CLK</span>
+<span class="font-label-telemetry text-sm font-bold text-amber-300 tabular-nums px-1.5 py-0.2 rounded-DEFAULT bg-amber-950/40 border border-amber-500/40">
+                  11.2s
+                </span>
+</div>
+</div>
+<!-- RIGHT TEAM: SATRIA MUDA (SM) -->
+<div class="flex-1 flex items-center justify-between px-6 bg-gradient-to-l from-red-950/60 to-transparent relative">
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-error glow-red"></div>
+<!-- SM Score -->
+<div class="font-label-scoreboard text-label-scoreboard font-bold text-white tracking-tighter tabular-nums px-3">
+                85
+              </div>
+<div class="flex items-center gap-4 text-right">
+<div>
+<div class="flex items-center justify-end gap-2">
+<span class="px-1.5 py-0.2 rounded-DEFAULT bg-surface-container-high text-white font-label-badge text-label-badge border border-outline-variant">DEFENDING CHAMPS</span>
+<span class="font-headline-lg text-headline-lg font-bold tracking-tight text-white">SATRIA MUDA</span>
+</div>
+<!-- Team Fouls & Timeouts -->
+<div class="flex items-center justify-end gap-3 mt-0.5">
+<!-- Timeouts Remaining (1/3) -->
+<div class="flex items-center gap-1 border-r border-outline-variant pr-2.5">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-error glow-red"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+</div>
+<span class="font-label-telemetry text-[11px] text-on-surface-variant">T.O:</span>
+</div>
+<!-- Fouls: 5 filled (PENALTY RED PULSE) -->
+<div class="flex items-center gap-1">
+<span class="font-label-badge text-[9px] px-1 bg-error-container text-error font-bold mr-1 rounded-DEFAULT border border-error animate-pulse-live">PENALTY</span>
+<div class="flex gap-0.5">
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-error glow-red"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-error glow-red"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-error glow-red"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-error glow-red"></span>
+<span class="w-2.5 h-2.5 rounded-DEFAULT bg-error glow-red"></span>
+</div>
+<span class="font-label-telemetry text-[11px] text-on-surface-variant">FLS:</span>
+</div>
+</div>
+</div>
+<!-- Team Logo Graphic Badge -->
+<div class="w-12 h-12 rounded-DEFAULT bg-surface-container border border-error/40 flex items-center justify-center font-headline-lg font-bold text-error shadow-inner">
+                  SM
+                </div>
+</div>
+</div>
+</div>
+<!-- SECONDARY DYNAMIC BROADCAST LOWER-THIRD STRIP (Sliding beneath scorebug) -->
+<div class="w-full bg-surface-container-high/95 border-x border-b border-primary-container/40 rounded-b-lg px-4 py-1.5 flex items-center justify-between backdrop-blur-md shadow-lg">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 text-xs font-label-badge text-error bg-error-container/30 px-2 py-0.5 rounded-DEFAULT border border-error/40">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span>
+                WHISTLE
+              </span>
+<span class="font-label-telemetry text-xs text-white tracking-wide font-medium">
+                LAST EVENT: FOUL CALLED ON #8 A. KOKODIPUTRA (4TH PERSONAL FOUL) - 2 FREE THROWS AWARDED
+              </span>
+</div>
+<div class="flex items-center gap-3 font-label-telemetry text-[11px] text-on-surface-variant">
+<span>FIBA TABLE REF: H. SUSANTO</span>
+<span class="text-outline">|</span>
+<span class="text-secondary-container">PTS LEADER: #13 A. GRAHITA (24 PTS)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== LOWER CONSOLE PANEL (2 COLUMNS) ==================== -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- COLUMN 1: REAL-TIME DSK MULTI-LAYER STATUS (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-low rounded-lg border border-outline-variant p-5 flex flex-col justify-between space-y-4">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">layers</span>
+<h2 class="font-headline-md text-headline-md font-bold text-white">REAL-TIME DSK MULTI-LAYER STATUS</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 bg-surface-container-highest hover:bg-surface-container-high border border-outline text-xs font-label-telemetry rounded-DEFAULT text-on-surface">
+                RE-SYNC DSK BUS
+              </button>
+<button class="px-3 py-1 bg-error-container text-white text-xs font-label-badge rounded-DEFAULT border border-error hover:bg-error-container/80 transition-all">
+                FADE TO BLACK (FTB)
+              </button>
+</div>
+</div>
+<!-- DSK Layer Stack Table -->
+<div class="mt-4 space-y-2">
+<!-- L1: Master FIBA Scorebug -->
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-lowest border-l-4 border-l-secondary-container border border-outline-variant hover:border-primary-container/60 transition-all">
+<div class="flex items-center gap-3">
+<button class="text-secondary-container hover:text-white" title="Toggle Visibility">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs font-bold text-primary-container">L1</span>
+<span class="font-body-md text-white font-semibold">Master FIBA Scorebug</span>
+<span class="px-2 py-0.5 text-[10px] font-label-badge rounded-DEFAULT bg-secondary-container/20 text-secondary-container border border-secondary-container/40">LIVE ON-AIR</span>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[11px]">Primary top-docked team names, scores, period, game clock &amp; fouls</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs text-on-surface-variant">DSK 1</span>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high">
+                  Bypass
+                </button>
+<button class="px-3 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-primary-container text-on-primary-fixed font-bold">
+                  Active Key
+                </button>
+</div>
+</div>
+<!-- L2: Shot Clock Buzzer Overlay -->
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-lowest border-l-4 border-l-secondary-container border border-outline-variant hover:border-primary-container/60 transition-all">
+<div class="flex items-center gap-3">
+<button class="text-secondary-container hover:text-white" title="Toggle Visibility">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs font-bold text-primary-container">L2</span>
+<span class="font-body-md text-white font-semibold">Shot Clock 24s/14s Dedicated Buzzer Overlay</span>
+<span class="px-2 py-0.5 text-[10px] font-label-badge rounded-DEFAULT bg-secondary-container/20 text-secondary-container border border-secondary-container/40">LIVE ON-AIR</span>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[11px]">Direct integration with arena optical backboard red light trigger</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs text-on-surface-variant">DSK 2</span>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high">
+                  Bypass
+                </button>
+<button class="px-3 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-primary-container text-on-primary-fixed font-bold">
+                  Active Key
+                </button>
+</div>
+</div>
+<!-- L3: Player Spotlight Lower-Third -->
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-lowest border-l-4 border-l-amber-400 border border-outline-variant hover:border-primary-container/60 transition-all">
+<div class="flex items-center gap-3">
+<button class="text-amber-400 hover:text-white" title="Toggle Visibility">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility_off</span>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs font-bold text-primary-container">L3</span>
+<span class="font-body-md text-white font-semibold">Player Spotlight Lower-Third (#13 A. Grahita 24 PTS, 4/7 3PM)</span>
+<span class="px-2 py-0.5 text-[10px] font-label-badge rounded-DEFAULT bg-amber-400/20 text-amber-300 border border-amber-400/40">ARMED / STAGED</span>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[11px]">Ready for cue during timeout or dead-ball transition</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs text-on-surface-variant">DSK 3</span>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-secondary-container text-on-secondary-container font-bold hover:opacity-90">
+                  Take Live
+                </button>
+</div>
+</div>
+<!-- L4: Team Foul / Bonus Penalty Banner -->
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-lowest border-l-4 border-l-secondary-container border border-outline-variant hover:border-primary-container/60 transition-all">
+<div class="flex items-center gap-3">
+<button class="text-secondary-container hover:text-white" title="Toggle Visibility">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs font-bold text-primary-container">L4</span>
+<span class="font-body-md text-white font-semibold">Team Foul / Bonus Penalty Banner</span>
+<span class="px-2 py-0.5 text-[10px] font-label-badge rounded-DEFAULT bg-secondary-container/20 text-secondary-container border border-secondary-container/40">LIVE ON-AIR</span>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[11px]">Automated graphic crawl on referee foul whistle confirmation</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs text-on-surface-variant">DSK 4</span>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high">
+                  Bypass
+                </button>
+<button class="px-3 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-primary-container text-on-primary-fixed font-bold">
+                  Active Key
+                </button>
+</div>
+</div>
+<!-- L5: Broadcast Sponsor Bug -->
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-lowest border-l-4 border-l-secondary-container border border-outline-variant hover:border-primary-container/60 transition-all">
+<div class="flex items-center gap-3">
+<button class="text-secondary-container hover:text-white" title="Toggle Visibility">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs font-bold text-primary-container">L5</span>
+<span class="font-body-md text-white font-semibold">Broadcast Sponsor Bug / Watermark</span>
+<span class="px-2 py-0.5 text-[10px] font-label-badge rounded-DEFAULT bg-secondary-container/20 text-secondary-container border border-secondary-container/40">LIVE ON-AIR</span>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[11px]">Top right corner bug with 30s rotating partner watermark</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-xs text-on-surface-variant">DSK 5</span>
+<button class="px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high">
+                  Bypass
+                </button>
+<button class="px-3 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-primary-container text-on-primary-fixed font-bold">
+                  Active Key
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Control Strip for DSK Bus -->
+<div class="pt-2 border-t border-outline-variant flex items-center justify-between font-label-telemetry text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">tune</span>
+<span>TRANSITION DURATION: 12 FRAMES (DISSOLVE)</span>
+</div>
+<span>KEY / FILL ROUTING: NDI CHANNEL ALPHA 32-BIT</span>
+</div>
+</div>
+<!-- COLUMN 2: BROADCAST OPERATIONS & GENLOCK CONSOLE (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-low rounded-lg border border-outline-variant p-5 flex flex-col justify-between space-y-4">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">terminal</span>
+<h2 class="font-headline-md text-headline-md font-bold text-white">OPERATIONS &amp; GENLOCK CONSOLE</h2>
+</div>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-secondary-container/20 text-secondary-container font-label-badge text-label-badge border border-secondary-container/40">
+              SMPTE LOCKED
+            </span>
+</div>
+<!-- Telemetry Health Metrics Grid -->
+<div class="grid grid-cols-2 gap-3 mt-4">
+<!-- Bitrate -->
+<div class="p-3 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant block">STREAM BITRATE</span>
+<span class="font-headline-lg text-headline-lg font-bold text-white">9,200 <span class="text-xs font-normal text-on-surface-variant">kbps</span></span>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-secondary-container font-label-telemetry">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                0 dropped frames (1080p60)
+              </div>
+</div>
+<!-- Broadcast Delay -->
+<div class="p-3 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant block">STREAM DELAY BUFFER</span>
+<span class="font-headline-lg text-headline-lg font-bold text-primary-container">1.5s</span>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-primary font-label-telemetry">
+<span class="material-symbols-outlined" style="font-size: 14px;">verified_user</span>
+                Broadcast Safe Buffer
+              </div>
+</div>
+<!-- Audio Genlock -->
+<div class="p-3 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant block">AUDIO GENLOCK</span>
+<span class="font-headline-lg text-headline-lg font-bold text-white">48.000 <span class="text-xs font-normal text-on-surface-variant">kHz</span></span>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-secondary-container font-label-telemetry">
+<span class="material-symbols-outlined" style="font-size: 14px;">sync</span>
+                Locked with SMPTE
+              </div>
+</div>
+<!-- Ingest Latency -->
+<div class="p-3 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant">
+<span class="font-label-telemetry text-[11px] text-on-surface-variant block">ARENA CLOCK SYNC</span>
+<span class="font-headline-lg text-headline-lg font-bold text-secondary-container">&lt; 4.2ms</span>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-on-surface-variant font-label-telemetry">
+<span>Direct BODET / SEIKO feed</span>
+</div>
+</div>
+</div>
+<!-- Quick SFX & Broadcast Stinger Triggers -->
+<div class="mt-5">
+<h3 class="font-label-telemetry text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2.5">
+              QUICK SFX &amp; STINGER TRIGGERS
+            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<!-- Buzzer Horn -->
+<button class="p-3 bg-surface-container-lowest hover:bg-error-container/20 border border-outline-variant hover:border-error text-left rounded-DEFAULT transition-all group" onclick="triggerFlashEffect('buzzer')">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-error" style="font-size: 20px;">volume_up</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container text-on-surface-variant rounded-DEFAULT">F9</span>
+</div>
+<div class="font-body-md text-xs font-bold text-white group-hover:text-error">Buzzer Horn SFX</div>
+<div class="font-label-telemetry text-[10px] text-on-surface-variant">Stadium Horn Blast</div>
+</button>
+<!-- Surge Points Stinger -->
+<button class="p-3 bg-surface-container-lowest hover:bg-primary-container/20 border border-outline-variant hover:border-primary-container text-left rounded-DEFAULT transition-all group" onclick="triggerFlashEffect('surge')">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">bolt</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container text-on-surface-variant rounded-DEFAULT">F10</span>
+</div>
+<div class="font-body-md text-xs font-bold text-white group-hover:text-primary-container">Surge Points Stinger</div>
+<div class="font-label-telemetry text-[10px] text-on-surface-variant">3-PT / Dunk Wipe</div>
+</button>
+<!-- VAR Whistle SFX -->
+<button class="p-3 bg-surface-container-lowest hover:bg-amber-400/20 border border-outline-variant hover:border-amber-400 text-left rounded-DEFAULT transition-all group" onclick="triggerFlashEffect('var')">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-amber-400" style="font-size: 20px;">sports</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container text-on-surface-variant rounded-DEFAULT">F11</span>
+</div>
+<div class="font-body-md text-xs font-bold text-white group-hover:text-amber-300">VAR Referee Whistle</div>
+<div class="font-label-telemetry text-[10px] text-on-surface-variant">Official Review Cue</div>
+</button>
+</div>
+</div>
+</div>
+<!-- Audio Output Meters Simulated -->
+<div class="pt-3 border-t border-outline-variant space-y-1.5">
+<div class="flex justify-between text-[11px] font-label-telemetry text-on-surface-variant">
+<span>MASTER STEREO PROGRAM AUDIO: -14 LUFS TARGET</span>
+<span class="text-secondary-container font-bold">PEAK -1.8 dBFS (OK)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden flex gap-0.5">
+<div class="h-full bg-secondary-container" style="width: 72%"></div>
+<div class="h-full bg-amber-400" style="width: 14%"></div>
+<div class="h-full bg-error" style="width: 4%"></div>
+<div class="h-full bg-surface-container-highest flex-1"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Interactive JavaScript for Live Mode Toggles & Micro-Interactions -->
+<script>
+    function setPreviewMode(mode) {
+      const bg = document.getElementById('preview-viewport-bg');
+      const hud = document.getElementById('broadcast-hud-container');
+      
+      const buttons = {
+        sim: document.getElementById('btn-feed-sim'),
+        chroma: document.getElementById('btn-feed-chroma'),
+        alpha: document.getElementById('btn-feed-alpha'),
+        clean: document.getElementById('btn-feed-clean')
+      };
+
+      // Reset button styles
+      Object.keys(buttons).forEach(k => {
+        buttons[k].className = "px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5";
+      });
+
+      // Active state button
+      buttons[mode].className = "px-2.5 py-1 text-xs font-label-telemetry rounded-DEFAULT bg-surface-container-highest text-primary-container border border-primary-container flex items-center gap-1.5 transition-all";
+
+      // Reset classes
+      bg.className = "absolute inset-0 z-0 bg-cover bg-center transition-all duration-300";
+      bg.style.backgroundColor = "";
+      hud.style.opacity = "1";
+
+      if (mode === 'sim') {
+        // Default simulated camera feed
+      } else if (mode === 'chroma') {
+        bg.style.backgroundColor = "#00FF00";
+        bg.classList.add("!bg-none");
+      } else if (mode === 'alpha') {
+        bg.classList.add("checkerboard-bg", "!bg-none");
+      } else if (mode === 'clean') {
+        hud.style.opacity = "0";
+      }
+    }
+
+    function triggerFlashEffect(type) {
+      const hud = document.getElementById('broadcast-hud-container');
+      const originalFilter = hud.style.filter;
+      
+      if (type === 'buzzer') {
+        hud.style.filter = "drop-shadow(0 0 25px #ff3366)";
+      } else if (type === 'surge') {
+        hud.style.filter = "drop-shadow(0 0 30px #00f2fe)";
+      } else if (type === 'var') {
+        hud.style.filter = "drop-shadow(0 0 25px #fbbf24)";
+      }
+
+      setTimeout(() => {
+        hud.style.filter = originalFilter;
+      }, 500);
+    }
+  </script>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mose Control Center — Aliran Telemetri &amp; Notifikasi SIEM</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-background": "#e5e2e1",
+            "surface": "#131313",
+            "on-secondary-fixed-variant": "#594400",
+            "primary": "#f4cd76",
+            "inverse-surface": "#e5e2e1",
+            "on-primary": "#3f2e00",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed": "#ffdf9a",
+            "background": "#131313",
+            "tertiary-fixed": "#91f7bf",
+            "on-tertiary": "#003822",
+            "tertiary-container": "#65ca95",
+            "on-secondary-container": "#d7b969",
+            "surface-container-highest": "#353534",
+            "on-secondary-fixed": "#241a00",
+            "inverse-primary": "#765a0b",
+            "outline-variant": "#4d4638",
+            "primary-container": "#d6b25e",
+            "secondary": "#e3c373",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#251a00",
+            "on-tertiary-container": "#005334",
+            "secondary-fixed-dim": "#e3c373",
+            "on-secondary": "#3e2e00",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-fixed-dim": "#e7c26c",
+            "surface-container": "#201f1f",
+            "on-tertiary-fixed": "#002112",
+            "on-tertiary-fixed-variant": "#005233",
+            "on-surface": "#e5e2e1",
+            "on-surface-variant": "#d0c5b3",
+            "tertiary-fixed-dim": "#75daa4",
+            "secondary-container": "#5e4800",
+            "error-container": "#93000a",
+            "surface-variant": "#353534",
+            "on-primary-fixed-variant": "#5a4300",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#313030",
+            "tertiary": "#81e6b0",
+            "surface-tint": "#e7c26c",
+            "surface-dim": "#131313",
+            "surface-bright": "#3a3939",
+            "on-primary-container": "#5b4400",
+            "outline": "#99907f",
+            "surface-container-low": "#1c1b1b",
+            "secondary-fixed": "#ffdf92"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem"
+          },
+          fontFamily: {
+            "label-sm": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "headline-lg": ["EB Garamond"],
+            "label-lg": ["Manrope"],
+            "headline-xl": ["EB Garamond"],
+            "headline-xl-mobile": ["EB Garamond"],
+            "body-md": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "headline-sm": ["EB Garamond"],
+            "label-md": ["Manrope"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          fontSize: {
+            "label-sm": ["11px", { lineHeight: "1.2", letterSpacing: "0.06em", fontWeight: "600" }],
+            "body-lg": ["17px", { lineHeight: "1.55", fontWeight: "400" }],
+            "headline-lg": ["24px", { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "label-lg": ["15px", { lineHeight: "1.2", fontWeight: "600" }],
+            "headline-xl": ["40px", { lineHeight: "1.25", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "headline-xl-mobile": ["30px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["15px", { lineHeight: "1.55", fontWeight: "400" }],
+            "body-sm": ["13px", { lineHeight: "1.55", fontWeight: "400" }],
+            "headline-sm": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+            "label-md": ["13px", { lineHeight: "1.2", letterSpacing: "0.02em", fontWeight: "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom scrollbars and mono font overrides */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+    .hero-glow-card {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.12) 0%, rgba(12, 12, 12, 0) 65%), #0C0C0C;
+    }
+    .code-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #2a2a2a #0e0e0e;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen selection:bg-primary selection:text-on-primary">
+<!-- ========================================================================= -->
+<!-- 1. SHARED COMPONENT: SideNavBar (Mose Global Executive Rail)              -->
+<!-- ========================================================================= -->
+<aside class="fixed top-0 left-0 h-full w-[250px] z-40 bg-surface-container-lowest dark:bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant dark:border-outline-variant">
+<!-- Nav Header -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary font-headline-lg font-semibold shadow-[0_0_12px_rgba(214,178,94,0.2)]">
+          M
+        </div>
+<div class="flex flex-col">
+<span class="text-headline-lg font-headline-lg tracking-tight text-on-surface dark:text-on-surface flex items-center gap-1">
+            Mose
+          </span>
+<span class="font-body-sm text-body-sm text-outline">
+            Pusat kontrol mose-official.space
+          </span>
+</div>
+</div>
+<!-- Navigation Links (Pengaturan is active: index 5 in tab_labels) -->
+<nav class="flex flex-col gap-1">
+<!-- 1. Ringkasan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline dark:text-outline hover:text-on-surface dark:hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/40 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<!-- 2. Pesanan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline dark:text-outline hover:text-on-surface dark:hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/40 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Pesanan</span>
+</a>
+<!-- 3. Inventaris -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline dark:text-outline hover:text-on-surface dark:hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/40 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Inventaris</span>
+</a>
+<!-- 4. Pelanggan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline dark:text-outline hover:text-on-surface dark:hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/40 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pelanggan</span>
+</a>
+<!-- 5. Laporan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline dark:text-outline hover:text-on-surface dark:hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40 dark:hover:bg-surface-container-high/40 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Laporan</span>
+</a>
+<!-- 6. Pengaturan (ACTIVE STATE as per JSON style_active_navigation) -->
+<a class="relative flex items-center gap-3 px-4 h-11 text-on-surface dark:text-on-surface bg-gradient-to-r from-primary/15 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">tune</span>
+<span class="font-semibold text-primary">Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Nav Footer -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant/60">
+<a class="flex items-center gap-3 px-4 h-10 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka situs</span>
+</a>
+<a class="flex items-center gap-3 px-4 h-10 text-outline hover:text-on-surface font-label-md text-label-md rounded-lg transition-colors duration-200 hover:bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+<span>Ganti tema</span>
+</a>
+<div class="mt-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SIEM Stream LIVE</span>
+</div>
+<span class="font-mono text-[11px] text-primary">mTLS v1.3</span>
+</div>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- 2. SHARED COMPONENT: TopNavBar                                            -->
+<!-- ========================================================================= -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-6 w-[calc(100%-250px)] bg-surface-container-lowest/90 dark:bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
+<!-- Left: Search with Product Title -->
+<div class="flex items-center gap-6 w-1/2 max-w-xl">
+<span class="text-headline-sm font-headline-sm font-semibold text-on-surface dark:text-on-surface hidden xl:inline-block">
+        Mose Control Center
+      </span>
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+          search
+        </span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant/70 rounded-lg text-on-surface placeholder-outline font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Cari Trace ID, Block Height, atau SHA-256 Token..." type="text"/>
+<div class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded border border-outline-variant text-[10px] font-mono text-outline">⌘K</div>
+</div>
+</div>
+<!-- Right: Trailing Icon Actions + Super Admin Badge -->
+<div class="flex items-center gap-3">
+<!-- Trailing action: schedule -->
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Riwayat Penjadwalan">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</button>
+<!-- Trailing action: shield -->
+<button class="p-2 rounded-lg text-primary hover:text-primary-fixed hover:bg-surface-container-high transition-colors" title="Pemeriksaan Enclave Keamanan">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</button>
+<!-- Trailing action: notifications -->
+<div class="relative">
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Notifikasi Keamanan">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="h-5 w-[1px] bg-outline-variant/60 mx-1"></div>
+<!-- Super Admin Profile Badge -->
+<div class="flex items-center gap-3 pl-1">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface font-medium leading-none">Danur Wibawa</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mt-1">Super Admin</span>
+</div>
+<img class="w-9 h-9 rounded-lg border border-primary-container/60 object-cover" data-alt="Close up executive portrait of a high security technology administrator wearing a dark tailored collar against a clean low-key charcoal ambient background with subtle golden architectural backlighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuD0eW9W3bkcKQ2YkBpskGqSQLQHYpgWg7Wot0x9VOY3HycpsADn1hDm2qhljb3lHo2InN_d-N5ODTwQtE0RQAgW8EKhZJdIHYw60uaPugxWFOdvaJWfzI8LECa5q1KKUcXMerf9qOH5bujhaJ9fms4aSYJ_MDJ99HZvw76-dz8jpJju9cTTCnji417cCsYxyJLOGD8kx6WihHlTYdlnQzxZ9yezv4B1XsXmQiCxmAu2W0DZF9c_nO"/>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- 3. MAIN WORKSPACE CANVAS (Offset by 250px Rail, 64px Top Nav)             -->
+<!-- ========================================================================= -->
+<main class="ml-[250px] pt-16 min-h-screen bg-[#000000] p-8 space-y-8">
+<!-- --------------------------------------------------------------------- -->
+<!-- SECTION 1: Executive Page Header & Controls                           -->
+<!-- --------------------------------------------------------------------- -->
+<section class="border-b border-[#222222] pb-6">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 font-label-sm text-label-sm text-outline mb-2">
+<span class="hover:text-on-surface transition-colors cursor-pointer">Keamanan &amp; Kepatuhan</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-on-surface transition-colors cursor-pointer">Log Audit Forensik</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Pipa Integrasi SIEM (Datadog / Splunk)</span>
+</nav>
+<!-- Title & Action Bar -->
+<div class="flex flex-col xl:flex-row xl:items-start justify-between gap-6">
+<div class="space-y-2 max-w-4xl">
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">
+              Aliran Telemetri &amp; Notifikasi SIEM: <span class="text-primary italic font-normal">Datadog &amp; Splunk Enterprise</span>
+</h1>
+<span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold tracking-wider bg-error-container/30 text-error border border-error/40 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+              SEV-1 EMERGENCY REVOCATION
+            </span>
+</div>
+<p class="font-body-md text-body-md text-outline leading-relaxed">
+            Pipeline webhook real-time, payload event CEF/LEEF standar perbankan Swiss, dan audit status transmisi TLS 1.3 mTLS untuk Insiden Pencabutan Darurat <span class="text-on-surface font-mono font-medium">#SEC-2025-0891</span> (Blok WORM <span class="text-primary font-mono font-medium">#849,201</span>).
+          </p>
+</div>
+<!-- Action Buttons Group -->
+<div class="flex items-center gap-3 flex-wrap xl:self-center">
+<!-- Button 1: Re-ping Webhook -->
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary text-primary hover:bg-primary/10 transition-all duration-200 font-label-md text-label-md" id="btn-reping">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Kirim Ulang Ping Webhook</span>
+</button>
+<!-- Button 2: Export SIEM Log -->
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/60 text-on-surface font-label-md text-label-md transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Ekspor Log SIEM (.CEF)</span>
+</button>
+<!-- Button 3: Primary Settings -->
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary-fixed hover:shadow-[0_0_18px_rgba(214,178,94,0.4)] transition-all duration-200 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">key</span>
+<span>Pengaturan Kredensial SIEM</span>
+</button>
+</div>
+</div>
+</section>
+<!-- --------------------------------------------------------------------- -->
+<!-- SECTION 2: Health & Dispatch Matrix (4 Metric Cards)                   -->
+<!-- --------------------------------------------------------------------- -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- Card 1: Datadog Security Agent -->
+<div class="bg-[#0C0C0C] border border-[#222222] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-[#38301E] transition-all">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl -mr-6 -mt-6"></div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Target Endpoint A</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#5FC490] bg-[#5FC490]/10 border border-[#5FC490]/30">
+<span class="w-1.5 h-1.5 rounded-full bg-[#5FC490]"></span>
+              ACTIVE
+            </span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Datadog Security Agent</h3>
+</div>
+<p class="font-mono text-[12px] text-primary truncate" title="us5.datadoghq.com/api/v2/logs">
+            us5.datadoghq.com/api/v2/logs
+          </p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1C1C1C] grid grid-cols-2 gap-2 text-[12px]">
+<div>
+<span class="text-outline font-label-sm block">Latensi Roundtrip</span>
+<span class="font-mono font-semibold text-on-surface">12 ms</span>
+</div>
+<div>
+<span class="text-outline font-label-sm block">Ingestion Rate</span>
+<span class="font-mono font-semibold text-[#5FC490]">100% ACK</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Splunk Enterprise HEC -->
+<div class="bg-[#0C0C0C] border border-[#222222] rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden group hover:border-[#38301E] transition-all">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Target Endpoint B</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#5FC490] bg-[#5FC490]/10 border border-[#5FC490]/30">
+<span class="w-1.5 h-1.5 rounded-full bg-[#5FC490]"></span>
+              ACTIVE
+            </span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Splunk Enterprise HEC</h3>
+</div>
+<p class="font-mono text-[12px] text-primary truncate" title="hec.splunk.mose-internal.net:8088">
+            hec.splunk.mose-internal.net:8088
+          </p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1C1C1C] grid grid-cols-2 gap-2 text-[12px]">
+<div>
+<span class="text-outline font-label-sm block">Index Target</span>
+<span class="font-mono text-on-surface">sec_worm_audit</span>
+</div>
+<div>
+<span class="text-outline font-label-sm block">Latensi / Token</span>
+<span class="font-mono text-[#5FC490]">16ms (Valid)</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Status Enkripsi Saluran (HERO GILDED) -->
+<div class="hero-glow-card border border-[#38301E] rounded-2xl p-5 flex flex-col justify-between relative shadow-[0_0_24px_rgba(214,178,94,0.08)]">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+              Enkripsi Hardware
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold text-primary bg-primary/10 border border-primary/40">
+              FIPS 140-3 L3
+            </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">mTLS AES-256-GCM</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+            Mutual TLS X.509 Hardware Attested via YubiKey HSM Enclave #CH-GVA-04.
+          </p>
+</div>
+<div class="pt-4 mt-4 border-t border-primary-container/20 flex items-center justify-between text-[12px]">
+<span class="font-mono text-outline">Cipher: TLS_AES_256_GCM_SHA384</span>
+<span class="font-label-sm text-primary font-semibold">VERIFIED</span>
+</div>
+</div>
+<!-- Card 4: Quorum Alert Dispatch -->
+<div class="bg-[#0C0C0C] border border-[#222222] rounded-2xl p-5 flex flex-col justify-between relative">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Eskalasi Insiden</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-error bg-error/10 border border-error/30">
+              SEV-1 BROADCAST
+            </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Quorum Alert Dispatch</h3>
+<p class="font-body-sm text-body-sm text-outline mt-1 leading-snug">
+            PagerDuty on-call dipanggil; ruang kendali SOC Slack <span class="text-on-surface font-mono">#incident-849201</span> terhubung.
+          </p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1C1C1C] flex items-center justify-between text-[12px]">
+<div class="flex items-center gap-1.5 text-on-surface font-mono">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>PagerDuty + Slack</span>
+</div>
+<span class="font-mono text-[#5FC490]">Ack in 42s</span>
+</div>
+</div>
+</section>
+<!-- --------------------------------------------------------------------- -->
+<!-- SECTION 3: End-to-End Pipeline Telemetry Flowchart                    -->
+<!-- --------------------------------------------------------------------- -->
+<section class="bg-[#0C0C0C] border border-[#222222] rounded-2xl p-6 relative">
+<div class="flex items-center justify-between pb-6 border-b border-[#1E1E1E]">
+<div class="flex items-center gap-3">
+<div class="p-2.5 rounded-lg bg-surface-container-high border border-outline-variant/40 text-primary">
+<span class="material-symbols-outlined text-[22px]">account_tree</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+              Alur Diagram Interaktif: Pipa Telemetri &amp; Pengiriman Event WORM
+            </h2>
+<p class="font-body-sm text-body-sm text-outline">
+              Siklus hidup pemrosesan data real-time sejak deteksi anomali hingga pengiriman multi-target SIEM &amp; eskalasi SOC.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-mono text-[12px] text-outline">Buffer In-Memory:</span>
+<span class="font-mono text-[12px] text-[#5FC490] bg-[#5FC490]/10 px-2 py-0.5 rounded border border-[#5FC490]/30">0 Queued (Drain Clean)</span>
+</div>
+</div>
+<!-- Flowchart Canvas (Horizontal Flex with Interactive Cards) -->
+<div class="mt-6 overflow-x-auto pb-4">
+<div class="min-w-[1100px] flex items-center gap-3">
+<!-- Step 1: WORM Trigger -->
+<div class="w-64 flex-shrink-0 bg-surface-container-low border border-error/40 rounded-xl p-4 relative group hover:border-error transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-mono text-error uppercase font-bold tracking-wider">Langkah 01 • Sumber</span>
+<span class="material-symbols-outlined text-error text-[18px]">gavel</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Pencabutan Kunci Sotheby's</h4>
+<div class="mt-2 text-[11px] font-mono text-outline space-y-1">
+<div>Blok WORM: <span class="text-primary font-bold">#849,201</span></div>
+<div class="truncate" title="pk_live_REDACTED_DEMO_KEY">Key: pk_live_REDACTED_DEMO_KEY...</div>
+<div class="text-[10px] text-outline/80 truncate font-mono">Root: e3b0c44298fc1c14...</div>
+</div>
+<div class="mt-3 pt-2 border-t border-[#262626] flex items-center justify-between text-[10px]">
+<span class="text-[#E2776D]">Emergency Burn</span>
+<span class="font-mono text-outline">16:42:07.982</span>
+</div>
+</div>
+<!-- Connector -->
+<div class="flex items-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+<!-- Step 2: Canonical Normalizer -->
+<div class="w-64 flex-shrink-0 bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 relative hover:border-primary-container transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-mono text-primary uppercase font-bold tracking-wider">Langkah 02 • Filter</span>
+<span class="material-symbols-outlined text-primary text-[18px]">filter_alt</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Canonical Normalizer</h4>
+<div class="mt-2 text-[11px] font-mono text-outline space-y-1">
+<div>RFC 8785 JSON Formatting</div>
+<div>PII Masking &amp; Token Redact</div>
+<div class="text-[#5FC490]">ECDSA P-384 Signature</div>
+</div>
+<div class="mt-3 pt-2 border-t border-[#262626] flex items-center justify-between text-[10px]">
+<span class="text-outline font-mono">Overhead: 1.4ms</span>
+<span class="text-[#5FC490] font-mono">PASS</span>
+</div>
+</div>
+<!-- Connector -->
+<div class="flex items-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+<!-- Step 3: Dual Forwarder Engine -->
+<div class="w-64 flex-shrink-0 bg-surface-container-low border border-primary/40 rounded-xl p-4 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-mono text-primary uppercase font-bold tracking-wider">Langkah 03 • Core</span>
+<span class="material-symbols-outlined text-primary text-[18px]">alt_route</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Dual Forwarder Engine</h4>
+<div class="mt-2 text-[11px] font-mono text-outline space-y-1">
+<div>Ring Buffer in-memory</div>
+<div>mTLS Parallel Dispatch</div>
+<div>Zero-loss Disk Journaling</div>
+</div>
+<div class="mt-3 pt-2 border-t border-[#262626] flex items-center justify-between text-[10px]">
+<span class="text-outline font-mono">Concurrency: 64x</span>
+<span class="text-primary font-mono">SYNCHRONIZED</span>
+</div>
+</div>
+<!-- Branch Splitter -->
+<div class="flex flex-col justify-center items-center gap-6 px-1">
+<span class="material-symbols-outlined text-[18px] text-primary">north_east</span>
+<span class="material-symbols-outlined text-[18px] text-primary">south_east</span>
+</div>
+<!-- Step 4 & 5: Targets (Stacked in flowchart visual column) -->
+<div class="flex flex-col gap-3 w-72 flex-shrink-0">
+<!-- Branch A: Datadog -->
+<div class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-3.5 hover:border-primary transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-mono text-[#5FC490] uppercase font-bold">Branch A • Datadog</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-error/20 text-error font-semibold">CRITICAL / P1</span>
+</div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Security Signals Engine</div>
+<div class="text-[11px] font-mono text-outline mt-1 truncate">Rule: Mose Key Emergency Burn</div>
+<div class="mt-2 flex items-center justify-between text-[10px] text-outline font-mono border-t border-[#262626] pt-1.5">
+<span>Ack: 16:42:08.214</span>
+<span class="text-[#5FC490]">202 ACCEPTED</span>
+</div>
+</div>
+<!-- Branch B: Splunk -->
+<div class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-3.5 hover:border-primary transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-mono text-[#5FC490] uppercase font-bold">Branch B • Splunk HEC</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#5FC490]/10 text-[#5FC490]">CIM COMPLIANT</span>
+</div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Enterprise Security (ES)</div>
+<div class="text-[11px] font-mono text-outline mt-1 truncate">Index: sec_worm_audit • WORM Proof</div>
+<div class="mt-2 flex items-center justify-between text-[10px] text-outline font-mono border-t border-[#262626] pt-1.5">
+<span>Ack: 16:42:08.230</span>
+<span class="text-[#5FC490]">200 OK</span>
+</div>
+</div>
+</div>
+<!-- Connector -->
+<div class="flex items-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+<!-- Step 6: Incident Escalation & Response Sync -->
+<div class="w-64 flex-shrink-0 bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 relative hover:border-error transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-mono text-error uppercase font-bold tracking-wider">Langkah 06 • Respons</span>
+<span class="material-symbols-outlined text-error text-[18px]">notification_important</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Incident Response Sync</h4>
+<div class="mt-2 text-[11px] font-mono text-outline space-y-1">
+<div>PagerDuty: Danur Wibawa</div>
+<div>Slack: #sec-ops (Broad-cast)</div>
+<div>JIRA ITSM: #INC-8942 Closed</div>
+</div>
+<div class="mt-3 pt-2 border-t border-[#262626] flex items-center justify-between text-[10px]">
+<span class="text-outline font-mono">Proof Attached</span>
+<span class="text-tertiary font-mono">COMPLETED</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- --------------------------------------------------------------------- -->
+<!-- SECTION 4: Webhook Payload & Event Inspector (Terminal View)          -->
+<!-- --------------------------------------------------------------------- -->
+<section class="bg-[#0C0C0C] border border-[#222222] rounded-2xl overflow-hidden">
+<!-- Inspector Header & Tab Selectors -->
+<div class="px-6 py-4 border-b border-[#1E1E1E] flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]">terminal</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+              Event Inspector &amp; Payload Transmisi Raw
+            </h3>
+<p class="font-body-sm text-body-sm text-outline">
+              Inspeksi paket telemetri yang dikirimkan ke gateway ingestion pihak ketiga dengan tanda tangan kriptografis.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Tab Selector Buttons -->
+<div class="flex items-center bg-[#141414] border border-[#282828] p-1 rounded-lg">
+<button class="px-3 py-1.5 rounded-md font-label-sm text-label-sm font-semibold transition-all duration-150 bg-primary text-on-primary" id="tab-datadog" onclick="switchPayloadTab('datadog')">
+              Datadog JSON Payload
+            </button>
+<button class="px-3 py-1.5 rounded-md font-label-sm text-label-sm font-semibold transition-all duration-150 text-outline hover:text-on-surface" id="tab-splunk" onclick="switchPayloadTab('splunk')">
+              Splunk CEF/LEEF Event
+            </button>
+<button class="px-3 py-1.5 rounded-md font-label-sm text-label-sm font-semibold transition-all duration-150 text-outline hover:text-on-surface" id="tab-headers" onclick="switchPayloadTab('headers')">
+              Raw HTTP Headers
+            </button>
+</div>
+<!-- Copy Button -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant hover:border-primary text-outline hover:text-on-surface text-label-sm font-label-sm transition-colors" id="btn-copy-payload" onclick="copyCurrentPayload()">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span id="copy-btn-text">Salin Payload</span>
+</button>
+<!-- Check Hash Button -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-primary/40 text-primary text-label-sm font-label-sm transition-colors" onclick="verifyHash()">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Cek Hash Tanda Tangan</span>
+</button>
+</div>
+</div>
+<!-- Inspector Content: Code Viewer -->
+<div class="p-6 bg-[#080808] font-mono text-[13px] leading-relaxed overflow-x-auto code-scroll">
+<!-- VIEW 1: Datadog JSON Payload -->
+<div class="space-y-1 text-[#E5E2E1]" id="content-datadog">
+<div class="text-[#555555]">// POST /api/v2/logs HTTP/1.3 (mTLS Authenticated via YubiKey Enclave #CH-GVA-04)</div>
+<div>{</div>
+<div class="pl-4"><span class="text-primary">"ddsource"</span>: <span class="text-[#81E6B0]">"mose.security_operations_center"</span>,</div>
+<div class="pl-4"><span class="text-primary">"ddtags"</span>: <span class="text-[#81E6B0]">"env:production,datacenter:geneva-switzerland,bridge:sothebys-v2,criticality:sev-1"</span>,</div>
+<div class="pl-4"><span class="text-primary">"hostname"</span>: <span class="text-[#81E6B0]">"ch-gva-worm-node-01.mose-internal.net"</span>,</div>
+<div class="pl-4"><span class="text-primary">"service"</span>: <span class="text-[#81E6B0]">"emergency-key-revocation-daemon"</span>,</div>
+<div class="pl-4"><span class="text-primary">"message"</span>: <span class="text-[#81E6B0]">"CRITICAL: Emergency API Key Burn executed for Sotheby's Geneva Realtime Bridge v2"</span>,</div>
+<div class="pl-4"><span class="text-primary">"security_incident"</span>: {</div>
+<div class="pl-8"><span class="text-primary">"incident_id"</span>: <span class="text-[#81E6B0]">"SEC-2025-0891"</span>,</div>
+<div class="pl-8"><span class="text-primary">"event_type"</span>: <span class="text-[#81E6B0]">"API_KEY_PERMANENT_REVOCATION"</span>,</div>
+<div class="pl-8"><span class="text-primary">"worm_block_height"</span>: <span class="text-[#E7C26C]">849201</span>,</div>
+<div class="pl-8"><span class="text-primary">"timestamp_utc"</span>: <span class="text-[#81E6B0]">"2025-02-23T09:42:07.982114Z"</span>,</div>
+<div class="pl-8"><span class="text-primary">"target_key_identifier"</span>: <span class="text-[#81E6B0]">"pk_live_REDACTED_DEMO_KEY****************"</span>,</div>
+<div class="pl-8"><span class="text-primary">"partner"</span>: <span class="text-[#81E6B0]">"Sotheby's Geneva High-Value Auction Desk"</span>,</div>
+<div class="pl-8"><span class="text-primary">"revocation_reason"</span>: <span class="text-[#E2776D]">"IP_ANOMALY_RATE_LIMIT_EXCEEDED"</span>,</div>
+<div class="pl-8"><span class="text-primary">"triggering_ip"</span>: <span class="text-[#81E6B0]">"185.220.101.44"</span>,</div>
+<div class="pl-8"><span class="text-primary">"country_of_origin"</span>: <span class="text-[#81E6B0]">"TOR_EXIT_NODE_UNAUTHORIZED"</span>,</div>
+<div class="pl-8"><span class="text-primary">"attestation_status"</span>: <span class="text-[#81E6B0]">"CONFIRMED_32_EDGE_NODES"</span>,</div>
+<div class="pl-8"><span class="text-primary">"merkle_root"</span>: <span class="text-[#81E6B0]">"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"</span>,</div>
+<div class="pl-8"><span class="text-primary">"forensic_operator"</span>: <span class="text-[#81E6B0]">"danur.wibawa@mose-official.space"</span>,</div>
+<div class="pl-8"><span class="text-primary">"ecdsa_p384_signature"</span>: <span class="text-[#81E6B0]">"3065023062b1fa4e87a2cf0401ab65b111...84a92bc78a873c9135"</span></div>
+<div class="pl-4">}</div>
+<div>}</div>
+</div>
+<!-- VIEW 2: Splunk CEF/LEEF Event (Hidden by default) -->
+<div class="hidden space-y-2 text-[#E5E2E1]" id="content-splunk">
+<div class="text-[#555555]">// Splunk HEC Standard CEF Format (Common Event Format - ArcSight / Splunk ES)</div>
+<div class="text-[#E7C26C]">CEF:0|Mose Luxury Systems|ControlCenter|3.4.1|REVOKE_KEY|Emergency API Key Revocation|10|</div>
+<div class="pl-4 space-y-1">
+<div><span class="text-primary">src</span>=185.220.101.44 <span class="text-primary">spt</span>=54912 <span class="text-primary">dst</span>=bridge.mose-official.space <span class="text-primary">dpt</span>=443</div>
+<div><span class="text-primary">suser</span>=danur.wibawa@mose-official.space <span class="text-primary">act</span>=blocked <span class="text-primary">app</span>=SothebysRealtimeBridge</div>
+<div><span class="text-primary">msg</span>=Emergency Burn Event Executed for Key pk_live_REDACTED_DEMO_KEY</div>
+<div><span class="text-primary">externalId</span>=SEC-2025-0891 <span class="text-primary">deviceCustomNumber1</span>=849201 <span class="text-primary">deviceCustomNumber1Label</span>=WORMBlockHeight</div>
+<div><span class="text-primary">deviceCustomString1</span>=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 <span class="text-primary">deviceCustomString1Label</span>=MerkleRoot</div>
+<div><span class="text-primary">deviceCustomString2</span>=IP_ANOMALY_RATE_LIMIT_EXCEEDED <span class="text-primary">deviceCustomString2Label</span>=RevocationReason</div>
+<div><span class="text-primary">cs1</span>=CONFIRMED_32_EDGE_NODES <span class="text-primary">cs1Label</span>=HardwareAttestation</div>
+<div><span class="text-primary">cs2</span>=TLS_AES_256_GCM_SHA384 <span class="text-primary">cs2Label</span>=CipherSuite</div>
+</div>
+<div class="text-[#555555] pt-2">// Index Target Routing: index=sec_worm_audit sourcetype=mose:cef:revocation</div>
+</div>
+<!-- VIEW 3: Raw HTTP Headers (Hidden by default) -->
+<div class="hidden space-y-1 text-[#E5E2E1]" id="content-headers">
+<div class="text-[#555555]">// Outbound mTLS HTTP/1.3 Transmission Headers</div>
+<div><span class="text-primary">POST</span> /api/v2/logs <span class="text-outline">HTTP/1.3</span></div>
+<div><span class="text-primary">Host:</span> us5.datadoghq.com</div>
+<div><span class="text-primary">User-Agent:</span> Mose-SIEM-Forwarder/4.12.0 (Alpine Linux; YubiHSM2)</div>
+<div><span class="text-primary">Content-Type:</span> application/json; charset=utf-8</div>
+<div><span class="text-primary">X-Mose-Signature-P384:</span> <span class="text-[#81E6B0]">MEQCIDV4YJ3e2vQ...8BqZ92fR0vK21==</span></div>
+<div><span class="text-primary">X-Mose-WORM-Block:</span> <span class="text-primary font-bold">849201</span></div>
+<div><span class="text-primary">X-Datadog-Trace-ID:</span> <span class="text-on-surface">dd-trace-0989182390192830192</span></div>
+<div><span class="text-primary">X-Splunk-Request-Channel:</span> <span class="text-on-surface">7F0A-11E2-B389-001018374921</span></div>
+<div><span class="text-primary">X-Mose-Hardware-Attestation:</span> YubiKey-Enclave-CH-GVA-04-FIPS</div>
+<div><span class="text-primary">Connection:</span> keep-alive</div>
+<div><span class="text-primary">Strict-Transport-Security:</span> max-age=63072000; includeSubDomains; preload</div>
+</div>
+</div>
+<!-- Inspector Footer / Hash Bar -->
+<div class="px-6 py-3 bg-[#0A0A0A] border-t border-[#1C1C1C] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-mono">
+<div class="flex items-center gap-2 text-outline">
+<span>Payload SHA-256 Digest:</span>
+<span class="text-primary select-all">9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</span>
+</div>
+<div class="flex items-center gap-2 text-[#5FC490]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#5FC490]"></span>
+<span>Integritas Terverifikasi Kriptografis</span>
+</div>
+</div>
+</section>
+<!-- --------------------------------------------------------------------- -->
+<!-- SECTION 5: Transmission Audit Log Table                               -->
+<!-- --------------------------------------------------------------------- -->
+<section class="bg-[#0C0C0C] border border-[#222222] rounded-2xl p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+            Tabel Log Transmisi Paket Notifikasi Terakhir (Audit Delivery Log)
+          </h3>
+<p class="font-body-sm text-body-sm text-outline">
+            Riwayat lengkap pengiriman paket webhook menuju target SIEM dan layanan orkestrasi insiden forensik.
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline">Filter Status:</span>
+<select class="bg-surface-container-low border border-outline-variant/60 text-on-surface text-label-sm rounded-lg px-2.5 py-1 focus:outline-none focus:border-primary">
+<option>Semua Transmisi (4)</option>
+<option>Hanya Sukses (200/202)</option>
+<option>Hanya Kegagalan</option>
+</select>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#222222] text-[#8C8C8C] font-label-sm text-[11px] uppercase tracking-wider">
+<th class="py-3 px-4">ID Pengiriman</th>
+<th class="py-3 px-4">Target SIEM / Endpoint</th>
+<th class="py-3 px-4">Timestamp Presisi (WIB)</th>
+<th class="py-3 px-4">Status HTTP</th>
+<th class="py-3 px-4">Latensi</th>
+<th class="py-3 px-4">Bukti Tanda Tangan ACK (HMAC-SHA256)</th>
+<th class="py-3 px-4 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#1A1A1A] font-body-sm text-body-sm">
+<!-- Row 1: Datadog Logs API -->
+<tr class="hover:bg-[#111111] transition-colors group">
+<td class="py-4 px-4 font-mono text-primary font-medium">dlv_dd_849201_01</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">cloud_done</span>
+<span class="font-medium text-on-surface">Datadog Logs API v2</span>
+</div>
+<span class="font-mono text-[11px] text-outline">us5.datadoghq.com</span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">16:42:08.214 WIB</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold text-[#5FC490] bg-[#5FC490]/10 border border-[#5FC490]/30">
+                  202 ACCEPTED
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">12 ms</td>
+<td class="py-4 px-4 font-mono text-[12px] text-outline truncate max-w-[200px]" title="hmac_sha256:7f901c89a01f92e...b819">
+                7f901c89a01f92e...b819
+              </td>
+<td class="py-4 px-4 text-right">
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed underline transition-colors" onclick="showDetailModal('dlv_dd_849201_01')">
+                  Lihat Header &amp; Respon Mentah
+                </button>
+</td>
+</tr>
+<!-- Row 2: Splunk Enterprise HEC -->
+<tr class="hover:bg-[#111111] transition-colors group">
+<td class="py-4 px-4 font-mono text-primary font-medium">dlv_spk_849201_02</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">database</span>
+<span class="font-medium text-on-surface">Splunk HEC JSON Event</span>
+</div>
+<span class="font-mono text-[11px] text-outline">hec.splunk.mose-internal.net</span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">16:42:08.230 WIB</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold text-[#5FC490] bg-[#5FC490]/10 border border-[#5FC490]/30">
+                  200 OK
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">15 ms</td>
+<td class="py-4 px-4 font-mono text-[12px] text-outline truncate max-w-[200px]" title="hmac_sha256:1a84f38290cc412...a901">
+                1a84f38290cc412...a901
+              </td>
+<td class="py-4 px-4 text-right">
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed underline transition-colors" onclick="showDetailModal('dlv_spk_849201_02')">
+                  Lihat Header &amp; Respon Mentah
+                </button>
+</td>
+</tr>
+<!-- Row 3: PagerDuty Emergency Dispatch -->
+<tr class="hover:bg-[#111111] transition-colors group">
+<td class="py-4 px-4 font-mono text-primary font-medium">dlv_pd_849201_03</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error">emergency</span>
+<span class="font-medium text-on-surface">PagerDuty Events v2</span>
+</div>
+<span class="font-mono text-[11px] text-outline">events.pagerduty.com</span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">16:42:08.310 WIB</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold text-[#5FC490] bg-[#5FC490]/10 border border-[#5FC490]/30">
+                  202 ACCEPTED
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">38 ms</td>
+<td class="py-4 px-4 font-mono text-[12px] text-outline truncate max-w-[200px]" title="dedup_key:pd_sev1_sec_2025_0891">
+                dedup_sec_2025_0891
+              </td>
+<td class="py-4 px-4 text-right">
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed underline transition-colors" onclick="showDetailModal('dlv_pd_849201_03')">
+                  Lihat Header &amp; Respon Mentah
+                </button>
+</td>
+</tr>
+<!-- Row 4: Slack WarRoom Webhook -->
+<tr class="hover:bg-[#111111] transition-colors group">
+<td class="py-4 px-4 font-mono text-primary font-medium">dlv_slk_849201_04</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">chat</span>
+<span class="font-medium text-on-surface">Slack Incoming Webhook</span>
+</div>
+<span class="font-mono text-[11px] text-outline">hooks.slack.com/services/...</span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">16:42:08.412 WIB</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold text-[#5FC490] bg-[#5FC490]/10 border border-[#5FC490]/30">
+                  200 OK
+                </span>
+</td>
+<td class="py-4 px-4 font-mono text-on-surface">22 ms</td>
+<td class="py-4 px-4 font-mono text-[12px] text-outline truncate max-w-[200px]">
+                ok:status_text_response
+              </td>
+<td class="py-4 px-4 text-right">
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed underline transition-colors" onclick="showDetailModal('dlv_slk_849201_04')">
+                  Lihat Header &amp; Respon Mentah
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footnote / Compliance Note -->
+<div class="mt-4 pt-4 border-t border-[#1C1C1C] flex flex-col md:flex-row items-center justify-between text-[11px] text-outline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-primary">verified_user</span>
+<span>Semua log transmisi dilindungi oleh garansi non-repudiation WORM Blok #849,201 dan disimpan di SwissVault Geneva.</span>
+</div>
+<div class="font-mono text-on-surface mt-2 md:mt-0">
+          Showing 4 of 4 synchronized delivery receipts
+        </div>
+</div>
+</section>
+<!-- Bottom Spacing -->
+<div class="h-8"></div>
+</main>
+<!-- ========================================================================= -->
+<!-- MODAL: Raw Response & Header Inspector                                    -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4" id="raw-modal">
+<div class="bg-[#141414] border border-[#282828] rounded-2xl w-full max-w-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden">
+<div class="flex items-center justify-between px-6 py-4 border-b border-[#222222]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold" id="modal-title">Respon Mentah &amp; Header Server</h4>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors" onclick="closeDetailModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-6 space-y-4 text-body-sm text-on-surface font-mono">
+<div class="bg-[#080808] p-4 rounded-xl border border-[#222222] text-[12px] space-y-2 max-h-80 overflow-y-auto">
+<div class="text-[#81E6B0] font-semibold">// Status Response Code: 202 Accepted</div>
+<div class="text-outline">Date: Sun, 23 Feb 2025 09:42:08 GMT</div>
+<div class="text-outline">Content-Type: application/json</div>
+<div class="text-outline">X-Datadog-Ingest-Host: us5-ingest-edge-04</div>
+<div class="text-outline">X-Request-Id: req_77a98b1092309bf19a8</div>
+<div class="text-outline">Strict-Transport-Security: max-age=31536000</div>
+<div class="pt-2 text-primary">{ "status": "ok", "logs_accepted": 1, "batch_id": "bch_9849201" }</div>
+</div>
+<p class="text-outline text-[12px] font-sans">
+          Respon di atas diotentikasi langsung dari gerbang masuk target SIEM dan ditandatangani oleh sertifikat mutual TLS klien.
+        </p>
+</div>
+<div class="px-6 py-3 bg-[#0E0E0E] border-t border-[#222222] flex justify-end">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold" onclick="closeDetailModal()">
+          Tutup
+        </button>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- LIGHTWEIGHT INTERACTIVITY SCRIPTS                                         -->
+<!-- ========================================================================= -->
+<script>
+    // Tab switching for Webhook Payload Inspector
+    function switchPayloadTab(tab) {
+      const tabs = ['datadog', 'splunk', 'headers'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const content = document.getElementById('content-' + t);
+        if (t === tab) {
+          btn.className = "px-3 py-1.5 rounded-md font-label-sm text-label-sm font-semibold transition-all duration-150 bg-primary text-on-primary";
+          content.classList.remove('hidden');
+        } else {
+          btn.className = "px-3 py-1.5 rounded-md font-label-sm text-label-sm font-semibold transition-all duration-150 text-outline hover:text-on-surface";
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    // Copy current payload to clipboard with feedback
+    function copyCurrentPayload() {
+      const activeText = document.querySelector('#content-datadog:not(.hidden), #content-splunk:not(.hidden), #content-headers:not(.hidden)').innerText;
+      navigator.clipboard.writeText(activeText).then(() => {
+        const btnText = document.getElementById('copy-btn-text');
+        const original = btnText.innerText;
+        btnText.innerText = "Tersalin!";
+        setTimeout(() => {
+          btnText.innerText = original;
+        }, 2000);
+      });
+    }
+
+    // Verify Hash Notification
+    function verifyHash() {
+      alert("✅ Verifikasi Kriptografis Berhasil:\nHash SHA-256 dan Tanda Tangan ECDSA P-384 cocok 100% dengan WORM Block #849,201.");
+    }
+
+    // Reping simulation
+    document.getElementById('btn-reping').addEventListener('click', function() {
+      this.classList.add('opacity-50');
+      this.querySelector('span.material-symbols-outlined').classList.add('animate-spin');
+      setTimeout(() => {
+        this.classList.remove('opacity-50');
+        this.querySelector('span.material-symbols-outlined').classList.remove('animate-spin');
+        alert("Webhook ping terkirim ulang ke Datadog & Splunk HEC. Respon: 200/202 OK.");
+      }, 900);
+    });
+
+    // Modal display handlers
+    function showDetailModal(deliveryId) {
+      document.getElementById('modal-title').innerText = "Respon Mentah: " + deliveryId;
+      document.getElementById('raw-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('raw-modal').classList.add('hidden');
+    }
+  </script>
+</body></html>

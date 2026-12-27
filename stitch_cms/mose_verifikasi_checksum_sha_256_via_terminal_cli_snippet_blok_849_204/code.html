@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verifikasi Checksum SHA-256 via Terminal &amp; CLI Snippet - Mose Control Center</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=JetBrains+Mono:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#d6b25e",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#005233",
+            "on-primary-fixed-variant": "#5a4300",
+            "tertiary-fixed-dim": "#75daa4",
+            "surface": "#131313",
+            "on-primary-container": "#5b4400",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#002112",
+            "on-secondary-fixed": "#241a00",
+            "on-primary": "#3f2e00",
+            "error": "#ffb4ab",
+            "secondary-container": "#5e4800",
+            "outline-variant": "#4d4638",
+            "on-secondary-fixed-variant": "#594400",
+            "on-tertiary": "#003822",
+            "surface-dim": "#131313",
+            "inverse-on-surface": "#313030",
+            "on-surface-variant": "#d0c5b3",
+            "primary-fixed-dim": "#e7c26c",
+            "inverse-primary": "#765a0b",
+            "surface-container": "#201f1f",
+            "primary": "#f4cd76",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed": "#ffdf9a",
+            "outline": "#99907f",
+            "surface-bright": "#3a3939",
+            "surface-variant": "#353534",
+            "on-surface": "#e5e2e1",
+            "secondary": "#e3c373",
+            "surface-container-lowest": "#0e0e0e",
+            "on-primary-fixed": "#251a00",
+            "error-container": "#93000a",
+            "inverse-surface": "#e5e2e1",
+            "on-background": "#e5e2e1",
+            "surface-tint": "#e7c26c",
+            "tertiary-fixed": "#91f7bf",
+            "on-secondary-container": "#d7b969",
+            "background": "#131313",
+            "tertiary": "#81e6b0",
+            "secondary-fixed": "#ffdf92",
+            "tertiary-container": "#65ca95",
+            "on-tertiary-container": "#005334",
+            "on-secondary": "#3e2e00",
+            "secondary-fixed-dim": "#e3c373",
+            "surface-container-highest": "#353534",
+            "surface-container-low": "#1c1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Manrope", "sans-serif"],
+            "headline-sm": ["EB Garamond", "serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "headline-xl": ["EB Garamond", "serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "label-lg": ["Manrope", "sans-serif"],
+            "headline-xl-mobile": ["EB Garamond", "serif"],
+            "headline-lg": ["EB Garamond", "serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen overflow-x-hidden font-body-md">
+<!-- Underlying Screen Simulation (Arsip Unduhan Mose Screen 2) -->
+<div class="filter blur-md opacity-25 pointer-events-none fixed inset-0 z-0 bg-surface-container-lowest overflow-hidden">
+<div class="h-16 w-full border-b border-outline-variant bg-surface-container-low px-8 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-headline-sm font-headline-sm text-on-surface">Mose Control Center</span>
+<span class="text-label-sm font-label-sm text-outline">/ Blok #849,204 Arsip Dossier</span>
+</div>
+<div class="h-8 w-28 bg-surface-container rounded"></div>
+</div>
+<div class="p-12 max-w-6xl mx-auto space-y-6">
+<div class="h-36 bg-surface-container rounded-xl border border-outline-variant"></div>
+<div class="grid grid-cols-3 gap-6">
+<div class="h-64 bg-surface-container-high rounded-xl"></div>
+<div class="h-64 bg-surface-container-high rounded-xl"></div>
+<div class="h-64 bg-surface-container-high rounded-xl"></div>
+</div>
+</div>
+</div>
+<!-- Modal Backdrop Overlay with Radial Gilded Ambiance -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/85 backdrop-blur-xl overflow-y-auto">
+<!-- Modal Window Container -->
+<div class="relative w-full max-w-4xl my-auto bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col transition-all duration-300">
+<!-- Subtle Gilded Ambient Highlight Header Glow -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-80"></div>
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-44 bg-primary/10 blur-3xl pointer-events-none rounded-full"></div>
+<!-- 1. Header Modal -->
+<div class="relative px-6 py-6 sm:px-8 border-b border-outline-variant/60 flex flex-col gap-3">
+<!-- Top Row: Badges and Close Button -->
+<div class="flex items-start justify-between gap-4">
+<!-- Badges Cluster -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary/10 text-tertiary border border-tertiary/30">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+              VERIFIKASI INTEGRITAS LOKAL (OFFLINE PROOF)
+            </span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">
+              RFC 3161 QUALIFIED
+            </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/10 text-primary border border-primary/30">
+<span class="material-symbols-outlined text-xs">lock</span>
+              SHA-256 AIR-GAPPED CHECK
+            </span>
+</div>
+<!-- Close Action -->
+<button aria-label="Tutup modal verifikasi" class="text-outline hover:text-on-surface hover:bg-surface-container-high/60 p-2 rounded-lg transition-all duration-200 cursor-pointer border border-transparent hover:border-outline-variant flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<!-- Title & Subtitle -->
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">
+            Verifikasi Checksum SHA-256 &amp; Integritas Kriptografis
+          </h2>
+<p class="text-label-md font-label-md text-outline flex items-center gap-2 mt-0.5 tracking-wider">
+<span class="text-primary font-mono font-medium">#849,204</span>
+<span>•</span>
+<span>PENGESAHAN TERMINAL / CLI</span>
+<span>•</span>
+<span class="text-tertiary">LEDGER CANONICAL MATCH</span>
+</p>
+</div>
+</div>
+<!-- Modal Body (Scrollable) -->
+<div class="p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[768px] custom-scrollbar">
+<!-- 2. Ringkasan Hash Kanonikal & Kunci (Target Dossier Summary) -->
+<div class="rounded-xl border border-outline-variant bg-surface-container-low/70 p-5 space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-outline-variant/40 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider block">Berkas Arsip Target</span>
+<span class="text-body-md font-body-md font-medium text-on-surface font-mono">Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto">
+<span class="text-label-sm font-label-sm px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-mono">~4.2 MB</span>
+<span class="text-label-sm font-label-sm px-2.5 py-1 rounded bg-primary/10 border border-primary/30 text-primary font-mono">FIPS 180-4</span>
+</div>
+</div>
+<!-- Expected SHA-256 Hash Display -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary">fingerprint</span>
+                Expected SHA-256 Checksum (Kanonikal WORM Ledger)
+              </span>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Hash Terkunci di Ledger WORM
+              </span>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/80">
+<code class="text-xs sm:text-sm font-mono text-primary font-medium tracking-wide break-all selection:bg-primary selection:text-surface" id="targetHash">
+                e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9
+              </code>
+<button class="sm:ml-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-variant text-on-surface border border-outline-variant text-label-sm font-label-sm transition-all duration-150 cursor-pointer" id="copyHashBtn" onclick="copyTargetHash()" type="button">
+<span class="material-symbols-outlined text-sm" id="copyHashIcon">content_copy</span>
+<span id="copyHashText">Salin Hash</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-label-sm font-label-sm text-outline">
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant font-medium">Algoritma Inti:</span>
+<span>SHA-256 (FIPS PUB 180-4 Standard)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant font-medium">Tanda Tangan Asosiasi:</span>
+<span class="text-secondary font-mono">PIV ECDSA P-384 Detached Sig</span>
+</div>
+</div>
+</div>
+<!-- 3. Tab Selektor CLI / Terminal -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">terminal</span>
+              Pilih Lingkungan Terminal / Baris Perintah
+            </span>
+<span class="text-label-sm font-label-sm text-outline">Pilih OS Anda untuk melihat snippet</span>
+</div>
+<!-- Tab Buttons -->
+<div class="flex flex-wrap gap-2 p-1.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<button class="cli-tab-btn flex items-center gap-2 px-3.5 py-2 rounded text-label-md font-label-md transition-all duration-150 bg-primary-container text-on-primary-container font-semibold shadow-sm" id="tab-mac-linux" onclick="selectCliTab('mac-linux')">
+<span class="material-symbols-outlined text-sm">laptop_mac</span>
+              macOS / Linux (Bash &amp; shasum)
+            </button>
+<button class="cli-tab-btn flex items-center gap-2 px-3.5 py-2 rounded text-label-md font-label-md transition-all duration-150 text-outline hover:text-on-surface hover:bg-surface-container-high/50" id="tab-powershell" onclick="selectCliTab('powershell')">
+<span class="material-symbols-outlined text-sm">terminal</span>
+              Windows PowerShell (Get-FileHash)
+            </button>
+<button class="cli-tab-btn flex items-center gap-2 px-3.5 py-2 rounded text-label-md font-label-md transition-all duration-150 text-outline hover:text-on-surface hover:bg-surface-container-high/50" id="tab-gitbash" onclick="selectCliTab('gitbash')">
+<span class="material-symbols-outlined text-sm">commit</span>
+              Git Bash / Cygwin
+            </button>
+<button class="cli-tab-btn flex items-center gap-2 px-3.5 py-2 rounded text-label-md font-label-md transition-all duration-150 text-outline hover:text-on-surface hover:bg-surface-container-high/50" id="tab-python" onclick="selectCliTab('python')">
+<span class="material-symbols-outlined text-sm">code</span>
+              Python 3 One-Liner (Multiplatform)
+            </button>
+</div>
+</div>
+<!-- 4. Blok Terminal Interaktif & Snippet -->
+<div class="rounded-xl border border-outline-variant bg-[#060606] overflow-hidden shadow-2xl">
+<!-- Terminal Window Chrome / Header -->
+<div class="px-4 py-3 bg-[#0a0a0a] border-b border-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#ff5f56] inline-block border border-[#e0443e]"></span>
+<span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block border border-[#dea123]"></span>
+<span class="w-3 h-3 rounded-full bg-[#27c93f] inline-block border border-[#1aab29]"></span>
+<span class="ml-3 text-xs font-mono text-outline" id="terminalTitle">bash — Mose Forensics Integrity Verification Shell</span>
+</div>
+<!-- Terminal Actions -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-label-sm font-label-sm text-outline hover:text-on-surface bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 transition-colors cursor-pointer" onclick="downloadChecksumFile()" type="button">
+<span class="material-symbols-outlined text-sm">download</span>
+                Unduh checksums.sha256
+              </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-label-sm font-label-sm text-on-primary bg-primary hover:bg-secondary font-semibold transition-colors cursor-pointer shadow-[0_0_12px_rgba(214,178,94,0.3)]" id="copySnippetBtn" onclick="copyTerminalSnippet()" type="button">
+<span class="material-symbols-outlined text-sm" id="copySnippetIcon">content_copy</span>
+<span id="copySnippetText">Salin Perintah Lengkap</span>
+</button>
+</div>
+</div>
+<!-- Terminal Content Area -->
+<div class="p-5 font-mono text-xs sm:text-sm text-on-surface leading-relaxed overflow-x-auto custom-scrollbar">
+<!-- Tab Code 1: macOS / Linux (Default) -->
+<pre class="space-y-1 block" id="code-mac-linux"><span class="text-outline"># 1. Pindah ke direktori tempat arsip diunduh</span>
+<span class="text-tertiary">cd</span> ~/Downloads/Mose_Forensics_Block849204
+
+<span class="text-outline"># 2. Verifikasi SHA-256 Checksum otomatis via sha256sum / shasum</span>
+<span class="text-tertiary">echo</span> <span class="text-primary">"e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9  Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz"</span> | sha256sum --check
+
+<span class="text-outline"># 3. Output yang diharapkan (Validasi Sukses 100% Cocok):</span>
+<span class="text-tertiary"># Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz: OK</span>
+
+<span class="text-outline"># 4. (Opsional) Validasi ECDSA P-384 Detached Digital Signature</span>
+openssl dgst -sha384 -verify mose_pubkey.pem -signature signature_yubikey_slot9c.sig Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz
+<span class="text-tertiary"># Verified OK</span></pre>
+<!-- Tab Code 2: Windows PowerShell -->
+<pre class="space-y-1 hidden" id="code-powershell"><span class="text-outline"># 1. Navigasi ke folder unduhan</span>
+<span class="text-tertiary">Set-Location</span> -Path <span class="text-primary">"$HOME\Downloads\Mose_Forensics_Block849204"</span>
+
+<span class="text-outline"># 2. Hitung hash berkas dan bandingkan dengan Ledger WORM Mose</span>
+<span class="text-tertiary">$expected</span> = <span class="text-primary">"e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9"</span>
+<span class="text-tertiary">$hash</span> = (<span class="text-tertiary">Get-FileHash</span> .\Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz -Algorithm SHA256).Hash.ToLower()
+
+<span class="text-outline"># 3. Evaluasi kesesuaian bit-level:</span>
+<span class="text-tertiary">if</span> ($hash -eq $expected) { <span class="text-tertiary">Write-Host</span> <span class="text-tertiary">"[PASS] Checksum 100% Cocok - Arsip Sah dan Asli"</span> -ForegroundColor Green } <span class="text-tertiary">else</span> { <span class="text-error">Write-Warning "GAGAL: Hash Tidak Cocok!"</span> }</pre>
+<!-- Tab Code 3: Git Bash / Cygwin -->
+<pre class="space-y-1 hidden" id="code-gitbash"><span class="text-outline"># 1. Pindah ke folder unduhan (sintaks UNIX pada Windows)</span>
+<span class="text-tertiary">cd</span> /c/Users/$USER/Downloads/Mose_Forensics_Block849204
+
+<span class="text-outline"># 2. Uji berkas terhadap hash kanonikal</span>
+<span class="text-tertiary">echo</span> <span class="text-primary">"e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9 *Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz"</span> | sha256sum -c -
+
+<span class="text-outline"># Output Berhasil:</span>
+<span class="text-tertiary"># Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz: OK</span></pre>
+<!-- Tab Code 4: Python Script One-Liner -->
+<pre class="space-y-1 hidden" id="code-python"><span class="text-outline"># Eksekusi verifikasi instan menggunakan Python 3 bawaan sistem:</span>
+python3 -c <span class="text-primary">'import hashlib, sys; h = hashlib.sha256(open("Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz", "rb").read()).hexdigest(); exp = "e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9"; print("[PASS] VERIFIED BIT-FOR-BIT OK" if h == exp else sys.exit("FAIL: Corrupted"))'</span></pre>
+</div>
+</div>
+<!-- 5. Validasi Hasil Otomatis (Simulasi Test Runner CLI) -->
+<div class="rounded-xl border border-tertiary/30 bg-tertiary/5 p-4 relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 text-tertiary/10 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">task_alt</span>
+</div>
+<div class="flex items-start gap-3.5 relative z-10">
+<div class="w-8 h-8 rounded-full bg-tertiary/20 border border-tertiary/40 text-tertiary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="space-y-1">
+<div class="text-label-md font-label-md text-tertiary font-semibold flex flex-wrap items-center gap-2">
+<span>[PASS] Checksum 100% Cocok • Nol Divergensi • Bit Terverifikasi Sesuai Root Merkle #849,204</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                Status Hukum: Sah sebagai alat bukti digital otentik menurut UU ITE No. 1/2024 Pasal 5 &amp; 6. Integritas data dijamin tidak mengalami perubahan sejak stempel waktu kanonikal blok dieksekusi.
+              </p>
+</div>
+</div>
+</div>
+<!-- 6. Matriks Verifikasi Komponen Terurai (Tabel ringkas per berkas dalam bundel) -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">format_list_bulleted</span>
+              Matriks Verifikasi Sub-Komponen Arsip Terurai
+            </span>
+<span class="text-label-sm font-label-sm text-outline font-mono">4 dari 4 Sub-Komponen Valid</span>
+</div>
+<div class="rounded-lg border border-outline-variant bg-surface-container-lowest overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/60 text-outline text-label-sm font-label-sm uppercase tracking-wider">
+<th class="py-3 px-4">Tipe Berkas</th>
+<th class="py-3 px-4">Nama Berkas Komponen</th>
+<th class="py-3 px-4">Spesifikasi Kriptografis</th>
+<th class="py-3 px-4 text-right">Status Verifikasi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-body-sm font-body-sm">
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-4 text-on-surface-variant flex items-center gap-2 font-mono text-xs">
+<span class="material-symbols-outlined text-primary text-base">picture_as_pdf</span>
+                      Berkas PDF
+                    </td>
+<td class="py-3 px-4 font-mono text-xs text-on-surface">Mose_Forensic_Dossier_Block849204.pdf</td>
+<td class="py-3 px-4 text-outline font-mono text-xs">SHA-256 Digest Match</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-tertiary bg-tertiary/10 border border-tertiary/30 px-2 py-0.5 rounded-full font-mono">
+<span class="material-symbols-outlined text-xs">done</span> OK
+                      </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-4 text-on-surface-variant flex items-center gap-2 font-mono text-xs">
+<span class="material-symbols-outlined text-secondary text-base">data_object</span>
+                      Payload JSON-LD
+                    </td>
+<td class="py-3 px-4 font-mono text-xs text-on-surface">worm_payload_canonical_849204.jsonld</td>
+<td class="py-3 px-4 text-outline font-mono text-xs">Canonical RFC 8785 Hash</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-tertiary bg-tertiary/10 border border-tertiary/30 px-2 py-0.5 rounded-full font-mono">
+<span class="material-symbols-outlined text-xs">done</span> OK
+                      </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-4 text-on-surface-variant flex items-center gap-2 font-mono text-xs">
+<span class="material-symbols-outlined text-primary text-base">encrypted</span>
+                      Tanda Tangan PIV
+                    </td>
+<td class="py-3 px-4 font-mono text-xs text-on-surface">signature_yubikey_slot9c.sig</td>
+<td class="py-3 px-4 text-outline font-mono text-xs">ECDSA P-384 Detached Cert</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-tertiary bg-tertiary/10 border border-tertiary/30 px-2 py-0.5 rounded-full font-mono">
+<span class="material-symbols-outlined text-xs">done</span> TERVERIFIKASI
+                      </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-4 text-on-surface-variant flex items-center gap-2 font-mono text-xs">
+<span class="material-symbols-outlined text-secondary text-base">account_tree</span>
+                      Bukti Merkle
+                    </td>
+<td class="py-3 px-4 font-mono text-xs text-on-surface">manifest_merkle_proof.json</td>
+<td class="py-3 px-4 text-outline font-mono text-xs">Root 0x849df2e1... Included</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-tertiary bg-tertiary/10 border border-tertiary/30 px-2 py-0.5 rounded-full font-mono">
+<span class="material-symbols-outlined text-xs">done</span> VALID
+                      </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- 7. Footer Tombol Navigasi -->
+<div class="px-6 py-4 sm:px-8 border-t border-outline-variant bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-outline-variant hover:border-outline text-outline hover:text-on-surface bg-surface-container-low hover:bg-surface-container text-label-md font-label-md transition-colors duration-150 cursor-pointer" type="button">
+            Tutup &amp; Kembali ke Daftar Berkas
+          </button>
+<button class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-primary/40 hover:border-primary text-primary hover:bg-primary/10 text-label-md font-label-md transition-colors duration-150 cursor-pointer flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-base">hub</span>
+            Verifikasi Merkle Online
+          </button>
+</div>
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary hover:bg-secondary text-[#15120a] font-semibold text-label-md font-label-md shadow-[0_0_18px_rgba(214,178,94,0.35)] hover:shadow-[0_0_22px_rgba(214,178,94,0.5)] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2" onclick="downloadAllVerificationScripts()" type="button">
+<span class="material-symbols-outlined text-base">download_for_offline</span>
+          Unduh Checksum Verification Script (.sh / .ps1)
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript -->
+<script>
+    const activeSnippets = {
+      'mac-linux': `cd ~/Downloads/Mose_Forensics_Block849204\necho "e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9  Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz" | sha256sum --check`,
+      'powershell': `Set-Location -Path "$HOME\\Downloads\\Mose_Forensics_Block849204"\n$expected = "e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9"\n$hash = (Get-FileHash .\\Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz -Algorithm SHA256).Hash.ToLower()\nif ($hash -eq $expected) { Write-Host "[PASS] Checksum 100% Cocok" -ForegroundColor Green }`,
+      'gitbash': `cd /c/Users/$USER/Downloads/Mose_Forensics_Block849204\necho "e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9 *Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz" | sha256sum -c -`,
+      'python': `python3 -c 'import hashlib, sys; h = hashlib.sha256(open("Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz", "rb").read()).hexdigest(); exp = "e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9"; print("[PASS] VERIFIED BIT-FOR-BIT OK" if h == exp else sys.exit("FAIL"))'`
+    };
+
+    let currentTab = 'mac-linux';
+
+    function selectCliTab(tabId) {
+      currentTab = tabId;
+      
+      // Update Tab Styles
+      const tabs = ['mac-linux', 'powershell', 'gitbash', 'python'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const codeBlock = document.getElementById(`code-${t}`);
+        
+        if (t === tabId) {
+          btn.className = "cli-tab-btn flex items-center gap-2 px-3.5 py-2 rounded text-label-md font-label-md transition-all duration-150 bg-primary-container text-on-primary-container font-semibold shadow-sm";
+          codeBlock.classList.remove('hidden');
+          codeBlock.classList.add('block');
+        } else {
+          btn.className = "cli-tab-btn flex items-center gap-2 px-3.5 py-2 rounded text-label-md font-label-md transition-all duration-150 text-outline hover:text-on-surface hover:bg-surface-container-high/50";
+          codeBlock.classList.remove('block');
+          codeBlock.classList.add('hidden');
+        }
+      });
+
+      // Update terminal window title
+      const title = document.getElementById('terminalTitle');
+      if (tabId === 'mac-linux') title.textContent = 'bash — Mose Forensics Integrity Verification Shell';
+      if (tabId === 'powershell') title.textContent = 'powershell.exe — Block #849,204 Checksum Verification';
+      if (tabId === 'gitbash') title.textContent = 'git-bash.exe — SHA-256 Verifier (MINGW64)';
+      if (tabId === 'python') title.textContent = 'python3 — Cross-Platform Cryptographic Runtime';
+    }
+
+    function copyTargetHash() {
+      const hashText = document.getElementById('targetHash').innerText.trim();
+      navigator.clipboard.writeText(hashText).then(() => {
+        const icon = document.getElementById('copyHashIcon');
+        const text = document.getElementById('copyHashText');
+        icon.textContent = 'done';
+        text.textContent = 'Tersalin!';
+        setTimeout(() => {
+          icon.textContent = 'content_copy';
+          text.textContent = 'Salin Hash';
+        }, 2000);
+      });
+    }
+
+    function copyTerminalSnippet() {
+      const snippet = activeSnippets[currentTab];
+      navigator.clipboard.writeText(snippet).then(() => {
+        const icon = document.getElementById('copySnippetIcon');
+        const text = document.getElementById('copySnippetText');
+        icon.textContent = 'done';
+        text.textContent = 'Snippet Tersalin!';
+        setTimeout(() => {
+          icon.textContent = 'content_copy';
+          text.textContent = 'Salin Perintah Lengkap';
+        }, 2000);
+      });
+    }
+
+    function downloadChecksumFile() {
+      const content = `e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9  Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz\n`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'checksums.sha256';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadAllVerificationScripts() {
+      const scriptSh = `#!/usr/bin/env bash
+# Mose Block #849,204 Integrity Verifier
+set -e
+EXPECTED="e849f7b1d9c024a1b0284f18a204c99a83419bb6a20d4812f8e1291849204bc9"
+TARGET="Mose_Forensic_Dossier_Block849204_Full_Archive.tar.gz"
+echo "[*] Menjalankan verifikasi checksum SHA-256 untuk: $TARGET"
+echo "$EXPECTED  $TARGET" | sha256sum --check
+echo "[PASS] Berkas 100% valid dan cocok dengan Ledger Mose #849,204"
+`;
+      const blob = new Blob([scriptSh], { type: 'application/x-sh' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'verify_block_849204.sh';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body></html>

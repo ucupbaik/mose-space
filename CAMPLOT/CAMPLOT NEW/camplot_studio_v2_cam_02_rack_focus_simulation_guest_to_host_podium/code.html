@@ -1,0 +1,450 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CamPlot Studio v2 - Master Broadcast Telemetry &amp; Camera Plotter</title>
+<!-- Material Symbols & Typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#00e382",
+            "surface-container-low": "#181c24",
+            "primary-fixed": "#7df4ff",
+            "surface-tint": "#00dbe9",
+            "on-secondary-fixed": "#00210e",
+            "primary": "#dbfcff",
+            "on-primary-container": "#006970",
+            "on-surface-variant": "#b9cacb",
+            "surface-dim": "#0f131c",
+            "surface-container-lowest": "#0a0e16",
+            "on-secondary-fixed-variant": "#00522b",
+            "inverse-on-surface": "#2c3039",
+            "on-tertiary-fixed": "#410007",
+            "inverse-surface": "#dfe2ee",
+            "inverse-primary": "#006970",
+            "on-primary-fixed-variant": "#004f54",
+            "on-secondary": "#00391c",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#92001d",
+            "surface-container-high": "#262a33",
+            "outline": "#849495",
+            "secondary": "#d0ffda",
+            "secondary-container": "#07f68e",
+            "on-primary-fixed": "#002022",
+            "on-primary": "#00363a",
+            "on-surface": "#dfe2ee",
+            "on-tertiary-container": "#c00029",
+            "tertiary": "#fff4f3",
+            "tertiary-fixed": "#ffdad8",
+            "error-container": "#93000a",
+            "surface-variant": "#31353e",
+            "outline-variant": "#3b494b",
+            "tertiary-container": "#ffcecc",
+            "on-tertiary": "#680012",
+            "primary-fixed-dim": "#00dbe9",
+            "surface-bright": "#353942",
+            "surface-container": "#1c2028",
+            "background": "#0f131c",
+            "on-error-container": "#ffdad6",
+            "on-background": "#dfe2ee",
+            "surface-container-highest": "#31353e",
+            "on-secondary-container": "#006c3b",
+            "primary-container": "#00f0ff",
+            "secondary-fixed": "#5bffa0",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "surface": "#0f131c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.375rem",
+            "margin": "0.75rem",
+            "gutter-mobile": "0.25rem",
+            "gutter": "0.5rem",
+            "margin-mobile": "0.5rem",
+            "space-xl": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-timecode": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-tally": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+      display: inline-block;
+      font-size: 16px;
+      line-height: 1;
+    }
+    /* Technical Grid Canvas Simulation */
+    .tactical-blueprint-grid {
+      background-image: 
+        linear-gradient(to right, rgba(59, 73, 75, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 73, 75, 0.25) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+      background-position: -1px -1px;
+    }
+    /* Glow highlights */
+    .glow-pgm {
+      box-shadow: 0 0 10px rgba(255, 36, 66, 0.4), inset 0 0 0 1px #ff2442;
+    }
+    .glow-pvw {
+      box-shadow: 0 0 10px rgba(7, 246, 142, 0.35), inset 0 0 0 1px #07f68e;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35), inset 0 0 0 1px #00f0ff;
+    }
+    /* Subtle scanline */
+    .scanlines {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      background-size: 100% 2px, 3px 100%;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-hidden select-none font-body-md text-body-md min-h-screen flex flex-col">
+<!-- ========================================================================= -->
+<!-- TOP MASTER BROADCAST HEADER (Shared Component: TopNavBar Anchor Implementation) -->
+<!-- ========================================================================= -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant z-50 shrink-0">
+<!-- Left: Brand Identity & Pulse -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 bg-primary-container rounded-none shadow-[0_0_8px_#00f0ff] animate-pulse"></span>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+<span class="bg-surface-container-high text-primary font-label-data-sm text-label-data-sm px-1.5 py-0.5 rounded-none border border-outline-variant">MCR VIRTUAL</span>
+</div>
+<div class="h-4 w-px bg-outline-variant hidden lg:block"></div>
+<!-- SMPTE Timecode & Network Sync Lock -->
+<div class="hidden lg:flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-2 py-0.5 border border-outline-variant">
+<span class="text-on-surface-variant font-label-data-sm text-label-data-sm">SMPTE</span>
+<span class="text-secondary-fixed font-label-timecode text-label-timecode tracking-wider" id="smpteTimecode">01:24:52:45</span>
+<span class="text-on-surface-variant font-label-data-sm text-label-data-sm">DF 59.94p</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest px-2 py-0.5 border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_6px_#07f68e]"></span>
+<span class="font-label-data-sm text-label-data-sm text-secondary-container">GENLOCK LOCKED</span>
+<span class="text-outline-variant">|</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant">2110-20 SDI/NDI</span>
+</div>
+</div>
+</div>
+<!-- Center: Master Switcher Quick-Bar -->
+<div class="hidden xl:flex items-center gap-space-xs bg-surface-container-low px-2 py-1 border border-outline-variant"><div class="flex items-center gap-1.5 px-2 py-0.5 bg-error-container/40 border border-on-tertiary-container"><span class="w-2 h-2 bg-on-tertiary-container animate-ping rounded-full"></span><span class="font-label-tally text-label-tally text-tertiary-fixed">PGM: CAM 02 (RED KOMODO 85mm)</span><span class="font-label-data-sm text-label-data-sm bg-error-container text-tertiary px-1">PGM LIVE</span><span class="font-label-data-sm text-label-data-sm text-secondary-fixed bg-surface-container-lowest px-1 border border-secondary-container/40">RACK FOCUS IN PROGRESS (CUE 05.2)</span></div><span class="text-outline-variant font-label-data-sm">→</span><div class="flex items-center gap-1.5 px-2 py-0.5 bg-secondary-container/10 border border-secondary-container/50"><span class="w-2 h-2 bg-secondary-container rounded-full"></span><span class="font-label-tally text-label-tally text-secondary-container">PVW: CAM 04 (PTZ BRC-X400)</span><span class="font-label-data-sm text-label-data-sm bg-secondary-container/20 text-secondary-container px-1">READY</span></div><span class="text-outline-variant font-label-data-sm">→</span><div class="flex items-center gap-1.5 px-2 py-0.5 bg-surface-container border border-outline-variant"><span class="w-2 h-2 bg-outline rounded-full"></span><span class="font-label-tally text-label-tally text-on-surface-variant">NEXT: CAM 01 (SONY FX9)</span><span class="font-label-data-sm text-label-data-sm text-outline px-1 bg-surface-container-high">STANDBY</span></div></div>
+<!-- Right: Quick Action Triggers & MCR Tools -->
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1 bg-error-container hover:bg-on-tertiary-container text-tertiary font-label-tally text-label-tally border border-tertiary-container active:scale-[0.98] transition-none flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+        CUT / PGM
+      </button>
+<button class="px-2.5 py-1 bg-secondary-container/20 hover:bg-secondary-container/30 text-secondary-container font-label-tally text-label-tally border border-secondary-container active:scale-[0.98] transition-none flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+        AUTO / TRANS
+      </button>
+<div class="h-4 w-px bg-outline-variant"></div>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high hover:text-primary border border-transparent hover:border-outline-variant" title="Sync Frustum Telemetry">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high hover:text-primary border border-transparent hover:border-outline-variant" title="Fullscreen Console">
+<span class="material-symbols-outlined" data-icon="fullscreen">fullscreen</span>
+</button>
+<div class="w-7 h-7 bg-surface-container-high border border-outline-variant flex items-center justify-center font-label-data-sm text-label-data-sm text-primary font-bold ml-1">
+        DIR
+      </div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MODULAR 3-COLUMN DOCKED WORKSPACE -->
+<!-- ========================================================================= -->
+<div class="flex-1 flex overflow-hidden w-full relative">
+<!-- ----------------------------------------------------------------------- -->
+<!-- LEFT PANEL: Modular Dock Nav & Camera Fleet Rack (Shared SideNavBar Implementation) -->
+<!-- ----------------------------------------------------------------------- -->
+<aside class="w-72 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between shrink-0 z-20">
+<!-- Top Section: Production Header & Navigation Links -->
+<div class="flex flex-col">
+<!-- Production Unit ID -->
+<div class="p-space-md border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">STAGE A: VOL-01</span>
+<span class="px-1.5 py-0.5 font-label-data-sm text-label-data-sm bg-primary-container/10 text-primary-container border border-primary-container/30">4K 59.94</span>
+</div>
+<div class="text-on-surface-variant font-label-data-sm text-label-data-sm mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary-container" data-icon="layers">layers</span>
+            SMPTE 2110 / GENLOCK LOCK
+          </div>
+<button class="mt-2 w-full py-1 bg-surface-container hover:bg-surface-container-high border border-outline text-primary font-label-data-sm text-label-data-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+            ADD TRACKED CAM
+          </button>
+</div>
+<!-- Navigation Tabs (Shared Nav Definition) -->
+<nav class="py-1 border-b border-outline-variant">
+<!-- Active Tab: Stage Plot -->
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-primary-container bg-surface-container border-l-2 border-primary-container font-headline-sm text-headline-sm" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+            Stage Plot
+          </a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-headline-sm text-headline-sm transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+            Virtual Frustum
+          </a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-headline-sm text-headline-sm transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+            PTZ Telemetry
+          </a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-headline-sm text-headline-sm transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+            Multiview Tally
+          </a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-headline-sm text-headline-sm transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="format_list_numbered">format_list_numbered</span>
+            Rundown Director
+          </a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-headline-sm text-headline-sm transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+            Optics Engine
+          </a>
+</nav>
+<!-- Fleet Multi-Cam List Rack -->
+<div class="p-space-xs flex items-center justify-between bg-surface-container border-b border-outline-variant">
+<span class="text-on-surface-variant font-label-data-sm text-label-data-sm uppercase px-1">TRACKED CAMERAS (5)</span>
+<span class="text-primary-container font-label-data-sm text-label-data-sm">SYNC ALL</span>
+</div>
+<div class="overflow-y-auto max-h-[calc(100vh-420px)] divide-y divide-outline-variant/60"><div class="p-2 bg-error-container/20 border-l-2 border-on-tertiary-container cursor-pointer hover:bg-surface-container"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span><span class="font-headline-sm text-headline-sm font-bold text-on-surface">CAM 02</span><span class="font-label-data-sm text-label-data-sm text-tertiary px-1 bg-error-container">PGM LIVE</span></div><span class="font-label-data-sm text-label-data-sm text-primary-container font-bold">85mm / f2.0</span></div><div class="text-secondary-fixed font-label-data-sm text-label-data-sm mt-1 flex items-center justify-between"><span>RACKING FOCUS: 5.75m / MARK B</span><span class="text-tertiary-fixed bg-on-tertiary-container/40 px-1 text-[9px]">0.4s REMAIN</span></div><div class="grid grid-cols-4 gap-1 mt-1 font-label-data-sm text-label-data-sm text-on-surface-variant bg-surface-container-lowest p-1"><div>PAN: <span class="text-on-surface">-14.0°</span></div><div>TILT: <span class="text-on-surface">+2.1°</span></div><div>FIZ: <span class="text-secondary-fixed">NUCLEUS</span></div><div>BATT: <span class="text-secondary-fixed">76%</span></div></div></div><div class="p-2 bg-secondary-container/5 border-l-2 border-secondary-container cursor-pointer hover:bg-surface-container"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary-container"></span><span class="font-headline-sm text-headline-sm font-semibold text-on-surface">CAM 04</span><span class="font-label-data-sm text-label-data-sm text-secondary-container px-1 bg-secondary-container/20">PVW QUEUED</span></div><span class="font-label-data-sm text-label-data-sm text-secondary-fixed">28mm / f2.8</span></div><div class="text-on-surface-variant font-label-data-sm text-label-data-sm mt-1">Overhead Truss Mount · Pan Sweep Preset Hold</div><div class="grid grid-cols-4 gap-1 mt-1 font-label-data-sm text-label-data-sm text-on-surface-variant bg-surface-container-lowest p-1"><div>PAN: <span class="text-on-surface">00.0°</span></div><div>TILT: <span class="text-on-surface">-48.5°</span></div><div>ZOOM: <span class="text-primary-fixed">28mm</span></div><div>POE+: <span class="text-secondary-fixed">OK</span></div></div></div><div class="p-2 cursor-pointer hover:bg-surface-container"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-outline"></span><span class="font-headline-sm text-headline-sm font-semibold text-on-surface">CAM 01</span><span class="font-label-data-sm text-label-data-sm text-on-surface-variant px-1 bg-surface-container-high">STBY</span></div><span class="font-label-data-sm text-label-data-sm text-on-surface-variant">65mm / f2.8</span></div><div class="text-on-surface-variant font-label-data-sm text-label-data-sm mt-1">Track A: Parked at X: +3.0m · Standby Hold</div><div class="grid grid-cols-4 gap-1 mt-1 font-label-data-sm text-label-data-sm text-on-surface-variant bg-surface-container-lowest p-1"><div>PAN: <span class="text-on-surface">18.4°</span></div><div>TILT: <span class="text-on-surface">-6.5°</span></div><div>SPD: <span class="text-on-surface">0.00m/s</span></div><div>BATT: <span class="text-secondary-fixed">91%</span></div></div></div><div class="p-2 cursor-pointer hover:bg-surface-container"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-outline"></span><span class="font-headline-sm text-headline-sm font-semibold text-on-surface">CAM 03</span><span class="font-label-data-sm text-label-data-sm text-on-surface-variant px-1 bg-surface-container-high">STBY</span></div><span class="font-label-data-sm text-label-data-sm text-on-surface-variant">35mm / f1.4</span></div><div class="text-on-surface-variant font-label-data-sm text-label-data-sm mt-1">ARRI Alexa Mini LF [Encoder] · Jib Arc Parked</div><div class="grid grid-cols-3 gap-1 mt-1 font-label-data-sm text-label-data-sm text-on-surface-variant bg-surface-container-lowest p-1"><div>PAN: <span class="text-on-surface">64.1°</span></div><div>TILT: <span class="text-on-surface">-15.4°</span></div><div>BATT: <span class="text-secondary-fixed">87%</span></div></div></div><div class="p-2 cursor-pointer hover:bg-surface-container"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-outline-variant"></span><span class="font-headline-sm text-headline-sm font-semibold text-on-surface">CAM 05</span><span class="font-label-data-sm text-label-data-sm text-outline-variant px-1 bg-surface-container-high">WEBRTC</span></div><span class="font-label-data-sm text-label-data-sm text-on-surface-variant">26mm</span></div><div class="text-on-surface-variant font-label-data-sm text-label-data-sm mt-1">iPhone 16 Pro Gimbal (Crew 02)</div><div class="grid grid-cols-3 gap-1 mt-1 font-label-data-sm text-label-data-sm text-on-surface-variant bg-surface-container-lowest p-1"><div>LATENCY: <span class="text-secondary-fixed">85ms</span></div><div>BATT: <span class="text-secondary-fixed">91%</span></div><div>WIFI: <span class="text-on-surface">-40dB</span></div></div></div></div>
+</div>
+<!-- Footer Action Links (Shared Nav Definition) -->
+<div class="border-t border-outline-variant bg-surface-container-lowest p-2 flex flex-col gap-1">
+<a class="flex items-center gap-space-sm px-2 py-1 text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-data-sm font-label-data-sm" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+          Optics Presets
+        </a>
+<a class="flex items-center gap-space-sm px-2 py-1 text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-label-data-sm font-label-data-sm" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+          System Diagnostics
+        </a>
+</div>
+</aside>
+<!-- ----------------------------------------------------------------------- -->
+<!-- CENTER STAGE AREA: Interactive 2D Floor Plan Canvas & Rundown Sequencer -->
+<!-- ----------------------------------------------------------------------- -->
+<main class="flex-1 flex flex-col bg-surface overflow-hidden relative">
+<!-- Stage Viewport Top Toolbar -->
+<div class="h-10 bg-surface-container-lowest border-b border-outline-variant px-space-md flex items-center justify-between shrink-0">
+<!-- Viewport Switching Buttons -->
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 bg-surface-container text-primary-container border border-primary-container/40 font-headline-sm text-headline-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+            2D Stage Blueprint
+          </button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-headline-sm text-headline-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+            3D Spatial Viewfinder
+          </button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-headline-sm text-headline-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+            Split 2D/3D
+          </button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-headline-sm text-headline-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+            Multiview 4-Up
+          </button>
+</div>
+<!-- Canvas Tools & Scale HUD -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2 bg-surface-container px-2 py-0.5 border border-outline-variant font-label-data-sm text-label-data-sm">
+<span class="text-on-surface-variant">GRID:</span>
+<span class="text-primary-container">24m × 16m SOUNDSTAGE</span>
+<span class="text-outline-variant">|</span>
+<span class="text-secondary-fixed">SCALE: 1m:40px</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 text-on-surface-variant hover:text-on-surface bg-surface-container-low border border-outline-variant" title="Measure Distance">
+<span class="material-symbols-outlined" data-icon="straighten">straighten</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface bg-surface-container-low border border-outline-variant" title="Frustum Angle Lock">
+<span class="material-symbols-outlined" data-icon="lock_open">lock_open</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface bg-surface-container-low border border-outline-variant" title="Layer Visibility">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface bg-surface-container-low border border-outline-variant" title="Recenter View">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2D Canvas Interactive Surface -->
+<div class="flex-1 relative tactical-blueprint-grid overflow-hidden flex items-center justify-center p-4">
+<!-- Subtle HUD Coordinates overlay (Avionics style) -->
+<div class="absolute top-3 left-3 pointer-events-none flex flex-col gap-0.5 font-label-data-sm text-label-data-sm text-on-surface-variant/80 bg-surface-container-lowest/80 p-2 border border-outline-variant"><div>CAM 02 POS: <span class="text-primary-container font-semibold">[X: +6.00m, Y: +1.55m, Z: +2.40m STAGE R]</span></div><div>ACTIVE LENS: <span class="text-secondary-fixed font-semibold">85mm CINE PRIME @ f/2.0</span></div><div>FOCAL PLANE: <span class="text-secondary-fixed font-bold">5.75m → 6.85m TARGET (MARK B)</span></div><div>RACK FOCUS SHIFT: <span class="text-primary-container font-semibold">GUEST (3.40m) → HOST (6.85m) [68% DONE]</span></div><div>DEPTH OF FIELD: <span class="text-secondary-fixed font-semibold">NEAR: 6.52m | FAR: 7.21m | TOTAL DoF: 0.69m</span></div><div>WIRELESS FIZ: <span class="text-tertiary-fixed font-semibold">TILTA NUCLEUS-M · 2.4 m/s · 0.4s TO MARK</span></div></div>
+<!-- Compass / Axis Indicator -->
+<div class="absolute top-3 right-3 pointer-events-none bg-surface-container-lowest/80 p-2 border border-outline-variant text-center font-label-data-sm text-label-data-sm">
+<div class="text-tertiary-fixed font-bold">N (UPSTAGE)</div>
+<div class="flex justify-between w-20 text-on-surface-variant text-[9px] mt-0.5">
+<span>STAGE L</span>
+<span>STAGE R</span>
+</div>
+<div class="text-on-surface-variant text-[9px]">DOWNSTAGE</div>
+</div>
+<!-- STAGE DIAGRAM & CAMERA PLOT (SVG Interactive Map) -->
+<div class="w-full h-full max-w-5xl max-h-[580px] relative border border-outline-variant/60 bg-surface-container-lowest/60">
+<svg class="w-full h-full" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient cx="0%" cy="50%" id="cam2ActiveFrustum" r="100%"><stop offset="0%" stop-color="#ff2442" stop-opacity="0.7"></stop><stop offset="50%" stop-color="#ff2442" stop-opacity="0.25"></stop><stop offset="100%" stop-color="#07f68e" stop-opacity="0.15"></stop></radialGradient><radialGradient cx="50%" cy="0%" id="cam4FrustumPvw" r="100%"><stop offset="0%" stop-color="#07f68e" stop-opacity="0.35"></stop><stop offset="80%" stop-color="#07f68e" stop-opacity="0.08"></stop><stop offset="100%" stop-color="#07f68e" stop-opacity="0.0"></stop></radialGradient><marker id="arrowGreen" markerHeight="6" markerWidth="6" orient="auto" refX="5" refY="3"><path d="M 0,0 L 6,3 L 0,6 z" fill="#07f68e"></path></marker><marker id="arrowRed" markerHeight="6" markerWidth="6" orient="auto" refX="5" refY="3"><path d="M 0,0 L 6,3 L 0,6 z" fill="#ff2442"></path></marker></defs><rect fill="none" height="570" stroke="#3b494b" stroke-dasharray="6,4" stroke-width="1.5" width="920" x="40" y="40"></rect><text fill="#849495" font-family="JetBrains Mono" font-size="10" x="50" y="58">ACOUSTIC PERIMETER BOUNDARY [VOL-01]</text><text fill="#849495" font-family="JetBrains Mono" font-size="10" x="830" y="58">24m x 16m DIMENSION</text><path d="M 180,110 Q 500,60 820,110" fill="none" opacity="0.85" stroke="#00f0ff" stroke-linecap="round" stroke-width="4"></path><path d="M 178,112 Q 500,62 822,112" fill="none" opacity="0.5" stroke="#00f0ff" stroke-dasharray="3,3" stroke-width="1"></path><text fill="#00f0ff" font-family="Space Grotesk" font-size="11" font-weight="600" x="440" y="95">LED ROE BLACK PEARL 2.8mm WALL</text><rect fill="#181c24" height="180" rx="4" stroke="#849495" stroke-width="1.5" width="500" x="250" y="160"></rect><line stroke="#3b494b" stroke-width="1" x1="250" x2="750" y1="180" y2="180"></line><text fill="#b9cacb" font-family="JetBrains Mono" font-size="10" font-weight="600" x="260" y="174">MAIN STAGE DECK (+0.80m ELEVATION)</text><g transform="translate(500, 110)"><polygon fill="url(#cam4FrustumPvw)" points="0,0 -220,260 220,260" stroke="#07f68e" stroke-dasharray="3,3" stroke-width="1.5"></polygon><circle cx="0" cy="0" fill="#181c24" r="14" stroke="#07f68e" stroke-width="2"></circle><circle cx="0" cy="0" fill="#07f68e" r="5"></circle><text fill="#07f68e" font-family="Space Grotesk" font-size="11" font-weight="700" x="20" y="5">CAM 04 [PVW READY]</text></g><line stroke="#3b494b" stroke-linecap="round" stroke-width="8" x1="380" x2="660" y1="460" y2="460"></line><g transform="translate(620, 460)"><rect fill="#0f131c" height="20" rx="2" stroke="#849495" stroke-width="1.5" width="28" x="-14" y="-10"></rect><circle cx="0" cy="0" fill="#849495" r="4"></circle><text fill="#849495" font-family="Space Grotesk" font-size="10" font-weight="600" x="-25" y="24">CAM 01 [STBY]</text></g><g transform="translate(800, 420)"><polygon fill="url(#cam2ActiveFrustum)" points="0,0 -480,-195 -160,-200" stroke="#ff2442" stroke-width="2"></polygon><line stroke="#849495" stroke-dasharray="3,3" stroke-width="1.5" x1="0" x2="-160" y1="0" y2="-180"></line><line stroke="#07f68e" stroke-dasharray="2,2" stroke-width="2" x1="0" x2="-440" y1="0" y2="-180"></line><path d="M -160,-180 Q -300,-150 -440,-180" fill="none" marker-end="url(#arrowGreen)" stroke="#07f68e" stroke-width="2.5"></path><rect fill="#0a0e16" height="20" rx="2" stroke="#07f68e" stroke-width="1.5" width="180" x="-380" y="-160"></rect><text fill="#07f68e" font-family="JetBrains Mono" font-size="9" font-weight="700" x="-370" y="-146">RACK FOCUS SHIFT: 68% (0.4s)</text><line stroke="#07f68e" stroke-linecap="round" stroke-width="4" x1="-490" x2="-380" y1="-200" y2="-160"></line><line stroke="#00f0ff" stroke-dasharray="2,2" stroke-width="1" x1="-510" x2="-400" y1="-205" y2="-165"></line><line stroke="#00f0ff" stroke-dasharray="2,2" stroke-width="1" x1="-470" x2="-360" y1="-195" y2="-155"></line><rect fill="#0a0e16" height="16" stroke="#07f68e" stroke-width="1" width="110" x="-510" y="-230"></rect><text fill="#5bffa0" font-family="JetBrains Mono" font-size="8.5" font-weight="700" x="-504" y="-218">FOCAL PLANE: 5.75m</text><circle cx="0" cy="0" fill="#181c24" r="16" stroke="#ff2442" stroke-width="2.5"></circle><circle cx="0" cy="0" fill="#ff2442" r="7"></circle><rect fill="#0a0e16" height="22" rx="2" stroke="#ff2442" stroke-width="1.5" width="145" x="-30" y="25"></rect><text fill="#ff2442" font-family="Space Grotesk" font-size="12" font-weight="700" x="-22" y="40">CAM 02 [PGM LIVE]</text><text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8.5" x="-22" y="58">85mm f/2.0 · RACK FOCUS</text></g><circle cx="640" cy="240" fill="#262a33" opacity="0.6" r="32" stroke="#849495" stroke-dasharray="4,4" stroke-width="2"></circle><circle cx="640" cy="240" fill="#181c24" r="24"></circle><text fill="#849495" font-family="Space Grotesk" font-size="9" font-weight="700" x="605" y="238">GUEST PODIUM</text><text fill="#ffb4ab" font-family="JetBrains Mono" font-size="8" x="595" y="252">MARK A: 3.40m [DEFOCUS]</text><circle cx="360" cy="240" fill="#07f68e" fill-opacity="0.1" r="36" stroke="#07f68e" stroke-width="2"></circle><circle cx="360" cy="240" fill="#262a33" r="28" stroke="#07f68e" stroke-width="2.5"></circle><text fill="#5bffa0" font-family="Space Grotesk" font-size="9" font-weight="800" x="325" y="238">HOST PODIUM</text><text fill="#07f68e" font-family="JetBrains Mono" font-size="8.5" font-weight="700" x="300" y="252">MARK B: 6.85m [IN FOCUS PEAK]</text><line stroke="#849495" stroke-dasharray="2,2" stroke-width="1" x1="800" x2="640" y1="420" y2="240"></line><rect fill="#0a0e16" height="14" stroke="#3b494b" width="70" x="710" y="320"></rect><text fill="#849495" font-family="JetBrains Mono" font-size="8" x="715" y="330">DIST: 3.40m</text><line stroke="#07f68e" stroke-dasharray="3,3" stroke-width="1.5" x1="800" x2="360" y1="420" y2="240"></line><rect fill="#0a0e16" height="14" stroke="#07f68e" stroke-width="1" width="74" x="560" y="320"></rect><text fill="#07f68e" font-family="JetBrains Mono" font-size="8" font-weight="700" x="565" y="330">DIST: 6.85m</text><path d="M 160,340 A 140,140 0 0,1 260,220" fill="none" stroke="#849495" stroke-dasharray="4,4" stroke-width="1"></path><circle cx="160" cy="340" fill="#181c24" r="6" stroke="#849495" stroke-width="1.5"></circle><g transform="translate(230, 270)"><rect fill="#0f131c" height="20" rx="2" stroke="#849495" stroke-width="1" width="24" x="-12" y="-10"></rect><circle cx="0" cy="0" fill="#849495" r="3"></circle><text fill="#849495" font-family="Space Grotesk" font-size="10" font-weight="600" x="-28" y="-16">CAM 03 [STBY]</text></g><g transform="translate(320, 390)"><rect fill="#181c24" height="24" rx="2" stroke="#849495" stroke-width="1" width="16" x="-8" y="-12"></rect><circle cx="0" cy="-4" fill="#849495" r="2"></circle><text fill="#849495" font-family="JetBrains Mono" font-size="8" x="-32" y="24">CAM 05 MOBILE</text></g><g fill="#849495" font-family="JetBrains Mono" font-size="8"><text x="200" y="600">X: -6.0m</text><text x="350" y="600">X: -3.0m</text><text x="500" y="600">X: 0.0m (CENTER)</text><text x="650" y="600">X: +3.0m</text><text x="800" y="600">X: +6.0m</text></g></svg>
+<!-- Floating Tactical HUD overlay on bottom-right of viewport -->
+<div class="absolute bottom-2 right-2 bg-surface-container-lowest/90 border border-outline-variant p-2 flex items-center gap-3 font-label-data-sm text-label-data-sm"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span><span class="text-tertiary font-bold">CAM 02 LIVE: RACK FOCUS 5.75m</span></div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary-container"></span><span class="text-secondary-container font-bold">MARK B (HOST): 6.85m</span></div><span class="text-outline-variant">|</span><span class="text-secondary-fixed font-bold">DoF: 0.69m @ f/2.0 (SHALLOW)</span></div>
+</div>
+</div>
+<!-- --------------------------------------------------------------------- -->
+<!-- CENTER BOTTOM DOCK: Rundown Shot Timeline & Director Cue Bar -->
+<!-- --------------------------------------------------------------------- -->
+<div class="h-32 bg-surface-container-low border-t border-outline-variant flex flex-col shrink-0">
+<!-- Header: Active Cue & Next Take Alert -->
+<div class="h-7 bg-surface-container-lowest px-space-md flex items-center justify-between border-b border-outline-variant font-label-data-sm text-label-data-sm"><div class="flex items-center gap-space-md"><span class="text-primary-container font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="format_list_numbered">format_list_numbered</span> RUNDOWN TIMELINE: GALA AWARDS 2025</span><span class="text-on-surface-variant">ACTIVE SEGMENT: <span class="text-on-surface font-semibold">RND-07: KEYNOTE HOST OPENING &amp; AWARD HANDOFF</span></span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 bg-error-container/20 px-2 py-0.5 border border-on-tertiary-container"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span><span class="text-tertiary font-bold">LIVE ON-AIR: CUE 05.2 (CAM 02 RACK FOCUS TRANSITION)</span></div><span class="text-on-surface-variant">TOTAL REMAINING: 13:26</span></div></div>
+<!-- Horizontal Timeline Cue Sequence Blocks -->
+<div class="flex-1 p-2 overflow-x-auto flex items-center gap-2"><div class="h-full min-w-[170px] bg-surface-container-lowest border border-outline-variant/60 p-2 opacity-60 flex flex-col justify-between"><div class="flex items-center justify-between font-label-data-sm text-label-data-sm"><span class="text-outline">02:15 - 04:30</span><span class="text-outline">PASSED</span></div><div><div class="font-headline-sm text-[12px] font-semibold text-on-surface-variant">CUE 02: KEYNOTE WALK</div><div class="text-[10px] text-outline font-label-data-sm">CAM 01: Dolly Track Complete</div></div><div class="h-1 bg-outline-variant w-full"></div></div><div class="h-full min-w-[170px] bg-surface-container-lowest border border-outline-variant/60 p-2 opacity-60 flex flex-col justify-between"><div class="flex items-center justify-between font-label-data-sm text-label-data-sm"><span class="text-outline">04:30 - 05:45</span><span class="text-outline">PASSED</span></div><div><div class="font-headline-sm text-[12px] font-semibold text-on-surface-variant">CUE 03: GUEST AWARD ACC</div><div class="text-[10px] text-outline font-label-data-sm">CAM 01 + CAM 03 Complete</div></div><div class="h-1 bg-outline-variant w-full"></div></div><div class="h-full min-w-[170px] bg-surface-container-lowest border border-outline-variant/60 p-2 opacity-60 flex flex-col justify-between"><div class="flex items-center justify-between font-label-data-sm text-label-data-sm"><span class="text-outline">05:45 - 08:00</span><span class="text-outline">PASSED</span></div><div><div class="font-headline-sm text-[12px] font-semibold text-on-surface-variant">CUE 04: CELEBRATION WIDE</div><div class="text-[10px] text-outline font-label-data-sm">CAM 04: Overhead PTZ Complete</div></div><div class="h-1 bg-outline-variant w-full"></div></div><div class="h-full min-w-[220px] bg-error-container/20 border-2 border-on-tertiary-container p-2 flex flex-col justify-between relative shadow-[0_0_12px_rgba(255,36,66,0.2)]"><div class="absolute -top-2 left-2 bg-on-tertiary-container text-tertiary font-label-tally text-[9px] px-1 py-0.2">ON-AIR ACTIVE</div><div class="flex items-center justify-between font-label-data-sm text-label-data-sm mt-0.5"><span class="text-tertiary font-bold">08:00 - 08:03 [00:03]</span><span class="text-tertiary font-bold">LIVE 00:02 (68%)</span></div><div><div class="font-headline-sm text-headline-sm font-bold text-on-surface">CUE 05.2: RACK FOCUS TO HOST</div><div class="text-label-data-sm font-label-data-sm text-tertiary-fixed">CAM 02 85mm Cine Prime | Mark A (3.4m) → Mark B (6.85m)</div></div><div class="w-full bg-surface-container-highest h-1.5 overflow-hidden"><div class="bg-on-tertiary-container h-full w-[68%]"></div></div></div><div class="h-full min-w-[210px] bg-secondary-container/10 border-2 border-secondary-container p-2 flex flex-col justify-between relative"><div class="absolute -top-2 left-2 bg-secondary-container text-on-secondary font-label-tally text-[9px] px-1 py-0.2">PREVIEW ARMED</div><div class="flex items-center justify-between font-label-data-sm text-label-data-sm mt-0.5"><span class="text-secondary-container font-bold">08:03 - 10:15</span><span class="text-secondary-container">NEXT TAKE [CUE 06]</span></div><div><div class="font-headline-sm text-headline-sm font-semibold text-on-surface">CUE 06: HOST CLOSE-UP SPEECH</div><div class="text-label-data-sm font-label-data-sm text-secondary-fixed">CAM 04: Cut to Reverse Crowd | CAM 02: Hold Host Focus</div></div><div class="w-full bg-surface-container-highest h-1.5"><div class="bg-secondary-container h-full w-0"></div></div></div></div>
+</div>
+</main>
+<!-- ----------------------------------------------------------------------- -->
+<!-- RIGHT DOCK: Active Camera Telemetry, Optics Engine & PTZ Tactical D-Pad -->
+<!-- ----------------------------------------------------------------------- -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant flex flex-col shrink-0 overflow-y-auto z-20">
+<!-- Panel Header: Selected Camera Metadata -->
+<div class="p-space-md bg-surface-container-lowest border-b border-outline-variant"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-on-tertiary-container shadow-[0_0_8px_#ff2442] animate-pulse"></span><span class="font-headline-lg text-headline-lg font-bold text-on-surface">CAM 02 FOCUS PULLER</span></div><span class="px-2 py-0.5 bg-error-container text-tertiary font-label-tally text-label-tally border border-tertiary-container">PGM LIVE</span></div><div class="text-on-surface-variant font-label-data-sm text-label-data-sm mt-1">RED KOMODO 6K · 85mm T2.0 CINE PRIME · GLOBAL SHUTTER</div><div class="mt-2 flex items-center gap-2"><span class="text-[9px] font-label-data-sm bg-surface-container px-1 py-0.5 border border-outline-variant text-secondary-fixed">TILTA NUCLEUS SYNC</span><span class="text-[9px] font-label-data-sm bg-surface-container px-1 py-0.5 border border-outline-variant text-primary-container">MARK A → MARK B</span><span class="text-[9px] font-label-data-sm bg-surface-container px-1 py-0.5 border border-outline-variant text-tertiary-fixed">PEAKING: 95 IRE</span></div></div>
+<!-- PTZ Orientation & Directional Tactical D-Pad -->
+<div class="p-space-md border-b border-outline-variant"><div class="flex items-center justify-between mb-2"><span class="font-headline-sm text-headline-sm text-secondary-container flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="tune">tune</span> WIRELESS FOCUS PULLER HUD</span><span class="font-label-data-sm text-label-data-sm text-tertiary font-bold bg-error-container/40 px-1 border border-on-tertiary-container animate-pulse">ACTIVE RACK TRANSITION</span></div><div class="bg-surface-container-lowest p-2 border border-outline-variant"><div class="flex justify-between items-center font-label-data-sm text-label-data-sm mb-1"><span class="text-on-surface-variant font-bold">MARK A (GUEST): 3.40m</span><span class="text-secondary-fixed font-bold">MARK B (HOST): 6.85m</span></div><div class="relative h-6 bg-surface-container border border-outline-variant flex items-center px-1"><div class="absolute left-2 w-2 h-4 bg-outline"></div><div class="absolute right-2 w-2 h-4 bg-secondary-container shadow-[0_0_6px_#07f68e]"></div><div class="h-2 bg-gradient-to-r from-error/40 via-primary-container/30 to-secondary-container/60 w-full"></div><div class="absolute left-[68%] -top-1 bottom-1 w-3 h-8 bg-primary-container border border-white flex items-center justify-center shadow-[0_0_8px_#00f0ff]"><div class="w-1 h-3 bg-surface-container-lowest"></div></div></div><div class="flex justify-between items-center text-[10px] font-label-data-sm mt-1"><span class="text-outline">Defocus Zone (Soft Bokeh)</span><span class="text-primary-container font-bold">CURRENT: 5.75m (68%)</span><span class="text-secondary-fixed font-bold">Sharp Target</span></div></div><div class="grid grid-cols-3 gap-1.5 mt-2 font-label-data-sm text-label-data-sm"><div class="bg-surface-container p-1.5 border border-outline-variant flex flex-col"><span class="text-on-surface-variant text-[9px]">SLEW VELOCITY</span><span class="text-primary-container font-bold text-label-data-lg">2.4 m/s</span></div><div class="bg-surface-container p-1.5 border border-outline-variant flex flex-col"><span class="text-on-surface-variant text-[9px]">FOCUS PEAKING</span><span class="text-secondary-fixed font-bold text-label-data-lg">ACTIVE 95 IRE</span></div><div class="bg-surface-container p-1.5 border border-outline-variant flex flex-col"><span class="text-on-surface-variant text-[9px]">BREATHING COMP</span><span class="text-on-surface font-bold text-label-data-lg">LOCKED ON</span></div></div><div class="mt-2 bg-surface-container-high/40 p-1.5 border border-outline-variant/60 flex items-center justify-between font-label-data-sm text-[10px]"><span class="text-on-surface-variant">FIZ PROTOCOL: <strong class="text-on-surface">TILTA NUCLEUS-M</strong></span><span class="text-secondary-fixed">TORQUE: 100% | LATENCY: 4ms</span></div></div>
+<!-- Optics & Depth of Field Engine Calculation Rack -->
+<div class="p-space-md border-b border-outline-variant"><div class="flex items-center justify-between mb-2"><span class="font-headline-sm text-headline-sm text-secondary-container flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="calculate">calculate</span> OPTICS &amp; DoF CALCULATOR</span><span class="font-label-data-sm text-label-data-sm text-secondary-fixed">LIVE SYNC</span></div><div class="bg-surface-container-lowest p-2 border border-outline-variant font-label-data-sm text-label-data-sm space-y-1.5"><div class="flex justify-between border-b border-outline-variant/40 pb-1"><span class="text-on-surface-variant">Target Subject</span><span class="text-secondary-fixed font-bold">Host Podium (Mark B)</span></div><div class="flex justify-between border-b border-outline-variant/40 pb-1"><span class="text-on-surface-variant">Subject Distance</span><span class="text-on-surface font-bold">6.85 m</span></div><div class="flex justify-between border-b border-outline-variant/40 pb-1"><span class="text-on-surface-variant">Lens Aperture</span><span class="text-primary-container font-bold">f/2.0 (85mm Cine Prime)</span></div><div class="flex justify-between border-b border-outline-variant/40 pb-1"><span class="text-on-surface-variant">Near Focus Limit</span><span class="text-secondary-container font-bold">6.52 m</span></div><div class="flex justify-between border-b border-outline-variant/40 pb-1"><span class="text-on-surface-variant">Far Focus Limit</span><span class="text-secondary-container font-bold">7.21 m</span></div><div class="flex justify-between border-b border-outline-variant/40 pb-1"><span class="text-on-surface-variant">Total Depth of Field</span><span class="text-secondary-fixed font-bold">0.69 m (Cinematic Shallow Bokeh)</span></div><div class="flex justify-between"><span class="text-on-surface-variant">Hyperfocal Distance</span><span class="text-on-surface">120.4 m</span></div></div></div>
+<!-- Crew Phone Camera WebRTC Gateway Widget -->
+<div class="p-space-md border-b border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="cell_tower">cell_tower</span>
+            CREW MOBILE LINK (WEBRTC)
+          </span>
+<span class="text-secondary-container font-label-data-sm text-label-data-sm">112ms</span>
+</div>
+<div class="relative w-full aspect-video bg-surface-container-lowest border border-outline-variant overflow-hidden">
+<!-- Broadcast camera viewfinder HUD overlay -->
+<div class="absolute inset-0 scanlines opacity-40 pointer-events-none"></div>
+<!-- Viewfinder Crosshairs and Frame Lines -->
+<div class="absolute inset-2 border border-outline-variant/60 pointer-events-none">
+<div class="absolute top-1/2 left-0 w-full h-px bg-white/10"></div>
+<div class="absolute left-1/2 top-0 h-full w-px bg-white/10"></div>
+</div>
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 px-1 font-label-data-sm text-[9px] text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+            CREW 02 (iPhone 16 Pro)
+          </div>
+<div class="absolute bottom-2 left-2 font-label-data-sm text-[9px] text-on-surface-variant bg-surface-container-lowest/80 px-1">
+            BAT: 88% | 1080p59.94 | 4.2Mbps
+          </div>
+<div class="absolute bottom-2 right-2">
+<button class="bg-surface-container hover:bg-surface-container-high text-primary-container px-1.5 py-0.5 font-label-data-sm text-[9px] border border-outline-variant">
+              INTERCOM TALK
+            </button>
+</div>
+<!-- Inner simulated stage view representation -->
+<div class="w-full h-full flex items-center justify-center text-outline-variant font-label-data-sm text-label-data-sm">
+            [ENCRYPTED WEBRTC LIVE FEED]
+          </div>
+</div>
+</div>
+<!-- Export & MCR Report Production Tools -->
+<div class="p-space-md flex flex-col gap-2 mt-auto bg-surface-container-lowest">
+<span class="text-on-surface-variant font-label-data-sm text-label-data-sm uppercase">EXPORT PRODUCTION PLOT &amp; DATA</span>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-data-sm text-label-data-sm border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+            PDF RUNDOWN
+          </button>
+<button class="py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-data-sm text-label-data-sm border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="table_view">table_view</span>
+            XLSX DATA
+          </button>
+</div>
+<button class="w-full py-1.5 bg-primary-container/10 hover:bg-primary-container/20 text-primary-container font-label-data-sm text-label-data-sm border border-primary-container/40 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="code">code</span>
+          SYNC JSON PLOT TO UNREAL ENGINE
+        </button>
+</div>
+</aside>
+</div>
+<!-- Inline Script for SMPTE Timecode Counter Simulation -->
+<script>
+    // Live ticking SMPTE timecode simulation (59.94 fps)
+    let frames = 18;
+    let seconds = 52;
+    let minutes = 24;
+    let hours = 1;
+
+    const timecodeElem = document.getElementById('smpteTimecode');
+
+    setInterval(() => {
+      frames++;
+      if (frames >= 60) {
+        frames = 0;
+        seconds++;
+        if (seconds >= 60) {
+          seconds = 0;
+          minutes++;
+          if (minutes >= 60) {
+            minutes = 0;
+            hours++;
+          }
+        }
+      }
+      
+      const pad = (n) => String(n).padStart(2, '0');
+      if (timecodeElem) {
+        timecodeElem.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
+      }
+    }, 1000 / 60);
+  </script>
+</body></html>

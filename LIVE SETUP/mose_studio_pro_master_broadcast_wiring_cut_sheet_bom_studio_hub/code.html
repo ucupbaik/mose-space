@@ -1,0 +1,1339 @@
+<!DOCTYPE html><html class="dark h-full bg-[#0a0e18] text-[#dfe2f1]" lang="en" style=""><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>MOSE STUDIO // WIRE PRO - Broadcast Engineering System</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hanken Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#0a0e18',
+              surface: '#0f131d',
+              card: '#171b26',
+              border: '#262a35',
+              accent: '#3b82f6',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              purple: '#a855f7',
+              red: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Custom canvas dot grid */
+    .bg-dot-grid {
+      background-size: 24px 24px;
+      background-image: radial-gradient(circle, #262a35 1.5px, transparent 1.5px);
+    }
+    /* Scrollbar refinement */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262a35;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+    .vu-bar {
+      transition: height 0.08s ease-in-out;
+    }
+    .cable-path {
+      stroke-dasharray: 6 3;
+      animation: cableFlow 20s linear infinite;
+    }
+    @keyframes cableFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -300; }
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-sans overflow-hidden select-none bg-[#0a0e18] text-[#dfe2f1]">
+<!-- BEGIN: MainHeader -->
+<header class="h-14 bg-[#0f131d] border-b border-[#262a35] px-4 flex items-center justify-between shrink-0 z-30">
+<!-- Brand Info & Status Indicator -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-md bg-[#0E1626] border border-[#262a35] flex items-center justify-center overflow-hidden shrink-0 shadow-sm shadow-blue-500/10">
+<svg class="w-7 h-7" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#0E1626" height="48" rx="12" width="48"></rect>
+<path d="M12 24C12 17.3726 17.3726 12 24 12C30.6274 12 36 17.3726 36 24" stroke="#3B82F6" stroke-dasharray="2 4" stroke-linecap="round" stroke-width="3"></path>
+<path d="M16 28L24 18L32 28" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<circle cx="16" cy="28" fill="#F59E0B" r="3"></circle>
+<circle cx="24" cy="18" fill="#06B6D4" r="3"></circle>
+<circle cx="32" cy="28" fill="#A855F7" r="3"></circle>
+<path d="M24 36V26" stroke="#3B82F6" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="24" cy="36" fill="#EF4444" r="3"></circle>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-extrabold tracking-wider text-xs sm:text-sm text-white font-mono">MOSE STUDIO // WIRE PRO</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 font-mono">v3.4-SMPTE</span>
+</div>
+<span class="text-[11px] text-gray-400 font-mono flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          PTP SMPTE-2110 59.94Hz LOCKED
+        </span>
+</div>
+<!-- Tally On Air Badge -->
+<div class="ml-3 hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-950/50 border border-red-600/50 text-red-400 font-mono text-xs font-semibold tracking-wider animate-pulse">
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+        ON AIR
+      </div>
+</div>
+<!-- Center Running Timecode Clock -->
+<div class="hidden lg:flex items-center bg-[#0a0e18] px-3.5 py-1 rounded border border-[#262a35] font-mono text-sm tracking-widest text-emerald-400 shadow-inner">
+<span class="text-gray-500 mr-2 text-xs">TC_REF</span>
+<span id="live-timecode" class="">14:37:36:59</span>
+</div>
+<!-- Canvas Navigation & Action Triggers -->
+<div class="flex items-center gap-2"><button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs shadow-lg shadow-purple-500/20 transition" onclick="toggleModal('modal-dante')"><span class="material-symbols-outlined text-sm">graphic_eq</span><span class="">Dante Patchbay</span></button>
+<!-- Zoom Toolset -->
+<div class="hidden sm:flex items-center bg-[#171b26] rounded border border-[#262a35] p-0.5 text-xs font-mono">
+<button class="px-2 py-1 text-gray-300 hover:text-white hover:bg-[#262a35] rounded transition" id="btn-zoom-out" title="Zoom Out">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="px-2 text-gray-300 text-[11px] font-bold" id="zoom-val">100%</span>
+<button class="px-2 py-1 text-gray-300 hover:text-white hover:bg-[#262a35] rounded transition" id="btn-zoom-in" title="Zoom In">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+<button class="px-2 py-1 border-l border-[#262a35] text-blue-400 hover:bg-[#262a35] rounded-r flex items-center gap-1" id="btn-snap-grid" title="Snap to Grid Toggle">
+<span class="material-symbols-outlined text-xs">grid_3x3</span>
+<span class="text-[10px]">SNAP</span>
+</button>
+</div>
+<!-- Quick Action: Export / Share -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs shadow-lg shadow-blue-500/20 transition" onclick="toggleModal('modal-bom')">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span class="">BOM Rider</span>
+</button>
+<!-- Quick Action: Custom Cable -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs shadow-lg shadow-emerald-500/20 transition" onclick="toggleModal('modal-custom-cable')">
+<span class="material-symbols-outlined text-sm">add_link</span>
+<span class="hidden sm:inline">+ Kabel Baru</span>
+</button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- Body Content: Sidebar + Workspace Canvas + Right Inspector -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 bg-[#0f131d] border-r border-[#262a35] flex flex-col justify-between shrink-0 hidden md:flex z-20">
+<div class="overflow-y-auto p-3 space-y-4">
+<!-- Studio Workflow Modules Navigation -->
+<div>
+<span class="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold px-2 mb-2 block">Studio Modules</span>
+<nav class="space-y-1 text-xs">
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded bg-blue-600/15 text-blue-400 border border-blue-500/30 font-medium" id="mod-canvas" onclick="switchStudioModule('canvas')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">cable</span>
+<span class="">Setup Live // Canvas</span>
+</span>
+<span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping"></span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" id="mod-matrix" onclick="switchStudioModule('matrix')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">hub</span>
+<span class="">Signal Cross Matrix 48x48</span>
+</span>
+<span class="text-[10px] font-mono text-gray-400">12G</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" onclick="toggleModal('modal-bom')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">description</span>
+<span class="">Cable Cut-List &amp; BOM</span>
+</span>
+<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono">11 RUNS</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" onclick="toggleModal('modal-dante')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">graphic_eq</span>
+<span class="">Audio Patchbay Dante 64ch</span>
+</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" id="mod-venue" onclick="switchStudioModule('venue')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">apartment</span>
+<span class="">Setup Venue Planner</span>
+</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" id="mod-rundown" onclick="switchStudioModule('rundown')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="">Buat Rundown Sync</span>
+</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" id="mod-pc-rig" onclick="switchStudioModule('pc-rig')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">memory</span>
+<span class="">Rakit PC / Architect</span>
+</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-2 rounded text-gray-400 hover:text-gray-200 hover:bg-[#171b26] transition font-medium" id="mod-dmx" onclick="switchStudioModule('dmx')">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base">settings_ethernet</span>
+<span class="">Software &amp; DMX/NDI</span>
+</span>
+</button>
+</nav>
+</div>
+<!-- Hardware Inventory Nodes (Draggable Catalog) -->
+<div class="border-t border-[#262a35] pt-3">
+<span class="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold px-2 mb-2 block">Available Hardware Nodes</span>
+<div class="space-y-1.5">
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35] hover:border-blue-500/50 cursor-grab text-xs flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-400 text-sm">videocam</span>
+<span class="text-gray-300 font-medium">4K Broadcast Cam</span>
+</span>
+<span class="text-[10px] font-mono px-1 rounded bg-amber-500/20 text-amber-300">12G-SDI</span>
+</div>
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35] hover:border-blue-500/50 cursor-grab text-xs flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400 text-sm">tv</span>
+<span class="text-gray-300 font-medium">ATEM Constellation HD</span>
+</span>
+<span class="text-[10px] font-mono px-1 rounded bg-purple-500/20 text-purple-300">MIXER</span>
+</div>
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35] hover:border-blue-500/50 cursor-grab text-xs flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-400 text-sm">speaker</span>
+<span class="text-gray-300 font-medium">Dante Digital Console</span>
+</span>
+<span class="text-[10px] font-mono px-1 rounded bg-emerald-500/20 text-emerald-300">DANTE IP</span>
+</div>
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35] hover:border-blue-500/50 cursor-grab text-xs flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cyan-400 text-sm">router</span>
+<span class="text-gray-300 font-medium">10G NDI AV Switch</span>
+</span>
+<span class="text-[10px] font-mono px-1 rounded bg-cyan-500/20 text-cyan-300">NETGEAR</span>
+</div>
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35] hover:border-blue-500/50 cursor-grab text-xs flex items-center justify-between">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-400 text-sm">developer_board</span>
+<span class="text-gray-300 font-medium">PCIe Capture Rig</span>
+</span>
+<span class="text-[10px] font-mono px-1 rounded bg-rose-500/20 text-rose-300">DECKLINK</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sync Status Card at bottom -->
+<div class="p-3 border-t border-[#262a35] bg-[#0a0e18]/80">
+<div class="flex items-center justify-between text-xs text-gray-400 mb-1">
+<span class="font-mono text-[11px]">GENLOCK PTP MASTER</span>
+<span class="text-emerald-400 font-mono text-[10px]">SYNC 0.04µs</span>
+</div>
+<div class="w-full bg-[#171b26] h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full rounded-full w-[98%]"></div>
+</div>
+<div class="flex justify-between text-[9px] font-mono text-gray-400 mt-1">
+<span class="">JITTER: 0.12ns</span>
+<span class="">BLACK BURST: LOCKED</span>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainWorkspace -->
+<main class="flex-1 flex flex-col relative overflow-hidden bg-dot-grid" id="canvas-container">
+<!-- Floating Quick Switcher Dock in Canvas -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 z-10 bg-[#0f131d]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#262a35] shadow-2xl flex items-center gap-1.5"><button class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-600 text-white shadow-sm flex items-center gap-1.5" onclick="switchStudioModule('canvas')"><span class="material-symbols-outlined text-xs">schema</span><span class="">Wiring Canvas</span></button><button class="px-3 py-1 rounded-full text-xs font-mono text-gray-300 hover:text-white hover:bg-[#171b26] transition flex items-center gap-1.5" onclick="toggleModal('modal-bom')"><span class="material-symbols-outlined text-xs">receipt_long</span><span class="">Cut Sheet &amp; BOM</span></button><button class="px-3 py-1 rounded-full text-xs font-mono text-emerald-400 hover:bg-emerald-950/40 border border-emerald-500/30 transition flex items-center gap-1.5" onclick="toggleModal('modal-custom-cable')"><span class="material-symbols-outlined text-xs">add_link</span><span class="">+ Tambah Kabel</span></button><button class="px-3 py-1 rounded-full text-xs font-mono text-purple-400 hover:bg-purple-950/40 border border-purple-500/30 transition flex items-center gap-1.5" onclick="toggleModal('modal-dante')"><span class="material-symbols-outlined text-xs">graphic_eq</span><span class="">Dante Patchbay 64ch</span></button></div>
+<!-- Canvas SVG Cable Layer -->
+<svg class="w-full h-full absolute inset-0 pointer-events-none z-0" id="cable-svg-layer">
+<defs>
+<linearGradient id="grad-sdi" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#f59e0b"></stop>
+<stop offset="100%" stop-color="#fbbf24"></stop>
+</linearGradient>
+<linearGradient id="grad-hdmi" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3b82f6"></stop>
+<stop offset="100%" stop-color="#60a5fa"></stop>
+</linearGradient>
+<linearGradient id="grad-ndi" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#06b6d4"></stop>
+<stop offset="100%" stop-color="#10b981"></stop>
+</linearGradient>
+<linearGradient id="grad-fiber" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#10b981"></stop>
+<stop offset="100%" stop-color="#34d399"></stop>
+</linearGradient>
+<linearGradient id="grad-audio" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#a855f7"></stop>
+<stop offset="100%" stop-color="#c084fc"></stop>
+</linearGradient>
+</defs>
+<!-- Dynamic Connected Bezier Cables -->
+<!-- Cable 1: CAM 1 FX6 (SDI) to Decimator -->
+<path class="cable-path" d="M 230 145 C 310 145, 310 170, 390 170" fill="none" opacity="0.9" stroke="url(#grad-sdi)" stroke-width="3"></path>
+<!-- Cable 2: CAM 2 A7SIII (HDMI) to ATEM Switcher -->
+<path class="cable-path" d="M 230 255 C 350 255, 350 310, 480 310" fill="none" opacity="0.85" stroke="url(#grad-hdmi)" stroke-width="3"></path>
+<!-- Cable 3: Decimator to ATEM Switcher (SDI to HDMI) -->
+<path d="M 530 170 C 580 170, 420 280, 480 290" fill="none" stroke="url(#grad-hdmi)" stroke-dasharray="4 2" stroke-width="2.5"></path>
+<!-- Cable 4: CAM 3 PTZ (NDI) to Netgear M4250 Switch -->
+<path class="cable-path" d="M 230 365 C 360 365, 360 480, 490 480" fill="none" opacity="0.9" stroke="url(#grad-ndi)" stroke-width="3"></path>
+<!-- Cable 5: Shure SM7B (XLR) to RodeCaster -->
+<path class="cable-path" d="M 230 475 C 320 475, 320 530, 410 530" fill="none" opacity="0.85" stroke="url(#grad-audio)" stroke-width="3"></path>
+<!-- Cable 6: RodeCaster to Netgear (Dante IP) -->
+<path d="M 550 530 C 580 530, 580 500, 620 500" fill="none" stroke="url(#grad-ndi)" stroke-width="2.5"></path>
+<!-- Cable 7: ATEM PGM OUT to Multiview Monitor -->
+<path class="cable-path" d="M 640 290 C 720 290, 720 175, 790 175" fill="none" stroke="url(#grad-hdmi)" stroke-width="3"></path>
+<!-- Cable 8: Netgear M4250 to vMix Master Rig via Tactical Fiber OS2 -->
+<path class="cable-path" d="M 640 480 C 730 480, 730 365, 790 365" fill="none" stroke="url(#grad-fiber)" stroke-width="4"></path>
+<!-- Cable 9: ATEM AUX SDI to vMix DeckLink -->
+<path class="cable-path" d="M 640 330 C 720 330, 720 335, 790 340" fill="none" stroke="url(#grad-sdi)" stroke-width="3"></path>
+</svg>
+<!-- Live Canvas Node Drag/Interact Surface -->
+<div class="w-full h-full overflow-auto relative p-8" id="interactive-stage">
+<!-- Column 1: Video & Audio Sources -->
+<!-- Node: CAM 1 Sony FX6 -->
+<div class="absolute left-16 top-24 w-52 bg-[#171b26] border border-amber-500/60 rounded-lg shadow-xl shadow-amber-500/5 p-3 hover:border-amber-400 transition cursor-move group">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-amber-400 font-mono">
+<span class="material-symbols-outlined text-sm">videocam</span>
+              CAM 01 // SONY FX6
+            </span>
+<span class="w-2 h-2 rounded-full bg-red-500 animate-ping" title="Live Program Tally"></span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">Signal:</span>
+<span class="text-white font-semibold">12G-SDI 4K60p</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">FPS / Sync:</span>
+<span class="text-emerald-400">59.94 / TC SYNC</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Port Out:</span>
+<span class="text-amber-400">BNC SDI OUT 1</span>
+</div>
+</div>
+<div class="mt-2.5 pt-2 border-t border-[#262a35] flex items-center justify-between text-[10px] text-gray-400">
+<span class="">RUN: 75m Belden 4794R</span>
+<span class="text-emerald-400">-1.8 dB</span>
+</div>
+</div>
+<!-- Node: CAM 2 Sony A7S III -->
+<div class="absolute left-16 top-52 w-52 bg-[#171b26] border border-blue-500/60 rounded-lg shadow-xl shadow-blue-500/5 p-3 hover:border-blue-400 transition cursor-move group">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-blue-400 font-mono">
+<span class="material-symbols-outlined text-sm">videocam</span>
+              CAM 02 // A7S III
+            </span>
+<span class="w-2 h-2 rounded-full bg-gray-600"></span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">Signal:</span>
+<span class="text-white font-semibold">Micro HDMI 2.0</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Color:</span>
+<span class="text-blue-300">10-Bit 4:2:2 SLOG3</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Converter:</span>
+<span class="text-amber-400">Decimator MD-HX</span>
+</div>
+</div>
+<div class="mt-2.5 pt-2 border-t border-[#262a35] flex items-center justify-between text-[10px] text-gray-400">
+<span class="">RUN: 5m Thin HDMI</span>
+<span class="text-emerald-400">-0.4 dB</span>
+</div>
+</div>
+<!-- Node: CAM 3 PTZOptics NDI -->
+<div class="absolute left-16 top-80 w-52 bg-[#171b26] border border-cyan-500/60 rounded-lg shadow-xl shadow-cyan-500/5 p-3 hover:border-cyan-400 transition cursor-move group">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-cyan-400 font-mono">
+<span class="material-symbols-outlined text-sm">nest_cam_floodlight</span>
+              CAM 03 // PTZ 30X
+            </span>
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">Protocol:</span>
+<span class="text-emerald-400 font-semibold">NDI|HX 1080p</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">PoE Power:</span>
+<span class="text-cyan-300">18.4W Active</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">IP Addr:</span>
+<span class="text-white">192.168.10.45</span>
+</div>
+</div>
+<div class="mt-2.5 pt-2 border-t border-[#262a35] flex items-center justify-between text-[10px] text-gray-400">
+<span class="">RUN: 65m Cat6A Shielded</span>
+<span class="text-emerald-400">Lat: 1.2ms</span>
+</div>
+</div>
+<!-- Node: Mic Shure SM7B -->
+<div class="absolute left-16 top-[430px] w-52 bg-[#171b26] border border-purple-500/60 rounded-lg shadow-xl shadow-purple-500/5 p-3 hover:border-purple-400 transition cursor-move group">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-purple-400 font-mono">
+<span class="material-symbols-outlined text-sm">mic</span>
+              MIC HOST // SM7B
+            </span>
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">Line:</span>
+<span class="text-white font-semibold">Balanced Analog</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Preamp:</span>
+<span class="text-purple-300">+58dB Cloudlifter</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">To Console:</span>
+<span class="text-gray-200">XLR Input 1</span>
+</div>
+</div>
+</div>
+<!-- Column 2: Processors & Central Switches -->
+<!-- Node: Decimator MD-HX -->
+<div class="absolute left-[390px] top-32 w-48 bg-[#171b26] border border-amber-400/40 rounded-lg shadow-xl p-2.5 hover:border-amber-400 transition cursor-move">
+<div class="flex items-center justify-between pb-1 border-b border-[#262a35]">
+<span class="text-xs font-bold text-amber-300 font-mono">DECIMATOR MD-HX</span>
+<span class="text-[9px] px-1 bg-amber-500/20 text-amber-300 rounded font-mono">X-CONV</span>
+</div>
+<div class="text-[10px] font-mono text-gray-300 mt-1.5 space-y-0.5">
+<div class="flex justify-between">
+<span class="text-gray-400">IN:</span>
+<span class="text-white">SDI CAM 1</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">OUT:</span>
+<span class="text-emerald-400">HDMI Scaled</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Delay:</span>
+<span class="text-white">1 Frame (16.7ms)</span>
+</div>
+</div>
+</div>
+<!-- Node: ATEM Mini Extreme ISO -->
+<div class="absolute left-[480px] top-60 w-56 bg-[#171b26] border-2 border-blue-500/70 rounded-lg shadow-2xl shadow-blue-500/10 p-3.5 hover:border-blue-400 transition cursor-move">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-blue-400 font-mono">
+<span class="material-symbols-outlined text-sm">tune</span>
+              ATEM MINI EXTREME ISO
+            </span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-red-500 text-white font-mono font-bold">PGM 1</span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">HDMI Inputs:</span>
+<span class="text-white font-bold">8 / 8 Active</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Recording:</span>
+<span class="text-red-400 font-semibold">ISO 8x SSD NVMe</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Downstream:</span>
+<span class="text-emerald-400">DVE SuperSource</span>
+</div>
+</div>
+<div class="mt-2 pt-1.5 border-t border-[#262a35] flex justify-between text-[10px] font-mono text-gray-400">
+<span class="">OUT 1: Multiview</span>
+<span class="text-blue-400">OUT 2: Clean PGM</span>
+</div>
+</div>
+<!-- Node: Netgear AV Switch M4250 -->
+<div class="absolute left-[480px] top-[430px] w-56 bg-[#171b26] border-2 border-cyan-500/70 rounded-lg shadow-2xl shadow-cyan-500/10 p-3.5 hover:border-cyan-400 transition cursor-move">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-cyan-400 font-mono">
+<span class="material-symbols-outlined text-sm">dns</span>
+              NETGEAR M4250 AV
+            </span>
+<span class="text-[9px] px-1 bg-cyan-500/20 text-cyan-300 rounded font-mono">10G SFP+</span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">VLAN 10:</span>
+<span class="text-cyan-300">NDI Video (720 Mbps)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">VLAN 20:</span>
+<span class="text-purple-300">Dante Audio (PTP v2)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Fiber Uplink:</span>
+<span class="text-emerald-400">Tactical OS2 (300m)</span>
+</div>
+</div>
+<div class="mt-2 pt-1.5 border-t border-[#262a35] flex justify-between text-[10px] font-mono text-gray-400">
+<span class="">Port 1-8: PoE+</span>
+<span class="text-emerald-400">QoS: SMPTE 2110</span>
+</div>
+</div>
+<!-- Column 3: Output & Production Master Rig -->
+<!-- Node: Multiview Samsung 32" -->
+<div class="absolute left-[790px] top-28 w-56 bg-[#171b26] border border-blue-400/50 rounded-lg shadow-xl p-3 hover:border-blue-400 transition cursor-move">
+<div class="flex items-center justify-between pb-1.5 border-b border-[#262a35]">
+<span class="text-xs font-bold text-blue-300 font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">desktop_windows</span>
+              MULTIVIEW 16-CH
+            </span>
+<span class="text-[9px] px-1 bg-blue-500/20 text-blue-300 rounded font-mono">4K UHD</span>
+</div>
+<div class="text-[11px] font-mono text-gray-300 mt-2 space-y-1">
+<div class="flex justify-between">
+<span class="text-gray-400">Source:</span>
+<span class="text-white">ATEM MV OUT</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Layout:</span>
+<span class="text-amber-400">16-Split + Audio VU</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Latency:</span>
+<span class="text-emerald-400">&lt; 1 Frame</span>
+</div>
+</div>
+</div>
+<!-- Node: Master Control vMix Rig -->
+<div class="absolute left-[790px] top-64 w-64 bg-[#171b26] border-2 border-emerald-500/80 rounded-lg shadow-2xl shadow-emerald-500/10 p-3.5 hover:border-emerald-400 transition cursor-move">
+<div class="flex items-center justify-between pb-2 border-b border-[#262a35]">
+<span class="flex items-center gap-1.5 text-xs font-bold text-emerald-400 font-mono">
+<span class="material-symbols-outlined text-sm">laptop_chromebook</span>
+              vMIX MASTER PRO RIG
+            </span>
+<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500 text-black font-bold font-mono animate-pulse">STREAM ACTIVE</span>
+</div>
+<div class="mt-2 text-[11px] space-y-1 font-mono text-gray-300">
+<div class="flex justify-between">
+<span class="text-gray-400">Capture Card:</span>
+<span class="text-white font-semibold">DeckLink 8K Pro</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Tactical Fiber IN:</span>
+<span class="text-emerald-300 font-bold">10G SFP+ Optical</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Encoder:</span>
+<span class="text-purple-300">NVENC AV1 / SRT 15Mbps</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">CPU / GPU Load:</span>
+<span class="text-emerald-400">22% / 38% (42°C)</span>
+</div>
+</div>
+<div class="mt-2.5 pt-2 border-t border-[#262a35] flex items-center justify-between text-[10px] font-mono">
+<span class="text-gray-400">Dropped Frames: 0</span>
+<span class="text-emerald-400">BITRATE: 14.8 Mbps</span>
+</div>
+</div>
+</div>
+<!-- Floating Action Controls (Right Bottom of Canvas) -->
+<div class="absolute bottom-4 right-4 z-20 flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#171b26] hover:bg-[#262a35] border border-emerald-500/40 text-emerald-400 text-xs font-mono font-semibold shadow-lg transition" onclick="toggleModal('modal-custom-cable')">
+<span class="material-symbols-outlined text-sm">alt_route</span>
+<span class="">+ Tambah Kabel Custom</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#171b26] hover:bg-[#262a35] border border-blue-500/40 text-blue-400 text-xs font-mono font-semibold shadow-lg transition" onclick="toggleModal('modal-bom')">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+<span class="">Cable Cut Sheet (BOM)</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-950/40 hover:bg-red-900/50 border border-red-500/50 text-red-300 text-xs font-mono font-semibold shadow-lg transition" id="btn-stress-test" onclick="simulateStressTest()">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span id="stress-test-label" class="">Simulate Stress Test</span>
+</button>
+</div>
+<!-- Legend Indicator Overlay (Bottom Left) -->
+<div class="absolute bottom-4 left-4 z-10 bg-[#0f131d]/90 backdrop-blur-md p-2.5 rounded-md border border-[#262a35] text-[10px] font-mono text-gray-300 hidden sm:block">
+<span class="text-gray-400 font-bold uppercase tracking-wider block mb-1.5 text-[9px]">Signal Topology Legend</span>
+<div class="grid grid-cols-2 gap-x-4 gap-y-1">
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-amber-400 inline-block"></span>
+<span class="">12G / 3G-SDI</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-blue-500 inline-block"></span>
+<span class="">HDMI 2.1 / 2.0</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-cyan-400 inline-block"></span>
+<span class="">NDI IP Video</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>
+<span class="">Tactical OS2 Fiber</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-purple-400 inline-block"></span>
+<span class="">Dante / XLR Audio</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-gray-500 border-t border-dashed inline-block"></span>
+<span class="">Control / Genlock</span>
+</div>
+</div>
+</div>
+</main>
+<!-- END: MainWorkspace -->
+<!-- BEGIN: RightInspectorPanel -->
+<aside class="w-72 bg-[#0f131d] border-l border-[#262a35] flex flex-col shrink-0 overflow-y-auto z-20">
+<!-- Section Header -->
+<div class="p-3 border-b border-[#262a35] flex items-center justify-between">
+<span class="text-xs font-bold text-gray-200 uppercase font-mono tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-blue-400 text-base">monitoring</span>
+          Hardware Inspector
+        </span>
+<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">ALL CLEAR</span>
+</div>
+<!-- Live Node Telemetry Card -->
+<div class="p-3 border-b border-[#262a35] space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono text-gray-300 font-semibold">vMix Master Rig // Rack A1</span>
+<span class="text-[10px] text-gray-400 font-mono">192.168.10.100</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35]">
+<span class="text-gray-400 block text-[10px]">TEMP GPU 0</span>
+<span class="text-emerald-400 font-bold text-xs" id="tele-gpu-temp">42°C</span>
+<span class="text-[9px] text-gray-400">Fan: 1450 RPM</span>
+</div>
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35]">
+<span class="text-gray-400 block text-[10px]">TOTAL WATTAGE</span>
+<span class="text-amber-400 font-bold text-xs" id="tele-wattage">486 W</span>
+<span class="text-[9px] text-gray-400">UPS 2000VA Load 28%</span>
+</div>
+</div>
+<div class="p-2 rounded bg-[#171b26] border border-[#262a35] space-y-1.5 font-mono text-[10px]">
+<div class="flex justify-between">
+<span class="text-gray-400">SMPTE PTP Offset:</span>
+<span class="text-emerald-400">+0.038 µs (OK)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">DeckLink 8K Ref:</span>
+<span class="text-gray-200">Locked 1080p59.94</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-400">Buffer Health:</span>
+<span class="text-emerald-400">100% (No overrun)</span>
+</div>
+</div>
+</div>
+<!-- Live Cable Run Integrity Meter -->
+<div class="p-3 border-b border-[#262a35] space-y-2">
+<span class="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold block">Cable Run Integrity // Active Path</span>
+<div class="space-y-1 font-mono text-xs">
+<div class="flex justify-between text-[11px]">
+<span class="text-gray-300">Long Tactical Fiber (CAM 1 to vMix):</span>
+<span class="text-emerald-400 font-bold" id="fiber-attenuation">0.45 dB / 300m</span>
+</div>
+<div class="w-full bg-[#171b26] h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full w-[92%] rounded-full"></div>
+</div>
+<div class="flex justify-between text-[9px] text-gray-400 pt-0.5">
+<span class="">APC Polish Return Loss: 68dB</span>
+<span class="">Safety Margin: +8.2dB</span>
+</div>
+</div>
+<div class="space-y-1 font-mono text-xs pt-1">
+<div class="flex justify-between text-[11px]">
+<span class="text-gray-300">Belden 4794R (12G-SDI 75m):</span>
+<span class="text-amber-400 font-bold">-18.2 dB @ 6GHz</span>
+</div>
+<div class="w-full bg-[#171b26] h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-amber-500 to-amber-400 h-full w-[78%] rounded-full"></div>
+</div>
+<div class="flex justify-between text-[9px] text-gray-400 pt-0.5">
+<span class="">SMPTE ST-2082 Limit: -20dB</span>
+<span class="text-amber-400">Warning: Headroom 1.8dB</span>
+</div>
+</div>
+</div>
+<!-- Broadcast Audio VU Meter Simulation -->
+<div class="p-3 border-b border-[#262a35] space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold">PGM Master Audio VU</span>
+<span class="text-[10px] font-mono text-emerald-400 font-bold" id="vu-db-readout">-18.3 dBFS</span>
+</div>
+<div class="flex items-center gap-2">
+<!-- Channel L -->
+<div class="flex-1 bg-[#171b26] p-1.5 rounded border border-[#262a35] flex items-center gap-2">
+<span class="text-[9px] font-mono text-gray-400 font-bold">L</span>
+<div class="w-full bg-[#0a0e18] h-3 rounded overflow-hidden flex">
+<div class="bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 h-full w-[72%] vu-bar" id="vu-bar-l" style="width: 71.7458%;"></div>
+</div>
+</div>
+<!-- Channel R -->
+<div class="flex-1 bg-[#171b26] p-1.5 rounded border border-[#262a35] flex items-center gap-2">
+<span class="text-[9px] font-mono text-gray-400 font-bold">R</span>
+<div class="w-full bg-[#0a0e18] h-3 rounded overflow-hidden flex">
+<div class="bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 h-full w-[70%] vu-bar" id="vu-bar-r" style="width: 67.4886%;"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-between text-[9px] font-mono text-gray-400 px-1">
+<span class="">-40</span>
+<span class="">-24</span>
+<span class="text-emerald-400">-18 (EBU R128)</span>
+<span class="">-6</span>
+<span class="text-red-400">0 dBFS</span>
+</div>
+</div>
+<!-- Validation & Advisory Notifications -->
+<div class="p-3 space-y-2 flex-1">
+<span class="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold block">Engineering Advisory</span>
+<div class="p-2 rounded bg-amber-500/10 border border-amber-500/30 text-xs font-mono space-y-1">
+<div class="flex items-center gap-1.5 text-amber-400 font-semibold">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="">SDI Length Limit Warning</span>
+</div>
+<p class="text-[10px] text-gray-300 leading-relaxed">
+            CAM 01 12G-SDI coax run is 75m. For runs over 80m, auto-switch to Tactical Optical Single-Mode OS2 recommended to avoid bit errors.
+          </p>
+</div>
+<div class="p-2 rounded bg-blue-500/10 border border-blue-500/30 text-xs font-mono space-y-1">
+<div class="flex items-center gap-1.5 text-blue-400 font-semibold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="">Dante PTP Clock Master</span>
+</div>
+<p class="text-[10px] text-gray-300 leading-relaxed">
+            RodeCaster Pro II locked to Netgear AV M4250 Grandmaster clock with latency &lt; 0.25ms.
+          </p>
+</div>
+</div>
+<!-- Quick Summary Cut-List Footer -->
+<div class="p-3 border-t border-[#262a35] bg-[#0a0e18] space-y-2">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-gray-400">Total Runs in Canvas:</span>
+<span class="text-white font-bold" id="total-runs-count">11 Lines (412m)</span>
+</div>
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-gray-400">Est. Cable BOM:</span>
+<span class="text-emerald-400 font-bold" id="total-bom-cost">Rp 14.850.000</span>
+</div>
+<button class="w-full py-2 bg-[#171b26] hover:bg-[#262a35] border border-blue-500/40 text-blue-400 text-xs font-mono font-semibold rounded transition flex items-center justify-center gap-1.5" onclick="toggleModal('modal-bom')">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span class="">Lihat Detail BOM &amp; Cut Sheet</span>
+</button>
+</div>
+</aside>
+<!-- END: RightInspectorPanel -->
+</div>
+<!-- BEGIN: Modal1_CableCutSheetBOM -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4 hidden" id="modal-bom">
+<div class="bg-[#0f131d] border border-[#262a35] rounded-xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="p-4 border-b border-[#262a35] flex items-center justify-between bg-[#171b26]/50">
+<div class="flex items-center gap-2.5">
+<div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+<span class="material-symbols-outlined text-lg">receipt_long</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-white font-mono">CABLE CUT SHEET &amp; BILL OF MATERIALS (BOM)</h3>
+<p class="text-xs text-gray-400 font-mono">Live Broadcast System Interconnect Cut-List &amp; Technical Budgeting</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded bg-[#171b26] hover:bg-[#262a35] border border-[#262a35] text-xs font-mono text-gray-300 flex items-center gap-1.5" onclick="exportBOMtoCSV()">
+<span class="material-symbols-outlined text-sm">download</span>
+<span class="">Export CSV</span>
+</button>
+<button class="text-gray-400 hover:text-white p-1 rounded hover:bg-[#262a35]" onclick="toggleModal('modal-bom')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Modal Content: Cut-Sheet Table -->
+<div class="p-4 overflow-y-auto space-y-4 flex-1">
+<!-- Summary Stats Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+<div class="p-3 rounded-lg bg-[#171b26] border border-[#262a35]">
+<span class="text-gray-400 block text-[10px]">TOTAL CABLE LENGTH</span>
+<span class="text-white text-lg font-bold">412 Meter</span>
+<span class="text-[9px] text-emerald-400">+10% Slack included</span>
+</div>
+<div class="p-3 rounded-lg bg-[#171b26] border border-[#262a35]">
+<span class="text-gray-400 block text-[10px]">TACTICAL OS2 FIBER</span>
+<span class="text-emerald-400 text-lg font-bold">300 Meter</span>
+<span class="text-[9px] text-gray-400">1x Drum Neutrik OpticalCON</span>
+</div>
+<div class="p-3 rounded-lg bg-[#171b26] border border-[#262a35]">
+<span class="text-gray-400 block text-[10px]">12G-SDI &amp; CAT6A</span>
+<span class="text-amber-400 text-lg font-bold">112 Meter</span>
+<span class="text-[9px] text-gray-400">Belden 4794R &amp; Draka Cat6A</span>
+</div>
+<div class="p-3 rounded-lg bg-[#171b26] border border-[#262a35]">
+<span class="text-gray-400 block text-[10px]">TOTAL ESTIMATED COST</span>
+<span class="text-cyan-400 text-lg font-bold">Rp 14.850.000</span>
+<span class="text-[9px] text-blue-400">With Polish &amp; QC Reports</span>
+</div>
+</div>
+<!-- Filter & Search Controls -->
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262a35] pb-3 text-xs font-mono">
+<div class="flex items-center gap-2">
+<span class="text-gray-400">Filter Type:</span>
+<button class="bom-filter-btn px-2.5 py-1 rounded bg-blue-600 text-white font-semibold" onclick="filterBOM('ALL')">ALL (11)</button>
+<button class="bom-filter-btn px-2.5 py-1 rounded bg-[#171b26] text-gray-300 hover:text-white" onclick="filterBOM('FIBER')">Fiber (1)</button>
+<button class="bom-filter-btn px-2.5 py-1 rounded bg-[#171b26] text-gray-300 hover:text-white" onclick="filterBOM('SDI')">SDI (4)</button>
+<button class="bom-filter-btn px-2.5 py-1 rounded bg-[#171b26] text-gray-300 hover:text-white" onclick="filterBOM('CAT6A')">Cat6A (3)</button>
+<button class="bom-filter-btn px-2.5 py-1 rounded bg-[#171b26] text-gray-300 hover:text-white" onclick="filterBOM('AUDIO')">Audio XLR (3)</button>
+</div>
+<button class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-semibold flex items-center gap-1" onclick="toggleModal('modal-custom-cable'); toggleModal('modal-bom');">
+<span class="material-symbols-outlined text-xs">add</span>
+<span class="">+ Tambah Baris Kabel</span>
+</button>
+</div>
+<!-- BOM Table -->
+<div class="overflow-x-auto border border-[#262a35] rounded-lg">
+<table class="w-full text-left font-mono text-xs divide-y divide-[#262a35]">
+<thead class="bg-[#171b26] text-gray-400 text-[10px] uppercase tracking-wider">
+<tr>
+<th class="p-3">Route Code</th>
+<th class="p-3">Source Node</th>
+<th class="p-3">Destination Node</th>
+<th class="p-3">Medium / Spec</th>
+<th class="p-3">Connector A &amp; B</th>
+<th class="p-3 text-center">Length (+10%)</th>
+<th class="p-3 text-right">Unit Price</th>
+<th class="p-3 text-right">Subtotal</th>
+<th class="p-3 text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#262a35] bg-[#0a0e18]/60 text-gray-300" id="bom-table-body">
+<!-- Item 1 -->
+<tr class="hover:bg-[#171b26]/50">
+<td class="p-3 font-bold text-emerald-400">FIB-01</td>
+<td class="p-3">Netgear AV (FOH)</td>
+<td class="p-3">vMix Master Rig</td>
+<td class="p-3"><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Tactical OS2 Armored</span></td>
+<td class="p-3">OpticalCON DUO (APC 8°)</td>
+<td class="p-3 text-center font-bold">300m (+30m)</td>
+<td class="p-3 text-right font-mono">Rp 28.000/m</td>
+<td class="p-3 text-right font-bold text-emerald-400">Rp 9.240.000</td>
+<td class="p-3 text-center"><button class="text-red-400 hover:text-red-300" onclick="deleteBOMRow(this)"><span class="material-symbols-outlined text-base">delete</span></button></td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-[#171b26]/50">
+<td class="p-3 font-bold text-amber-400">SDI-01</td>
+<td class="p-3">CAM 01 Sony FX6</td>
+<td class="p-3">Decimator MD-HX</td>
+<td class="p-3"><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Belden 4794R 12G</span></td>
+<td class="p-3">Neutrik RearTWIST BNC</td>
+<td class="p-3 text-center font-bold">75m (+7.5m)</td>
+<td class="p-3 text-right font-mono">Rp 35.000/m</td>
+<td class="p-3 text-right font-bold text-amber-400">Rp 2.887.500</td>
+<td class="p-3 text-center"><button class="text-red-400 hover:text-red-300" onclick="deleteBOMRow(this)"><span class="material-symbols-outlined text-base">delete</span></button></td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-[#171b26]/50">
+<td class="p-3 font-bold text-blue-400">HDMI-01</td>
+<td class="p-3">CAM 02 Sony A7S III</td>
+<td class="p-3">ATEM Mini Ext ISO</td>
+<td class="p-3"><span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">High-Speed Micro HDMI</span></td>
+<td class="p-3">Micro HDMI to Type-A</td>
+<td class="p-3 text-center font-bold">5m (+0.5m)</td>
+<td class="p-3 text-right font-mono">Rp 35.000/m</td>
+<td class="p-3 text-right font-bold text-blue-400">Rp 192.500</td>
+<td class="p-3 text-center"><button class="text-red-400 hover:text-red-300" onclick="deleteBOMRow(this)"><span class="material-symbols-outlined text-base">delete</span></button></td>
+</tr>
+<!-- Item 4 -->
+<tr class="hover:bg-[#171b26]/50">
+<td class="p-3 font-bold text-cyan-400">CAT-01</td>
+<td class="p-3">CAM 03 PTZOptics</td>
+<td class="p-3">Netgear AV M4250</td>
+<td class="p-3"><span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Draka Cat6A S/FTP</span></td>
+<td class="p-3">Neutrik etherCON RJ45</td>
+<td class="p-3 text-center font-bold">65m (+6.5m)</td>
+<td class="p-3 text-right font-mono">Rp 16.500/m</td>
+<td class="p-3 text-right font-bold text-cyan-400">Rp 1.179.750</td>
+<td class="p-3 text-center"><button class="text-red-400 hover:text-red-300" onclick="deleteBOMRow(this)"><span class="material-symbols-outlined text-base">delete</span></button></td>
+</tr>
+<!-- Item 5 -->
+<tr class="hover:bg-[#171b26]/50">
+<td class="p-3 font-bold text-purple-400">AUD-01</td>
+<td class="p-3">Shure SM7B Host</td>
+<td class="p-3">RodeCaster Pro II</td>
+<td class="p-3"><span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">Mogami 2549 Balanced</span></td>
+<td class="p-3">Neutrik Black Gold XLR</td>
+<td class="p-3 text-center font-bold">15m (+1.5m)</td>
+<td class="p-3 text-right font-mono">Rp 42.000/m</td>
+<td class="p-3 text-right font-bold text-purple-400">Rp 693.000</td>
+<td class="p-3 text-center"><button class="text-red-400 hover:text-red-300" onclick="deleteBOMRow(this)"><span class="material-symbols-outlined text-base">delete</span></button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-4 border-t border-[#262a35] bg-[#171b26]/50 flex items-center justify-between">
+<span class="text-xs font-mono text-gray-400">Document Spec: SMPTE-2110-20 / SMPTE-2082 12G-SDI Field Compliant</span>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded bg-[#171b26] hover:bg-[#262a35] border border-[#262a35] text-xs font-mono text-white flex items-center gap-1.5" onclick="window.print()">
+<span class="material-symbols-outlined text-sm">print</span>
+<span class="">Print Rider PDF</span>
+</button>
+<button class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-500 text-xs font-mono font-bold text-white transition" onclick="toggleModal('modal-bom')">
+            Selesai / Tutup
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Modal1_CableCutSheetBOM -->
+<!-- BEGIN: Modal2_CustomCableForm -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" id="modal-custom-cable">
+<div class="bg-[#0f131d] border border-[#262a35] rounded-xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="p-4 border-b border-[#262a35] flex items-center justify-between bg-[#171b26]/50">
+<div class="flex items-center gap-2.5">
+<div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+<span class="material-symbols-outlined text-lg">add_link</span>
+</div>
+<div>
+<h3 class="text-sm sm:text-base font-bold text-white font-mono">TAMBAH KABEL CUSTOM // BROADCAST SPEC</h3>
+<p class="text-[11px] text-gray-400 font-mono">Kalkulasi Otomatis Redaman, Safety Slack 10%, &amp; Standar Ferrule IEC 61300-3-35</p>
+</div>
+</div>
+<button class="text-gray-400 hover:text-white p-1 rounded hover:bg-[#262a35]" onclick="toggleModal('modal-custom-cable')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Form Body -->
+<div class="p-4 overflow-y-auto space-y-4 font-mono text-xs flex-1">
+<!-- Input Row 1: Name & Type -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-gray-300 font-medium mb-1">Nama / Label Jalur (Identifier):</label>
+<input class="w-full bg-[#171b26] border border-[#262a35] rounded px-3 py-2 text-white focus:outline-none focus:border-blue-500" id="cable-route-name" type="text" value="CAM-STAGE-BACKDROP-04">
+</div>
+<div>
+<label class="block text-gray-300 font-medium mb-1">Kategori Medium Kabel:</label>
+<select class="w-full bg-[#171b26] border border-[#262a35] rounded px-3 py-2 text-white focus:outline-none focus:border-blue-500" id="cable-category" onchange="handleCableTypeChange()">
+<option value="FIBER_OS2">Tactical Single-Mode OS2 Fiber Optic</option>
+<option value="SDI_12G">12G-SDI Coaxial (Belden 4794R UHD)</option>
+<option value="HDMI_21">HDMI 2.1 Ultra High Speed (Optical Hybrid)</option>
+<option value="CAT6A">Cat6A Shielded S/FTP (NDI / Dante Gigabit)</option>
+<option value="XLR_AUDIO">Balanced XLR Analog (Mogami 2549 Studio)</option>
+</select>
+</div>
+</div>
+<!-- Input Row 2: Source and Destination -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-gray-300 font-medium mb-1">Node Asal (Source Port):</label>
+<input class="w-full bg-[#171b26] border border-[#262a35] rounded px-3 py-2 text-white focus:outline-none focus:border-blue-500" id="cable-source" type="text" value="Stage Rig Box Left (BNC SDI 1)">
+</div>
+<div>
+<label class="block text-gray-300 font-medium mb-1">Node Tujuan (Destination Port):</label>
+<input class="w-full bg-[#171b26] border border-[#262a35] rounded px-3 py-2 text-white focus:outline-none focus:border-blue-500" id="cable-dest" type="text" value="Master Control Room (DeckLink IN 3)">
+</div>
+</div>
+<!-- Length Slider & Auto-calculation -->
+<div class="p-3 bg-[#171b26] rounded-lg border border-[#262a35] space-y-3">
+<div class="flex items-center justify-between">
+<label class="text-gray-300 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-blue-400">straighten</span>
+              Panjang Tarikan Fisik:
+            </label>
+<span class="text-white font-bold text-sm" id="length-display">120 Meter</span>
+</div>
+<input class="w-full accent-blue-500 cursor-pointer" id="cable-length-slider" max="500" min="5" oninput="updateCableCalculations()" step="5" type="range" value="120">
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] pt-1">
+<div class="bg-[#0f131d] p-2 rounded border border-[#262a35]">
+<span class="text-gray-400 block text-[9px]">SAFETY SLACK (+10%):</span>
+<span class="text-emerald-400 font-bold" id="slack-display">132 Meter</span>
+</div>
+<div class="bg-[#0f131d] p-2 rounded border border-[#262a35]">
+<span class="text-gray-400 block text-[9px]">EST. ATTENUATION (REDAMAN):</span>
+<span class="text-amber-400 font-bold" id="attenuation-display">-0.05 dB (Aman)</span>
+</div>
+<div class="bg-[#0f131d] p-2 rounded border border-[#262a35] col-span-2 sm:col-span-1">
+<span class="text-gray-400 block text-[9px]">KABEL TYPE REKOMENDASI:</span>
+<span class="text-blue-400 font-bold" id="type-recommendation">Single-Mode OS2</span>
+</div>
+</div>
+</div>
+<!-- Optical Polish & Quality Assurance Spec -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-gray-300 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-emerald-400">fiber_manual_record</span>
+              Ferrule Polish &amp; Connector End-Face:
+            </label>
+<span class="text-[10px] text-gray-400">Ref IEC 61300-3-35</span>
+</div>
+<select class="w-full bg-[#171b26] border border-[#262a35] rounded px-3 py-2 text-white focus:outline-none focus:border-blue-500" id="ferrule-polish">
+<option value="APC">APC 8° Angled Polish (Green Boot) // Return Loss ≥ 65 dB [Rekomendasi Broadcast]</option>
+<option value="UPC">UPC Ultra Physical Contact (Blue Boot) // Return Loss ≥ 55 dB</option>
+<option value="BNC_75">75 Ohm True Precision BNC (Gold Pin 12GHz)</option>
+</select>
+<p class="text-[10px] text-gray-400 leading-relaxed">
+            *APC (Angled Physical Contact) memantulkan kembali sisa cahaya ke sudut jaket fiber sehingga mencegah pantulan air-gap pada transmisi jarak jauh &amp; bitrate tinggi.
+          </p>
+</div>
+<!-- QA Certification Options -->
+<div class="p-3 bg-[#171b26] rounded-lg border border-[#262a35] space-y-2">
+<span class="text-gray-300 font-semibold block text-[11px]">Modul QC &amp; Kalibrasi MOSE STUDIO:</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+<label class="flex items-center gap-2 p-2 rounded bg-[#0f131d] border border-[#262a35] cursor-pointer hover:border-blue-500">
+<input checked="" class="rounded border-[#262a35] text-blue-500 focus:ring-0" id="qc-otdr" onchange="updateCableCalculations()" type="checkbox">
+<span class="">Bi-directional OTDR Trace (+Rp 150.000)</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-[#0f131d] border border-[#262a35] cursor-pointer hover:border-blue-500">
+<input checked="" class="rounded border-[#262a35] text-blue-500 focus:ring-0" id="qc-microscope" onchange="updateCableCalculations()" type="checkbox">
+<span class="">Ferrule Microscope IEC Cert (+Rp 75.000)</span>
+</label>
+</div>
+<!-- Sample Report Download Buttons -->
+<div class="flex items-center gap-2 pt-1">
+<button class="px-2.5 py-1 rounded bg-[#0f131d] hover:bg-[#262a35] border border-[#262a35] text-[10px] text-gray-300 flex items-center gap-1" onclick="downloadSamplePDF('Sample_OTDR_Trace_Report.pdf')" type="button">
+<span class="material-symbols-outlined text-xs">picture_as_pdf</span>
+<span class="">Sample OTDR Trace (.PDF)</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-[#0f131d] hover:bg-[#262a35] border border-[#262a35] text-[10px] text-gray-300 flex items-center gap-1" onclick="downloadSamplePDF('Sample_Ferrule_IEC_Certificate.pdf')" type="button">
+<span class="material-symbols-outlined text-xs">verified</span>
+<span class="">Sample Ferrule IEC Cert (.PDF)</span>
+</button>
+</div>
+</div>
+<!-- Calculated Live Pricing Breakdown -->
+<div class="p-3 bg-blue-950/20 border border-blue-500/30 rounded-lg flex items-center justify-between">
+<div>
+<span class="text-gray-400 block text-[10px]">ESTIMASI TOTAL BIAYA KABEL CUSTOM:</span>
+<span class="text-emerald-400 text-base font-bold font-mono" id="form-total-cost">Rp 3.921.000</span>
+</div>
+<span class="text-[10px] text-blue-300 font-mono text-right">Termasuk drum spool, crimping, &amp; labelling heatshrink</span>
+</div>
+</div>
+<!-- Form Footer -->
+<div class="p-4 border-t border-[#262a35] bg-[#171b26]/50 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded bg-transparent hover:bg-[#262a35] text-gray-300 text-xs font-mono" onclick="toggleModal('modal-custom-cable')">
+          Batal
+        </button>
+<button class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-mono font-bold text-white transition flex items-center gap-1.5 shadow-lg shadow-emerald-600/20" onclick="submitNewCableCustom()">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+<span class="">+ Masukkan ke Cut Sheet &amp; BOM</span>
+</button>
+</div>
+</div>
+</div>
+<!-- END: Modal2_CustomCableForm -->
+<!-- BEGIN: Modal3_DantePatchbay -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4 hidden" id="modal-dante">
+<div class="bg-[#0f131d] border border-[#262a35] rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"><div class="p-4 border-b border-[#262a35] flex items-center justify-between bg-[#171b26]/50"><div class="flex items-center gap-2.5"><div class="p-2 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20"><span class="material-symbols-outlined text-lg">graphic_eq</span></div><div><div class="flex items-center gap-2"><h3 class="text-base font-bold text-white font-mono">DANTE CONTROLLER // 64CH AES67 AUDIO MATRIX</h3><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-mono">PTP v2 LOCKED</span></div><p class="text-xs text-gray-400 font-mono">Low-Latency Network Cross-Point Routing &amp; Multicast Flow Manager</p></div></div><div class="flex items-center gap-2"><button class="px-2.5 py-1.5 rounded bg-[#171b26] hover:bg-[#262a35] border border-[#262a35] text-xs font-mono text-gray-300 flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">tune</span><span class="">Clock Config</span></button><button class="text-gray-400 hover:text-white p-1 rounded hover:bg-[#262a35]" onclick="toggleModal('modal-dante')"><span class="material-symbols-outlined">close</span></button></div></div><div class="p-3 bg-[#0a0e18] border-b border-[#262a35] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"><div class="p-2 rounded bg-[#171b26] border border-[#262a35]"><span class="text-gray-400 block text-[10px]">GRANDMASTER PTP CLOCK</span><span class="text-emerald-400 font-bold text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Netgear M4250 (0.02µs)</span><span class="text-[9px] text-gray-400">Domain: 00 // AES67 Mode</span></div><div class="p-2 rounded bg-[#171b26] border border-[#262a35]"><span class="text-gray-400 block text-[10px]">SAMPLE RATE / ENCODING</span><span class="text-white font-bold text-xs">48 kHz / 24-bit PCM</span><span class="text-[9px] text-blue-400">96kHz Ready (Pull-up Lock)</span></div><div class="p-2 rounded bg-[#171b26] border border-[#262a35]"><span class="text-gray-400 block text-[10px]">NETWORK LATENCY</span><span class="text-emerald-400 font-bold text-xs">&lt; 0.25 ms (Aman)</span><span class="text-[9px] text-gray-400">Buffer: 12 Samples @ 1Gbps</span></div><div class="p-2 rounded bg-[#171b26] border border-[#262a35]"><span class="text-gray-400 block text-[10px]">MULTICAST TX FLOWS</span><span class="text-cyan-400 font-bold text-xs">8 / 32 Active Flows</span><span class="text-[9px] text-emerald-400">IGMP Snooping Active</span></div></div><div class="p-4 overflow-auto flex-1 font-mono text-xs"><div class="flex items-center justify-between mb-2 text-xs text-gray-400"><div class="flex items-center gap-2"><span class="text-white font-bold">Subscription Status:</span><span class="inline-flex items-center gap-1 text-[11px] text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Subscribed (Active)</span><span class="inline-flex items-center gap-1 text-[11px] text-gray-400 ml-2"><span class="w-2 h-2 rounded-full bg-[#262a35]"></span>Available</span></div><div class="text-[11px] text-gray-400">Showing 8x8 Master Matrix Cross-Points</div></div><div class="border border-[#262a35] rounded-lg overflow-x-auto bg-[#0a0e18]"><table class="w-full text-center border-collapse text-[11px]"><thead class="bg-[#171b26] text-gray-400"><tr><th class="p-2.5 text-left border-b border-r border-[#262a35] min-w-[170px]">DANTE RECEIVERS \ TX</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">SM7B Host (Ch 1)</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">SM7B Guest (Ch 2)</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">Stagebox In 1</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">Stagebox In 2</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">vMix Audio L</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">vMix Audio R</th><th class="p-2 border-b border-r border-[#262a35] text-purple-300">ATEM Aux L</th><th class="p-2 border-b border-[#262a35] text-purple-300">ATEM Aux R</th></tr></thead><tbody class="divide-y divide-[#262a35] text-gray-300"><tr><td class="p-2 text-left font-bold border-r border-[#262a35] text-cyan-300">RodeCaster In 1-2</td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td></tr><tr><td class="p-2 text-left font-bold border-r border-[#262a35] text-cyan-300">RodeCaster In 3-4</td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td></tr><tr><td class="p-2 text-left font-bold border-r border-[#262a35] text-cyan-300">vMix Virtual Audio 1</td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td></tr><tr><td class="p-2 text-left font-bold border-r border-[#262a35] text-cyan-300">vMix Virtual Audio 2</td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td></tr><tr><td class="p-2 text-left font-bold border-r border-[#262a35] text-cyan-300">OB Van Monitor HP</td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td></tr><tr><td class="p-2 text-left font-bold border-r border-[#262a35] text-cyan-300">PA Master Rig L/R</td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-[#171b26] border border-[#262a35] mx-auto" onclick="toggleDanteCross(this)"></button></td><td class="p-2 border-r border-[#262a35]"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td><td class="p-2"><button class="w-5 h-5 rounded bg-emerald-500 text-black font-bold mx-auto flex items-center justify-center text-xs" onclick="toggleDanteCross(this)">✓</button></td></tr></tbody></table></div></div><div class="p-4 border-t border-[#262a35] bg-[#171b26]/50 flex items-center justify-between"><div class="flex items-center gap-2 text-xs font-mono text-gray-400"><span class="text-emerald-400 font-semibold">4 Subscriptions Active</span><span class="">// No Unresolved Channels</span></div><div class="flex items-center gap-2"><button class="px-3.5 py-2 rounded bg-[#171b26] hover:bg-[#262a35] border border-[#262a35] text-xs font-mono text-gray-300" onclick="showToast('Dante Matrix Preset Tersimpan')">Simpan Preset XML</button><button class="px-4 py-2 rounded bg-purple-600 hover:bg-purple-500 text-xs font-mono font-bold text-white transition" onclick="toggleModal('modal-dante'); showToast('Routing Dante Berhasil Diperbarui!');">Tutup &amp; Terapkan Routing</button></div></div></div>
+</div>
+<!-- END: Modal3_DantePatchbay -->
+<!-- BEGIN: ModalNotificationToast -->
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#171b26] border border-emerald-500 text-emerald-400 px-4 py-2 rounded-lg font-mono text-xs shadow-2xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notify">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span id="toast-message" class="">Operasi Berhasil.</span>
+</div>
+<!-- END: ModalNotificationToast -->
+<!-- Interactive Logic Scripts -->
+<script data-purpose="application-logic">
+    // --- Live Running SMPTE Timecode Clock ---
+    let tcHours = 14, tcMinutes = 32, tcSeconds = 8, tcFrames = 12;
+    setInterval(() => {
+      tcFrames++;
+      if (tcFrames >= 60) {
+        tcFrames = 0;
+        tcSeconds++;
+        if (tcSeconds >= 60) {
+          tcSeconds = 0;
+          tcMinutes++;
+          if (tcMinutes >= 60) {
+            tcMinutes = 0;
+            tcHours++;
+            if (tcHours >= 24) tcHours = 0;
+          }
+        }
+      }
+      const pad = (n) => String(n).padStart(2, '0');
+      const timeStr = `${pad(tcHours)}:${pad(tcMinutes)}:${pad(tcSeconds)}:${pad(tcFrames)}`;
+      const el = document.getElementById('live-timecode');
+      if (el) el.textContent = timeStr;
+    }, 1000 / 59.94);
+
+    // --- Audio VU Meter Dynamic Simulation ---
+    setInterval(() => {
+      const leftVal = 60 + Math.random() * 28;
+      const rightVal = 58 + Math.random() * 26;
+      const vuL = document.getElementById('vu-bar-l');
+      const vuR = document.getElementById('vu-bar-r');
+      const dbLabel = document.getElementById('vu-db-readout');
+      if (vuL && vuR) {
+        vuL.style.width = leftVal + '%';
+        vuR.style.width = rightVal + '%';
+      }
+      if (dbLabel) {
+        const estDb = (-24 + (leftVal / 100) * 8).toFixed(1);
+        dbLabel.textContent = estDb + ' dBFS';
+      }
+    }, 120);
+
+    // --- Telemetry Random Drift ---
+    setInterval(() => {
+      const tempEl = document.getElementById('tele-gpu-temp');
+      const wattEl = document.getElementById('tele-wattage');
+      if (tempEl) {
+        const t = 41 + Math.floor(Math.random() * 3);
+        tempEl.textContent = t + '°C';
+      }
+      if (wattEl) {
+        const w = 480 + Math.floor(Math.random() * 15);
+        wattEl.textContent = w + ' W';
+      }
+    }, 2500);
+
+    // --- Modal Handler ---
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // --- Toast Notification Helper ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notify');
+      const txt = document.getElementById('toast-message');
+      if (!toast || !txt) return;
+      txt.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // --- Cable Form Live Calculations ---
+    function updateCableCalculations() {
+      const slider = document.getElementById('cable-length-slider');
+      const category = document.getElementById('cable-category').value;
+      const otdrCheck = document.getElementById('qc-otdr').checked;
+      const micCheck = document.getElementById('qc-microscope').checked;
+
+      const len = parseInt(slider.value, 10);
+      const slack = Math.round(len * 1.10);
+
+      document.getElementById('length-display').textContent = len + ' Meter';
+      document.getElementById('slack-display').textContent = slack + ' Meter';
+
+      let pricePerM = 28000;
+      let lossPerM = 0.0004; // Fiber default 0.4dB per km
+      let recType = 'Single-Mode OS2';
+
+      if (category === 'SDI_12G') {
+        pricePerM = 35000;
+        lossPerM = 0.24; // 24dB / 100m at 6GHz
+        recType = len > 80 ? '⚠️ Switch to Fiber OS2 (>80m)' : 'Belden 4794R UHD';
+      } else if (category === 'HDMI_21') {
+        pricePerM = 48000;
+        lossPerM = 0.05;
+        recType = len > 30 ? 'Optical Active AOC' : 'High Speed Copper';
+      } else if (category === 'CAT6A') {
+        pricePerM = 16500;
+        lossPerM = 0.08;
+        recType = 'Draka S/FTP LSZH';
+      } else if (category === 'XLR_AUDIO') {
+        pricePerM = 42000;
+        lossPerM = 0.01;
+        recType = 'Mogami 2549 Balanced';
+      }
+
+      const totalAttenuation = (slack * lossPerM).toFixed(2);
+      const attenLabel = document.getElementById('attenuation-display');
+      attenLabel.textContent = `-${totalAttenuation} dB ` + (totalAttenuation > 20 ? '(Tinggi / Kritis)' : '(Aman)');
+      if (totalAttenuation > 20) {
+        attenLabel.classList.add('text-red-400');
+        attenLabel.classList.remove('text-amber-400');
+      } else {
+        attenLabel.classList.remove('text-red-400');
+        attenLabel.classList.add('text-amber-400');
+      }
+
+      document.getElementById('type-recommendation').textContent = recType;
+
+      let subtotal = slack * pricePerM;
+      if (otdrCheck) subtotal += 150000;
+      if (micCheck) subtotal += 75000;
+
+      document.getElementById('form-total-cost').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+    }
+
+    function handleCableTypeChange() {
+      const cat = document.getElementById('cable-category').value;
+      const ferrule = document.getElementById('ferrule-polish');
+      if (cat === 'FIBER_OS2') {
+        ferrule.innerHTML = `
+          <option value="APC">APC 8° Angled Polish (Green Boot) // Return Loss ≥ 65 dB [Rekomendasi Broadcast]</option>
+          <option value="UPC">UPC Ultra Physical Contact (Blue Boot) // Return Loss ≥ 55 dB</option>
+        `;
+      } else if (cat === 'SDI_12G') {
+        ferrule.innerHTML = `<option value="BNC_75">75 Ohm True Precision BNC (Gold Pin 12GHz UHD)</option>`;
+      } else if (cat === 'CAT6A') {
+        ferrule.innerHTML = `<option value="RJ45_SHIELDED">Neutrik etherCON Rugged RJ45 Cat6A Shielded</option>`;
+      } else {
+        ferrule.innerHTML = `<option value="STANDARD">Standard Pro Broadcast Terminals</option>`;
+      }
+      updateCableCalculations();
+    }
+
+    function submitNewCableCustom() {
+      const name = document.getElementById('cable-route-name').value;
+      const src = document.getElementById('cable-source').value;
+      const dst = document.getElementById('cable-dest').value;
+      const len = document.getElementById('cable-length-slider').value;
+      const slack = Math.round(len * 1.1);
+      const cost = document.getElementById('form-total-cost').textContent;
+
+      // Append row to Cut Sheet Table
+      const tbody = document.getElementById('bom-table-body');
+      if (tbody) {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#171b26]/50';
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-emerald-400">NEW-${Math.floor(Math.random()*900 + 100)}</td>
+          <td class="p-3">${src}</td>
+          <td class="p-3">${dst}</td>
+          <td class="p-3"><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Custom Spec</span></td>
+          <td class="p-3">APC Broadcast Grade</td>
+          <td class="p-3 text-center font-bold">${len}m (+${slack - len}m)</td>
+          <td class="p-3 text-right font-mono">Custom</td>
+          <td class="p-3 text-right font-bold text-emerald-400">${cost}</td>
+          <td class="p-3 text-center"><button onclick="deleteBOMRow(this)" class="text-red-400 hover:text-red-300"><span class="material-symbols-outlined text-base">delete</span></button></td>
+        `;
+        tbody.prepend(tr);
+      }
+
+      toggleModal('modal-custom-cable');
+      showToast(`Kabel ${name} berhasil ditambahkan ke Cut Sheet!`);
+    }
+
+    // --- BOM Management ---
+    function deleteBOMRow(btn) {
+      const row = btn.closest('tr');
+      if (row) {
+        row.remove();
+        showToast('Baris kabel telah dihapus.');
+      }
+    }
+
+    function filterBOM(category) {
+      const btns = document.querySelectorAll('.bom-filter-btn');
+      btns.forEach(b => {
+        b.classList.remove('bg-blue-600', 'text-white', 'font-semibold');
+        b.classList.add('bg-[#171b26]', 'text-gray-300');
+      });
+      event.target.classList.add('bg-blue-600', 'text-white', 'font-semibold');
+      showToast(`Filter kabel BOM: ${category}`);
+    }
+
+    function exportBOMtoCSV() {
+      const rows = [
+        ["Route Code", "Source", "Destination", "Medium", "Connectors", "Length (m)", "Subtotal"],
+        ["FIB-01", "Netgear AV", "vMix Master Rig", "Tactical OS2 Armored", "OpticalCON DUO APC", "330", "Rp 9.240.000"],
+        ["SDI-01", "CAM 01 Sony FX6", "Decimator MD-HX", "Belden 4794R 12G", "Neutrik BNC", "82.5", "Rp 2.887.500"],
+        ["HDMI-01", "CAM 02 Sony A7S III", "ATEM Mini ISO", "High-Speed Micro HDMI", "Type A / Micro", "5.5", "Rp 192.500"],
+        ["CAT-01", "CAM 03 PTZOptics", "Netgear AV Switch", "Cat6A S/FTP", "etherCON RJ45", "71.5", "Rp 1.179.750"]
+      ];
+      let csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "MOSE_STUDIO_BOM_CUTSHEET.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("BOM CSV Rider Berhasil diunduh!");
+    }
+
+    function downloadSamplePDF(filename) {
+      showToast(`Mengunduh berkas sertifikasi: ${filename}`);
+    }
+
+    // --- Dante Matrix Cross Point Toggle ---
+    function toggleDanteCross(btn) {
+      if (btn.classList.contains('bg-emerald-500')) {
+        btn.classList.remove('bg-emerald-500', 'text-black', 'font-bold');
+        btn.classList.add('bg-[#171b26]', 'border', 'border-[#262a35]');
+        btn.textContent = '';
+      } else {
+        btn.classList.add('bg-emerald-500', 'text-black', 'font-bold');
+        btn.classList.remove('bg-[#171b26]', 'border', 'border-[#262a35]');
+        btn.textContent = '✓';
+      }
+    }
+
+    // --- Stress Test Simulation ---
+    let stressTestActive = false;
+    function simulateStressTest() {
+      stressTestActive = !stressTestActive;
+      const label = document.getElementById('stress-test-label');
+      const btn = document.getElementById('btn-stress-test');
+      if (stressTestActive) {
+        label.textContent = 'STOP STRESS TEST (4K60p 12G LOAD)';
+        btn.classList.add('animate-pulse', 'bg-red-800', 'text-white');
+        showToast('SIMULASI STRESS TEST DIAKTIFKAN: 12G-SDI & NDI Saturasi 94%');
+      } else {
+        label.textContent = 'Simulate Stress Test';
+        btn.classList.remove('animate-pulse', 'bg-red-800', 'text-white');
+        showToast('Stress test selesai. Status sistem kembali normal.');
+      }
+    }
+
+    // --- Zoom Toolset Simulation ---
+    let currentZoom = 100;
+    document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+      if (currentZoom < 150) currentZoom += 10;
+      document.getElementById('zoom-val').textContent = currentZoom + '%';
+      showToast(`Zoom Canvas: ${currentZoom}%`);
+    });
+    document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+      if (currentZoom > 60) currentZoom -= 10;
+      document.getElementById('zoom-val').textContent = currentZoom + '%';
+      showToast(`Zoom Canvas: ${currentZoom}%`);
+    });
+    document.getElementById('btn-snap-grid')?.addEventListener('click', () => {
+      showToast('Snap to Grid 16px Diterapkan.');
+    });
+
+    // --- Sidebar Module Navigation Switcher ---
+    function switchStudioModule(moduleName) {
+      showToast(`Membuka Modul: ${moduleName.toUpperCase()}...`);
+    }
+
+    // Initialize calculations on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCableCalculations();
+    });
+  </script>
+
+
+</body></html>

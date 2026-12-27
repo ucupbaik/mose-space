@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio OS // Stagetimer API v1 Documentation &amp; RPC Specification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-surface: #11141c;
+      --bg-card: #161922;
+      --bg-code: #0b0d13;
+      --border-color: #232838;
+      --border-highlight: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-green: #22c55e;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #a855f7;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Navigation */
+    .top-header {
+      height: 64px;
+      background: rgba(17, 20, 28, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .header-btn:hover {
+      border-color: var(--accent-blue);
+      color: #fff;
+      text-decoration: none;
+      background: #1c212e;
+    }
+
+    /* Layout */
+    .docs-container {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+    .docs-sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border-color);
+      padding: 24px 16px;
+      height: calc(100vh - 64px);
+      position: sticky;
+      top: 64px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+    .docs-sidebar::-webkit-scrollbar { width: 4px; }
+    .docs-sidebar::-webkit-scrollbar-thumb { background: #282d3d; border-radius: 4px; }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 18px 10px 8px;
+    }
+    .sidebar-section-title:first-child { margin-top: 0; }
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .sidebar-nav-item:hover {
+      background: #171b26;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .sidebar-nav-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border-left: 3px solid var(--accent-blue);
+    }
+    .sidebar-badge {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+      background: #1c212e;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .docs-main {
+      flex: 1;
+      padding: 36px 48px;
+      min-width: 0;
+      max-width: 1080px;
+    }
+
+    /* Top Credentials / URL Config Bar */
+    .config-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .config-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .config-bar-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .config-inputs-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr 1fr auto;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    @media (max-width: 1024px) {
+      .config-inputs-grid { grid-template-columns: 1fr; }
+    }
+    .config-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .config-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .config-input {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .config-input:focus {
+      border-color: var(--accent-blue);
+    }
+    .config-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+      height: 33px;
+    }
+    .config-btn:hover { background: #1d4ed8; }
+
+    /* Live Interactive Remote Command Console */
+    .live-console-card {
+      background: linear-gradient(135deg, #10131d, #161b29);
+      border: 1px solid #28334a;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 36px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    }
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f2738;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .console-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.03em;
+    }
+    .console-telemetry-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 20px;
+      background: #090b11;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid #1c2233;
+    }
+    .console-digits {
+      font-family: var(--font-mono);
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--accent-green);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      min-width: 140px;
+    }
+    .console-info-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .console-actions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .action-btn {
+      background: #1c2233;
+      border: 1px solid #2d3752;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .action-btn:hover {
+      background: #252e45;
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+    .action-btn.btn-start { background: #059669; border-color: #10b981; }
+    .action-btn.btn-start:hover { background: #047857; }
+    .action-btn.btn-stop { background: #dc2626; border-color: #ef4444; }
+    .action-btn.btn-stop:hover { background: #b91c1c; }
+
+    /* Output Displays Cards Grid */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 20px 0 36px;
+    }
+    .output-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .output-card:hover {
+      border-color: var(--border-highlight);
+      transform: translateY(-2px);
+    }
+    .output-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .output-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .output-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1c2233;
+      border: 1px solid #2d3752;
+      color: var(--accent-blue);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .output-card-link:hover {
+      background: var(--border-highlight);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Typography & Sections */
+    h1 { font-size: 30px; font-weight: 900; margin-bottom: 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 22px; font-weight: 800; margin: 40px 0 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; letter-spacing: -0.01em; }
+    h3 { font-size: 16px; font-weight: 700; margin: 24px 0 10px; color: #fff; }
+    p { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+    ul { margin: 0 0 16px 20px; color: var(--text-muted); font-size: 14px; }
+    li { margin-bottom: 6px; }
+    code { font-family: var(--font-mono); background: #1a1e2b; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #38bdf8; }
+
+    /* Endpoint Card */
+    .endpoint-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: border-color 0.2s;
+    }
+    .endpoint-card:hover { border-color: #333a4f; }
+    .endpoint-header {
+      padding: 16px 20px;
+      background: #151824;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .endpoint-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .method-badge {
+      background: #10b981;
+      color: #042f1a;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .endpoint-path {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .endpoint-desc-brief {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-left: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .try-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+      transition: all 0.2s;
+    }
+    .try-btn:hover { background: #059669; transform: translateY(-1px); }
+
+    .endpoint-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Tabs & Code Block */
+    .tabs-wrapper {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .tab-buttons {
+      display: flex;
+      background: #12151e;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      color: var(--accent-blue);
+      background: #171b26;
+      border-bottom: 2px solid var(--accent-blue);
+    }
+    .code-content {
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Live Output Box */
+    .live-response-box {
+      display: none;
+      background: #07090e;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .live-response-header {
+      display: flex;
+      justify-content: space-between;
+      color: var(--accent-blue);
+      font-weight: 800;
+      margin-bottom: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Template Download Box */
+    .template-card {
+      background: linear-gradient(135deg, #111827, #1e293b);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <a href="/#stagetimer" class="brand-logo">
+      <span class="material-symbols-outlined" style="color:#38bdf8; font-size:24px;">schedule</span>
+      <span>Studio OS // Stagetimer API</span>
+      <span class="brand-badge">v1.0 Live RPC</span>
+    </a>
+    <div class="header-links">
+      <a href="/?view=stagetimer&mode=speaker" target="_blank" class="header-btn" style="color:#22c55e; border-color:#10b981;">
+        <span class="material-symbols-outlined" style="font-size:16px;">tv</span>
+        <span>Open Stage Viewer ↗</span>
+      </a>
+      <a href="/docs/controller/" class="header-btn">
+        <span class="material-symbols-outlined" style="font-size:16px;">tune</span>
+        <span>Controller Manual</span>
+      </a>
+      <a href="/#stagetimer" class="header-btn">
+        <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
+        <span>Back to Studio OS</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Docs Layout -->
+  <div class="docs-container">
+
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-section-title">Overview</div>
+      <a href="#live-remote" class="sidebar-nav-item active">
+        <span class="material-symbols-outlined" style="font-size:16px; color:#22c55e;">sensors</span>
+        <span>Live Remote Tester</span>
+      </a>
+      <a href="#output-displays" class="sidebar-nav-item">
+        <span class="material-symbols-outlined" style="font-size:16px; color:#38bdf8;">desktop_windows</span>
+        <span>Output Displays</span>
+      </a>
+      <a href="#authentication" class="sidebar-nav-item">Authentication</a>
+      <a href="#templates" class="sidebar-nav-item">Excel &amp; CSV Templates</a>
+      
+      <div class="sidebar-section-title">General &amp; Room</div>
+      <a href="#endpoint-root" class="sidebar-nav-item">
+        <span>Test Connection</span>
+        <span class="sidebar-badge">GET</span>
+      </a>
+      <a href="#endpoint-test-auth" class="sidebar-nav-item">
+        <span>Test Auth</span>
+        <span class="sidebar-badge">GET</span>
+      </a>
+      <a href="#endpoint-get-status" class="sidebar-nav-item">
+        <span>Get Status</span>
+        <span class="sidebar-badge">GET</span>
+      </a>
+      <a href="#endpoint-get-output-links" class="sidebar-nav-item">
+        <span>Get Output Links</span>
+        <span class="sidebar-badge">GET</span>
+      </a>
+      <a href="#endpoint-get-room" class="sidebar-nav-item">
+        <span>Get Room</span>
+        <span class="sidebar-badge">GET</span>
+      </a>
+      <a href="#endpoint-get-logs" class="sidebar-nav-item">
+        <span>Get Logs</span>
+        <span class="sidebar-badge">GET</span>
+      </a>
+      
+      <div class="sidebar-section-title">Playback Transport</div>
+      <a href="#endpoint-start" class="sidebar-nav-item"><span>/start</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-stop" class="sidebar-nav-item"><span>/stop</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-start-or-stop" class="sidebar-nav-item"><span>/start_or_stop</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-reset" class="sidebar-nav-item"><span>/reset</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-next" class="sidebar-nav-item"><span>/next</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-previous" class="sidebar-nav-item"><span>/previous</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-add-time" class="sidebar-nav-item"><span>/add_time</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-subtract-time" class="sidebar-nav-item"><span>/subtract_time</span><span class="sidebar-badge">GET</span></a>
+
+      <div class="sidebar-section-title">Viewer Actions</div>
+      <a href="#endpoint-flash" class="sidebar-nav-item"><span>Flash Screen</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-blackout" class="sidebar-nav-item"><span>Toggle Blackout</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-on-air" class="sidebar-nav-item"><span>Toggle On-Air</span><span class="sidebar-badge">GET</span></a>
+
+      <div class="sidebar-section-title">Timers &amp; Messages</div>
+      <a href="#endpoint-get-timers" class="sidebar-nav-item"><span>/get_all_timers</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-get-messages" class="sidebar-nav-item"><span>/get_all_messages</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-show-message" class="sidebar-nav-item"><span>/show_message</span><span class="sidebar-badge">GET</span></a>
+      <a href="#endpoint-hide-message" class="sidebar-nav-item"><span>/hide_message</span><span class="sidebar-badge">GET</span></a>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-main">
+
+      <!-- Configuration Bar -->
+      <div class="config-bar">
+        <div class="config-bar-header">
+          <div class="config-bar-title">
+            <span class="material-symbols-outlined" style="font-size:16px;">key</span>
+            <span>Active Session Configuration</span>
+          </div>
+          <span style="font-size:11px; color:#64748b;">Values automatically update all live interactive code blocks</span>
+        </div>
+        <div class="config-inputs-grid">
+          <div class="config-field">
+            <label class="config-label">Room ID</label>
+            <input type="text" id="cfg-room-id" class="config-input" value="4RXTFZRH">
+          </div>
+          <div class="config-field">
+            <label class="config-label">API Key</label>
+            <input type="text" id="cfg-api-key" class="config-input" value="sec_4RXTFZRH_a81f09c89">
+          </div>
+          <div class="config-field">
+            <label class="config-label">Base URL</label>
+            <input type="text" id="cfg-base-url" class="config-input" value="http://192.168.0.109/api/v1/">
+          </div>
+          <button onclick="applyCredentials()" class="config-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">sync</span>
+            <span>Apply</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE REMOTE TESTER (NOT A DUMMY TEMPLATE) -->
+      <div class="live-console-card" id="live-remote">
+        <div class="console-header">
+          <div class="console-title">
+            <span class="material-symbols-outlined" style="color:#22c55e;">sensors</span>
+            <span>Live Interactive Remote Console (Real Server Execution)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="live-on-air-badge" style="background:#dc2626; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:4px;">ON AIR</span>
+            <span id="live-conn-badge" style="background:#1e293b; color:#38bdf8; font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px;">1 Connected Device</span>
+          </div>
+        </div>
+
+        <div class="console-telemetry-row">
+          <div id="live-countdown-digits" class="console-digits">--:--</div>
+          <div class="console-info-col">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="live-status-badge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px; background:#059669; color:#fff;">● RUNNING</span>
+              <span id="live-timer-title" style="font-weight:800; font-size:14px; color:#fff;">Memuat status timer...</span>
+            </div>
+            <div id="live-speaker" style="font-size:12px; color:#38bdf8;">Speaker: Narasumber Utama</div>
+          </div>
+        </div>
+
+        <!-- Action Control Buttons -->
+        <div class="console-actions-grid">
+          <button onclick="executeAction('/start')" class="action-btn btn-start">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>▶ Start</span>
+          </button>
+          <button onclick="executeAction('/stop')" class="action-btn btn-stop">
+            <span class="material-symbols-outlined" style="font-size:16px;">pause</span>
+            <span>⏸ Stop</span>
+          </button>
+          <button onclick="executeAction('/reset')" class="action-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">replay</span>
+            <span>↺ Reset</span>
+          </button>
+          <button onclick="executeAction('/previous')" class="action-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">skip_previous</span>
+            <span>⏮ Prev</span>
+          </button>
+          <button onclick="executeAction('/next')" class="action-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">skip_next</span>
+            <span>⏭ Next</span>
+          </button>
+          <button onclick="executeAction('/add_time?time=60')" class="action-btn">
+            <span>+60s</span>
+          </button>
+          <button onclick="executeAction('/subtract_time?time=60')" class="action-btn">
+            <span>-60s</span>
+          </button>
+          <button onclick="executeAction('/start_flashing')" class="action-btn" style="border-color:#f59e0b; color:#f59e0b;">
+            <span class="material-symbols-outlined" style="font-size:16px;">flash_on</span>
+            <span>⚡ Flash Screen</span>
+          </button>
+          <button onclick="executeAction('/toggle_blackout')" class="action-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">contrast</span>
+            <span>🌑 Blackout</span>
+          </button>
+          <button onclick="executeAction('/toggle_on_air')" class="action-btn">
+            <span class="material-symbols-outlined" style="font-size:16px;">sensors</span>
+            <span>Toggle On-Air</span>
+          </button>
+        </div>
+
+        <!-- Live Prompter Message Dispatcher -->
+        <div style="display:flex; gap:8px; margin-top:10px; background:#0b0e14; padding:12px; border-radius:8px; border:1px solid #1c2233;">
+          <input type="text" id="live-prompter-text" placeholder="Ketik pesan langsung ke monitor panggung (contoh: Waktu tersisa 2 menit!)..." style="flex:1; background:#161a24; border:1px solid #28334a; border-radius:6px; color:#fff; padding:8px 12px; font-size:12px; outline:none;">
+          <button onclick="dispatchPrompterMessage()" class="action-btn" style="background:#2563eb; border-color:#3b82f6;">
+            <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+            <span>📢 Kirim ke Stage</span>
+          </button>
+          <button onclick="executeAction('/hide_message')" class="action-btn">
+            <span>✕ Sembunyikan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- OUTPUT DISPLAYS SECTION -->
+      <h2 id="output-displays">Live Stage Output Displays</h2>
+      <p>
+        Klik langsung tautan di bawah ini untuk membuka masing-masing tampilan stage timer di tab baru. Setiap tampilan tersinkronisasi secara real-time melalui WebSocket dan REST API.
+      </p>
+
+      <div class="outputs-grid">
+        <div class="output-card">
+          <div>
+            <div class="output-card-title">
+              <span class="material-symbols-outlined" style="color:#38bdf8;">tune</span>
+              <span>1. Controller Cockpit</span>
+            </div>
+            <div class="output-card-desc">
+              Antarmuka master controller lengkap 3-kolom untuk stage manager. Mengatur timer, urutan agenda, dan pesan prompter.
+            </div>
+          </div>
+          <a href="/?view=stagetimer&mode=controller" target="_blank" class="output-card-link">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
+            <span>Buka Controller ↗</span>
+          </a>
+        </div>
+
+        <div class="output-card">
+          <div>
+            <div class="output-card-title">
+              <span class="material-symbols-outlined" style="color:#22c55e;">tv</span>
+              <span>2. Viewer (Stage Display)</span>
+            </div>
+            <div class="output-card-desc">
+              Layar monitor panggung (confidence monitor) layar penuh tanpa menu bar. Khusus dilihat oleh pembicara dan presenter di panggung.
+            </div>
+          </div>
+          <a href="/?view=stagetimer&mode=speaker" target="_blank" class="output-card-link" style="color:#22c55e; border-color:#10b981;">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
+            <span>Buka Stage Viewer ↗</span>
+          </a>
+        </div>
+
+        <div class="output-card">
+          <div>
+            <div class="output-card-title">
+              <span class="material-symbols-outlined" style="color:#f59e0b;">tablet_mac</span>
+              <span>3. Operator Touch Display</span>
+            </div>
+            <div class="output-card-desc">
+              Tampilan tombol sentuh ekstra besar untuk operator tablet dan show caller selama jalannya siaran langsung.
+            </div>
+          </div>
+          <a href="/?view=stagetimer&mode=operator" target="_blank" class="output-card-link" style="color:#f59e0b; border-color:#f59e0b;">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
+            <span>Buka Operator Touch ↗</span>
+          </a>
+        </div>
+
+        <div class="output-card">
+          <div>
+            <div class="output-card-title">
+              <span class="material-symbols-outlined" style="color:#a855f7;">view_timeline</span>
+              <span>4. Agenda Rundown Display</span>
+            </div>
+            <div class="output-card-desc">
+              Daftar sesi agenda berjalan dan sesi yang akan datang dilengkapi dengan durasi dan cue timing masing-masing narasumber.
+            </div>
+          </div>
+          <a href="/?view=stagetimer&mode=agenda" target="_blank" class="output-card-link" style="color:#a855f7; border-color:#a855f7;">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
+            <span>Buka Agenda Rundown ↗</span>
+          </a>
+        </div>
+
+        <div class="output-card">
+          <div>
+            <div class="output-card-title">
+              <span class="material-symbols-outlined" style="color:#38bdf8;">record_voice_over</span>
+              <span>5. Moderator Cue Display</span>
+            </div>
+            <div class="output-card-desc">
+              Tampilan khusus pemandu acara / host / moderator siaran dengan petunjuk cue pembicara berikutnya dan timer saat ini.
+            </div>
+          </div>
+          <a href="/?view=stagetimer&mode=moderator" target="_blank" class="output-card-link">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
+            <span>Buka Moderator Cue ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Endpoint: /get_output_links -->
+      <div class="endpoint-card" id="endpoint-get-output-links">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/get_output_links</span>
+            <span class="endpoint-desc-brief">Dapatkan semua URL output live untuk perangkat</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/get_output_links', 'resp-outputlinks')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Mengembalikan daftar 5 URL tampilan live (Controller, Operator, Viewer, Agenda, Moderator) beserta deskripsinya.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLget_output_links?room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-outputlinks" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentication -->
+      <h2 id="authentication">Authentication</h2>
+      <p>
+        Setiap permintaan HTTP API dapat diautentikasi dengan dua cara:
+      </p>
+      <ul>
+        <li><strong>Query Parameter:</strong> Tambahkan <code>?api_key=YOUR_API_KEY&amp;room_id=YOUR_ROOM_ID</code> ke URL permintaan.</li>
+        <li><strong>Authorization Header:</strong> Sertakan header <code>Authorization: Bearer YOUR_API_KEY</code>.</li>
+      </ul>
+
+      <!-- Template Downloads -->
+      <h2 id="templates">Template Import / Export (Excel &amp; CSV)</h2>
+      <p>Download template format resmi yang telah disiapkan untuk mengimpor dan mengekspor daftar agenda dan pesan:</p>
+
+      <div class="template-card">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="background:#059669; width:44px; height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:16px;">
+            XLS
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:15px; color:#fff;">StageTimer Master Template (Excel .xlsx)</div>
+            <div style="font-size:12px; color:#94a3b8;">Format tabel berisi index, judul agenda, narasumber, durasi sesi, dan aturan overtime.</div>
+          </div>
+        </div>
+        <a href="/templates/stagetimer_template.xlsx" download class="header-btn" style="background:#059669; border:none; color:#fff;">
+          <span class="material-symbols-outlined" style="font-size:16px;">download</span>
+          <span>Download .xlsx</span>
+        </a>
+      </div>
+
+      <div class="template-card">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="background:#2563eb; width:44px; height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:16px;">
+            CSV
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:15px; color:#fff;">StageTimer Agenda &amp; Messages Template (.csv)</div>
+            <div style="font-size:12px; color:#94a3b8;">Format universal CSV kompatibel dengan Google Sheets, spreadsheet, dan skrip otomasi.</div>
+          </div>
+        </div>
+        <a href="/templates/stagetimer_template.csv" download class="header-btn" style="background:#2563eb; border:none; color:#fff;">
+          <span class="material-symbols-outlined" style="font-size:16px;">download</span>
+          <span>Download .csv</span>
+        </a>
+      </div>
+
+      <!-- ENDPOINTS REFERENCE -->
+      <h2>HTTP Endpoints Reference (Uji Langsung / Test Live)</h2>
+
+      <!-- Endpoint: / -->
+      <div class="endpoint-card" id="endpoint-root">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/</span>
+            <span class="endpoint-desc-brief">Verifikasi koneksi mesin API</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/', 'resp-root')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Memverifikasi bahwa RPC server aktif dan mengembalikan kapabilitas sistem.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URL"</span></pre>
+          </div>
+          <div id="resp-root" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint: /test_auth -->
+      <div class="endpoint-card" id="endpoint-test-auth">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/test_auth</span>
+            <span class="endpoint-desc-brief">Validasi Room ID &amp; API Key</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/test_auth', 'resp-auth')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Menguji autentikasi Room ID dan API Key.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLtest_auth?room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-auth" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint: /get_status -->
+      <div class="endpoint-card" id="endpoint-get-status">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/get_status</span>
+            <span class="endpoint-desc-brief">Dapatkan status playback &amp; telemetri real-time</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/get_status', 'resp-status')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Mengembalikan status timer aktif (RUNNING/STOPPED), detik tersisa, overtime, dan perangkat terhubung.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLget_status?room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-status" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint: /start -->
+      <div class="endpoint-card" id="endpoint-start">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/start</span>
+            <span class="endpoint-desc-brief">Mulai countdown timer</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/start', 'resp-start')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Memulai countdown timer aktif dan menyinkronkan ke seluruh layar panggung.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLstart?room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-start" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint: /stop -->
+      <div class="endpoint-card" id="endpoint-stop">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/stop</span>
+            <span class="endpoint-desc-brief">Hentikan sementara (Pause) timer</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/stop', 'resp-stop')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Menghentikan sementara countdown timer di detik saat ini.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLstop?room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-stop" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint: /reset -->
+      <div class="endpoint-card" id="endpoint-reset">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/reset</span>
+            <span class="endpoint-desc-brief">Reset timer ke durasi awal</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/reset', 'resp-reset')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Mereset timer aktif ke durasi cue awal.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLreset?room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-reset" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endpoint: /show_message -->
+      <div class="endpoint-card" id="endpoint-show-message">
+        <div class="endpoint-header">
+          <div class="endpoint-title-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-path">/show_message</span>
+            <span class="endpoint-desc-brief">Kirim teks prompter darurat ke layar</span>
+          </div>
+          <button class="try-btn" onclick="executeEndpoint('/show_message?text=' + encodeURIComponent('Waktu tersisa 2 menit!'), 'resp-showmsg')">
+            <span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span>
+            <span>Try It</span>
+          </button>
+        </div>
+        <div class="endpoint-body">
+          <p>Memancarkan pesan prompter langsung ke monitor panggung.</p>
+          <div class="tabs-wrapper">
+            <pre class="code-content"><span class="code-curl">curl "BASE_URLshow_message?text=Waktu+tersisa+2+menit&room_id=ROOM_ID&api_key=API_KEY"</span></pre>
+          </div>
+          <div id="resp-showmsg" class="live-response-box">
+            <div class="live-response-header">Response (Live)</div>
+            <pre class="live-json" style="color:#22c55e;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div style="margin-top:60px; padding-top:24px; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-dim);">
+        <div>Studio OS Broadcast Suite // Stagetimer API v1.0 Self-Hosted Specification</div>
+        <div>Mose Official Space &copy; 2026</div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function getQueryParam(name) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name);
+    }
+
+    const roomIdInput = document.getElementById('cfg-room-id');
+    const apiKeyInput = document.getElementById('cfg-api-key');
+    const baseUrlInput = document.getElementById('cfg-base-url');
+
+    const initialRoomId = getQueryParam('room_id') || '4RXTFZRH';
+    const initialApiKey = getQueryParam('api_key') || 'sec_4RXTFZRH_a81f09c89';
+    const initialBaseUrl = getQueryParam('base_url') || (window.location.origin + '/api/v1/');
+
+    roomIdInput.value = initialRoomId;
+    apiKeyInput.value = initialApiKey;
+    baseUrlInput.value = initialBaseUrl;
+
+    function applyCredentials() {
+      const rId = roomIdInput.value.trim();
+      const aKey = apiKeyInput.value.trim();
+      let bUrl = baseUrlInput.value.trim();
+      if (!bUrl.endsWith('/')) bUrl += '/';
+      baseUrlInput.value = bUrl;
+
+      document.querySelectorAll('.code-curl').forEach(el => {
+        let code = el.getAttribute('data-original') || el.innerText;
+        el.setAttribute('data-original', code);
+        let updated = code.replace(/BASE_URL/g, bUrl)
+                          .replace(/ROOM_ID/g, rId)
+                          .replace(/API_KEY/g, aKey);
+        el.innerText = updated;
+      });
+
+      const newUrl = new URL(window.location);
+      newUrl.searchParams.set('room_id', rId);
+      newUrl.searchParams.set('api_key', aKey);
+      newUrl.searchParams.set('base_url', bUrl);
+      window.history.replaceState({}, '', newUrl);
+
+      pollLiveStatus();
+    }
+
+    // Format seconds into MM:SS
+    function fmtTime(sec) {
+      const sign = sec < 0 ? '-' : '';
+      const abs = Math.abs(sec);
+      const m = Math.floor(abs / 60);
+      const s = abs % 60;
+      return `${sign}${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Poll live status and update the Remote Control Console
+    async function pollLiveStatus() {
+      const bUrl = baseUrlInput.value.trim();
+      const rId = roomIdInput.value.trim();
+      const aKey = apiKeyInput.value.trim();
+      try {
+        const res = await fetch(`${bUrl}get_status?room_id=${encodeURIComponent(rId)}&api_key=${encodeURIComponent(aKey)}`);
+        const data = await res.json();
+        if (data.ok && data.playback_status) {
+          const st = data.playback_status;
+          const digitsEl = document.getElementById('live-countdown-digits');
+          const titleEl = document.getElementById('live-timer-title');
+          const statusBadge = document.getElementById('live-status-badge');
+          const speakerEl = document.getElementById('live-speaker');
+          const connBadge = document.getElementById('live-conn-badge');
+          const onAirBadge = document.getElementById('live-on-air-badge');
+
+          digitsEl.innerText = fmtTime(st.remaining_seconds);
+          digitsEl.style.color = st.is_overtime ? '#ef4444' : (st.remaining_seconds <= 300 ? '#f59e0b' : '#22c55e');
+          titleEl.innerText = st.timer_title || 'PRA TODAYS';
+          speakerEl.innerText = `Speaker: ${st.speaker || 'Narasumber'}`;
+          
+          if (st.status === 'RUNNING') {
+            statusBadge.innerText = '● RUNNING';
+            statusBadge.style.background = '#059669';
+          } else {
+            statusBadge.innerText = '⏸ STOPPED';
+            statusBadge.style.background = '#dc2626';
+          }
+
+          connBadge.innerText = `${st.connected_clients || 1} Connected Device(s)`;
+          onAirBadge.innerText = st.is_on_air ? 'ON AIR' : 'OFF AIR';
+          onAirBadge.style.background = st.is_on_air ? '#dc2626' : '#64748b';
+        }
+      } catch (err) {}
+    }
+
+    // Execute an action and immediately refresh console
+    async function executeAction(endpoint) {
+      const bUrl = baseUrlInput.value.trim();
+      const rId = roomIdInput.value.trim();
+      const aKey = apiKeyInput.value.trim();
+      const sep = endpoint.includes('?') ? '&' : '?';
+      const url = `${bUrl.replace(/\/$/, '')}${endpoint}${sep}room_id=${encodeURIComponent(rId)}&api_key=${encodeURIComponent(aKey)}`;
+      try {
+        await fetch(url);
+        await pollLiveStatus();
+      } catch (e) {
+        alert('Gagal mengeksekusi aksi: ' + e.message);
+      }
+    }
+
+    async function dispatchPrompterMessage() {
+      const input = document.getElementById('live-prompter-text');
+      const text = input.value.trim();
+      if (!text) return;
+      await executeAction('/show_message?text=' + encodeURIComponent(text));
+      input.value = '';
+    }
+
+    // Try It Endpoint Runner
+    async function executeEndpoint(endpointPath, responseBoxId) {
+      const bUrl = baseUrlInput.value.trim();
+      const rId = roomIdInput.value.trim();
+      const aKey = apiKeyInput.value.trim();
+
+      const box = document.getElementById(responseBoxId);
+      const pre = box.querySelector('.live-json');
+      box.style.display = 'block';
+      pre.innerText = 'Memanggil ' + endpointPath + ' ...';
+      pre.style.color = '#38bdf8';
+
+      let sep = endpointPath.includes('?') ? '&' : '?';
+      let fullUrl = bUrl.replace(/\/$/, '') + endpointPath;
+      if (!endpointPath.includes('room_id=')) {
+        fullUrl += sep + 'room_id=' + encodeURIComponent(rId) + '&api_key=' + encodeURIComponent(aKey);
+      }
+
+      try {
+        const res = await fetch(fullUrl);
+        const data = await res.json();
+        pre.innerText = JSON.stringify(data, null, 2);
+        pre.style.color = data.ok !== false ? '#22c55e' : '#ef4444';
+        pollLiveStatus();
+      } catch (err) {
+        pre.innerText = 'Error executing request:\n' + err.message + '\n\nEndpoint URL:\n' + fullUrl;
+        pre.style.color = '#ef4444';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyCredentials();
+      setInterval(pollLiveStatus, 1500);
+    });
+  </script>
+</body>
+</html>

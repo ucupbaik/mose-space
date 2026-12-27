@@ -1,0 +1,896 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS - Football Suite Knockout Bracket Tree (Layar B4)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#007145",
+            "primary": "#e0fdff",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "outline": "#849495",
+            "on-secondary-fixed-variant": "#005230",
+            "on-tertiary-fixed-variant": "#910030",
+            "outline-variant": "#3a494b",
+            "surface-dim": "#10141a",
+            "secondary-fixed": "#54ffaa",
+            "surface-container": "#1c2026",
+            "primary-fixed": "#6ff6ff",
+            "on-tertiary-container": "#c00043",
+            "on-surface-variant": "#b9cacb",
+            "primary-fixed-dim": "#00dce6",
+            "surface-container-high": "#262a31",
+            "on-tertiary-fixed": "#400011",
+            "tertiary": "#fff5f5",
+            "on-primary-container": "#006a70",
+            "on-secondary-fixed": "#002110",
+            "secondary-container": "#0affa1",
+            "on-background": "#dfe2eb",
+            "surface-variant": "#31353c",
+            "inverse-surface": "#dfe2eb",
+            "surface-tint": "#00dce6",
+            "error-container": "#93000a",
+            "inverse-primary": "#00696f",
+            "on-error-container": "#ffdad6",
+            "background": "#10141a",
+            "tertiary-fixed": "#ffd9dc",
+            "secondary-fixed-dim": "#00e38e",
+            "on-error": "#690005",
+            "on-primary-fixed": "#002022",
+            "surface-container-lowest": "#0a0e14",
+            "on-primary-fixed-variant": "#004f53",
+            "on-surface": "#dfe2eb",
+            "on-tertiary": "#670020",
+            "secondary": "#f5fff4",
+            "surface": "#10141a",
+            "surface-container-highest": "#31353c",
+            "surface-container-low": "#181c22",
+            "on-primary": "#00373a",
+            "error": "#ffb4ab",
+            "surface-bright": "#353940",
+            "primary-container": "#00f2fe",
+            "tertiary-container": "#ffcfd3",
+            "on-secondary": "#003920",
+            "inverse-on-surface": "#2d3137"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin-desktop": "2.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-telemetry": ["JetBrains Mono"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-jumbotron": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-telemetry": ["13px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+            "display-jumbotron-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+            "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-scoreboard": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-jumbotron": ["72px", {"lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+            "label-scoreboard-mobile": ["32px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-xl-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500"}],
+            "label-badge": ["10px", {"lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .bracket-line-h {
+      height: 2px;
+      background-color: #3a494b;
+    }
+    .bracket-line-v {
+      width: 2px;
+      background-color: #3a494b;
+    }
+    .bracket-line-active {
+      background-color: #00f2fe;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+    }
+    .live-pulse {
+      animation: livePulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.15); }
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: #0a0e14;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #3a494b;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased overflow-x-hidden select-none min-h-screen flex flex-col font-body-md">
+<!-- TOP APP BAR (Shared Components JSON Anchor) -->
+<header class="w-full h-16 px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-headline-lg" data-icon="sports_soccer">sports_soccer</span>
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase">ARENA TELEMETRY OS</span>
+</div>
+<div class="hidden lg:flex items-center gap-2 border-l border-outline-variant pl-4">
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label-badge text-label-badge text-primary-fixed">CABOR: SEPAK BOLA FIFA</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label-badge text-label-badge">PIALA INDONESIA 2026</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary-container/30 text-secondary-container font-label-badge text-label-badge flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container live-pulse"></span>
+          GENLOCK LOCKED
+        </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-telemetry text-label-telemetry">WS: &lt;1.1ms</span>
+</div>
+</div>
+<!-- Navigation cluster -->
+<nav class="hidden md:flex items-center h-full gap-2">
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Referee Desk</a>
+<a class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 bg-surface-container-high/40 shadow-[0_0_12px_rgba(0,242,254,0.15)]" href="#">Bracket Tree</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Jumbotron &amp; OBS</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<button class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-label-telemetry text-label-telemetry transition-colors">
+<span class="material-symbols-outlined text-base text-primary-container" data-icon="share">share</span>
+        Share Public Hub
+      </button>
+<button class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-label-telemetry text-label-telemetry transition-colors">
+<span class="material-symbols-outlined text-base text-on-surface-variant" data-icon="file_download">file_download</span>
+        Export PDF/PNG
+      </button>
+<div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded bg-primary-container text-on-primary-fixed font-headline-md text-body-md font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_14px_rgba(0,242,254,0.3)]">
+<span class="material-symbols-outlined text-lg" data-icon="videocam">videocam</span>
+<span>Go Live</span>
+</button>
+<button class="p-2 rounded bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Settings">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- LIVE MATCH OVERLAY TICKER (Pitch 1 Semi-Final Highlight) -->
+<section class="bg-surface-container-low border-b border-outline-variant px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 w-1 bg-secondary-container"></div>
+<div class="flex items-center gap-4 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/15 border border-secondary-container/30 text-secondary-container font-label-badge text-label-badge">
+<span class="w-2 h-2 rounded-full bg-secondary-container live-pulse"></span>
+          LIVE ON-AIR • PITCH 1
+        </span>
+<span class="text-on-surface-variant font-label-telemetry text-label-telemetry">SEMI-FINAL LEG 2</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container px-4 py-1 rounded border border-outline-variant">
+<span class="font-headline-md text-headline-md font-bold text-primary">PERSIJA JAKARTA</span>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest px-3 py-0.5 rounded border border-outline-variant font-label-scoreboard text-headline-md text-primary-container">
+<span>2</span>
+<span class="text-outline-variant text-body-sm">:</span>
+<span>1</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">PERSIB BANDUNG</span>
+<span class="text-on-surface-variant font-label-telemetry text-label-telemetry ml-2">(AGG: 3-2)</span>
+</div>
+<div class="flex items-center gap-3 font-label-telemetry text-label-telemetry">
+<span class="text-secondary-container font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span>
+          78:24 2H
+        </span>
+<span class="text-error font-bold px-1.5 py-0.5 rounded bg-error-container/20 border border-error-container/40">+4' STOPPAGE</span>
+<span class="text-on-surface-variant hidden md:inline">Stadion Patriot Candrabhaga, Bekasi</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded bg-secondary-container text-on-secondary-fixed font-headline-md text-body-sm font-bold flex items-center gap-1.5 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_12px_rgba(10,255,161,0.25)]">
+<span class="material-symbols-outlined text-base" data-icon="live_tv">live_tv</span>
+        Watch Live Feed / Switch to Desk
+      </button>
+<button class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-label-telemetry text-label-telemetry flex items-center gap-1">
+<span class="material-symbols-outlined text-base" data-icon="sports_score">sports_score</span>
+        Match Desk
+      </button>
+</div>
+</section>
+<!-- MAIN VIEWPORT: 12-COLUMN MODULAR TELEMETRY WORKSPACE -->
+<div class="flex-1 grid grid-cols-1 xl:grid-cols-12 overflow-hidden">
+<!-- LEFT & CENTER: TOURNAMENT KNOCKOUT BRACKET CANVAS (Col 1 to 9) -->
+<main class="xl:col-span-9 p-4 lg:p-6 overflow-x-auto overflow-y-auto scrollbar-thin bg-surface-container-lowest flex flex-col justify-between">
+<!-- Tournament Header & Stage Progress Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-outline-variant">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight font-bold">16-BESAR KNOCKOUT MATRIX</h1>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-badge text-label-badge">SERIES 2026</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Format: Two-legged ties with Aggregate rules &amp; FIFA standard Penalty shoot-out. Away goals rule inactive.</p>
+</div>
+<!-- Filter & Zoom Controls -->
+<div class="flex items-center gap-2 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<button class="px-2 py-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Zoom In">
+<span class="material-symbols-outlined text-base" data-icon="zoom_in">zoom_in</span>
+</button>
+<button class="px-2 py-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Reset Scale">
+<span class="material-symbols-outlined text-base" data-icon="fit_screen">fit_screen</span>
+</button>
+<button class="px-2 py-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Zoom Out">
+<span class="material-symbols-outlined text-base" data-icon="zoom_out">zoom_out</span>
+</button>
+<div class="h-4 w-px bg-outline-variant"></div>
+<span class="font-label-telemetry text-label-telemetry text-primary px-1">100% SCALE</span>
+</div>
+</div>
+<!-- Stage Column Headers -->
+<div class="grid grid-cols-5 gap-4 text-center font-label-telemetry text-label-telemetry text-on-surface-variant mb-4 px-2 min-w-[1080px]">
+<div class="bg-surface-container-low py-1.5 rounded border border-outline-variant">ROUND OF 16 (LEG 1 &amp; 2)</div>
+<div class="bg-surface-container-low py-1.5 rounded border border-outline-variant">QUARTER-FINALS</div>
+<div class="bg-surface-container py-1.5 rounded border border-primary-container/40 text-primary font-bold">SEMI-FINALS &amp; FINAL DECIDER</div>
+<div class="bg-surface-container-low py-1.5 rounded border border-outline-variant">QUARTER-FINALS</div>
+<div class="bg-surface-container-low py-1.5 rounded border border-outline-variant">ROUND OF 16 (LEG 1 &amp; 2)</div>
+</div>
+<!-- THE INTERACTIVE BRACKET TREE -->
+<div class="min-w-[1080px] grid grid-cols-5 gap-3 items-center py-2 relative">
+<!-- ================= COL 1: LEFT ROUND OF 16 (4 Matches) ================= -->
+<div class="flex flex-col justify-around gap-6">
+<!-- Match R16-01 (Persija vs Persik) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span>M01 • L1: 2-0 | L2: 1-1</span>
+<span class="text-secondary-container font-bold">AGG: 3-1</span>
+</div>
+<!-- Row 1 Team Advancing -->
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-l-2 border-primary-container mb-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md font-bold text-primary">PSJ</span>
+<span class="text-body-sm text-on-surface">Persija Jakarta</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="text-on-surface-variant">3</span>
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+</div>
+</div>
+<!-- Row 2 Team Eliminated -->
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md text-on-surface-variant">KDR</span>
+<span class="text-body-sm">Persik Kediri</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry">1</span>
+</div>
+</div>
+<!-- Match R16-02 (Arema FC vs Madura United) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span>M02 • L1: 1-2 | L2: 3-1</span>
+<span class="text-secondary-container font-bold">AGG: 4-3</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-l-2 border-primary-container mb-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md font-bold text-primary">ARE</span>
+<span class="text-body-sm text-on-surface">Arema FC</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="text-on-surface-variant">4</span>
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md text-on-surface-variant">MDR</span>
+<span class="text-body-sm">Madura United</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry">3</span>
+</div>
+</div>
+<!-- Match R16-03 (Persib vs PSIS Semarang) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span>M03 • L1: 3-0 | L2: 2-2</span>
+<span class="text-secondary-container font-bold">AGG: 5-2</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-l-2 border-primary-container mb-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md font-bold text-primary">PSB</span>
+<span class="text-body-sm text-on-surface">Persib Bandung</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="text-on-surface-variant">5</span>
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md text-on-surface-variant">SMG</span>
+<span class="text-body-sm">PSIS Semarang</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry">2</span>
+</div>
+</div>
+<!-- Match R16-04 (Persebaya vs Barito Putera) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span>M04 • L1: 1-1 | L2: 1-1 (PENS)</span>
+<span class="text-tertiary-fixed-dim font-bold">PEN: 4-2</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-l-2 border-primary-container mb-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md font-bold text-primary">PER</span>
+<span class="text-body-sm text-on-surface">Persebaya Surabaya</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="text-on-surface-variant">2(4)</span>
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md text-on-surface-variant">BRP</span>
+<span class="text-body-sm">Barito Putera</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry">2(2)</span>
+</div>
+</div>
+</div>
+<!-- ================= COL 2: LEFT QUARTER-FINALS (2 Matches) ================= -->
+<div class="flex flex-col justify-around gap-20">
+<!-- QF-01: Persija vs Arema -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-3 relative shadow-md hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1.5 mb-1.5 border-b border-outline-variant">
+<span>QF-01 • AGG 4 - 2</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary-container font-bold text-xs">FINALIZED</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high px-2 rounded border-l-2 border-primary-container mb-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md font-bold text-primary">PSJ</span>
+<span class="text-body-sm font-semibold">Persija Jakarta</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry font-bold text-primary">4</span>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md">ARE</span>
+<span class="text-body-sm">Arema FC</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry">2</span>
+</div>
+</div>
+<!-- QF-02: Persib vs Persebaya -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-3 relative shadow-md hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1.5 mb-1.5 border-b border-outline-variant">
+<span>QF-02 • AGG 3 - 1</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary-container font-bold text-xs">FINALIZED</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high px-2 rounded border-l-2 border-primary-container mb-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md font-bold text-primary">PSB</span>
+<span class="text-body-sm font-semibold">Persib Bandung</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry font-bold text-primary">3</span>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-body-md">PER</span>
+<span class="text-body-sm">Persebaya Surabaya</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry">1</span>
+</div>
+</div>
+</div>
+<!-- ================= COL 3: CENTER COLUMN (Semi-Finals & Grand Final Decider) ================= -->
+<div class="flex flex-col items-center justify-between gap-6 py-2">
+<!-- SF-01: Persija vs Persib (THE LIVE MATCH) -->
+<div class="w-full bg-surface-container border-2 border-primary-container rounded-lg p-3.5 relative shadow-[0_0_24px_rgba(0,242,254,0.25)]">
+<div class="flex items-center justify-between text-xs pb-2 mb-2 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container live-pulse"></span>
+<span class="font-label-badge text-label-badge text-secondary-container">LIVE EL CLÁSICO INDONESIA</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-primary-fixed">78' 2H • LEG 2</span>
+</div>
+<!-- Team 1: Persija (Leading) -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-high border-l-4 border-primary-container mb-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary-container/20 flex items-center justify-center font-bold text-primary text-xs">PSJ</div>
+<div>
+<div class="font-headline-md text-body-md font-bold text-primary">Persija Jakarta</div>
+<div class="text-xs text-on-surface-variant">Leg 1: 1 | Leg 2: 2</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-scoreboard text-headline-md font-bold text-primary-container">3</div>
+<div class="text-xs text-secondary-container font-semibold">AGG LEADING</div>
+</div>
+</div>
+<!-- Team 2: Persib -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low border-l-4 border-outline-variant">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center font-bold text-on-surface-variant text-xs">PSB</div>
+<div>
+<div class="font-headline-md text-body-md font-semibold text-on-surface">Persib Bandung</div>
+<div class="text-xs text-on-surface-variant">Leg 1: 1 | Leg 2: 1</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-scoreboard text-headline-md font-bold text-on-surface-variant">2</div>
+<div class="text-xs text-on-surface-variant">TRAILING</div>
+</div>
+</div>
+<div class="mt-2 text-center">
+<span class="text-xs font-label-telemetry text-label-telemetry text-on-surface-variant">Winner advances to Grand Final</span>
+</div>
+</div>
+<!-- GRAND FINAL DECIDER HUB (CENTER TROPHY PEDESTAL) -->
+<div class="w-full bg-surface-container-low border border-primary-container/40 rounded-lg p-4 text-center relative overflow-hidden my-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label-badge text-label-badge mb-2">
+<span class="material-symbols-outlined text-sm text-secondary-container" data-icon="emoji_events">emoji_events</span>
+              GRAND FINAL SHOWDOWN
+            </div>
+<h3 class="font-headline-lg text-headline-md text-primary font-bold tracking-tight">PIALA INDONESIA 2026</h3>
+<p class="text-xs text-on-surface-variant font-label-telemetry text-label-telemetry mb-3">STADION UTAMA GELORA BUNG KARNO • JAKARTA</p>
+<!-- Trophy Icon / Representation -->
+<div class="w-16 h-16 mx-auto rounded-full bg-surface-container-high border-2 border-primary-container/60 flex items-center justify-center my-2 shadow-[0_0_20px_rgba(0,242,254,0.3)]">
+<span class="material-symbols-outlined text-3xl text-primary-container" data-icon="trophy">trophy</span>
+</div>
+<div class="flex items-center justify-center gap-3 font-label-telemetry text-label-telemetry text-on-surface my-2">
+<span class="text-primary-container font-bold">TBD (SF1)</span>
+<span class="text-outline-variant font-body-sm">VS</span>
+<span class="text-on-surface-variant font-bold">TBD (SF2)</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-outline-variant/60 text-xs font-label-telemetry">
+<div class="bg-surface-container p-1.5 rounded">
+<span class="text-on-surface-variant block">DATE &amp; KICKOFF</span>
+<span class="text-on-surface font-semibold">18 JULI 2026 • 19:30 WIB</span>
+</div>
+<div class="bg-surface-container p-1.5 rounded">
+<span class="text-on-surface-variant block">TOTAL PRIZE POOL</span>
+<span class="text-secondary-container font-semibold">IDR 5,000,000,000</span>
+</div>
+</div>
+</div>
+<!-- SF-02: Bali United vs Borneo FC -->
+<div class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3.5 relative hover:border-primary-container transition-all">
+<div class="flex items-center justify-between text-xs pb-2 mb-2 border-b border-outline-variant">
+<span class="font-label-badge text-label-badge text-on-surface-variant">SEMI-FINAL 2 • CONCLUDED</span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container font-bold">BORNEO FC ADVANCED</span>
+</div>
+<!-- Team 1: Bali United -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-high/40 mb-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center font-bold text-on-surface-variant text-xs">BU</div>
+<div>
+<div class="font-headline-md text-body-md font-semibold text-on-surface">Bali United</div>
+<div class="text-xs text-on-surface-variant">Leg 1: 1 | Leg 2: 1</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-scoreboard text-headline-md font-bold text-on-surface-variant">2</div>
+<div class="text-xs text-on-surface-variant">ELIMINATED</div>
+</div>
+</div>
+<!-- Team 2: Borneo FC (Winner) -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-high border-l-4 border-secondary-container">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-secondary-container/20 flex items-center justify-center font-bold text-secondary-container text-xs">BFC</div>
+<div>
+<div class="font-headline-md text-body-md font-bold text-primary">Borneo FC Samarinda</div>
+<div class="text-xs text-on-surface-variant">Leg 1: 2 | Leg 2: 1</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-scoreboard text-headline-md font-bold text-secondary-container">3</div>
+<div class="text-xs text-secondary-container font-semibold">FINALIST</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= COL 4: RIGHT QUARTER-FINALS (2 Matches) ================= -->
+<div class="flex flex-col justify-around gap-20">
+<!-- QF-03: Bali United vs PSM Makassar -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-3 relative shadow-md hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1.5 mb-1.5 border-b border-outline-variant">
+<span>QF-03 • AGG 3 - 2</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary-container font-bold text-xs">FINALIZED</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high px-2 rounded border-r-2 border-primary-container mb-1">
+<span class="font-label-telemetry text-label-telemetry font-bold text-primary">3</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm font-semibold">Bali United</span>
+<span class="font-headline-md text-body-md font-bold text-primary">BU</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<span class="font-label-telemetry text-label-telemetry">2</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm">PSM Makassar</span>
+<span class="font-headline-md text-body-md">PSM</span>
+</div>
+</div>
+</div>
+<!-- QF-04: Borneo FC vs Dewa United -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-3 relative shadow-md hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1.5 mb-1.5 border-b border-outline-variant">
+<span>QF-04 • AGG 4 - 1</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary-container font-bold text-xs">FINALIZED</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high px-2 rounded border-r-2 border-primary-container mb-1">
+<span class="font-label-telemetry text-label-telemetry font-bold text-primary">4</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm font-semibold">Borneo FC</span>
+<span class="font-headline-md text-body-md font-bold text-primary">BFC</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<span class="font-label-telemetry text-label-telemetry">1</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm">Dewa United</span>
+<span class="font-headline-md text-body-md">DWU</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= COL 5: RIGHT ROUND OF 16 (4 Matches) ================= -->
+<div class="flex flex-col justify-around gap-6">
+<!-- Match R16-05 (Bali United vs Persita) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span class="text-secondary-container font-bold">AGG: 4-2</span>
+<span>M05 • L1: 2-1 | L2: 2-1</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-r-2 border-primary-container mb-1">
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+<span class="text-on-surface-variant">4</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-body-sm text-on-surface">Bali United</span>
+<span class="font-headline-md text-body-md font-bold text-primary">BU</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<span class="font-label-telemetry text-label-telemetry">2</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm">Persita Tangerang</span>
+<span class="font-headline-md text-body-md text-on-surface-variant">PTA</span>
+</div>
+</div>
+</div>
+<!-- Match R16-06 (PSM Makassar vs Semen Padang) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span class="text-secondary-container font-bold">AGG: 3-0</span>
+<span>M06 • L1: 1-0 | L2: 2-0</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-r-2 border-primary-container mb-1">
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+<span class="text-on-surface-variant">3</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-body-sm text-on-surface">PSM Makassar</span>
+<span class="font-headline-md text-body-md font-bold text-primary">PSM</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<span class="font-label-telemetry text-label-telemetry">0</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm">Semen Padang</span>
+<span class="font-headline-md text-body-md text-on-surface-variant">SPD</span>
+</div>
+</div>
+</div>
+<!-- Match R16-07 (Borneo FC vs Persis Solo) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span class="text-secondary-container font-bold">AGG: 5-1</span>
+<span>M07 • L1: 3-1 | L2: 2-0</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-r-2 border-primary-container mb-1">
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+<span class="text-on-surface-variant">5</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-body-sm text-on-surface">Borneo FC</span>
+<span class="font-headline-md text-body-md font-bold text-primary">BFC</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<span class="font-label-telemetry text-label-telemetry">1</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm">Persis Solo</span>
+<span class="font-headline-md text-body-md text-on-surface-variant">SOL</span>
+</div>
+</div>
+</div>
+<!-- Match R16-08 (Dewa United vs PSS Sleman) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-2.5 relative hover:border-primary transition-all">
+<div class="flex items-center justify-between text-on-surface-variant font-label-telemetry text-body-sm pb-1 mb-1 border-b border-outline-variant/50">
+<span class="text-secondary-container font-bold">AGG: 3-2</span>
+<span>M08 • L1: 2-2 | L2: 1-0</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-high/60 px-2 rounded border-r-2 border-primary-container mb-1">
+<div class="flex items-center gap-1.5 font-label-telemetry text-label-telemetry">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="check">check</span>
+<span class="text-on-surface-variant">3</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-body-sm text-on-surface">Dewa United</span>
+<span class="font-headline-md text-body-md font-bold text-primary">DWU</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 px-2 text-on-surface-variant">
+<span class="font-label-telemetry text-label-telemetry">2</span>
+<div class="flex items-center gap-2">
+<span class="text-body-sm">PSS Sleman</span>
+<span class="font-headline-md text-body-md text-on-surface-variant">PSS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Legend & Status Key -->
+<div class="mt-6 pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4 text-xs font-label-telemetry text-on-surface-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span>Active Live Node</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-container"></span>
+<span>Confirmed Qualified</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-outline-variant"></span>
+<span>Eliminated</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary-fixed-dim"></span>
+<span>Decided via Penalty Shootout</span>
+</div>
+</div>
+<div>
+<span>LAST UPDATED: 20:46:12 WIB • TELEMETRY SYNCED</span>
+</div>
+</div>
+</main>
+<!-- RIGHT INSPECTOR SIDEBAR: TOURNAMENT TELEMETRY & LIVE HUB (Col 10 to 12) -->
+<aside class="xl:col-span-3 border-t xl:border-t-0 xl:border-l border-outline-variant bg-surface-container-low p-4 flex flex-col gap-5 overflow-y-auto scrollbar-thin">
+<!-- Live Match Aggregate Breakdown Widget -->
+<div class="bg-surface-container rounded border border-outline-variant p-3.5">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="troubleshoot">troubleshoot</span>
+<h2 class="font-headline-md text-body-lg font-bold text-primary">LIVE MATCH SPOTLIGHT</h2>
+</div>
+<span class="font-label-telemetry text-xs text-secondary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container live-pulse"></span>
+            78' 2H
+          </span>
+</div>
+<div class="text-xs text-on-surface-variant mb-2">Persija Jakarta vs Persib Bandung (Leg 2)</div>
+<!-- Score & Aggregate Detail -->
+<div class="grid grid-cols-3 gap-1 bg-surface-container-lowest p-2 rounded text-center mb-3">
+<div>
+<span class="text-xs text-on-surface-variant block">LEG 1 (SJH)</span>
+<span class="font-label-telemetry text-sm font-bold text-on-surface">1 - 1</span>
+</div>
+<div class="border-x border-outline-variant">
+<span class="text-xs text-secondary-container font-semibold block">LIVE LEG 2</span>
+<span class="font-label-telemetry text-sm font-bold text-primary-container">2 - 1</span>
+</div>
+<div>
+<span class="text-xs text-primary font-bold block">AGGREGATE</span>
+<span class="font-label-telemetry text-sm font-bold text-primary">3 - 2</span>
+</div>
+</div>
+<!-- Live Possession Telemetry Bar -->
+<div class="mb-3">
+<div class="flex justify-between text-xs font-label-telemetry mb-1">
+<span class="text-primary font-bold">PSJ 54%</span>
+<span class="text-on-surface-variant">Possession</span>
+<span class="text-on-surface font-bold">46% PSB</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 54%"></div>
+<div class="bg-on-surface-variant h-full" style="width: 46%"></div>
+</div>
+</div>
+<!-- Real-time Event Feed -->
+<div class="space-y-1.5 font-label-telemetry text-xs">
+<div class="flex items-center gap-2 text-on-surface bg-surface-container-high/60 p-1.5 rounded">
+<span class="text-primary-container font-bold">78'</span>
+<span class="material-symbols-outlined text-sm text-secondary-container" data-icon="sports">sports</span>
+<span>VAR Check Overruled: No Penalty for PSB</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface bg-surface-container-high/60 p-1.5 rounded">
+<span class="text-primary-container font-bold">61'</span>
+<span class="material-symbols-outlined text-sm text-secondary-container" data-icon="sports_soccer">sports_soccer</span>
+<span>GOAL! Maciej Gajos (PSJ 2-1)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant p-1.5 rounded">
+<span class="text-on-surface-variant">52'</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="sports_soccer">sports_soccer</span>
+<span>GOAL! David da Silva (PSB 1-1)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant p-1.5 rounded">
+<span class="text-on-surface-variant">34'</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="sports_soccer">sports_soccer</span>
+<span>GOAL! Marko Simic (PSJ 1-0)</span>
+</div>
+</div>
+</div>
+<!-- Golden Boot Leaderboard Widget -->
+<div class="bg-surface-container rounded border border-outline-variant p-3.5">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-base" data-icon="military_tech">military_tech</span>
+<h3 class="font-headline-md text-body-lg font-bold text-primary">TOP SCORERS MATRIX</h3>
+</div>
+<span class="font-label-badge text-label-badge text-on-surface-variant">TOURNAMENT</span>
+</div>
+<div class="space-y-2">
+<!-- Rank 1 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-high border-l-2 border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry font-bold text-secondary-container">01</span>
+<div>
+<div class="font-headline-md text-body-sm font-bold text-on-surface">David da Silva</div>
+<div class="text-xs text-on-surface-variant">Persib Bandung • 6 Matches</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-scoreboard text-headline-md font-bold text-secondary-container">8</span>
+<span class="text-xs text-on-surface-variant block font-label-telemetry">GOALS (2 AST)</span>
+</div>
+</div>
+<!-- Rank 2 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry font-bold text-on-surface-variant">02</span>
+<div>
+<div class="font-headline-md text-body-sm font-bold text-on-surface">Marko Simic</div>
+<div class="text-xs text-on-surface-variant">Persija Jakarta • 6 Matches</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-scoreboard text-headline-md font-bold text-primary">7</span>
+<span class="text-xs text-on-surface-variant block font-label-telemetry">GOALS (1 AST)</span>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry font-bold text-on-surface-variant">03</span>
+<div>
+<div class="font-headline-md text-body-sm font-bold text-on-surface">Stefano Lilipaly</div>
+<div class="text-xs text-on-surface-variant">Borneo FC • 6 Matches</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-scoreboard text-headline-md font-bold text-on-surface">6</span>
+<span class="text-xs text-on-surface-variant block font-label-telemetry">GOALS (5 AST)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Disciplinary & Fair Play Matrix -->
+<div class="bg-surface-container rounded border border-outline-variant p-3.5">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-base" data-icon="gavel">gavel</span>
+<h3 class="font-headline-md text-body-lg font-bold text-primary">DISCIPLINARY MATRIX</h3>
+</div>
+<span class="font-label-badge text-label-badge text-outline">FIFA CODE</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-center font-label-telemetry mb-2">
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant">
+<div class="flex items-center justify-center gap-1 text-on-tertiary-container font-bold">
+<span class="w-3 h-4 bg-tertiary-fixed-dim rounded-sm inline-block"></span>
+<span class="text-headline-md text-tertiary-fixed-dim font-headline-md">48</span>
+</div>
+<span class="text-xs text-on-surface-variant block mt-1">Yellow Cards Total</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded border border-outline-variant">
+<div class="flex items-center justify-center gap-1 text-error font-bold">
+<span class="w-3 h-4 bg-error rounded-sm inline-block"></span>
+<span class="text-headline-md text-error font-headline-md">3</span>
+</div>
+<span class="text-xs text-on-surface-variant block mt-1">Direct Red Cards</span>
+</div>
+</div>
+<div class="text-xs text-on-surface-variant font-label-telemetry">
+<span>Card reset threshold applied prior to Semi-Final leg.</span>
+</div>
+</div>
+<!-- Public Bracket Hub Sharing QR Widget -->
+<div class="bg-surface-container-lowest rounded border border-outline-variant p-3.5">
+<div class="flex items-center gap-2 pb-2 mb-2 border-b border-outline-variant">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="qr_code_scanner">qr_code_scanner</span>
+<h3 class="font-headline-md text-body-md font-bold text-primary">PUBLIC HUB BROADCAST FEED</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-16 h-16 bg-surface-container-high rounded border border-outline-variant p-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="qr_code_2">qr_code_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="text-xs text-on-surface-variant block">Universal OBS / Public Link:</span>
+<span class="font-label-telemetry text-xs text-primary truncate block my-0.5">arena.telemetry.os/bracket/piala-indonesia-2026</span>
+<button class="mt-1 px-2 py-0.5 rounded bg-surface-container text-xs text-primary-container border border-outline-variant hover:bg-surface-container-high transition-colors font-label-telemetry">
+              Copy Embed Key
+            </button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- BOTTOM FOOTER SYSTEM TELEMETRY STRIP -->
+<footer class="h-10 bg-surface-container-lowest border-t border-outline-variant px-6 flex items-center justify-between text-xs font-label-telemetry text-on-surface-variant select-none">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-semibold">CLUSTER: AP-SOUTHEAST-3A (JAKARTA CORE)</span>
+</div>
+<div class="hidden sm:flex items-center gap-1 text-on-surface-variant">
+<span>GENLOCK:</span>
+<span class="text-primary-container">59.94 FPS (SMPTE ST 2110)</span>
+</div>
+<div class="hidden md:flex items-center gap-1 text-on-surface-variant">
+<span>BRACKET ENGINE:</span>
+<span class="text-secondary-container">FIFA VERIFIED V4.8</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-sm text-secondary-container" data-icon="visibility">visibility</span>
+<span>18,420 LIVE SPECTATORS</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<button class="flex items-center gap-1 hover:text-primary transition-colors" title="Toggle Fullscreen">
+<span class="material-symbols-outlined text-sm" data-icon="fullscreen">fullscreen</span>
+<span class="hidden sm:inline">FULLSCREEN</span>
+</button>
+</div>
+</footer>
+<script src="/scoreboard/football_suite_client.js"></script>
+</body></html>

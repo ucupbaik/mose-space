@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verifikasi Merkle Online | Mose Control Center</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#0e0e0e",
+            "on-surface": "#e5e2e1",
+            "on-surface-variant": "#d0c5b3",
+            "surface-bright": "#3a3939",
+            "outline": "#99907f",
+            "primary-fixed": "#ffdf9a",
+            "on-secondary-container": "#d7b969",
+            "on-primary-container": "#5b4400",
+            "surface": "#131313",
+            "primary-fixed-dim": "#e7c26c",
+            "on-secondary-fixed": "#241a00",
+            "tertiary-container": "#65ca95",
+            "secondary-fixed": "#ffdf92",
+            "secondary-fixed-dim": "#e3c373",
+            "background": "#131313",
+            "inverse-primary": "#765a0b",
+            "tertiary-fixed": "#91f7bf",
+            "on-primary-fixed": "#251a00",
+            "inverse-on-surface": "#313030",
+            "on-tertiary-fixed-variant": "#005233",
+            "primary-container": "#d6b25e",
+            "error-container": "#93000a",
+            "outline-variant": "#4d4638",
+            "surface-container-high": "#2a2a2a",
+            "on-tertiary-container": "#005334",
+            "on-error": "#690005",
+            "surface-container": "#201f1f",
+            "on-tertiary": "#003822",
+            "surface-container-highest": "#353534",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#3f2e00",
+            "primary": "#f4cd76",
+            "on-tertiary-fixed": "#002112",
+            "surface-container-low": "#1c1b1b",
+            "on-background": "#e5e2e1",
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#5a4300",
+            "error": "#ffb4ab",
+            "tertiary": "#81e6b0",
+            "on-secondary": "#3e2e00",
+            "on-secondary-fixed-variant": "#594400",
+            "secondary": "#e3c373",
+            "tertiary-fixed-dim": "#75daa4",
+            "inverse-surface": "#e5e2e1",
+            "secondary-container": "#5e4800",
+            "surface-variant": "#353534",
+            "surface-tint": "#e7c26c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-xl-mobile": ["EB Garamond", "serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "headline-sm": ["EB Garamond", "serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "label-lg": ["Manrope", "sans-serif"],
+            "headline-lg": ["EB Garamond", "serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "headline-xl": ["EB Garamond", "serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+    .gold-glow {
+      box-shadow: 0 0 25px -4px rgba(214, 178, 94, 0.22);
+    }
+    .proof-tree-line {
+      stroke-dasharray: 4;
+      animation: dash 20s linear infinite;
+    }
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -100;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased font-body-md overflow-hidden select-none">
+<!-- ========================================================================= -->
+<!-- BACKDROP LAYER: PDF VIEWER DOSSIER FORENSIK BLOK #849,201 -->
+<!-- ========================================================================= -->
+<div class="relative w-full h-screen flex flex-col bg-[#080808] pointer-events-none opacity-40 filter blur-[2px]">
+<!-- PDF Top Toolbar Mock -->
+<header class="h-14 bg-surface-container-lowest border-b border-outline-variant/40 px-6 flex items-center justify-between text-outline">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-xl">description</span>
+<span class="font-mono text-body-sm text-on-surface tracking-wide">DOSSIER_FORENSIK_CHAIN_BLOCK_849201_SEC_REV.pdf</span>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">HALAMAN 4 / 18</span>
+</div>
+<div class="flex items-center gap-6 font-mono text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">zoom_out</span>
+<span>125%</span>
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</div>
+<span class="material-symbols-outlined">print</span>
+<span class="material-symbols-outlined">download</span>
+</div>
+</header>
+<!-- PDF Page Canvas Mock -->
+<main class="flex-1 overflow-hidden p-12 flex justify-center items-start">
+<div class="w-[820px] min-h-[1100px] bg-[#111111] border border-outline-variant/30 rounded-sm shadow-2xl p-16 text-outline font-serif">
+<div class="border-b border-outline-variant/30 pb-6 mb-8 flex justify-between items-end">
+<div>
+<span class="text-label-sm font-sans uppercase tracking-widest text-primary block mb-1">Mose High-Assurance Ledger Forensics</span>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Laporan Investigasi Kriptografis Blok #849,201</h1>
+</div>
+<div class="text-right font-mono text-[11px] text-outline">
+<p>TIMESTAMP: 2025-02-28 03:41:19 UTC</p>
+<p>JURISDICTION: GENEVA / SOTHEBY'S PROTOCOL</p>
+</div>
+</div>
+<div class="space-y-6 font-mono text-[12px] leading-relaxed text-on-surface-variant/80">
+<div class="p-4 bg-surface-container-lowest border border-outline-variant/30 rounded">
+<span class="text-primary font-bold">[EVIDENCE ID: EVD-849201-REVOKED-KEY]</span>
+<p class="mt-2">Transaksi target `tx_worm_rev_8942_a9c04f8e71bd9823e41` dieksekusi melalui otentikasi biometrik Danur Wibawa dengan sertifikat Hardware Attestation YubiKey 5 FIPS. Operasi ini secara permanen mencabut hak akses API Sotheby's Geneva atas brankas aset digital.</p>
+</div>
+<div class="h-40 border border-dashed border-outline-variant/30 rounded flex items-center justify-center text-outline">
+            [DOKUMEN FORMAL FORENSIK TERENKRIPSI - HEX DUMP SEGMENT 0x000F4B91 TO 0x000F8910]
+          </div>
+<p>Berdasarkan konsensus toleransi kesalahan Byzantium (PBFT Quorum) 32 validator independen, Merkle root hash terbukti identik dan tidak dapat disangkal (non-repudiation) di hadapan yurisdiksi Pengadilan Dagang Federal Swiss.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Deep Obsidian Modal Veil -->
+<div class="fixed inset-0 z-40 bg-black/80 backdrop-blur-md transition-opacity"></div>
+<!-- ========================================================================= -->
+<!-- MODAL DIALOG CONTAINER: LIVE MERKLE TREE PROOF VERIFIER -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 z-50 overflow-y-auto custom-scrollbar flex items-center justify-center p-4 sm:p-6 lg:p-8">
+<div class="relative w-full max-w-5xl bg-surface-container-lowest border border-primary/30 rounded-xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] overflow-hidden gold-glow my-auto">
+<!-- Ambient Golden Radial Wash in Modal Header -->
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -right-32 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- MODAL HEADER -->
+<div class="relative px-6 py-6 border-b border-outline-variant/40 bg-surface-container-lowest/80 backdrop-blur-md flex items-start justify-between gap-4">
+<div class="space-y-2">
+<!-- Badges Cluster -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-label-sm font-semibold tracking-wider uppercase bg-primary/10 border border-primary/40 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+              Live Merkle Tree Proof Verifier
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-label-sm font-semibold tracking-wider uppercase bg-[rgba(95,196,144,0.08)] border border-[rgba(95,196,144,0.3)] text-[#5FC490]">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+              Node Quorum: 32/32 Synced
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-label-sm font-semibold tracking-wider uppercase bg-[rgba(214,178,94,0.08)] border border-[rgba(214,178,94,0.3)] text-secondary">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+              Zero Knowledge Proof Active
+            </span>
+</div>
+<!-- Titles -->
+<div class="pt-1">
+<h2 class="text-headline-lg md:text-headline-xl font-headline-lg text-on-surface tracking-tight">
+              Verifikasi Independen Rantai Merkle &amp; Hash Konsensus
+            </h2>
+<p class="text-body-sm font-body-sm text-outline max-w-3xl pt-1">
+              Alat verifikasi kriptografis mandiri untuk membuktikan integritas matematis blok #849,201 tanpa bergantung pada server Mose (Zero-Trust Cryptographic Proof).
+            </p>
+</div>
+</div>
+<!-- Close Button -->
+<button aria-label="Tutup Modal" class="text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 p-2 rounded-lg flex items-center justify-center shrink-0 border border-transparent hover:border-outline-variant/30" type="button">
+<span class="material-symbols-outlined text-2xl leading-none">close</span>
+</button>
+</div>
+<!-- MODAL SCROLLABLE BODY -->
+<div class="px-6 py-6 space-y-6 max-h-[calc(86vh-170px)] overflow-y-auto custom-scrollbar">
+<!-- PANEL 1: INPUT & HASH VERIFICATION -->
+<div class="p-5 rounded-xl bg-[#0c0c0c] border border-outline-variant/40 space-y-4">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Merkle Root Input Field -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-base">account_tree</span>
+                  Root Hash Merkle (Blok #849,201)
+                </label>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container text-primary border border-outline-variant/30">Valid SHA-384</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full bg-[#141414] border border-outline-variant text-on-surface font-mono text-[12px] rounded-lg px-3.5 py-2.5 pr-10 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 selection:bg-primary/20" readonly="" type="text" value="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"/>
+<button class="absolute right-2 p-1.5 text-outline hover:text-primary transition-colors" title="Salin Root Hash">
+<span class="material-symbols-outlined text-base">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Target Transaction ID Field -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-base">fingerprint</span>
+                  Target Transaction ID (Leaf H_0)
+                </label>
+<span class="text-[11px] font-sans px-2 py-0.5 rounded bg-[rgba(226,119,109,0.1)] text-[#E2776D] border border-[rgba(226,119,109,0.3)]">Revocation Event</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full bg-[#141414] border border-outline-variant text-on-surface font-mono text-[12px] rounded-lg px-3.5 py-2.5 pr-10 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40" readonly="" type="text" value="tx_worm_rev_8942_a9c04f8e71bd9823e41"/>
+<button class="absolute right-2 p-1.5 text-outline hover:text-primary transition-colors" title="Lihat Payload Transaksi">
+<span class="material-symbols-outlined text-base">data_object</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Execution Bar & Computation Status -->
+<div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<div class="w-7 h-7 rounded-full bg-[rgba(95,196,144,0.15)] text-[#5FC490] flex items-center justify-center shrink-0 border border-[rgba(95,196,144,0.4)]">
+<span class="material-symbols-outlined text-base font-bold">verified</span>
+</div>
+<div class="leading-tight">
+<span class="font-label-md text-label-md text-[#5FC490] font-semibold block">Status: 100% Cocok (Bit-Exact Match)</span>
+<span class="font-mono text-[11px] text-outline">Kalkulasi 4-Layer Merkle Inclusion Path Selesai dalam 0.42 ms</span>
+</div>
+</div>
+<button class="w-full sm:w-auto px-4 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md border border-outline-variant rounded-lg transition-all flex items-center justify-center gap-2 hover:border-primary/50" type="button">
+<span class="material-symbols-outlined text-base text-primary">sync</span>
+              Jalankan Komputasi Merkle Path (Recompute Proof)
+            </button>
+</div>
+</div>
+<!-- PANEL 2: INTERACTIVE MERKLE TREE GRAPH & AUDIT PATH -->
+<div class="p-6 rounded-xl bg-[#0c0c0c] border border-outline-variant/40 space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schema</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Merkle Tree Proof Tree &amp; Audit Path</h3>
+</div>
+<div class="flex items-center gap-4 text-label-sm font-mono text-[11px]">
+<span class="flex items-center gap-1.5 text-[#5FC490]">
+<span class="w-2.5 h-0.5 bg-[#5FC490]"></span> Verified Proof Path
+              </span>
+<span class="flex items-center gap-1.5 text-primary">
+<span class="w-2 h-2 rounded-full border border-primary bg-primary/20"></span> Target Leaf
+              </span>
+<span class="flex items-center gap-1.5 text-outline">
+<span class="w-2 h-2 rounded-full border border-outline-variant"></span> Sibling Branch
+              </span>
+</div>
+</div>
+<!-- Tree Graphic Container -->
+<div class="relative overflow-x-auto custom-scrollbar py-2">
+<div class="min-w-[760px] flex flex-col items-center space-y-6">
+<!-- ROOT NODE (Level 0) -->
+<div class="flex flex-col items-center z-10">
+<div class="relative px-6 py-3 rounded-lg bg-surface border-2 border-primary/80 shadow-[0_0_20px_rgba(214,178,94,0.25)] text-center group cursor-pointer">
+<div class="text-[10px] font-mono tracking-widest text-primary font-bold uppercase mb-0.5 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-xs">key</span>
+                    Root Hash (Blok #849,201)
+                  </div>
+<div class="font-mono text-xs text-on-surface font-semibold">
+                    0xe3b0...b855
+                  </div>
+<div class="text-[10px] font-sans text-outline mt-0.5">Merkle State: Finalized &amp; Non-Repudiated</div>
+<!-- Active Indicator Pip -->
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary border-2 border-surface"></div>
+</div>
+</div>
+<!-- CONNECTING SVG LINES (Level 0 to Level 1) -->
+<div class="w-full max-w-[540px] h-10 -my-2 flex justify-center">
+<svg class="w-full h-full" fill="none" viewbox="0 0 540 40">
+<!-- Left Path to H_L1_Left (Verified Green) -->
+<path class="proof-tree-line" d="M 270 0 L 270 12 L 135 28 L 135 40" stroke="#5FC490" stroke-width="2"></path>
+<!-- Right Path to H_L1_Right (Muted) -->
+<path d="M 270 0 L 270 12 L 405 28 L 405 40" stroke="#4d4638" stroke-dasharray="3 3" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- INTERMEDIATE BRANCH NODES (Level 1) -->
+<div class="w-full max-w-[620px] grid grid-cols-2 gap-16 z-10">
+<!-- Left Branch: H_L1_Left (Part of audit path) -->
+<div class="flex flex-col items-center">
+<div class="w-full p-3 rounded-lg bg-surface border border-[#5FC490]/60 bg-gradient-to-b from-[#5FC490]/10 to-transparent text-center">
+<div class="flex items-center justify-center gap-1 text-[10px] font-mono uppercase text-[#5FC490] font-semibold">
+<span class="material-symbols-outlined text-xs">merge_type</span>
+                      H_L1_Left = SHA384(H_0 + H_1)
+                    </div>
+<div class="font-mono text-[11px] text-on-surface mt-1">0x7c41...982f</div>
+<div class="text-[10px] font-mono text-[#5FC490] mt-0.5">Audited Inclusion Hash</div>
+</div>
+</div>
+<!-- Right Branch: H_L1_Right (Consensus Sibling) -->
+<div class="flex flex-col items-center">
+<div class="w-full p-3 rounded-lg bg-surface border border-outline-variant/50 text-center opacity-85">
+<div class="flex items-center justify-center gap-1 text-[10px] font-mono uppercase text-outline">
+                      H_L1_Right = SHA384(H_2 + H_3)
+                    </div>
+<div class="font-mono text-[11px] text-on-surface-variant mt-1">0x2a91...fd3c</div>
+<div class="text-[10px] font-mono text-outline mt-0.5">Sibling Subtree (External Quorum)</div>
+</div>
+</div>
+</div>
+<!-- CONNECTING SVG LINES (Level 1 to Leaf Nodes) -->
+<div class="w-full max-w-[700px] h-10 -my-2 flex justify-between px-16">
+<!-- Left Subtree Lines -->
+<svg class="w-[240px] h-full" fill="none" viewbox="0 0 240 40">
+<!-- To H_0 (Target - Verified) -->
+<path class="proof-tree-line" d="M 120 0 L 120 12 L 60 28 L 60 40" stroke="#5FC490" stroke-width="2"></path>
+<!-- To H_1 (Sibling) -->
+<path d="M 120 0 L 120 12 L 180 28 L 180 40" stroke="#4d4638" stroke-dasharray="3 3" stroke-width="1.5"></path>
+</svg>
+<!-- Right Subtree Lines -->
+<svg class="w-[240px] h-full" fill="none" viewbox="0 0 240 40">
+<!-- To H_2 -->
+<path d="M 120 0 L 120 12 L 60 28 L 60 40" stroke="#4d4638" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<!-- To H_3 -->
+<path d="M 120 0 L 120 12 L 180 28 L 180 40" stroke="#4d4638" stroke-dasharray="3 3" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- LEAF NODES (Level 2) -->
+<div class="w-full grid grid-cols-4 gap-3 z-10">
+<!-- LEAF H_0 (Target Event - Highlight Gold/Green) -->
+<div class="p-3 rounded-lg bg-surface border-2 border-primary bg-gradient-to-br from-primary/15 via-transparent to-transparent flex flex-col justify-between shadow-lg">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-mono font-bold text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> H_0 [TARGET]
+                      </span>
+<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-primary/20 text-primary">Leaf Hash</span>
+</div>
+<div class="text-[11px] font-sans font-semibold text-on-surface line-clamp-2">
+                      Pencabutan Kunci API Sotheby's Geneva
+                    </div>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/30 font-mono text-[10px] text-outline truncate">
+                    0x8942...9823e41
+                  </div>
+</div>
+<!-- LEAF H_1 (Sibling Hash: Otorisasi Danur Wibawa) -->
+<div class="p-3 rounded-lg bg-surface border border-outline-variant hover:border-outline transition-colors flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-mono text-outline">H_1 [SIBLING]</span>
+<span class="text-[9px] font-mono px-1 rounded bg-surface-container text-outline">Biometric</span>
+</div>
+<div class="text-[11px] font-sans text-on-surface-variant line-clamp-2">
+                      Otorisasi Danur Wibawa (Signed Signature)
+                    </div>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/30 font-mono text-[10px] text-outline truncate">
+                    0x4f12...0183b6c
+                  </div>
+</div>
+<!-- LEAF H_2 (Hardware Attestation) -->
+<div class="p-3 rounded-lg bg-surface border border-outline-variant hover:border-outline transition-colors flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-mono text-outline">H_2 [EVIDENCE]</span>
+<span class="text-[9px] font-mono px-1 rounded bg-surface-container text-outline">FIPS 140-3</span>
+</div>
+<div class="text-[11px] font-sans text-on-surface-variant line-clamp-2">
+                      Hardware Attestation YubiKey 5 Secure Enclave
+                    </div>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/30 font-mono text-[10px] text-outline truncate">
+                    0xd09a...710a822
+                  </div>
+</div>
+<!-- LEAF H_3 (BFT Quorum Signatures) -->
+<div class="p-3 rounded-lg bg-surface border border-outline-variant hover:border-outline transition-colors flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-mono text-outline">H_3 [CONSENSUS]</span>
+<span class="text-[9px] font-mono px-1 rounded bg-surface-container text-outline">Quorum</span>
+</div>
+<div class="text-[11px] font-sans text-on-surface-variant line-clamp-2">
+                      Network BFT Quorum Signatures (32 Nodes)
+                    </div>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant/30 font-mono text-[10px] text-outline truncate">
+                    0xbb19...f726a11
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PANEL 3: MULTI-REGION NODE CONSENSUS CHECK -->
+<div class="p-5 rounded-xl bg-[#0c0c0c] border border-outline-variant/40 space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-xl">hub</span>
+                Verifikasi Multi-Node Eksternal (Multi-Region Consensus Check)
+              </h3>
+<p class="text-body-sm font-body-sm text-outline">
+                Pengecekan desentralisasi independen terhadap hash state blok #849,201 di 4 yurisdiksi berdaulat.
+              </p>
+</div>
+<span class="text-[11px] font-mono text-primary bg-primary/10 border border-primary/30 px-2.5 py-1 rounded">
+              BFT_ROUND: #4,119,002
+            </span>
+</div>
+<!-- Nodes Table Container -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left font-sans text-body-sm">
+<thead>
+<tr class="border-b border-outline-variant/40 text-[11px] font-label-sm uppercase tracking-wider text-outline">
+<th class="pb-3 pl-3">Entitas Node &amp; Lokasi</th>
+<th class="pb-3">Protokol &amp; Endpoint IP</th>
+<th class="pb-3">Latensi RTT</th>
+<th class="pb-3">Merkle State Integrity</th>
+<th class="pb-3 text-right pr-3">Status Verifikasi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#1c1b1b]">
+<!-- Row 1: Geneva -->
+<tr class="hover:bg-[#141414] transition-colors">
+<td class="py-3 pl-3">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-[#5FC490]"></span>
+<div>
+<div class="font-medium text-on-surface">Geneva Escrow Node</div>
+<div class="text-[11px] text-outline">Swiss Confederation (CH)</div>
+</div>
+</div>
+</td>
+<td class="py-3 font-mono text-[12px] text-on-surface-variant">
+                    178.197.234.12:8443
+                  </td>
+<td class="py-3 font-mono text-[12px] text-[#5FC490]">
+                    12ms
+                  </td>
+<td class="py-3 font-mono text-[11px] text-outline">
+                    SHA384_MATCH [0xe3b0...b855]
+                  </td>
+<td class="py-3 text-right pr-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-[rgba(95,196,144,0.1)] border border-[rgba(95,196,144,0.3)] text-[#5FC490]">
+<span class="material-symbols-outlined text-xs">verified_user</span> VERIFIED &amp; SEALED
+                    </span>
+</td>
+</tr>
+<!-- Row 2: Frankfurt -->
+<tr class="hover:bg-[#141414] transition-colors">
+<td class="py-3 pl-3">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-[#5FC490]"></span>
+<div>
+<div class="font-medium text-on-surface">Frankfurt Financial Node</div>
+<div class="text-[11px] text-outline">Germany (DE)</div>
+</div>
+</div>
+</td>
+<td class="py-3 font-mono text-[12px] text-on-surface-variant">
+                    185.220.101.5:8443
+                  </td>
+<td class="py-3 font-mono text-[12px] text-[#5FC490]">
+                    14ms
+                  </td>
+<td class="py-3 font-mono text-[11px] text-outline">
+                    SHA384_MATCH [0xe3b0...b855]
+                  </td>
+<td class="py-3 text-right pr-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-[rgba(95,196,144,0.1)] border border-[rgba(95,196,144,0.3)] text-[#5FC490]">
+<span class="material-symbols-outlined text-xs">verified_user</span> VERIFIED &amp; SEALED
+                    </span>
+</td>
+</tr>
+<!-- Row 3: Singapore -->
+<tr class="hover:bg-[#141414] transition-colors">
+<td class="py-3 pl-3">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-[#5FC490]"></span>
+<div>
+<div class="font-medium text-on-surface">Singapore CDN Hub</div>
+<div class="text-[11px] text-outline">Republic of Singapore (SG)</div>
+</div>
+</div>
+</td>
+<td class="py-3 font-mono text-[12px] text-on-surface-variant">
+                    103.21.244.18:8443
+                  </td>
+<td class="py-3 font-mono text-[12px] text-[#5FC490]">
+                    3ms
+                  </td>
+<td class="py-3 font-mono text-[11px] text-outline">
+                    SHA384_MATCH [0xe3b0...b855]
+                  </td>
+<td class="py-3 text-right pr-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-[rgba(95,196,144,0.1)] border border-[rgba(95,196,144,0.3)] text-[#5FC490]">
+<span class="material-symbols-outlined text-xs">verified_user</span> VERIFIED &amp; SEALED
+                    </span>
+</td>
+</tr>
+<!-- Row 4: Tokyo -->
+<tr class="hover:bg-[#141414] transition-colors">
+<td class="py-3 pl-3">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-[#5FC490]"></span>
+<div>
+<div class="font-medium text-on-surface">Tokyo Audit Enclave</div>
+<div class="text-[11px] text-outline">Japan (JP)</div>
+</div>
+</div>
+</td>
+<td class="py-3 font-mono text-[12px] text-on-surface-variant">
+                    133.242.18.9:8443
+                  </td>
+<td class="py-3 font-mono text-[12px] text-[#5FC490]">
+                    21ms
+                  </td>
+<td class="py-3 font-mono text-[11px] text-outline">
+                    SHA384_MATCH [0xe3b0...b855]
+                  </td>
+<td class="py-3 text-right pr-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-[rgba(95,196,144,0.1)] border border-[rgba(95,196,144,0.3)] text-[#5FC490]">
+<span class="material-symbols-outlined text-xs">verified_user</span> VERIFIED &amp; SEALED
+                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- PANEL 4: CLI AUDITOR SNIPPET & TERMINAL -->
+<div class="p-5 rounded-xl bg-[#0c0c0c] border border-outline-variant/40 space-y-3">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">terminal</span>
+              Verifikasi Lokal Mandiri via Shell Kriptografis (Zero-Dependency CLI)
+            </label>
+<span class="text-[11px] font-mono text-outline">RFC 6962 Standard Compliant</span>
+</div>
+<div class="relative bg-[#050505] border border-[#222222] rounded-lg p-4 font-mono text-[12px] text-on-surface flex items-center justify-between gap-4 overflow-x-auto custom-scrollbar">
+<div class="flex items-center gap-3">
+<span class="text-primary select-none">$</span>
+<span class="text-secondary selection:bg-primary/30">
+                curl -s https://audit.mose-official.space/proof/849201.json | jq . | openssl dgst -sha384
+              </span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-sans text-[11px] border border-outline-variant/50 transition-colors flex items-center gap-1.5" onclick="navigator.clipboard?.writeText('curl -s https://audit.mose-official.space/proof/849201.json | jq . | openssl dgst -sha384')" type="button">
+<span class="material-symbols-outlined text-xs text-primary">content_copy</span>
+                Salin Perintah CLI
+              </button>
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-sans text-[11px] border border-outline-variant/50 transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-xs text-secondary">download</span>
+                Unduh Bukti Merkle (.json)
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL FOOTER -->
+<div class="px-6 py-4 border-t border-outline-variant/40 bg-surface-container-lowest/95 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-outline text-body-sm font-body-sm text-center sm:text-left">
+<span class="material-symbols-outlined text-primary text-lg">gavel</span>
+<span>Kriptografi diverifikasi oleh standar RFC 6962 &amp; RFC 8785. Seluruh bukti dapat diajukan langsung sebagai alat bukti hukum sah.</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto shrink-0 justify-end">
+<button class="px-5 py-2.5 rounded-lg border border-outline-variant/70 text-on-surface hover:text-primary hover:border-primary/50 hover:bg-surface-container transition-all font-label-md text-label-md cursor-pointer" type="button">
+            Tutup
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-[#15120A] font-semibold transition-all duration-200 shadow-[0_0_18px_rgba(214,178,94,0.3)] hover:shadow-[0_0_24px_rgba(214,178,94,0.5)] flex items-center gap-2 font-label-md text-label-md cursor-pointer" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Unduh Sertifikat Verifikasi Merkle (.PDF)
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Subtle haptic ripple / feedback simulator
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          this.style.transform = 'scale(1)';
+        }, 120);
+      });
+    });
+  </script>
+</body></html>

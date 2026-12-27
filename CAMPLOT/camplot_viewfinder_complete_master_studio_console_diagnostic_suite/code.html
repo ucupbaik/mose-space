@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Viewfinder | Master Studio Console</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#f2b64f",
+            "on-primary-container": "#6a4800",
+            "surface-container": "#201f22",
+            "on-secondary-fixed-variant": "#005236",
+            "optic-white": "#F1EEE6",
+            "surface": "#131315",
+            "tertiary-fixed": "#acedff",
+            "on-background": "#e5e1e4",
+            "surface-element": "#18181B",
+            "surface-variant": "#353437",
+            "on-tertiary-container": "#005766",
+            "on-primary-fixed": "#281900",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#002113",
+            "on-tertiary-fixed": "#001f26",
+            "tertiary-container": "#43d1f0",
+            "inverse-primary": "#7f5700",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#d4c4b0",
+            "primary-fixed": "#ffdead",
+            "surface-container-lowest": "#0e0e10",
+            "on-primary": "#432c00",
+            "telemetry-text": "#A5A29B",
+            "surface-dim": "#131315",
+            "outline-variant": "#504536",
+            "secondary-fixed-dim": "#4edea3",
+            "tally-rec": "#EF4444",
+            "primary-fixed-dim": "#f9bc54",
+            "tertiary": "#96e9ff",
+            "surface-container-low": "#1c1b1e",
+            "on-secondary-container": "#00311f",
+            "tertiary-fixed-dim": "#4cd7f6",
+            "surface-bright": "#39393b",
+            "primary": "#ffd698",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#604100",
+            "surface-container-highest": "#353437",
+            "inverse-surface": "#e5e1e4",
+            "secondary-container": "#00a572",
+            "surface-tint": "#f9bc54",
+            "on-tertiary-fixed-variant": "#004e5c",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#2a2a2c",
+            "background": "#131315",
+            "amber-glow": "#F59E0B",
+            "on-surface": "#e5e1e4",
+            "surface-panel": "#101014",
+            "border-active": "#3F3F46",
+            "secondary": "#4edea3",
+            "outline": "#9c8f7c",
+            "on-secondary": "#003824",
+            "on-tertiary": "#003640",
+            "amber-dim": "#D97706",
+            "surface-base": "#08080A",
+            "secondary-fixed": "#6ffbbe",
+            "border-subtle": "#27272A",
+            "inverse-on-surface": "#313032"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "gutter-mobile": "0.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "0.75rem",
+            "space-lg": "1.25rem",
+            "gutter": "0.75rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "label-telemetry-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Geist"],
+            "headline-md": ["Space Grotesk"],
+            "timecode": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-telemetry-lg": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"],
+            "body-md": ["Geist"]
+          },
+          "fontSize": {
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-telemetry-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-telemetry-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Technical Grid Lines & HUD Crosshairs */
+    .cinema-crosshair::before, .cinema-crosshair::after {
+      content: '';
+      position: absolute;
+      background-color: rgba(242, 182, 79, 0.45);
+    }
+    .cinema-crosshair::before {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+    .cinema-crosshair::after {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+    }
+
+    /* Custom Scrollbar for Studio Console */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f2b64f;
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-optic-white min-h-screen flex flex-col font-body-md selection:bg-primary selection:text-on-primary antialiased overflow-x-hidden">
+<!-- ========================================================================= -->
+<!-- 1. SHARED COMPONENT: TopNavBar (Web Header Source of Truth)              -->
+<!-- ========================================================================= -->
+<header class="bg-surface-panel border-b border-border-subtle sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Brand & Product Identity -->
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-surface-base border border-amber-glow/50 flex items-center justify-center shadow-[0_0_10px_rgba(245,158,11,0.25)] group-hover:border-amber-glow transition-all">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">camera</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-optic-white tracking-tight">CamPlot</span>
+</a>
+<div class="hidden lg:flex items-center gap-2 px-2.5 py-0.5 rounded bg-surface-base border border-border-subtle">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-telemetry-sm text-label-telemetry-sm text-secondary uppercase">PRO v3.8 / 23.976fps GENLOCK</span>
+</div>
+</div>
+<!-- Navigation Links from JSON -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-telemetry-text font-label-telemetry-sm tracking-widest uppercase hover:text-optic-white pb-1 transition-colors" href="#">Creator</a>
+<!-- ACTIVE MATCH: Viewfinder -->
+<a class="text-primary border-b-2 border-primary font-label-telemetry-sm tracking-widest uppercase pb-1 flex items-center gap-1.5" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Viewfinder
+        </a>
+<a class="text-telemetry-text font-label-telemetry-sm tracking-widest uppercase hover:text-optic-white pb-1 transition-colors" href="#">Calculators</a>
+<a class="text-telemetry-text font-label-telemetry-sm tracking-widest uppercase hover:text-optic-white pb-1 transition-colors" href="#">Pricing</a>
+</nav>
+<!-- Trailing Actions from JSON -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-1 border-r border-border-subtle pr-3">
+<button class="w-8 h-8 rounded flex items-center justify-center text-telemetry-text hover:text-amber-glow hover:border-border-active transition-colors duration-150" title="Videocam Stream">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-telemetry-text hover:text-amber-glow hover:border-border-active transition-colors duration-150" title="Tune Console">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<a class="text-telemetry-text hover:text-optic-white font-label-telemetry-sm tracking-widest uppercase px-3 py-1.5 transition-colors" href="#">
+          Sign In
+        </a>
+<button class="bg-primary-container text-on-primary-container font-headline-md text-body-sm font-semibold px-3.5 py-1.5 rounded hover:bg-amber-glow active:scale-[0.98] transition-all duration-150 flex items-center gap-1.5 shadow-[0_0_12px_rgba(242,182,79,0.3)]">
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+<span>Launch Studio</span>
+</button>
+</div>
+</div>
+<!-- Live Telemetry Sub-Strip (Clinical Mission Bar) -->
+<div class="bg-surface-base border-t border-border-subtle/80 px-6 py-1.5 overflow-x-auto text-label-telemetry-sm font-label-telemetry-sm flex items-center justify-between text-telemetry-text gap-6 select-none">
+<div class="flex items-center gap-4 shrink-0">
+<span class="flex items-center gap-1.5 text-optic-white">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-secondary font-bold">ONLINE</span>
+<span class="text-border-active">|</span>
+<span class="text-primary">PROJECT:</span> Dune Part II - Arrakis Scout
+        </span>
+<span class="text-border-subtle">|</span>
+<span class="text-optic-white font-mono bg-surface-element px-2 py-0.5 rounded border border-border-subtle">
+          CAM A: ARRI Alexa 35 (4.6K 3:2 Open Gate) + Cooke /i S35 Prime 35mm T2.0
+        </span>
+</div>
+<div class="flex items-center gap-5 shrink-0 text-telemetry-text">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">location_on</span> 30.16° N, 35.43° E (Wadi Rum)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-tertiary">explore</span> HDG: 248° WSW</span>
+<span class="flex items-center gap-1 text-primary-container"><span class="material-symbols-outlined text-[14px]">sunny</span> SUN: 16.8° (Golden Hr 18:24)</span>
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">battery_charging_full</span> 94%</span>
+<span class="flex items-center gap-1 text-optic-white"><span class="material-symbols-outlined text-[14px]">hard_drive</span> 482 GB AVAIL</span>
+<div class="flex items-center bg-surface-element border border-border-subtle rounded p-0.5">
+<button class="px-1.5 py-0.2 text-[10px] bg-primary text-surface-base font-bold rounded">FT/IN</button>
+<button class="px-1.5 py-0.2 text-[10px] text-telemetry-text hover:text-optic-white">METRIC</button>
+</div>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE CONSOLE: Bento Multi-Bay Architecture                     -->
+<!-- ========================================================================= -->
+<main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 flex flex-col gap-6">
+<!-- Top Grid: Left Deck (5 Operational Modes) + Core Optical Viewport -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- ===================================================================== -->
+<!-- SECTION 2: Left Operational Modes Deck (5 Modes with Active States)   -->
+<!-- ===================================================================== -->
+<div class="lg:col-span-3 flex flex-col gap-3 order-2 lg:order-1">
+<!-- Deck Master Header -->
+<div class="bg-surface-panel p-3 rounded-lg border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">layers</span>
+<span class="font-headline-md text-body-sm font-semibold tracking-wide uppercase text-optic-white">Working Modes</span>
+</div>
+<span class="text-[10px] font-label-telemetry-sm bg-surface-element px-2 py-0.5 rounded text-telemetry-text border border-border-subtle">5 ENGINES</span>
+</div>
+<!-- 1. Photo Mode (Home - ACTIVE) -->
+<div class="bg-surface-panel border-2 border-primary rounded-lg p-3.5 relative overflow-hidden shadow-[0_0_15px_rgba(242,182,79,0.15)] transition-all cursor-pointer">
+<div class="absolute top-0 right-0 bg-primary text-surface-base font-label-telemetry-sm text-[9px] font-bold px-2 py-0.5 rounded-bl">
+            ACTIVE / HOME
+          </div>
+<div class="flex items-center gap-2.5 mb-2">
+<div class="w-7 h-7 rounded bg-primary/20 border border-primary flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-bold text-optic-white">Photo Mode</h3>
+<p class="font-label-telemetry-sm text-[10px] text-telemetry-text">Cinematic RAW + Metal Preview</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-1.5 text-[11px] font-label-telemetry-sm pt-1 border-t border-border-subtle">
+<span class="text-telemetry-text">GPU Ladder: <strong class="text-optic-white">90s Bulb</strong></span>
+<span class="text-telemetry-text">DOF Engine: <strong class="text-primary">T2.0 Active</strong></span>
+<span class="text-telemetry-text">Focus Lock: <strong class="text-secondary">LiDAR Sync</strong></span>
+<span class="text-telemetry-text">Aspect Crop: <strong class="text-optic-white">2.39:1 Scope</strong></span>
+</div>
+</div>
+<!-- 2. Video Recording Mode -->
+<div class="bg-surface-panel border border-border-subtle hover:border-border-active rounded-lg p-3.5 transition-all cursor-pointer group">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-element border border-border-subtle group-hover:border-tally-rec flex items-center justify-center text-tally-rec">
+<span class="material-symbols-outlined text-[16px]">videocam</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-semibold text-optic-white group-hover:text-primary transition-colors">Video Recording</h3>
+<p class="font-label-telemetry-sm text-[10px] text-telemetry-text">Apple Log 2 10-bit Metal Pipe</p>
+</div>
+</div>
+<span class="w-2 h-2 rounded-full bg-tally-rec/60 group-hover:bg-tally-rec"></span>
+</div>
+<div class="text-[10px] font-label-telemetry-sm text-telemetry-text flex justify-between pt-1 border-t border-border-subtle">
+<span>23.976 NTSC • 172.8° Angle</span>
+<span class="text-secondary">Cine Stab ON</span>
+</div>
+</div>
+<!-- 3. Exposure Meter Mode -->
+<div class="bg-surface-panel border border-border-subtle hover:border-border-active rounded-lg p-3.5 transition-all cursor-pointer group">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-element border border-border-subtle group-hover:border-amber-glow flex items-center justify-center text-amber-glow">
+<span class="material-symbols-outlined text-[16px]">exposure</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-semibold text-optic-white group-hover:text-primary transition-colors">4-Gear Exposure</h3>
+<p class="font-label-telemetry-sm text-[10px] text-telemetry-text">Priority Cascade Interlock</p>
+</div>
+</div>
+<span class="font-label-telemetry-sm text-[10px] bg-surface-element px-1.5 py-0.5 rounded text-primary">±0.0 EV</span>
+</div>
+<div class="text-[10px] font-label-telemetry-sm text-telemetry-text flex justify-between pt-1 border-t border-border-subtle">
+<span>ISO • IRIS • SHUTTER • ND</span>
+<span class="text-optic-white">Narrow Spot 2°</span>
+</div>
+</div>
+<!-- 4. LiDAR Groundplan RoomPlan Scanner -->
+<div class="bg-surface-panel border border-border-subtle hover:border-border-active rounded-lg p-3.5 transition-all cursor-pointer group">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-element border border-border-subtle group-hover:border-tertiary flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-semibold text-optic-white group-hover:text-primary transition-colors">LiDAR RoomPlan</h3>
+<p class="font-label-telemetry-sm text-[10px] text-telemetry-text">2D Plan &amp; 3D USDZ Mesh Sync</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[14px] text-tertiary">radar</span>
+</div>
+<div class="text-[10px] font-label-telemetry-sm text-telemetry-text flex justify-between pt-1 border-t border-border-subtle">
+<span>17′1″ × 9′9″ Ruled</span>
+<span class="text-tertiary">6 Walls Detected</span>
+</div>
+</div>
+<!-- 5. Monitor Calibrator Mode -->
+<div class="bg-surface-panel border border-border-subtle hover:border-border-active rounded-lg p-3.5 transition-all cursor-pointer group">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface-element border border-border-subtle group-hover:border-secondary flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-semibold text-optic-white group-hover:text-primary transition-colors">Monitor Calibrator</h3>
+<p class="font-label-telemetry-sm text-[10px] text-telemetry-text">2-Point D65 / Rec.709 Trims</p>
+</div>
+</div>
+<span class="font-label-telemetry-sm text-[10px] text-secondary">6-Val SmallHD</span>
+</div>
+<div class="text-[10px] font-label-telemetry-sm text-telemetry-text flex justify-between pt-1 border-t border-border-subtle">
+<span>RGB Gain: ±0.0</span>
+<span class="text-optic-white">RGB Lift: ±0.0</span>
+</div>
+</div>
+<!-- Quick Scout Presets & Storage Widget -->
+<div class="bg-surface-element p-3 rounded-lg border border-border-subtle text-body-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-telemetry-sm text-telemetry-text uppercase text-[10px]">Saved Scout Takes</span>
+<span class="text-primary font-label-telemetry-sm text-[10px]">42 Frames</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5">
+<div class="aspect-square bg-surface-base rounded border border-border-subtle flex flex-col items-center justify-center p-1 text-center">
+<span class="font-label-telemetry-sm text-[9px] text-primary">SC_01</span>
+<span class="text-[8px] text-telemetry-text">35mm</span>
+</div>
+<div class="aspect-square bg-surface-base rounded border border-border-subtle flex flex-col items-center justify-center p-1 text-center">
+<span class="font-label-telemetry-sm text-[9px] text-primary">SC_02</span>
+<span class="text-[8px] text-telemetry-text">50mm</span>
+</div>
+<div class="aspect-square bg-surface-base rounded border border-border-subtle flex flex-col items-center justify-center p-1 text-center">
+<span class="font-label-telemetry-sm text-[9px] text-primary">SC_03</span>
+<span class="text-[8px] text-telemetry-text">24mm</span>
+</div>
+<div class="aspect-square bg-surface-base rounded border border-border-subtle flex flex-col items-center justify-center p-1 text-center hover:border-amber-glow cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-primary">add_to_photos</span>
+<span class="text-[8px] text-telemetry-text">New List</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- SECTION 3: Central Cinema Optical Viewfinder Viewport                  -->
+<!-- ===================================================================== -->
+<div class="lg:col-span-9 flex flex-col gap-3 order-1 lg:order-2">
+<!-- Viewport Container with Optical Screen Frame -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-3 flex flex-col gap-3">
+<!-- Top Interactive Viewfinder HUD Bar -->
+<div class="grid grid-cols-2 md:grid-cols-6 gap-2 bg-surface-base p-2.5 rounded border border-border-subtle font-label-telemetry-sm text-[11px]">
+<!-- Scannable Readouts -->
+<div class="flex flex-col border-r border-border-subtle pr-2">
+<span class="text-telemetry-text text-[9px] uppercase tracking-wider">Target EV</span>
+<span class="text-primary font-bold text-[13px] flex items-center justify-between">
+                12.4 EV <span class="material-symbols-outlined text-[13px] text-secondary">lock</span>
+</span>
+</div>
+<div class="flex flex-col border-r border-border-subtle pr-2">
+<span class="text-telemetry-text text-[9px] uppercase tracking-wider">Photosite ISO</span>
+<span class="text-optic-white font-bold text-[13px]">800 Base EI</span>
+</div>
+<div class="flex flex-col border-r border-border-subtle pr-2">
+<span class="text-telemetry-text text-[9px] uppercase tracking-wider">Cine Shutter</span>
+<span class="text-optic-white font-bold text-[13px]">180.0° (1/48s)</span>
+</div>
+<div class="flex flex-col border-r border-border-subtle pr-2">
+<span class="text-telemetry-text text-[9px] uppercase tracking-wider">Aperture / DOF</span>
+<span class="text-primary font-bold text-[13px]">T2.0 (Rendered)</span>
+</div>
+<div class="flex flex-col border-r border-border-subtle pr-2">
+<span class="text-telemetry-text text-[9px] uppercase tracking-wider">White Balance</span>
+<span class="text-optic-white font-bold text-[13px]">5600K (+2 Tint)</span>
+</div>
+<div class="flex flex-col justify-center">
+<span class="text-telemetry-text text-[9px] uppercase tracking-wider">Anamorphic De-Squeeze</span>
+<span class="text-secondary font-bold text-[13px] flex items-center gap-1">
+                2.0x SCOPE <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</span>
+</div>
+</div>
+<!-- THE OPTICAL CANVAS: Exact 2.39:1 Aspect Scope Viewport -->
+<div class="relative w-full aspect-[2.39/1] bg-surface-base rounded overflow-hidden border border-border-active shadow-2xl flex items-center justify-center select-none group">
+<!-- Real Scout Scenery Mock with Warm Cinema Golden-Hour Grade -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Vast cinematic sweeping desert landscape of Wadi Rum with towering red sandstone formations during dramatic golden hour. Deep amber sunlight cascades across sand ripples creating cinematic chiaroscuro and atmospheric haze. High-end film grain and anamorphic horizontal flare rendering in an Arrakis sci-fi aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTCwJXaErVNk2M6HecYNF15-BwM4NJecuI1cbjP9sqz_sjl0oToV_bNaK9s-uwUywIHkAeFKkRKbAEXQnKrcbAtn86rjw3Xh5eJOydsCfVOuMurQBKHSxnmXt3aZTGSAkXcGpgYE_hC3Chtg-oephO5gVwqpeIH44Q7Ul7zbainK9B7stYrQgNjv4rgim6LAvDUKVqRqjPMvy2-JLy0hoJ7u2U9pgqCSZUhysc6rHeFqrg1OdF-_iY')">
+<!-- Dark Cinematic Atmosphere Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-base/80 via-transparent to-surface-base/70"></div>
+</div>
+<!-- Optical Grid & Masking (50% Outer Shading Mask for 2.39:1 framing) -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- Thirds Grid lines (Crisp 1px dotted) -->
+<div class="absolute inset-0 grid grid-cols-3 grid-rows-3">
+<div class="border-r border-b border-amber-glow/20"></div>
+<div class="border-r border-b border-amber-glow/20"></div>
+<div class="border-b border-amber-glow/20"></div>
+<div class="border-r border-b border-amber-glow/20"></div>
+<div class="border-r border-b border-amber-glow/20"></div>
+<div class="border-b border-amber-glow/20"></div>
+<div class="border-r border-amber-glow/20"></div>
+<div class="border-r border-amber-glow/20"></div>
+<div></div>
+</div>
+<!-- Scope Frame Edges & Corner Markings -->
+<div class="absolute inset-4 border border-optic-white/40 pointer-events-none">
+<div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-primary"></div>
+<div class="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-primary"></div>
+<div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-primary"></div>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-primary"></div>
+<div class="absolute top-1 left-2 font-label-telemetry-sm text-[10px] text-optic-white/80 bg-surface-base/70 px-1 rounded">
+                  2.39:1 DCI SCOPE
+                </div>
+<div class="absolute top-1 right-2 font-label-telemetry-sm text-[10px] text-secondary bg-surface-base/70 px-1 rounded">
+                  ARRI ALEXA 35 • 4.6K 3:2 OG (27.99 × 19.22mm)
+                </div>
+</div>
+<!-- Center LiDAR Target Reticle / Distance Measurement -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-12 h-12 rounded-full border border-primary/80 flex items-center justify-center relative cinema-crosshair">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></div>
+</div>
+<div class="mt-2 bg-surface-base/90 border border-primary px-2 py-0.5 rounded shadow-[0_0_10px_rgba(242,182,79,0.3)]">
+<span class="font-label-telemetry-sm text-[11px] text-primary font-bold">12′ 4″ (Actor Mark 1 / Paul Atreides) TOF ±0.03m</span>
+</div>
+</div>
+<!-- Sun Path Trajectory Arc Overlay -->
+<div class="absolute top-6 right-16 flex items-center gap-2 bg-surface-base/80 border border-border-subtle px-2.5 py-1 rounded backdrop-blur">
+<span class="w-3 h-3 rounded-full bg-amber-glow shadow-[0_0_8px_#f59e0b] animate-pulse"></span>
+<span class="font-label-telemetry-sm text-[10px] text-optic-white">SUN 18:24 (Alt 16.8° • Az 248.2°)</span>
+</div>
+<!-- Roll and Level Gyro Telemetry HUD -->
+<div class="absolute bottom-10 left-6 bg-surface-base/80 border border-border-subtle px-2.5 py-1 rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-secondary">crop_landscape</span>
+<span class="font-label-telemetry-sm text-[10px] text-secondary font-bold">ROLL +0.2° (LEVEL CALIBRATED)</span>
+</div>
+<!-- Shutter Ladder GPU Indicator -->
+<div class="absolute bottom-10 right-6 bg-surface-base/80 border border-border-subtle px-2.5 py-1 rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">timelapse</span>
+<span class="font-label-telemetry-sm text-[10px] text-tertiary">GPU COMP: 1/48s METAL LADDER</span>
+</div>
+</div>
+<!-- ARRI False Color Gradient Scale Banner across Bottom of Viewport -->
+<div class="absolute bottom-0 inset-x-0 bg-surface-base/95 border-t border-border-subtle px-4 py-1 flex items-center justify-between text-[9px] font-label-telemetry-sm">
+<span class="text-optic-white font-bold tracking-wider">FALSE COLOR (ARRI SCALE):</span>
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.2 rounded bg-[#7b1fa2] text-optic-white">0-3 Clip Purple</span>
+<span class="px-1.5 py-0.2 rounded bg-[#1976d2] text-optic-white">4-12 Shadow Blue</span>
+<span class="px-1.5 py-0.2 rounded bg-[#388e3c] text-optic-white">38-42 18% Grey Green</span>
+<span class="px-1.5 py-0.2 rounded bg-[#e91e63] text-optic-white">52-56 Skin Tone Pink</span>
+<span class="px-1.5 py-0.2 rounded bg-[#fbc02d] text-surface-base font-bold">70-80 Highlight Yellow</span>
+<span class="px-1.5 py-0.2 rounded bg-[#d32f2f] text-optic-white font-bold animate-pulse">99-100 Clip Red</span>
+</div>
+<span class="text-telemetry-text">IRE 0 - 100</span>
+</div>
+</div>
+<!-- Bottom Viewport Controls: Prime Turret Detents & Tactile Capture Bar -->
+<div class="bg-surface-base p-3 rounded border border-border-subtle flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Lens Turret Detent Wheel -->
+<div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto">
+<span class="font-label-telemetry-sm text-[10px] uppercase text-telemetry-text mr-1">Lens Turret:</span>
+<button class="px-3 py-1.5 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs hover:border-border-active transition-all">18mm</button>
+<button class="px-3 py-1.5 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs hover:border-border-active transition-all">24mm</button>
+<!-- ACTIVE LENS -->
+<button class="px-4 py-1.5 rounded bg-primary text-surface-base font-label-telemetry-sm text-xs font-bold shadow-[0_0_10px_rgba(242,182,79,0.4)] border border-primary">
+                35mm (Cooke S35)
+              </button>
+<button class="px-3 py-1.5 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs hover:border-border-active transition-all">50mm</button>
+<button class="px-3 py-1.5 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs hover:border-border-active transition-all">85mm</button>
+<button class="px-3 py-1.5 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs hover:border-border-active transition-all">135mm</button>
+</div>
+<!-- Self Timer & Main Capture Trigger -->
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<div class="flex items-center bg-surface-element border border-border-subtle rounded p-0.5">
+<button class="px-2 py-1 text-[10px] font-label-telemetry-sm text-telemetry-text hover:text-optic-white">OFF</button>
+<button class="px-2 py-1 text-[10px] font-label-telemetry-sm text-primary font-bold">3s</button>
+<button class="px-2 py-1 text-[10px] font-label-telemetry-sm text-telemetry-text hover:text-optic-white">5s</button>
+<button class="px-2 py-1 text-[10px] font-label-telemetry-sm text-telemetry-text hover:text-optic-white">10s</button>
+</div>
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded bg-primary-container text-on-primary-container font-headline-md font-bold text-body-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(242,182,79,0.4)] hover:bg-amber-glow active:scale-[0.98] transition-all">
+<span class="w-3 h-3 rounded-full bg-surface-base"></span>
+<span>CAPTURE SCOUT</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- 4. COMPLETE SUB-MODAL DIAGNOSTIC BAYS (6 Multi-Bay Interactive Consoles)  -->
+<!-- ========================================================================= -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-border-subtle pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<h2 class="font-headline-md text-headline-md text-optic-white">Sub-Modal Diagnostic Bays &amp; Engine Racks</h2>
+</div>
+<span class="font-label-telemetry-sm text-xs text-telemetry-text">ALL 6 SUBSYSTEMS ONLINE &amp; CONNECTED</span>
+</div>
+<!-- 6 Bento Grid Diagnostic Bays -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- BAY 1: Sensor & Windowing Profile Inspector -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-4 flex flex-col justify-between hover:border-border-active transition-all">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle mb-3">
+<span class="font-headline-md text-body-md font-bold text-optic-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Bay 01: Sensor Windowing
+              </span>
+<span class="font-label-telemetry-sm text-[10px] text-primary uppercase">Alexa 35 Active</span>
+</div>
+<p class="text-body-sm text-telemetry-text mb-3">
+              Real scan windows derived from published manufacturer photosite ratios.
+            </p>
+<div class="space-y-2 font-label-telemetry-sm text-xs">
+<div class="p-2 rounded bg-surface-element border border-primary/50 flex justify-between items-center">
+<div>
+<div class="font-bold text-optic-white">ARRI Alexa 35 (4.6K OG)</div>
+<div class="text-[10px] text-telemetry-text">27.99 × 19.22mm • 1.45x Crop</div>
+</div>
+<span class="text-primary font-bold text-[11px]">ACTIVE</span>
+</div>
+<div class="p-2 rounded bg-surface-base border border-border-subtle flex justify-between items-center opacity-80 hover:opacity-100 cursor-pointer">
+<div>
+<div class="font-medium text-optic-white">Sony Venice 2 (8.6K FF)</div>
+<div class="text-[10px] text-telemetry-text">35.90 × 24.00mm • 1.00x Crop</div>
+</div>
+<span class="text-telemetry-text text-[10px]">Select</span>
+</div>
+<div class="p-2 rounded bg-surface-base border border-border-subtle flex justify-between items-center opacity-80 hover:opacity-100 cursor-pointer">
+<div>
+<div class="font-medium text-optic-white">RED V-Raptor [X] 8K VV</div>
+<div class="text-[10px] text-telemetry-text">40.96 × 21.60mm • 0.88x Crop</div>
+</div>
+<span class="text-telemetry-text text-[10px]">Select</span>
+</div>
+<div class="p-2 rounded bg-surface-base border border-border-subtle flex justify-between items-center opacity-80 hover:opacity-100 cursor-pointer">
+<div>
+<div class="font-medium text-optic-white">Canon C400 (6K FF BSI)</div>
+<div class="text-[10px] text-telemetry-text">38.10 × 20.10mm • 1.02x Crop</div>
+</div>
+<span class="text-telemetry-text text-[10px]">Select</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-border-subtle flex justify-between items-center text-[10px] font-label-telemetry-sm text-telemetry-text">
+<span>Flange Depth: 52.00mm LPL</span>
+<span class="text-secondary font-mono">185 Windows Mapped</span>
+</div>
+</div>
+<!-- BAY 2: 3D LUT Engine & Log Converter Rack -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-4 flex flex-col justify-between hover:border-border-active transition-all">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle mb-3">
+<span class="font-headline-md text-body-md font-bold text-optic-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-glow"></span> Bay 02: 3D LUT Matrix
+              </span>
+<span class="font-label-telemetry-sm text-[10px] text-secondary uppercase">GPU 33³ Lattice</span>
+</div>
+<p class="text-body-sm text-telemetry-text mb-3">
+              230+ graded looks exported in camera's native log space.
+            </p>
+<div class="bg-surface-element p-2.5 rounded border border-border-subtle space-y-2">
+<div class="flex justify-between items-center text-xs">
+<span class="text-telemetry-text">Active Grade:</span>
+<span class="text-primary font-bold">Dune Arrakis Sand Filmic</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-telemetry-text">Shelf Origin:</span>
+<span class="text-optic-white">Movie Inspired (Shelf 02)</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-telemetry-text">Source Transform:</span>
+<span class="text-secondary">ARRI LogC4 → Rec.709</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-telemetry-text">Target Export:</span>
+<span class="text-optic-white">Sony S-Log3 / C-Log3</span>
+</div>
+</div>
+<div class="mt-3 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-base border border-border-subtle text-optic-white">Pop Grade</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-base border border-border-subtle text-optic-white">Blade 2049</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-primary/20 border border-primary text-primary">Arrakis Sand</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-base border border-border-subtle text-optic-white">Tokyo Monochrome</span>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-border-subtle flex justify-between items-center">
+<button class="w-full py-1.5 rounded bg-surface-element border border-border-subtle hover:border-amber-glow font-label-telemetry-sm text-xs text-optic-white flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px] text-primary">download</span>
+              Export .CUBE for Alexa/Venice
+            </button>
+</div>
+</div>
+<!-- BAY 3: 4-Gear Exposure Interlock Cascade -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-4 flex flex-col justify-between hover:border-border-active transition-all">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle mb-3">
+<span class="font-headline-md text-body-md font-bold text-optic-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Bay 03: 4-Gear Exposure
+              </span>
+<span class="font-label-telemetry-sm text-[10px] text-secondary uppercase font-bold">±0.0 EV EXACT</span>
+</div>
+<p class="text-body-sm text-telemetry-text mb-3">
+              Live priority cascade. Locks absorb exposure drift in real-time.
+            </p>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 bg-surface-element rounded border border-border-subtle flex flex-col">
+<span class="font-label-telemetry-sm text-[9px] text-telemetry-text uppercase">Gear 1: ISO</span>
+<span class="font-bold text-optic-white text-sm">800 EI</span>
+<span class="text-[9px] text-secondary flex items-center gap-0.5"><span class="material-symbols-outlined text-[10px]">lock</span> LOCKED</span>
+</div>
+<div class="p-2 bg-surface-element rounded border border-border-subtle flex flex-col">
+<span class="font-label-telemetry-sm text-[9px] text-telemetry-text uppercase">Gear 2: Shutter</span>
+<span class="font-bold text-optic-white text-sm">180.0°</span>
+<span class="text-[9px] text-secondary flex items-center gap-0.5"><span class="material-symbols-outlined text-[10px]">lock</span> LOCKED</span>
+</div>
+<div class="p-2 bg-surface-element rounded border border-border-subtle flex flex-col">
+<span class="font-label-telemetry-sm text-[9px] text-telemetry-text uppercase">Gear 3: Iris</span>
+<span class="font-bold text-primary text-sm">T2.8</span>
+<span class="text-[9px] text-secondary flex items-center gap-0.5"><span class="material-symbols-outlined text-[10px]">lock</span> LOCKED</span>
+</div>
+<div class="p-2 bg-surface-element rounded border border-primary flex flex-col">
+<span class="font-label-telemetry-sm text-[9px] text-primary uppercase">Gear 4: ND Filter</span>
+<span class="font-bold text-primary text-sm">ND 0.9 (3-Stop)</span>
+<span class="text-[9px] text-primary">RESOLVER</span>
+</div>
+</div>
+<div class="mt-3 p-2 bg-surface-base rounded border border-border-subtle flex justify-between items-center text-xs font-label-telemetry-sm">
+<span class="text-telemetry-text">Scene Foot-Candles:</span>
+<span class="text-optic-white font-bold">1,250 FC (Ext Daylight)</span>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-border-subtle flex justify-between items-center text-[10px] font-label-telemetry-sm text-telemetry-text">
+<span>Spot Metering: 2° Ring</span>
+<span class="text-primary cursor-pointer hover:underline">Freeze Reading</span>
+</div>
+</div>
+<!-- BAY 4: Solar Ephemeris & Golden Hour Plotter -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-4 flex flex-col justify-between hover:border-border-active transition-all">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle mb-3">
+<span class="font-headline-md text-body-md font-bold text-optic-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-glow"></span> Bay 04: Solar Ephemeris
+              </span>
+<span class="font-label-telemetry-sm text-[10px] text-amber-glow uppercase">Wadi Rum Horizon</span>
+</div>
+<p class="text-body-sm text-telemetry-text mb-3">
+              Continuous solar &amp; lunar azimuth calculation without cell signal.
+            </p>
+<div class="space-y-1.5 font-label-telemetry-sm text-xs bg-surface-element p-2.5 rounded border border-border-subtle">
+<div class="flex justify-between">
+<span class="text-telemetry-text">Solar Altitude:</span>
+<span class="text-optic-white font-bold">16.8° (Descending)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-telemetry-text">Solar Azimuth:</span>
+<span class="text-optic-white font-bold">248.2° WSW</span>
+</div>
+<div class="flex justify-between text-primary">
+<span>Golden Hour Window:</span>
+<span class="font-bold">18:24 – 19:08 (UTC+3)</span>
+</div>
+<div class="flex justify-between text-tertiary">
+<span>Blue Hour Window:</span>
+<span>19:15 – 19:32 (UTC+3)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-telemetry-text">Shadow Length Multiplier:</span>
+<span class="text-secondary font-bold">3.4× Object Height</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-border-subtle flex justify-between items-center text-[10px] font-label-telemetry-sm text-telemetry-text">
+<span>Lunar Phase: Waning Crescent (18%)</span>
+<span class="text-primary font-bold">Compass Synced</span>
+</div>
+</div>
+<!-- BAY 5: LiDAR Groundplan RoomPlan Inspector -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-4 flex flex-col justify-between hover:border-border-active transition-all">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle mb-3">
+<span class="font-headline-md text-body-md font-bold text-optic-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Bay 05: LiDAR RoomPlan
+              </span>
+<span class="font-label-telemetry-sm text-[10px] text-tertiary uppercase">2D Plan Ruled</span>
+</div>
+<p class="text-body-sm text-telemetry-text mb-3">
+              Hardware TOF depth coaching with automatic wall plane synthesis.
+            </p>
+<div class="h-24 bg-surface-base rounded border border-border-subtle p-2 relative flex flex-col justify-between overflow-hidden">
+<!-- Architectural Wireframe Simulation -->
+<div class="absolute inset-2 border border-dashed border-tertiary/40 flex items-center justify-center">
+<span class="text-[10px] font-label-telemetry-sm text-tertiary bg-surface-base px-1">Stage Bay B • 17′1″ × 9′9″</span>
+</div>
+<div class="absolute top-2 left-2 text-[8px] font-mono text-telemetry-text">WALL A (North)</div>
+<div class="absolute bottom-2 right-2 text-[8px] font-mono text-secondary">ACTOR MARK 1</div>
+</div>
+<div class="mt-2.5 flex justify-between items-center text-xs font-label-telemetry-sm">
+<span class="text-telemetry-text">Entities Mapped:</span>
+<span class="text-optic-white">6 Walls, 2 Props, 1 Camera</span>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-border-subtle flex gap-2">
+<button class="flex-1 py-1.5 rounded bg-surface-element border border-border-subtle hover:border-tertiary font-label-telemetry-sm text-xs text-optic-white transition-colors">
+              Orbit 3D USDZ
+            </button>
+<button class="flex-1 py-1.5 rounded bg-primary-container text-on-primary-container font-label-telemetry-sm text-xs font-bold transition-all">
+              Push to Creator
+            </button>
+</div>
+</div>
+<!-- BAY 6: Shot List & Contact Sheet Manifest -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-4 flex flex-col justify-between hover:border-border-active transition-all">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle mb-3">
+<span class="font-headline-md text-body-md font-bold text-optic-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Bay 06: Shot List Manifest
+              </span>
+<span class="font-label-telemetry-sm text-[10px] text-primary uppercase">PDF Ready</span>
+</div>
+<p class="text-body-sm text-telemetry-text mb-3">
+              Full state recorded per frame with GPS coordinates &amp; QR maps.
+            </p>
+<div class="space-y-1.5 font-label-telemetry-sm text-xs">
+<div class="p-1.5 rounded bg-surface-element border border-border-subtle flex justify-between items-center">
+<span class="text-optic-white font-medium">Setup 17: Dune Ridge Arrival</span>
+<span class="text-primary font-bold">35mm • T2.0</span>
+</div>
+<div class="p-1.5 rounded bg-surface-element border border-border-subtle flex justify-between items-center">
+<span class="text-optic-white font-medium">Setup 18: Fremen Overwatch</span>
+<span class="text-primary font-bold">85mm • T2.8</span>
+</div>
+<div class="p-1.5 rounded bg-surface-element border border-border-subtle flex justify-between items-center">
+<span class="text-optic-white font-medium">Setup 19: Ornithopter Touchdown</span>
+<span class="text-primary font-bold">24mm • T2.0</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-border-subtle flex justify-between items-center">
+<span class="text-[10px] font-label-telemetry-sm text-telemetry-text">6 Frames Stamped</span>
+<button class="px-3 py-1 rounded bg-primary text-surface-base font-label-telemetry-sm text-xs font-bold hover:bg-amber-glow transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">picture_as_pdf</span> Export Sheet
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- SECTION 5: Comprehensive Technical Specifications Breakdown               -->
+<!-- ========================================================================= -->
+<div class="bg-surface-panel rounded-lg border border-border-subtle p-6">
+<div class="border-b border-border-subtle pb-3 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<h3 class="text-headline-md font-headline-md text-optic-white">Real Bodies. Real Scan Windows. Real Glass.</h3>
+<p class="text-body-sm text-telemetry-text">Clinical hardware precision built directly into the Viewfinder pipeline.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs text-primary">40+ BODIES</span>
+<span class="px-2 py-1 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs text-secondary">185 SENSOR WINDOWS</span>
+<span class="px-2 py-1 rounded bg-surface-element border border-border-subtle font-label-telemetry-sm text-xs text-tertiary">230+ 3D LUTS</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-body-sm">
+<div class="p-3 rounded bg-surface-base border border-border-subtle">
+<div class="font-bold text-optic-white mb-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">videocam</span> Supported Bodies
+          </div>
+<p class="text-telemetry-text text-xs">ARRI Alexa 35, Mini LF, RED V-Raptor 8K, Komodo-X, Sony Venice 2, Burano, FX9, Canon C400, C500 Mk II, Blackmagic 12K, DJI Ronin 4D.</p>
+</div>
+<div class="p-3 rounded bg-surface-base border border-border-subtle">
+<div class="font-bold text-optic-white mb-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">palette</span> LUT Export Pipeline
+          </div>
+<p class="text-telemetry-text text-xs">Apple Log 2, ARRI LogC4, Sony S-Log3, Canon C-Log3, RED Log3G10, Blackmagic Gen 5 composed on 33³ lattice directly to .cube files.</p>
+</div>
+<div class="p-3 rounded bg-surface-base border border-border-subtle">
+<div class="font-bold text-optic-white mb-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">radar</span> LiDAR Precision
+          </div>
+<p class="text-telemetry-text text-xs">Hardware millimeter TOF target readouts, instant subject lock crosshairs, 2D floor plans and full-scale orbitable 3D USDZ geometry.</p>
+</div>
+<div class="p-3 rounded bg-surface-base border border-border-subtle">
+<div class="font-bold text-optic-white mb-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-amber-glow text-[16px]">offline_bolt</span> Signal Zero Architecture
+          </div>
+<p class="text-telemetry-text text-xs">Operates fully autonomous on sound stages and remote wilderness scouts without network connectivity or Wi-Fi bars.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- ========================================================================= -->
+<!-- 6. SHARED COMPONENT: Footer (Web Footer Source of Truth)                 -->
+<!-- ========================================================================= -->
+<footer class="bg-surface-base border-t border-border-subtle mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 py-8 max-w-7xl mx-auto gap-4">
+<!-- Brand & Copyright -->
+<div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+<span class="text-headline-md font-headline-md font-bold text-optic-white">CamPlot</span>
+<span class="hidden sm:inline text-border-subtle">|</span>
+<span class="text-body-sm text-telemetry-text">
+          © 2025 CamPlot Systems. Optical Telemetry &amp; Multicam Staging Architecture.
+        </span>
+</div>
+<!-- Links from JSON -->
+<div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Plot Engine</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Sensor FOV Database</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Lens Calculators</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Multicam Switcher</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Crew Manifest</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Security &amp; Cloud</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Documentation</a>
+<a class="text-telemetry-text font-label-telemetry-sm uppercase hover:text-optic-white transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-amber-glow" href="#">Release Notes</a>
+</div>
+</div>
+</footer>
+</body></html>

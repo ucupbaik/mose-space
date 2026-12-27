@@ -1,0 +1,761 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AeroStudio Planner - Professional Spatial Studio CAD</title>
+<!-- Material Symbols Outlined Font -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- JetBrains Mono & Inter Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#2c3039",
+            "on-secondary-container": "#583300",
+            "surface-container-low": "#181c24",
+            "on-secondary-fixed-variant": "#683d00",
+            "tertiary-fixed": "#ffdf96",
+            "primary-container": "#00e5ff",
+            "background": "#0f131c",
+            "tertiary": "#ffeac0",
+            "on-background": "#dfe2ee",
+            "inverse-surface": "#dfe2ee",
+            "secondary-container": "#ed9000",
+            "on-secondary": "#492900",
+            "on-tertiary": "#3e2e00",
+            "on-primary-container": "#00626e",
+            "on-tertiary-fixed": "#251a00",
+            "on-error-container": "#ffdad6",
+            "surface-tint": "#00daf3",
+            "on-primary-fixed": "#001f24",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#f3bf26",
+            "primary-fixed": "#9cf0ff",
+            "outline-variant": "#3b494c",
+            "secondary-fixed": "#ffdcbc",
+            "surface": "#0f131c",
+            "secondary-fixed-dim": "#ffb86b",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed-variant": "#004f58",
+            "on-primary": "#00363d",
+            "surface-bright": "#353942",
+            "secondary": "#ffb86b",
+            "error-container": "#93000a",
+            "on-tertiary-container": "#6f5500",
+            "surface-container-lowest": "#0a0e16",
+            "error": "#ffb4ab",
+            "on-secondary-fixed": "#2c1700",
+            "inverse-primary": "#006875",
+            "on-surface": "#dfe2ee",
+            "primary": "#c3f5ff",
+            "surface-dim": "#0f131c",
+            "surface-container-highest": "#31353e",
+            "on-tertiary-fixed-variant": "#594400",
+            "primary-fixed-dim": "#00daf3",
+            "tertiary-container": "#fec931",
+            "outline": "#849396",
+            "surface-container-high": "#262a33",
+            "surface-container": "#1c2028",
+            "surface-variant": "#31353e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1rem",
+            "space-xl": "1.5rem",
+            "margin": "0.75rem",
+            "space-md": "0.75rem",
+            "gutter": "0.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "code-sm": ["JetBrains Mono"],
+            "headline-xl": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-xs": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "code-sm": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "label-xs": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "400" }],
+            "body-lg": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+      display: inline-block;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #3b494c;
+      border-radius: 2px;
+    }
+    .quad-grid-pattern {
+      background-size: 20px 20px;
+      background-image: 
+        linear-gradient(to right, rgba(59, 73, 76, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 73, 76, 0.18) 1px, transparent 1px);
+    }
+    .quad-grid-major {
+      background-size: 100px 100px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.15) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface select-none overflow-hidden h-screen w-screen flex flex-col font-body-md">
+<!-- TOP APP BAR (Shared Components: TopNavBar) -->
+<header class="flex justify-between items-center w-full px-space-md h-12 z-50 bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant/60 shrink-0">
+<!-- Brand / Stage Project Context -->
+<div class="flex items-center space-x-space-md">
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-headline-md font-semibold tracking-tight text-primary dark:text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+          AeroStudio Planner
+        </span>
+<span class="bg-surface-container-highest px-1.5 py-0.5 rounded text-label-xs font-label-xs text-primary-container flex items-center gap-1 border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+          PRO SPATIAL
+        </span>
+</div>
+<!-- Separator -->
+<div class="h-4 w-px bg-outline-variant/60 hidden md:block"></div>
+<!-- Navigation Links from Shared Components JSON -->
+<nav class="hidden md:flex items-center space-x-space-md text-label-sm font-label-sm">
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors duration-150 px-2 py-1 rounded">
+          Project: Stage Alpha
+        </button>
+<button class="text-primary font-semibold border-b-2 border-primary-container hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors duration-150 px-2 py-1">
+          Viewport: Quad-View
+        </button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors duration-150 px-2 py-1 rounded">
+          Units: Metric (m)
+        </button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors duration-150 px-2 py-1 rounded">
+          Snap: 100mm
+        </button>
+</nav>
+</div>
+<!-- Viewport Switcher Fast Pills -->
+<div class="hidden lg:flex items-center bg-surface-container-lowest p-0.5 rounded border border-outline-variant/60">
+<button class="px-2 py-1 text-label-xs font-label-xs rounded bg-surface-container-high text-primary-container font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">grid_view</span>
+        Quad
+      </button>
+<button class="px-2 py-1 text-label-xs font-label-xs rounded text-on-surface-variant hover:text-primary transition-colors">
+        Single 3D
+      </button>
+<button class="px-2 py-1 text-label-xs font-label-xs rounded text-on-surface-variant hover:text-primary transition-colors">
+        Split H
+      </button>
+<button class="px-2 py-1 text-label-xs font-label-xs rounded text-on-surface-variant hover:text-primary transition-colors">
+        Director Cut
+      </button>
+</div>
+<!-- Trailing Actions & Icons (From TopNavBar JSON) -->
+<div class="flex items-center space-x-space-sm">
+<div class="flex items-center space-x-1">
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors text-on-surface-variant" title="Grid Toggle">
+<span class="material-symbols-outlined text-sm">grid_on</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded bg-primary-container/10 text-primary-container hover:bg-surface-container-high transition-colors" title="Frustum Visualizer">
+<span class="material-symbols-outlined text-sm">videocam</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors text-on-surface-variant" title="Rig Calibration">
+<span class="material-symbols-outlined text-sm">tune</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-primary transition-colors text-on-surface-variant" title="System Settings">
+<span class="material-symbols-outlined text-sm">settings</span>
+</button>
+</div>
+<div class="h-4 w-px bg-outline-variant/60"></div>
+<!-- Secondary Action from JSON -->
+<button class="px-3 py-1 text-label-xs font-label-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-150">
+        Export Scene
+      </button>
+<!-- Primary Action from JSON -->
+<button class="px-3 py-1 text-label-xs font-label-xs font-semibold rounded bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 transition-all shadow-[0_0_10px_rgba(0,229,255,0.3)] flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">camera</span>
+        Render Cut
+      </button>
+</div>
+</header>
+<!-- WORKSPACE BODY (SideNav + Multi-Viewport + Inspector) -->
+<div class="flex-1 flex w-full overflow-hidden">
+<!-- SIDEBAR KIRI (Shared Components: SideNavBar) -->
+<aside class="flex flex-col justify-between h-[calc(100vh-3rem)] w-64 p-space-xs bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/60 shrink-0 select-none">
+<div class="flex flex-col h-full overflow-hidden">
+<!-- Sidebar Header Area -->
+<div class="px-2 py-1.5 mb-2 border-b border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-sm">view_in_ar</span>
+</div>
+<div>
+<div class="text-label-md font-label-md font-bold uppercase tracking-wider text-on-surface">Spatial Zones</div>
+<div class="text-label-xs font-label-xs text-on-surface-variant">6 active boundaries</div>
+</div>
+</div>
+<!-- CTA from JSON -->
+<button class="text-label-xs font-label-xs text-primary-container hover:underline flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">add</span>
+            Add Zone
+          </button>
+</div>
+<!-- Zones List (Tabs from JSON) -->
+<div class="space-y-0.5 mb-3">
+<!-- Active: Soundstage -->
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-label-xs font-label-xs bg-surface-container-high dark:bg-surface-container-high text-primary dark:text-primary border-l-2 border-primary-container font-semibold transition-colors">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">view_in_ar</span>
+              Soundstage
+            </span>
+<span class="text-[9px] font-code-sm text-outline">18.5×12m</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">desktop_windows</span>
+              Control Room
+            </span>
+<span class="text-[9px] font-code-sm text-outline">7.2×5.0m</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">curtains</span>
+              Cyclorama
+            </span>
+<span class="text-[9px] font-code-sm text-outline">R=4.2m</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">crop_free</span>
+              Green Screen
+            </span>
+<span class="text-[9px] font-code-sm text-outline">120m²</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">grid_goldenratio</span>
+              Lighting Grid
+            </span>
+<span class="text-[9px] font-code-sm text-outline">Z: 5.2m</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+              Prop Inventory
+            </span>
+<span class="text-[9px] font-code-sm text-outline">24 units</span>
+</button>
+</div>
+<!-- Space Density Telemetry & Warnings -->
+<div class="px-2 py-2 bg-surface-container-lowest rounded border border-outline-variant/40 mb-3">
+<div class="flex items-center justify-between text-label-xs font-label-xs mb-1.5">
+<span class="text-on-surface-variant">Density Load</span>
+<span class="text-primary-container font-code-sm font-semibold">68% [OPTIMAL]</span>
+</div>
+<!-- Progress bar -->
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 68%;"></div>
+</div>
+<div class="mt-2 space-y-1 text-[10px] font-code-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Walkway Clearance
+              </span>
+<span class="text-on-surface">1.42m (&gt;1.2m)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> Heat Dissipation
+              </span>
+<span class="text-secondary">Normal 21°C</span>
+</div>
+</div>
+</div>
+<!-- Gear / Hardware Library (Scrollable) -->
+<div class="flex-1 overflow-y-auto custom-scrollbar pr-0.5 space-y-2">
+<div class="text-[10px] uppercase font-label-xs font-semibold text-outline tracking-wider px-1">Draggable Assets</div>
+<div class="space-y-1">
+<div class="p-1.5 bg-surface-container rounded border border-outline-variant/40 hover:border-primary-container/60 cursor-grab flex items-center justify-between text-label-xs font-label-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-primary-container">videocam</span>
+<span class="">Arri Alexa 35 (Rig 01)</span>
+</div>
+<span class="text-[9px] px-1 bg-surface-container-highest rounded text-outline font-code-sm">Active</span>
+</div>
+<div class="p-1.5 bg-surface-container rounded border border-outline-variant/40 hover:border-secondary/60 cursor-grab flex items-center justify-between text-label-xs font-label-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-secondary">videocam</span>
+<span class="">Red V-Raptor (Cam B)</span>
+</div>
+<span class="text-[9px] px-1 bg-surface-container-highest rounded text-outline font-code-sm">Tele 85</span>
+</div>
+<div class="p-1.5 bg-surface-container rounded border border-outline-variant/40 hover:border-outline cursor-grab flex items-center justify-between text-label-xs font-label-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs">highlight</span>
+<span class="">Arri SkyPanel S360-C</span>
+</div>
+<span class="text-[9px] text-outline font-code-sm">DMX 01</span>
+</div>
+<div class="p-1.5 bg-surface-container rounded border border-outline-variant/40 hover:border-outline cursor-grab flex items-center justify-between text-label-xs font-label-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs">person</span>
+<span class="">Talent Mark (Center 0)</span>
+</div>
+<span class="text-[9px] text-outline font-code-sm">Coord 0,0</span>
+</div>
+</div>
+</div>
+<!-- Footer Tab Labels from JSON -->
+<div class="pt-2 border-t border-outline-variant/40 space-y-0.5">
+<button class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="material-symbols-outlined text-sm">tune</span>
+            Global Settings
+          </button>
+<button class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded text-label-xs font-label-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container transition-colors duration-150 font-normal">
+<span class="material-symbols-outlined text-sm">analytics</span>
+            Diagnostics
+          </button>
+</div>
+</div>
+</aside>
+<!-- AREA TENGAH MULTI-VIEWPORT (Quad-Split CAD Workbench) -->
+<main class="flex-1 bg-surface-container-lowest grid grid-cols-2 grid-rows-2 gap-[1px] bg-outline-variant/40 relative overflow-hidden">
+<!-- KUADRAN 1: TOP ORTHOGRAPHIC VIEW (Plan 2D Presisi) -->
+<section class="relative bg-[#070b12] flex flex-col overflow-hidden quad-grid-pattern quad-grid-major border-r border-b border-outline-variant/30">
+<!-- Viewport Header Strip -->
+<div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between pointer-events-none">
+<div class="flex items-center gap-1.5 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-2 py-1 rounded border border-outline-variant/60 shadow">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-label-xs font-label-xs font-semibold text-primary">TOP ORTHO [PLAN]</span>
+<span class="text-[9px] font-code-sm text-on-surface-variant">1:50 METRIC</span>
+</div>
+<div class="flex items-center gap-1 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-1.5 py-0.5 rounded border border-outline-variant/60">
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-xs">zoom_in</span></button>
+<span class="text-[9px] font-code-sm px-1 text-on-surface">100%</span>
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-xs">layers</span></button>
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-xs">fullscreen</span></button>
+</div>
+</div>
+<!-- 2D Architectural Plan Vector Graphics -->
+<div class="w-full h-full relative flex items-center justify-center">
+<svg class="w-full h-full absolute inset-0 pointer-events-none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 800 500">
+<!-- Stage Boundary Outer Wall -->
+<rect fill="none" height="420" stroke="#2E3B52" stroke-dasharray="8 4" stroke-width="2" width="600" x="100" y="40"></rect>
+<!-- Dimension Lines -->
+<!-- Width Dimension Top -->
+<line stroke="#849396" stroke-width="1" x1="100" x2="700" y1="25" y2="25"></line>
+<line stroke="#849396" stroke-width="1" x1="100" x2="100" y1="20" y2="30"></line>
+<line stroke="#849396" stroke-width="1" x1="700" x2="700" y1="20" y2="30"></line>
+<text fill="#849396" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="400" y="20">STAGE WIDTH: 18,500 mm</text>
+<!-- Cyclorama Curved Wall (Top/North) -->
+<path d="M 160 120 Q 400 60 640 120" fill="none" stroke="#38BDF8" stroke-width="3"></path>
+<text fill="#38BDF8" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="400" y="90">CYCLORAMA CURVE (R: 4,200 mm)</text>
+<!-- Talent Mark Coordinate (Center Stage) -->
+<circle cx="400" cy="240" fill="rgba(0, 229, 255, 0.1)" r="12" stroke="#00E5FF" stroke-width="1.5"></circle>
+<line stroke="#00E5FF" stroke-width="1" x1="384" x2="416" y1="240" y2="240"></line>
+<line stroke="#00E5FF" stroke-width="1" x1="400" x2="400" y1="224" y2="256"></line>
+<text fill="#00E5FF" font-family="JetBrains Mono" font-size="10" x="420" y="244">TALENT MARK 01 (0, 0)</text>
+<!-- Distance Dimension to Cyc -->
+<line stroke="#F87171" stroke-dasharray="3 3" stroke-width="1" x1="400" x2="400" y1="240" y2="85"></line>
+<text fill="#F87171" font-family="JetBrains Mono" font-size="9" x="408" y="160">DIST TO CYC: 4,850 mm</text>
+<!-- Camera A Frustum (Cyan Cone, Wide 35mm) -->
+<g transform="translate(400, 390)">
+<!-- Camera Body Icon -->
+<rect fill="#131926" height="16" rx="2" stroke="#00E5FF" stroke-width="1.5" width="28" x="-14" y="-8"></rect>
+<polygon fill="#00E5FF" points="0,-16 -6,-8 6,-8"></polygon>
+<text fill="#00E5FF" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle" x="0" y="24">CAM A (35mm)</text>
+<!-- FOV Cones -->
+<polygon fill="rgba(0, 229, 255, 0.08)" points="0,-10 -150,-240 150,-240" stroke="rgba(0, 229, 255, 0.4)" stroke-width="1.2"></polygon>
+<line stroke="#00E5FF" stroke-dasharray="2 4" stroke-width="1" x1="0" x2="0" y1="-10" y2="-240"></line>
+</g>
+<!-- Camera B Frustum (Amber Cone, Profile 85mm) -->
+<g transform="translate(620, 240) rotate(-90)">
+<rect fill="#131926" height="16" rx="2" stroke="#FFB86B" stroke-width="1.5" width="28" x="-14" y="-8"></rect>
+<polygon fill="#FFB86B" points="0,-16 -6,-8 6,-8"></polygon>
+<text fill="#FFB86B" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle" x="0" y="24">CAM B (85mm)</text>
+<!-- FOV Cone Tight -->
+<polygon fill="rgba(255, 184, 107, 0.08)" points="0,-10 -65,-220 65,-220" stroke="rgba(255, 184, 107, 0.4)" stroke-width="1.2"></polygon>
+<line stroke="#FFB86B" stroke-dasharray="2 4" stroke-width="1" x1="0" x2="0" y1="-10" y2="-220"></line>
+</g>
+<!-- Lighting Truss Overheads -->
+<rect fill="none" height="20" stroke="#ed9000" stroke-dasharray="4 2" stroke-width="1" width="360" x="220" y="160"></rect>
+<text fill="#ed9000" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="400" y="174">TRUSS #01 (ELEV: 5.2m)</text>
+</svg>
+</div>
+<!-- Coordinate Gizmo Indicator Bottom Left -->
+<div class="absolute bottom-2 left-2 z-20 flex items-center gap-2 bg-surface-container-low/90 backdrop-blur-md px-2 py-1 rounded border border-outline-variant/60 font-code-sm text-[10px]">
+<span class="text-rose-400 font-bold">X+: 0.00m</span>
+<span class="text-emerald-400 font-bold">Y+: 0.00m</span>
+<span class="text-sky-400 font-bold">Z: PLAN</span>
+</div>
+</section>
+<!-- KUADRAN 2: PERSPECTIVE 3D SPATIAL VIEW -->
+<section class="relative bg-[#070b12] flex flex-col overflow-hidden border-b border-outline-variant/30">
+<!-- Viewport Header Strip -->
+<div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between pointer-events-none">
+<div class="flex items-center gap-1.5 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-2 py-1 rounded border border-outline-variant/60 shadow">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span class="text-label-xs font-label-xs font-semibold text-on-surface">3D PERSPECTIVE [ORBIT]</span>
+<span class="text-[9px] font-code-sm text-on-surface-variant">RENDER: REALTIME WIRE-SHADED</span>
+</div>
+<div class="flex items-center gap-1 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-1.5 py-0.5 rounded border border-outline-variant/60">
+<span class="text-[9px] font-code-sm px-1.5 text-primary-container">60 FPS</span>
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-xs">videocam</span></button>
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-xs">filter_center_focus</span></button>
+</div>
+</div>
+<!-- Simulated 3D Spatial Canvas Rendering -->
+<div class="w-full h-full relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-b from-[#0b101c] via-[#080d16] to-[#05080e]"></div>
+<!-- Ceiling Lighting Rig volumetric effect -->
+<div class="absolute top-0 left-1/4 right-1/4 h-48 bg-gradient-to-b from-primary-container/15 via-transparent to-transparent blur-xl pointer-events-none"></div>
+<!-- Studio Room 3D Illusion wireframe & reflective ground plane -->
+<div class="w-full h-full relative flex items-center justify-center" style="perspective: 800px;">
+<div class="w-96 h-96 relative border border-outline-variant/30 rounded-lg shadow-2xl flex items-center justify-center" style="transform: rotateX(62deg) rotateZ(-24deg); transform-style: preserve-3d;">
+<!-- Grid Floor -->
+<div class="absolute inset-0 quad-grid-pattern opacity-60"></div>
+<!-- Center Talent Pedestal -->
+<div class="w-24 h-24 rounded-full border border-primary-container/80 shadow-[0_0_20px_rgba(0,229,255,0.4)] flex items-center justify-center bg-primary-container/5">
+<span class="text-[9px] font-code-sm text-primary-container">TALENT 01</span>
+</div>
+<!-- Camera A in 3D Space -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center" style="transform: translateZ(30px) rotateX(-60deg);">
+<div class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_0_15px_#00e5ff]">
+<span class="material-symbols-outlined text-xs">videocam</span>
+</div>
+<div class="h-10 w-0.5 bg-primary-container/40"></div>
+</div>
+<!-- Camera B in 3D Space -->
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col items-center" style="transform: translateZ(30px) rotateX(-60deg);">
+<div class="w-6 h-6 rounded bg-secondary text-on-secondary flex items-center justify-center shadow-[0_0_15px_#ffb86b]">
+<span class="material-symbols-outlined text-xs">videocam</span>
+</div>
+<div class="h-10 w-0.5 bg-secondary/40"></div>
+</div>
+</div>
+</div>
+<!-- Active Telemetry Floating Card -->
+<div class="absolute bottom-2 right-2 z-20 bg-surface-container-low/85 backdrop-blur-md p-2 rounded border border-outline-variant/60 font-code-sm text-[10px] space-y-1">
+<div class="text-on-surface-variant flex justify-between gap-4">
+<span class="">CAMERA CONE A</span>
+<span class="text-primary-container">FOV 54.4°</span>
+</div>
+<div class="text-on-surface-variant flex justify-between gap-4">
+<span class="">CAMERA CONE B</span>
+<span class="text-secondary">FOV 24.1°</span>
+</div>
+<div class="text-on-surface-variant flex justify-between gap-4">
+<span class="">GRID CLEARANCE</span>
+<span class="text-emerald-400">PASSED (5.2m)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- KUADRAN 3: CAMERA A (DIRECTOR CUT - 35mm T1.5) -->
+<section class="relative bg-[#05080e] flex flex-col overflow-hidden border-r border-outline-variant/30">
+<!-- Viewport Header Strip -->
+<div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between pointer-events-none">
+<div class="flex items-center gap-1.5 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-2 py-1 rounded border border-primary-container/40 shadow">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-label-xs font-label-xs font-semibold text-primary">CAM A: DIRECTOR CUT (35mm T1.5)</span>
+<span class="text-[9px] font-code-sm bg-rose-500/20 text-rose-300 px-1 rounded">REC</span>
+</div>
+<div class="flex items-center gap-1 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-1.5 py-0.5 rounded border border-outline-variant/60 font-code-sm text-[9px] text-on-surface-variant">
+<span class="">2.39:1 MASK</span>
+<span class="text-primary-container">ISO 800</span>
+<span class="">WB 5600K</span>
+</div>
+</div>
+<!-- Cinema Viewport Simulation with Broadcast Matte Guides -->
+<div class="w-full h-full relative flex items-center justify-center">
+<!-- Ambient Studio Glow & Backdrop -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container/20 to-surface-container-lowest"></div>
+<!-- Safe Area Guide & 2.39:1 Cinemascope Overlay -->
+<div class="relative w-11/12 h-3/4 border border-outline-variant/40 flex items-center justify-center">
+<!-- Safe Title 80% Box -->
+<div class="w-4/5 h-4/5 border border-primary-container/25 relative flex items-center justify-center">
+<!-- Crosshair -->
+<div class="w-4 h-0.5 bg-primary-container/60"></div>
+<div class="h-4 w-0.5 bg-primary-container/60 absolute"></div>
+<!-- Center Subject Framing Silhouette -->
+<div class="absolute bottom-6 flex flex-col items-center opacity-80">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-primary-container/40"></div>
+<div class="w-24 h-16 rounded-t-2xl bg-surface-container-high/70 border-t border-x border-primary-container/30 mt-1"></div>
+</div>
+</div>
+<!-- Corner Frame Marks -->
+<div class="absolute top-1 left-1 w-3 h-3 border-t-2 border-l-2 border-primary-container"></div>
+<div class="absolute top-1 right-1 w-3 h-3 border-t-2 border-r-2 border-primary-container"></div>
+<div class="absolute bottom-1 left-1 w-3 h-3 border-b-2 border-l-2 border-primary-container"></div>
+<div class="absolute bottom-1 right-1 w-3 h-3 border-b-2 border-r-2 border-primary-container"></div>
+</div>
+<!-- Camera Readout Overlay Bar Bottom -->
+<div class="absolute bottom-2 left-3 right-3 flex items-center justify-between font-code-sm text-[10px] text-on-surface-variant bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40">
+<div class="flex items-center gap-3">
+<span class="text-primary font-bold">FOCAL: 4.2m</span>
+<span class="">IRIS: f/2.0</span>
+<span class="">SHUTTER: 1/50</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-emerald-400">ZEBRA: 70% OK</span>
+<span class="text-on-surface">TC: 01:24:18:04</span>
+</div>
+</div>
+</div>
+</section>
+<!-- KUADRAN 4: CAMERA B (PROFILE SIDE / TELEPHOTO 85mm) -->
+<section class="relative bg-[#05080e] flex flex-col overflow-hidden">
+<!-- Viewport Header Strip -->
+<div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between pointer-events-none">
+<div class="flex items-center gap-1.5 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-2 py-1 rounded border border-secondary/40 shadow">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-xs font-label-xs font-semibold text-secondary">CAM B: PROFILE SIDE (85mm T2.0)</span>
+<span class="text-[9px] font-code-sm bg-secondary/20 text-secondary px-1 rounded">FEED 02</span>
+</div>
+<div class="flex items-center gap-1 pointer-events-auto bg-surface-container-low/90 backdrop-blur-md px-1.5 py-0.5 rounded border border-outline-variant/60 font-code-sm text-[9px] text-on-surface-variant">
+<span class="">16:9 DCI</span>
+<span class="text-secondary">ELEV: 1,450mm</span>
+</div>
+</div>
+<!-- Telephoto Close Profile View Simulation -->
+<div class="w-full h-full relative flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-low/30 to-surface-container-lowest"></div>
+<!-- Tight Framing Guides -->
+<div class="relative w-10/12 h-4/5 border border-secondary/30 flex items-center justify-center">
+<!-- Center Focus Box -->
+<div class="w-20 h-20 border border-secondary/50 rounded flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-secondary rounded-full"></div>
+</div>
+<!-- Profile Silhouette -->
+<div class="absolute left-1/3 flex items-center opacity-70">
+<div class="w-16 h-28 border border-outline-variant rounded-full"></div>
+</div>
+</div>
+<!-- Metadata Telemetry Bottom Bar -->
+<div class="absolute bottom-2 left-3 right-3 flex items-center justify-between font-code-sm text-[10px] text-on-surface-variant bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40">
+<div class="flex items-center gap-3">
+<span class="text-secondary font-bold">TILT: -4.2°</span>
+<span class="">ROLL: 0.0°</span>
+<span class="">PAN: +24.5°</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary-container">AUDIO CH 1/2: -14dB</span>
+<span class="text-on-surface">59.94 FPS</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- RIGHT PROPERTY INSPECTOR (320px CAD Telemetry Panel) -->
+<aside class="w-80 h-[calc(100vh-3rem)] bg-surface-container-low dark:bg-surface-container-low border-l border-outline-variant/60 shrink-0 overflow-y-auto custom-scrollbar p-space-sm space-y-3 select-none">
+<!-- Target Active Object Header -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/60">
+<div class="flex items-center justify-between">
+<span class="text-label-xs font-label-xs font-semibold text-primary uppercase tracking-wider">Active Selection</span>
+<span class="text-[9px] font-code-sm text-emerald-400 bg-emerald-400/10 px-1 rounded border border-emerald-400/30">LOCKED RIG</span>
+</div>
+<div class="text-headline-sm font-headline-sm text-on-surface font-bold mt-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-base">videocam</span>
+          Rig #01: Arri Alexa 35
+        </div>
+<div class="text-label-xs font-label-xs text-on-surface-variant mt-0.5 font-code-sm">
+          Node ID: CAM_SPATIAL_01A • Zone: Soundstage A
+        </div>
+</div>
+<!-- Transform Coordinates Matrix (Presisi Milimeter) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-label-xs font-label-xs font-semibold text-outline uppercase tracking-wider">Spatial Coordinates</span>
+<span class="text-[10px] font-code-sm text-primary-container">Step: 1.0mm</span>
+</div>
+<!-- Position Vector -->
+<div class="grid grid-cols-3 gap-1.5 font-code-sm text-[11px]">
+<!-- X -->
+<div class="bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="text-rose-400 text-[9px] font-bold">POS X</div>
+<div class="text-on-surface font-semibold mt-0.5">6,420 <span class="text-[9px] text-outline">mm</span></div>
+</div>
+<!-- Y -->
+<div class="bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="text-emerald-400 text-[9px] font-bold">POS Y</div>
+<div class="text-on-surface font-semibold mt-0.5">3,150 <span class="text-[9px] text-outline">mm</span></div>
+</div>
+<!-- Z -->
+<div class="bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="text-sky-400 text-[9px] font-bold">POS Z (HEIGHT)</div>
+<div class="text-on-surface font-semibold mt-0.5">1,450 <span class="text-[9px] text-outline">mm</span></div>
+</div>
+</div>
+<!-- Rotation Vector -->
+<div class="grid grid-cols-3 gap-1.5 font-code-sm text-[11px]">
+<div class="bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="text-outline text-[9px]">PAN</div>
+<div class="text-on-surface mt-0.5">24.5°</div>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="text-outline text-[9px]">TILT</div>
+<div class="text-on-surface mt-0.5">-4.2°</div>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="text-outline text-[9px]">ROLL</div>
+<div class="text-on-surface mt-0.5">0.0°</div>
+</div>
+</div>
+</div>
+<!-- Optical Profile & Sensor Configuration -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/60 space-y-2">
+<div class="text-label-xs font-label-xs font-semibold text-outline uppercase tracking-wider">Lens &amp; Optical Geometry</div>
+<div class="space-y-1.5 font-code-sm text-[11px]">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-on-surface-variant">Focal Length:</span>
+<span class="text-primary-container font-semibold">35mm Prime (T1.5)</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-on-surface-variant">Sensor Gate:</span>
+<span class="text-on-surface">Super 35 (27.99 × 19.22mm)</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-on-surface-variant">Horizontal FOV:</span>
+<span class="text-on-surface">54.4°</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-on-surface-variant">Vertical FOV:</span>
+<span class="text-on-surface">32.1°</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Hyperfocal Dist:</span>
+<span class="text-on-surface">8.20m</span>
+</div>
+</div>
+</div>
+<!-- Frame Cut Analysis (Saved Takes Gallery) -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/60 space-y-2.5 font-code-sm select-none"><div class="flex items-center justify-between border-b border-outline-variant/30 pb-2"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-primary-container">wb_incandescent</span><span class="text-label-xs font-label-xs font-semibold text-outline uppercase tracking-wider">DMX 512 Fixture Controls</span></div><div class="flex items-center gap-1 bg-surface-container-lowest px-1.5 py-0.5 rounded border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-[9px] text-emerald-400 font-bold uppercase tracking-tight">Univ 01: On-Air</span></div></div><div class="bg-surface-container-lowest p-2 rounded border border-outline-variant/40 space-y-1.5"><div class="flex items-center justify-between text-[11px]"><span class="text-on-surface-variant font-medium flex items-center gap-1"><span class="material-symbols-outlined text-xs text-primary">tune</span> Master Dimmer</span><div class="flex items-center gap-1.5"><span class="text-[10px] text-outline">6,800 Lux</span><span class="text-primary-container font-bold bg-primary-container/10 px-1.5 py-0.5 rounded border border-primary-container/30 text-[10px]">84%</span></div></div><div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex"><div class="bg-primary-container h-full rounded-full shadow-[0_0_10px_rgba(0,229,255,0.3)]" style="width: 84%;"></div></div><div class="flex items-center justify-between pt-0.5"><button class="text-[9px] px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-rose-400 border border-outline-variant/30 transition-colors flex items-center gap-0.5"><span class="material-symbols-outlined text-[10px]">power_settings_new</span> Blackout All</button><div class="flex gap-1"><button class="text-[9px] px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-primary-container border border-outline-variant/30 transition-colors">Flash</button><button class="text-[9px] px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface border border-outline-variant/30 transition-colors">Freeze</button></div></div></div><div class="space-y-1.5"><div class="p-2 bg-surface-container-lowest rounded border border-primary-container/30 space-y-1.5"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span><span class="text-[11px] font-semibold text-on-surface">Key: Arri SkyPanel S360-C</span></div><span class="text-[9px] text-outline bg-surface-container-high px-1 rounded">Ch 01-08</span></div><div class="space-y-1"><div class="flex items-center justify-between text-[10px] text-on-surface-variant"><span class="">Intensity</span><span class="text-primary-container font-semibold">85% (5,780 Lux)</span></div><div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex"><div class="bg-primary-container h-full" style="width: 85%;"></div></div></div><div class="grid grid-cols-2 gap-1.5 pt-0.5 text-[10px]"><div class="flex items-center justify-between bg-surface-container-high/70 px-1.5 py-0.5 rounded border border-outline-variant/30"><span class="text-outline">CCT</span><span class="text-sky-400 font-semibold">5600K Day</span></div><div class="flex items-center justify-between bg-surface-container-high/70 px-1.5 py-0.5 rounded border border-outline-variant/30"><span class="text-outline">Gel</span><span class="text-primary-container font-semibold">Lee 201 CTB</span></div></div></div><div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/40 space-y-1.5"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#00e5ff]"></span><span class="text-[11px] font-semibold text-on-surface">Rim: Astera Titan Tube #3</span></div><span class="text-[9px] text-outline bg-surface-container-high px-1 rounded">Ch 12-16</span></div><div class="space-y-1"><div class="flex items-center justify-between text-[10px] text-on-surface-variant"><span class="">Intensity</span><span class="text-primary font-semibold">62%</span></div><div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex"><div class="bg-primary-container/80 h-full" style="width: 62%;"></div></div></div><div class="grid grid-cols-2 gap-1.5 pt-0.5 text-[10px]"><div class="flex items-center justify-between bg-surface-container-high/70 px-1.5 py-0.5 rounded border border-outline-variant/30"><span class="text-outline">HSI RGB</span><span class="text-primary-container flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#00e5ff]"></span>#00E5FF</span></div><div class="flex items-center justify-between bg-surface-container-high/70 px-1.5 py-0.5 rounded border border-outline-variant/30"><span class="text-outline">Strobe/FX</span><span class="text-emerald-400 font-semibold">Steady</span></div></div></div><div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/40 space-y-1.5"><div class="flex items-center justify-between"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="text-[11px] font-semibold text-on-surface">Fill: Aputure Nova P600c</span></div><span class="text-[9px] text-outline bg-surface-container-high px-1 rounded">Ch 20-28</span></div><div class="space-y-1"><div class="flex items-center justify-between text-[10px] text-on-surface-variant"><span class="">Intensity</span><span class="text-secondary font-semibold">40%</span></div><div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex"><div class="bg-secondary h-full" style="width: 40%;"></div></div></div><div class="grid grid-cols-2 gap-1.5 pt-0.5 text-[10px]"><div class="flex items-center justify-between bg-surface-container-high/70 px-1.5 py-0.5 rounded border border-outline-variant/30"><span class="text-outline">CCT</span><span class="text-secondary font-semibold">3200K Tungsten</span></div><div class="flex items-center justify-between bg-surface-container-high/70 px-1.5 py-0.5 rounded border border-outline-variant/30"><span class="text-outline">Beam</span><span class="text-on-surface font-semibold">45° Diffused</span></div></div></div></div><div class="space-y-1 pt-1 border-t border-outline-variant/30"><div class="text-[9px] uppercase font-semibold text-outline tracking-wider">Lighting Presets</div><div class="grid grid-cols-2 gap-1"><button class="px-1.5 py-1 text-[9px] font-medium rounded bg-surface-container-highest hover:bg-surface-bright text-primary border border-primary-container/30 transition-colors text-left truncate">• Daylight Cinema</button><button class="px-1.5 py-1 text-[9px] font-medium rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface border border-outline-variant/30 transition-colors text-left truncate">• Moody Noir</button><button class="px-1.5 py-1 text-[9px] font-medium rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface border border-outline-variant/30 transition-colors text-left truncate">• High-Key Cyc</button><button class="px-1.5 py-1 text-[9px] font-medium rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant hover:text-on-surface border border-outline-variant/30 transition-colors text-left truncate">• LED Wall Match</button></div></div></div><div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-label-xs font-label-xs font-semibold text-outline uppercase tracking-wider">Take Cut Snapshots</span>
+<button class="text-label-xs font-label-xs text-primary-container hover:underline">+ New Take</button>
+</div>
+<div class="space-y-1.5">
+<!-- Take 01 -->
+<div class="p-2 bg-surface-container rounded border border-primary-container/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-7 rounded bg-surface-container-highest border border-primary-container/60 flex items-center justify-center font-code-sm text-[9px] text-primary">
+                16:9
+              </div>
+<div>
+<div class="text-label-xs font-label-xs font-semibold text-on-surface">Take 01: Establishing Wide</div>
+<div class="text-[9px] font-code-sm text-on-surface-variant">CAM A • f/2.0 • 4.2m Dist</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-xs text-primary-container">check_circle</span>
+</div>
+<!-- Take 02 -->
+<div class="p-2 bg-surface-container rounded border border-outline-variant/40 flex items-center justify-between opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2">
+<div class="w-10 h-7 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center font-code-sm text-[9px] text-secondary">
+                2.39
+              </div>
+<div>
+<div class="text-label-xs font-label-xs font-semibold text-on-surface">Take 02: Medium Close-up</div>
+<div class="text-[9px] font-code-sm text-on-surface-variant">CAM A • f/1.8 • 3.1m Dist</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-xs text-outline">radio_button_unchecked</span>
+</div>
+<!-- Take 03 -->
+<div class="p-2 bg-surface-container rounded border border-outline-variant/40 flex items-center justify-between opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2">
+<div class="w-10 h-7 rounded bg-surface-container-highest border border-secondary/40 flex items-center justify-center font-code-sm text-[9px] text-secondary">
+                SIDE
+              </div>
+<div>
+<div class="text-label-xs font-label-xs font-semibold text-on-surface">Take 03: Profile Low-Angle</div>
+<div class="text-[9px] font-code-sm text-on-surface-variant">CAM B • 85mm • 5.4m Dist</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-xs text-outline">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<!-- Line of Sight & Spatial Safety Clearance -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant/60 space-y-1.5 font-code-sm text-[10px]">
+<div class="text-label-xs font-label-xs font-semibold text-outline uppercase tracking-wider">Clearance Verification</div>
+<div class="flex items-center justify-between text-emerald-400">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span>
+            Line of Sight:
+          </span>
+<span class="font-semibold">CLEAR (No Obstruction)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="">Clearance to Truss Grid:</span>
+<span class="text-on-surface font-semibold">1.85m (&gt;1.5m Safety)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="">Acoustic Wall Buffer:</span>
+<span class="text-on-surface font-semibold">Pass (1.4m to nearest)</span>
+</div>
+</div>
+<!-- Quick Action Buttons Footer -->
+<div class="pt-1 flex gap-2">
+<button class="flex-1 py-1.5 bg-surface-container-highest hover:bg-surface-bright text-label-xs font-label-xs rounded font-medium text-on-surface transition-colors">
+          Duplicate Rig
+        </button>
+<button class="flex-1 py-1.5 bg-primary-container text-on-primary-container hover:brightness-110 text-label-xs font-label-xs rounded font-semibold transition-all">
+          Apply Transforms
+        </button>
+</div>
+</aside>
+</div>
+<script>
+    // Micro-interactions for viewport navigation
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Simple subtle tactile feedback effect
+        btn.classList.add('scale-95');
+        setTimeout(() => btn.classList.remove('scale-95'), 100);
+      });
+    });
+  </script>
+
+
+</body></html>

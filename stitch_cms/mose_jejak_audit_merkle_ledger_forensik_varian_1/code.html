@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mose - Jejak Audit &amp; Merkle Ledger Forensik (Varian 1)</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#2a2a2a",
+            "tertiary-fixed": "#91f7bf",
+            "background": "#131313",
+            "secondary-container": "#5e4800",
+            "on-tertiary": "#003822",
+            "on-primary-fixed-variant": "#5a4300",
+            "on-tertiary-container": "#005334",
+            "surface": "#131313",
+            "on-primary-fixed": "#251a00",
+            "primary-fixed": "#ffdf9a",
+            "on-tertiary-fixed": "#002112",
+            "on-background": "#e5e2e1",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#0e0e0e",
+            "on-surface-variant": "#d0c5b3",
+            "surface-variant": "#353534",
+            "surface-bright": "#3a3939",
+            "surface-container-low": "#1c1b1b",
+            "surface-container": "#201f1f",
+            "on-primary": "#3f2e00",
+            "primary-container": "#d6b25e",
+            "inverse-on-surface": "#313030",
+            "outline-variant": "#4d4638",
+            "on-primary-container": "#5b4400",
+            "tertiary-container": "#65ca95",
+            "outline": "#99907f",
+            "secondary": "#e3c373",
+            "on-secondary": "#3e2e00",
+            "inverse-surface": "#e5e2e1",
+            "error-container": "#93000a",
+            "surface-dim": "#131313",
+            "on-tertiary-fixed-variant": "#005233",
+            "secondary-fixed-dim": "#e3c373",
+            "surface-container-highest": "#353534",
+            "error": "#ffb4ab",
+            "on-secondary-container": "#d7b969",
+            "on-error": "#690005",
+            "surface-tint": "#e7c26c",
+            "on-secondary-fixed-variant": "#594400",
+            "on-surface": "#e5e2e1",
+            "inverse-primary": "#765a0b",
+            "on-secondary-fixed": "#241a00",
+            "tertiary-fixed-dim": "#75daa4",
+            "primary": "#f4cd76",
+            "tertiary": "#81e6b0",
+            "primary-fixed-dim": "#e7c26c",
+            "secondary-fixed": "#ffdf92"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": [
+              "Manrope"
+            ],
+            "body-lg": [
+              "Manrope"
+            ],
+            "headline-sm": [
+              "EB Garamond"
+            ],
+            "label-md": [
+              "Manrope"
+            ],
+            "label-lg": [
+              "Manrope"
+            ],
+            "headline-lg": [
+              "EB Garamond"
+            ],
+            "body-sm": [
+              "Manrope"
+            ],
+            "headline-xl-mobile": [
+              "EB Garamond"
+            ],
+            "label-sm": [
+              "Manrope"
+            ],
+            "headline-xl": [
+              "EB Garamond"
+            ],
+            "mono": [
+              "JetBrains Mono", "monospace"
+            ]
+          },
+          "fontSize": {
+            "body-md": [
+              "15px",
+              {
+                "lineHeight": "1.55",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "17px",
+              {
+                "lineHeight": "1.55",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "13px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "15px",
+              {
+                "lineHeight": "1.2",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "1.35",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "1.55",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-xl-mobile": [
+              "30px",
+              {
+                "lineHeight": "1.3",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "0.06em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-xl": [
+              "40px",
+              {
+                "lineHeight": "1.25",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased selection:bg-primary/25 selection:text-primary overflow-x-hidden">
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT 1: SideNavBar                                            -->
+<!-- ========================================================================= -->
+<aside class="fixed top-0 left-0 h-full w-[250px] z-40 bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant">
+<!-- Header: Monogram & Product Identity -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center shadow-inner relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 via-transparent to-transparent opacity-60"></div>
+<span class="text-headline-sm font-headline-sm text-primary tracking-wider">M</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-lg font-headline-lg tracking-tight text-on-surface flex items-center gap-1">
+            Mose
+            <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+</span>
+<span class="text-label-sm font-label-sm text-outline">Pusat kontrol mose-official.space</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Menu Utama Navigasi" class="flex flex-col gap-1.5">
+<!-- 1. Ringkasan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#ringkasan">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<!-- 2. Pesanan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#pesanan">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span>Pesanan</span>
+</a>
+<!-- 3. Inventaris -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#inventaris">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Inventaris</span>
+</a>
+<!-- 4. Pelanggan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#pelanggan">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Pelanggan</span>
+</a>
+<!-- 5. Laporan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#laporan">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span>Laporan</span>
+</a>
+<!-- 6. Pengaturan (ACTIVE STATE) -->
+<a class="relative flex items-center gap-3 px-4 h-11 text-on-surface bg-gradient-to-r from-primary/15 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary" href="#pengaturan">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="tune" data-weight="fill" style="font-variation-settings: 'FILL' 1;">tune</span>
+<span class="font-semibold text-primary">Pengaturan</span>
+</a>
+<!-- Sub-navigation indicator for Activity Log & Audit Trail (5.15) -->
+<div class="ml-9 mt-1 flex flex-col gap-1 border-l border-outline-variant/60 pl-3">
+<a class="text-label-sm font-label-sm text-primary py-1 flex items-center justify-between" href="#audit">
+<span>Merkle Ledger (V1)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</a>
+<a class="text-label-sm font-label-sm text-outline hover:text-on-surface py-1" href="#keys">
+<span>Kunci API &amp; Enclave HSM</span>
+</a>
+<a class="text-label-sm font-label-sm text-outline hover:text-on-surface py-1" href="#rbac">
+<span>Akses RBAC Multi-Sig</span>
+</a>
+</div>
+</nav>
+</div>
+<!-- Footer of SideNav -->
+<div class="flex flex-col gap-2 pt-4 border-t border-outline-variant">
+<!-- Immutability Security Status Pill -->
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="shield_lock">shield_lock</span>
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-on-surface text-[10px] tracking-wider uppercase font-semibold">Ledger 5.15 WORM</span>
+<span class="text-body-sm font-body-sm text-tertiary text-[11px]">Merkle Tree Sealed</span>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 h-9 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="https://mose-official.space" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+<span>Buka situs</span>
+</a>
+<button class="flex items-center gap-3 px-3 h-9 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200 text-left w-full" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="dark_mode">dark_mode</span>
+<span>Ganti tema</span>
+</button>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT 2: TopNavBar                                             -->
+<!-- ========================================================================= -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-6 w-[calc(100%-250px)] bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+<!-- Left Cluster: Breadcrumb & Search Bar -->
+<div class="flex items-center gap-6 flex-1 max-w-2xl">
+<!-- Breadcrumb Context -->
+<div class="hidden xl:flex items-center gap-2 text-label-sm font-label-sm text-outline shrink-0">
+<span>Pusat Kendali Mose</span>
+<span class="text-outline-variant">/</span>
+<span>Keamanan Forensik</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-semibold">Merkle Ledger Forensik (5.15)</span>
+</div>
+<!-- Search Input Bar -->
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-12 py-1.5 text-body-sm font-body-sm text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-colors" placeholder="Cari Merkle root, blok hash, aktor, atau IP... (⌘K)" type="text"/>
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-label-sm text-outline bg-surface-container-high border border-outline-variant/80 rounded font-mono">⌘K</kbd>
+</div>
+</div>
+<!-- Right Cluster: Security Badges, Time WIB, Trailing Actions, Super Admin Avatar -->
+<div class="flex items-center gap-4 shrink-0">
+<!-- Enclave HSM Verification Indicator -->
+<div class="hidden 2xl:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/60">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="text-label-sm font-label-sm text-outline text-[11px]">
+          AWS Nitro Enclave <span class="text-tertiary font-medium">HSM Sealed</span>
+</span>
+</div>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-1 border-x border-outline-variant px-3">
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors flex items-center gap-1.5" title="Waktu Node Server" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+<span class="text-label-sm font-label-sm hidden lg:inline text-on-surface font-mono">14:42:08 WIB</span>
+</button>
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors relative" title="Status Enkripsi &amp; Firewall" type="button">
+<span class="material-symbols-outlined text-[20px] text-tertiary" data-icon="security">security</span>
+<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</button>
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors relative" title="Notifikasi Sistem" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error border-2 border-surface-container-lowest"></span>
+</button>
+</div>
+<!-- Trailing Primary Action: Super Admin Profile Cluster -->
+<div class="flex items-center gap-3 pl-1">
+<div class="flex flex-col text-right hidden md:block">
+<span class="text-label-md font-label-md font-semibold text-on-surface">Danur Wibawa</span>
+<span class="text-label-sm font-label-sm text-primary">Super Admin</span>
+</div>
+<div class="relative">
+<img class="w-9 h-9 rounded-lg object-cover border border-outline-variant shadow-sm" data-alt="Close up executive portrait of Danur Wibawa, high-ranking luxury brand director" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBsffK6SgjDGoqpCzVAk9-ltxlztverUmRPASlIuzguLzF-l6UC-2ZXiFxKYTS6VBasV5JvsQYYO0UJvUbZ7xd43tjGAO-HdU8KD22eIKTzJ9g8Or7pi10pXT8w1YwpbDorlHLPiVTZIF2M9gnvuAi6WnbkXQTNo-_8KZS2fyH_BLK68H011NyJmvkZBjTGVC45SCq15-84EMRIOV3fnWj1Afd6hgvao0_XfJC_J58eH9bUwyuFNcU"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-tertiary border-2 border-surface-container-lowest"></span>
+</div>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE CANVAS (Offset by 250px Rail & 64px Top Header)             -->
+<!-- ========================================================================= -->
+<main class="ml-[250px] pt-16 min-h-screen bg-surface-container-lowest pb-16">
+<div class="p-8 max-w-[1780px] mx-auto space-y-7">
+<!-- ===================================================================== -->
+<!-- SECTION 1: Editorial Header & Forensic Proof Actions                  -->
+<!-- ===================================================================== -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-outline-variant/60">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm uppercase tracking-wider text-primary bg-primary/10 border border-primary/20">
+              Varian 1 • Spesifikasi 5.15
+            </span>
+<span class="text-label-sm font-label-sm text-tertiary flex items-center gap-1.5 font-mono">
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-icon="lock">lock</span>
+              WORM Enforced • Merkle DAG v2
+            </span>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<span class="text-label-sm font-label-sm text-outline font-mono">Epoch #489</span>
+</div>
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">
+            Jejak Audit &amp; Merkle Ledger Forensik
+          </h1>
+<p class="text-body-md font-body-md text-outline mt-1 max-w-3xl">
+            Arsitektur audit append-only kriptografis dengan rantai hash tak terpatahkan. Memantau setiap mutasi escrow bernilai tinggi, elevasi hak akses RBAC, intervensi gateway WAF, dan verifikasi konsensus lintas node global.
+          </p>
+</div>
+<!-- Export & Filter Actions Bar -->
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high text-label-md font-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="account_tree">account_tree</span>
+<span>Validasi Merkle Proof</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high text-label-md font-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="download">download</span>
+<span>Ekspor JSON Forensik</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-secondary font-label-md text-label-md font-semibold transition-all duration-200 shadow-[0_0_16px_-2px_rgba(214,178,94,0.35)]" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+<span>Sertifikat Audit PDF (Kripto)</span>
+</button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- SECTION 2: Cryptographic Block Ribbon & Global Enclave Consensus      -->
+<!-- ===================================================================== -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- 2A: Merkle Block Chain Visualization (8 cols) -->
+<div class="xl:col-span-8 rounded-xl bg-surface-container-low border border-outline-variant/80 p-5 space-y-4 relative overflow-hidden">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="hub">hub</span>
+<span class="text-label-md font-label-md font-semibold text-on-surface">Rantai Blok Hash Kriptografis (Live Verified Merkle Chain)</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="text-outline">Root Terkini:</span>
+<span class="font-mono text-primary bg-surface-container-lowest px-2 py-0.5 rounded border border-outline-variant/60 text-[11px]">0x7c4f9a...3e8b</span>
+</div>
+</div>
+<!-- Horizontal Block DAG Flow -->
+<div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-1">
+<!-- Block N-3 -->
+<div class="p-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/60 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between text-[11px] font-mono">
+<span class="text-outline">#MSE-99208</span>
+<span class="text-tertiary flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px]" data-icon="check">check</span>Valid</span>
+</div>
+<div class="font-mono text-[11px] text-on-surface-variant truncate">Prev: 0x4a12...89cf</div>
+<div class="font-mono text-[10px] text-primary/80 bg-surface-container-high/40 p-1 rounded truncate">Leaf: 0x91da...ec02</div>
+<div class="text-[10px] text-outline flex items-center justify-between pt-1 border-t border-outline-variant/30">
+<span>31 Mutasi</span>
+<span>14:15 WIB</span>
+</div>
+</div>
+<!-- Block N-2 -->
+<div class="p-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/60 flex flex-col gap-2 relative">
+<div class="flex items-center justify-between text-[11px] font-mono">
+<span class="text-outline">#MSE-99209</span>
+<span class="text-tertiary flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px]" data-icon="check">check</span>Valid</span>
+</div>
+<div class="font-mono text-[11px] text-on-surface-variant truncate">Prev: 0x91da...ec02</div>
+<div class="font-mono text-[10px] text-primary/80 bg-surface-container-high/40 p-1 rounded truncate">Leaf: 0x6e88...b7a1</div>
+<div class="text-[10px] text-outline flex items-center justify-between pt-1 border-t border-outline-variant/30">
+<span>18 Mutasi</span>
+<span>14:22 WIB</span>
+</div>
+</div>
+<!-- Block N-1 (Active Selection) -->
+<div class="p-3 rounded-lg bg-primary/10 border border-primary/50 flex flex-col gap-2 relative shadow-lg">
+<div class="absolute -top-2 right-2 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-primary text-on-primary uppercase tracking-widest">Inspected</div>
+<div class="flex items-center justify-between text-[11px] font-mono">
+<span class="text-primary font-semibold">#MSE-99210</span>
+<span class="text-tertiary flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px]" data-icon="verified">verified</span>WORM</span>
+</div>
+<div class="font-mono text-[11px] text-on-surface truncate">Prev: 0x6e88...b7a1</div>
+<div class="font-mono text-[10px] text-primary bg-primary/15 p-1 rounded truncate font-semibold">Root: 0x8f4c...2bde</div>
+<div class="text-[10px] text-outline flex items-center justify-between pt-1 border-t border-primary/30">
+<span class="text-on-surface font-medium">1 Tindakan Kritis</span>
+<span class="text-primary">14:28 WIB</span>
+</div>
+</div>
+<!-- Block N (Mining/Sealing next block) -->
+<div class="p-3 rounded-lg bg-surface-container-lowest/40 border border-dashed border-outline-variant flex flex-col justify-between relative">
+<div class="flex items-center justify-between text-[11px] font-mono">
+<span class="text-outline">#MSE-99211</span>
+<span class="text-secondary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>Sealing</span>
+</div>
+<div class="text-[11px] text-outline italic">Akumulasi event realtime...</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full w-2/3"></div>
+</div>
+<div class="text-[10px] text-outline flex items-center justify-between">
+<span>8 Event Pending</span>
+<span class="font-mono text-tertiary">Live</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2B: Global Nodes & Hardware Enclave Status (4 cols) -->
+<div class="xl:col-span-4 rounded-xl bg-surface-container-low border border-outline-variant/80 p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-2.5 border-b border-outline-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="public">public</span>
+<span class="text-label-md font-label-md font-semibold text-on-surface">Konsensus Node Global (4 Node)</span>
+</div>
+<span class="text-[11px] font-mono text-tertiary font-semibold">4/4 Quorum OK</span>
+</div>
+<!-- Node Status Grid -->
+<div class="grid grid-cols-2 gap-2.5 mt-3 text-label-sm font-label-sm">
+<!-- Node 1: Jakarta -->
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/50 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Jakarta Node
+                    </span>
+<span class="text-[10px] font-mono text-outline">mose-node-jkt-01</span>
+</div>
+<span class="text-[10px] font-mono text-tertiary">9ms</span>
+</div>
+<!-- Node 2: Geneva -->
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/50 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Geneva Node
+                    </span>
+<span class="text-[10px] font-mono text-outline">mose-vault-gva-02</span>
+</div>
+<span class="text-[10px] font-mono text-tertiary">142ms</span>
+</div>
+<!-- Node 3: Zurich -->
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/50 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Zurich Node
+                    </span>
+<span class="text-[10px] font-mono text-outline">mose-hsm-zrh-01</span>
+</div>
+<span class="text-[10px] font-mono text-tertiary">148ms</span>
+</div>
+<!-- Node 4: Singapore -->
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/50 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Singapore Node
+                    </span>
+<span class="text-[10px] font-mono text-outline">mose-edge-sin-04</span>
+</div>
+<span class="text-[10px] font-mono text-tertiary">24ms</span>
+</div>
+</div>
+</div>
+<!-- Hardware Enclave Footer -->
+<div class="mt-3 pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-[11px] font-mono text-outline">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-secondary" data-icon="memory">memory</span> Nitro Enclave TPM 2.0
+              </span>
+<span class="text-tertiary">Hardware Signatures Valid</span>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- SECTION 3: Severity Quick Filter Pills & Query Controls               -->
+<!-- ===================================================================== -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant/70 p-4">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+<!-- Severity Pills -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-label-sm font-label-sm text-outline mr-1 uppercase tracking-wider">Tingkat Keparahan:</span>
+<!-- Filter Pill: All -->
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-high border border-outline-variant text-outline hover:text-on-surface transition-colors" type="button">
+                Semua Event (48.912)
+              </button>
+<!-- Filter Pill: Critical Escrow (Active) -->
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-error/15 text-error border border-error/40 font-semibold flex items-center gap-1.5 shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span>Critical Escrow (3)</span>
+</button>
+<!-- Filter Pill: RBAC Escalation -->
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-lowest border border-outline-variant/80 text-secondary hover:border-secondary/50 flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px] text-secondary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>RBAC Escalation (4)</span>
+</button>
+<!-- Filter Pill: Tor/WAF Threat -->
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-lowest border border-outline-variant/80 text-error/80 hover:border-error/50 flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px] text-error" data-icon="block">block</span>
+<span>Tor / WAF Threat (1)</span>
+</button>
+<!-- Filter Pill: System Config -->
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-lowest border border-outline-variant/80 text-outline hover:text-on-surface flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]" data-icon="settings">settings</span>
+<span>System Config (12)</span>
+</button>
+</div>
+<!-- Right Search & Quick Reset -->
+<div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="lock_clock">lock_clock</span>
+<span>Append-Only Retention: <strong class="text-on-surface">10 Tahun</strong></span>
+</div>
+<button class="text-label-sm font-label-sm text-outline hover:text-primary transition-colors flex items-center gap-1 ml-2" type="button">
+<span class="material-symbols-outlined text-[15px]" data-icon="refresh">refresh</span>
+                Segarkan Ledger
+              </button>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- SECTION 4: Dual-Pane Forensic Canvas: Vertical Timeline + Deep Inspector -->
+<!-- ===================================================================== -->
+<div class="grid grid-cols-1 2xl:grid-cols-12 gap-8 items-start">
+<!-- Left Column (Span 7 in 2xl): Interactive Vertical Forensic Timeline -->
+<div class="2xl:col-span-7 rounded-xl bg-surface-container-low border border-outline-variant/80 overflow-hidden shadow-2xl">
+<!-- Table/Timeline Header -->
+<div class="p-5 border-b border-outline-variant/70 flex items-center justify-between bg-surface-container-lowest/50">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Timeline Forensik WORM Interaktif</h2>
+<p class="text-label-sm font-label-sm text-outline">Urutan kronologis append-only dengan stempel waktu terikat kriptografi</p>
+</div>
+</div>
+<div class="flex items-center gap-2 font-mono text-[11px] text-outline">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-tertiary">SEALED (WORM)</span>
+</div>
+</div>
+<!-- Vertical Timeline Flow List -->
+<div class="p-6 space-y-4 relative">
+<!-- Timeline Vertical Guide Line -->
+<div class="absolute left-[39px] top-6 bottom-6 w-px bg-gradient-to-b from-primary via-outline-variant to-outline-variant/20 pointer-events-none"></div>
+<!-- Timeline Item 1 (ACTIVE SELECTED ITEM: Refund Escrow) -->
+<div class="relative pl-12 group cursor-pointer">
+<!-- Pin Icon -->
+<div class="absolute left-1 top-2 w-8 h-8 rounded-full bg-error/20 border-2 border-error flex items-center justify-center text-error shadow-[0_0_12px_rgba(255,180,171,0.4)] z-10">
+<span class="material-symbols-outlined text-[16px]" data-icon="shield_with_heart">shield_with_heart</span>
+</div>
+<!-- Card Body -->
+<div class="p-4 rounded-xl bg-gradient-to-r from-error/10 via-surface-container-lowest to-surface-container-lowest border-2 border-primary/70 shadow-lg space-y-3">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-error/20 text-error uppercase font-mono tracking-wider">
+                          REFUND ESCROW
+                        </span>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Persetujuan Refund Dana Escrow Hublot MP-11</span>
+</div>
+<div class="flex items-center gap-2 text-right">
+<span class="font-mono text-label-sm font-label-sm text-primary font-bold">14:28:10 WIB</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-tertiary/15 text-tertiary">WORM LOCKED</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="person">person</span>
+<span class="text-on-surface">Danur Wibawa</span>
+<span class="text-[11px] text-primary">(Super Admin)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="fingerprint">fingerprint</span>
+<span class="font-mono text-[11px] text-on-surface">#MSE-ESC-2025-089</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="payments">payments</span>
+<span class="text-on-surface font-semibold">Rp 850.000.000</span>
+</div>
+</div>
+<!-- Cryptographic Leaf Hash & Verification Strip -->
+<div class="p-2.5 rounded-lg bg-surface-container-high/60 border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono">
+<div class="flex items-center gap-2 truncate">
+<span class="text-outline">Leaf Hash:</span>
+<span class="text-tertiary truncate">0x8f4cb0198aa7e6e58913b41dcf982110c79301982bde</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-primary text-[10px] shrink-0">Node Jakarta Verified</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2: RBAC Role Elevation -->
+<div class="relative pl-12 group cursor-pointer">
+<div class="absolute left-1 top-2 w-8 h-8 rounded-full bg-surface-container-high border border-secondary text-secondary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[16px]" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-secondary/60 transition-all space-y-2.5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-secondary/15 text-secondary uppercase font-mono tracking-wider">
+                          UBAH HAK RBAC
+                        </span>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Elevasi Role Akun 'Sarah Jenewa'</span>
+</div>
+<span class="font-mono text-label-sm font-label-sm text-outline">13:12:44 WIB</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="person">person</span>
+<span class="text-on-surface">Danur Wibawa</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="verified_user">verified_user</span>
+<span class="text-on-surface">Kurator → Kurator Senior</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="lock">lock</span>
+<span class="text-tertiary text-[12px]">2FA Verified (TOTP)</span>
+</div>
+</div>
+<div class="text-[11px] font-mono text-outline flex items-center justify-between pt-1 border-t border-outline-variant/30">
+<span>Leaf: 0x47c2...58be</span>
+<span>IP: 103.147.9.22 (Jakarta)</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3: Automated Webhook Midtrans Settlement -->
+<div class="relative pl-12 group cursor-pointer">
+<div class="absolute left-1 top-2 w-8 h-8 rounded-full bg-surface-container-high border border-tertiary text-tertiary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[16px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-tertiary/60 transition-all space-y-2.5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tertiary/15 text-tertiary uppercase font-mono tracking-wider">
+                          SETTLEMENT PEMBAYARAN
+                        </span>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Penerimaan Escrow Koleksi Tourbillon</span>
+</div>
+<span class="font-mono text-label-sm font-label-sm text-outline">11:05:02 WIB</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="webhook">webhook</span>
+<span class="text-on-surface">Webhook Midtrans</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="receipt">receipt</span>
+<span class="font-mono text-[11px] text-on-surface">#INV-2025-0042</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-on-surface font-semibold">Rp 1.400.000.000</span>
+</div>
+</div>
+<div class="text-[11px] font-mono text-outline flex items-center justify-between pt-1 border-t border-outline-variant/30">
+<span>Leaf: 0x93de...4fa9</span>
+<span>AWS Singapore Node (13.250.12.88)</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4: Tor Exit Node Attempt Blocked -->
+<div class="relative pl-12 group cursor-pointer">
+<div class="absolute left-1 top-2 w-8 h-8 rounded-full bg-error/20 border border-error text-error flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[16px]" data-icon="gpp_bad">gpp_bad</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-error/40 hover:border-error transition-all space-y-2.5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-error/20 text-error uppercase font-mono tracking-wider">
+                          TOR / WAF BLOCK
+                        </span>
+<span class="text-body-sm font-body-sm font-semibold text-error">Upaya Akses Anonim Terdeteksi (Brute Force)</span>
+</div>
+<span class="font-mono text-label-sm font-label-sm text-error">02:15:22 WIB</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="skull">skull</span>
+<span>185.220.101.5</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="mail">mail</span>
+<span class="text-on-surface truncate">admin@mose-official.space</span>
+</div>
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="security_update_warning">security_update_warning</span>
+<span>WAF Drop (15 Menit)</span>
+</div>
+</div>
+<div class="text-[11px] font-mono text-outline flex items-center justify-between pt-1 border-t border-outline-variant/30">
+<span>Leaf: 0x11ff...301a</span>
+<span class="text-error font-semibold">Merkle Flagged Security Incident</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Pagination / Stream Status -->
+<div class="p-4 border-t border-outline-variant/60 flex items-center justify-between text-label-sm font-label-sm text-outline bg-surface-container-lowest/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="sync">sync</span>
+<span>Sinkronisasi Live dengan Hardware Enclave</span>
+</div>
+<button class="text-primary hover:underline font-medium text-label-sm font-label-sm flex items-center gap-1" type="button">
+<span>Muat 20 Entri Sebelumnya</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Right Column (Span 5 in 2xl): Deep Forensic Payload Inspector -->
+<div class="2xl:col-span-5 rounded-xl bg-surface-container-low border border-outline-variant/80 p-6 space-y-5">
+<!-- Inspector Header -->
+<div class="flex items-start justify-between pb-4 border-b border-outline-variant/60">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline font-semibold font-mono">Merkle Leaf #LOG-98211</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1">Inspeksi Forensik Payload &amp; Enclave Sign</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-error/15 text-error border border-error/30 font-semibold font-mono">
+              LEVEL: KRITIS
+            </span>
+</div>
+<!-- Side-by-side JSON Mutation Diff Panel -->
+<div class="space-y-2">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline font-semibold">Side-by-Side Payload Diff (State Mutation)</span>
+<span class="font-mono text-primary text-[11px]">APPLICATION/JSON</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-[11px]">
+<!-- Before State Box -->
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-error/30 space-y-1">
+<div class="text-error font-semibold flex items-center gap-1 pb-1 border-b border-error/20">
+<span class="material-symbols-outlined text-[14px]" data-icon="remove_circle">remove_circle</span> SEBELUM (State N-1)
+                  </div>
+<div class="text-outline">{</div>
+<div class="pl-2 text-on-surface">"escrow_id": <span class="text-outline-variant">"089"</span>,</div>
+<div class="pl-2 text-error">"status": "HELD_ESCROW",</div>
+<div class="pl-2 text-on-surface">"amount": 850000000,</div>
+<div class="pl-2 text-error">"funds_released": false,</div>
+<div class="pl-2 text-error">"approval_2fa": false</div>
+<div class="text-outline">}</div>
+</div>
+<!-- After State Box -->
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-tertiary/30 space-y-1">
+<div class="text-tertiary font-semibold flex items-center gap-1 pb-1 border-b border-tertiary/20">
+<span class="material-symbols-outlined text-[14px]" data-icon="add_circle">add_circle</span> SESUDAH (State N)
+                  </div>
+<div class="text-outline">{</div>
+<div class="pl-2 text-on-surface">"escrow_id": <span class="text-outline-variant">"089"</span>,</div>
+<div class="pl-2 text-tertiary">"status": "REFUND_APPROVED",</div>
+<div class="pl-2 text-on-surface">"amount": 850000000,</div>
+<div class="pl-2 text-tertiary">"funds_released": true,</div>
+<div class="pl-2 text-tertiary">"approval_2fa": true</div>
+<div class="text-outline">}</div>
+</div>
+</div>
+</div>
+<!-- Technical Metadata Grid -->
+<div class="space-y-3 pt-2">
+<div class="grid grid-cols-2 gap-3 text-body-sm font-body-sm">
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/60">
+<span class="text-label-sm font-label-sm text-outline block">Endpoint HTTP / RPC</span>
+<span class="font-mono text-primary text-[12px] font-semibold mt-0.5 block truncate">POST /api/v5/escrow/refund</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/60">
+<span class="text-label-sm font-label-sm text-outline block">Timestamp Presisi ISO</span>
+<span class="font-mono text-on-surface text-[12px] mt-0.5 block truncate">14:28:10.491+07:00</span>
+</div>
+</div>
+<!-- Hardware Token & Signature Block -->
+<div class="p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 space-y-2">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="vpn_key">vpn_key</span>
+                    Enclave Signature Block (ECDSA secp256k1)
+                  </span>
+<span class="text-tertiary font-mono text-[10px]">VERIFIED OK</span>
+</div>
+<div class="font-mono text-[11px] text-outline p-2 rounded bg-surface-container-high/40 break-all select-all">
+                  3045022100e4b19c8f23...a891c9472d02204c3290ba...99ef871b563
+                </div>
+<div class="flex items-center justify-between text-[11px] text-outline pt-1">
+<span>Sertifikat Penandatangan: <span class="text-on-surface">Mose Root Enclave CA #1</span></span>
+<button class="text-primary hover:underline flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="content_copy">content_copy</span> Salin Kunci
+                  </button>
+</div>
+</div>
+<!-- Multi-Sig & Notification Proof -->
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 space-y-1.5 text-[12px]">
+<div class="flex items-center justify-between text-outline">
+<span>Multi-Sig Admin Quorum:</span>
+<span class="text-on-surface font-semibold font-mono">3 dari 3 Menyetujui</span>
+</div>
+<div class="flex items-center justify-between text-outline">
+<span>Resend API Audit Broadcast:</span>
+<span class="text-tertiary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="done_all">done_all</span> msg_01JMQ9V4W217 (Delivered)
+                  </span>
+</div>
+<div class="flex items-center justify-between text-outline">
+<span>Hardware Session:</span>
+<span class="font-mono text-outline-variant">MacBook Pro M3 Max • FIDO2 WebAuthn</span>
+</div>
+</div>
+</div>
+<!-- Action Controls -->
+<div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-on-surface text-label-md font-label-md transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt_long">receipt_long</span>
+              Lihat Riwayat Transaksi Escrow
+            </button>
+<button class="w-full py-2.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-secondary font-label-md text-label-md font-semibold transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+              Verifikasi Ulang Hash
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ======================================================================= -->
+<!-- FOOTER STATUS STRIP: Node Certification & Regulatory Compliance        -->
+<!-- ======================================================================= -->
+<footer class="mt-12 mx-8 pt-4 pb-2 border-t border-outline-variant/60 flex flex-col md:flex-row items-center justify-between gap-4 text-label-sm font-label-sm text-outline">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+          Node Konsensus: <span class="font-mono text-primary">mose-node-jkt-01</span>
+</span>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<span>Spesifikasi Buku Besar 5.15 (Merkle DAG Forensik Varian 1)</span>
+</div>
+<div class="flex items-center gap-6">
+<span>Sertifikasi ISO/IEC 27001 &amp; SOC2 Type II</span>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<span>Kepatuhan UU Pelindungan Data Pribadi (UU PDP)</span>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<span class="text-on-surface font-mono">Asia/Jakarta (WIB)</span>
+</div>
+</footer>
+</main>
+</body></html>

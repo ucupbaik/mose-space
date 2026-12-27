@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arena Telemetry OS - Master Team Manager &amp; Tactical Dispatch Studio</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00373a",
+            "on-error-container": "#ffdad6",
+            "on-background": "#dfe2eb",
+            "surface-tint": "#00dce6",
+            "surface-container-low": "#181c22",
+            "surface-container": "#1c2026",
+            "tertiary-fixed": "#ffd9dc",
+            "on-error": "#690005",
+            "surface-container-high": "#262a31",
+            "on-secondary-container": "#007145",
+            "tertiary": "#fff5f5",
+            "error-container": "#93000a",
+            "on-tertiary": "#670020",
+            "inverse-on-surface": "#2d3137",
+            "on-primary-fixed": "#002022",
+            "primary-fixed": "#6ff6ff",
+            "surface-dim": "#10141a",
+            "background": "#10141a",
+            "on-surface": "#dfe2eb",
+            "inverse-surface": "#dfe2eb",
+            "surface-variant": "#31353c",
+            "surface-container-lowest": "#0a0e14",
+            "outline-variant": "#3a494b",
+            "on-secondary-fixed-variant": "#005230",
+            "primary-fixed-dim": "#00dce6",
+            "on-secondary-fixed": "#002110",
+            "inverse-primary": "#00696f",
+            "on-primary-container": "#006a70",
+            "on-tertiary-container": "#c00043",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-fixed-variant": "#910030",
+            "tertiary-container": "#ffcfd3",
+            "surface-bright": "#353940",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#54ffaa",
+            "secondary-fixed-dim": "#00e38e",
+            "secondary-container": "#0affa1",
+            "secondary": "#f5fff4",
+            "surface": "#10141a",
+            "primary-container": "#00f2fe",
+            "on-primary-fixed-variant": "#004f53",
+            "on-secondary": "#003920",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "outline": "#849495",
+            "on-tertiary-fixed": "#400011",
+            "primary": "#e0fdff",
+            "surface-container-highest": "#31353c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin-desktop": "2.5rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-telemetry": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "display-jumbotron": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-telemetry": ["13px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+            "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "display-jumbotron": ["72px", {"lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-scoreboard": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-scoreboard-mobile": ["32px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500"}],
+            "display-jumbotron-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-xl-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-badge": ["10px", {"lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e14;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #262a31;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3a494b;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.15); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    .pitch-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(58, 73, 75, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(58, 73, 75, 0.2) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-x-hidden min-h-screen flex flex-col selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- TOP APP BAR -->
+<header class="w-full h-16 px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<!-- Left Identity Cluster -->
+<div class="flex items-center gap-6 h-full">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-6 bg-primary-container shadow-[0_0_12px_rgba(0,242,254,0.6)]"></div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase leading-none">ARENA TELEMETRY OS</span>
+<span class="font-label-badge text-label-badge text-primary-container tracking-widest mt-1">SQUAD MANAGER // MAGIC LINK &amp; TACTICAL FORMATION STUDIO</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="hidden md:flex items-center h-full ml-4">
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Dashboard</a>
+<a class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 bg-surface-container-low/40" href="#">Roster &amp; Upload Links</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Tactical Board</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Referee Sync</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Broadcast Overlays</a>
+</nav>
+</div>
+<!-- Right Live Telemetry & Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center gap-3 px-3 py-1 bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-1.5 border-r border-outline-variant pr-3">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse-subtle"></span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container">ROSTER SYNC: LIVE</span>
+</div>
+<div class="flex items-center gap-1.5 border-r border-outline-variant pr-3">
+<span class="material-symbols-outlined text-outline-variant text-[15px]" data-icon="cloud_done">cloud_done</span>
+<span class="font-label-telemetry text-label-telemetry text-on-surface">AWS S3 BUCKET: ACTIVE</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 bg-surface-container-highest text-primary-container border border-primary-container/30">11/11 STARTERS</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 bg-secondary-container/20 text-secondary-container border border-secondary-container/40">TRANSPARENT PNG OK</span>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex items-center gap-2">
+<button class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry active:scale-[0.98]">
+<span class="material-symbols-outlined text-primary-container" data-icon="qr_code_2">qr_code_2</span>
+        Print Locker Room QR
+      </button>
+<button class="flex items-center gap-2 px-4 py-1.5 bg-secondary-container text-surface-container-lowest font-headline-md text-headline-md font-bold tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_16px_rgba(5,255,161,0.35)]">
+<span class="material-symbols-outlined text-surface-container-lowest" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+<span>DEPLOY TO OBS</span>
+</button>
+<div class="flex items-center border-l border-outline-variant pl-3 gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Settings">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- WORKSPACE LAYOUT -->
+<div class="flex flex-1 overflow-hidden h-[calc(100vh-4rem)]">
+<!-- LEFT SIDEBAR: MAGIC LINK GENERATOR & REAL-TIME UPLOAD TRACKER -->
+<aside class="flex flex-col justify-between h-[calc(100vh-4rem)] w-80 xl:w-96 border-r border-outline-variant bg-surface-container-low flex-shrink-0 select-none custom-scrollbar overflow-y-auto">
+<div class="p-4 flex flex-col gap-4">
+<!-- Panel Header -->
+<div class="border-b border-outline-variant pb-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">PLAYER SELF-UPLOAD</span>
+<span class="px-1.5 py-0.5 bg-secondary-container/10 border border-secondary-container text-secondary-container font-label-badge text-label-badge uppercase">MAGIC TOKEN ACTIVE</span>
+</div>
+<p class="font-label-telemetry text-[11px] text-on-surface-variant mt-1">
+          Distribute secure single-use photo upload tokens to athletes &amp; staff.
+        </p>
+</div>
+<!-- Quick Magic Link Generator Card -->
+<div class="bg-surface-container border border-outline-variant p-3">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-badge text-label-badge text-primary-container uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="key">key</span>
+            Squad Master Upload Portal
+          </span>
+<span class="font-label-badge text-[10px] text-outline">TTL: 4h 30m</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-2 flex items-center justify-between text-xs font-label-telemetry text-primary mb-2.5">
+<span class="truncate mr-2">arena.live/upload?squad=MCFC_8829F</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 text-[11px] px-2 py-0.5 bg-surface-container-high border border-outline-variant" title="Copy URL">
+<span class="material-symbols-outlined text-xs" data-icon="content_copy">content_copy</span>
+            Copy
+          </button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="px-2.5 py-1.5 bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/30 font-label-telemetry text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="chat">chat</span>
+            WhatsApp Blast
+          </button>
+<button class="px-2.5 py-1.5 bg-surface-container-high border border-outline-variant hover:border-primary-container text-on-surface hover:text-white font-label-telemetry text-xs flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="download">download</span>
+            Download PDF Poster
+          </button>
+</div>
+</div>
+<!-- Real-time Upload Tracker Header -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider">Upload Tracker (11/14 Squad)</span>
+<div class="flex items-center gap-2">
+<span class="font-label-badge text-[10px] text-secondary-container">9 Verified</span>
+<span class="font-label-badge text-[10px] text-[#eab308]">2 Pending</span>
+<span class="font-label-badge text-[10px] text-error">1 Rejected</span>
+</div>
+</div>
+<!-- Player List Status Feed -->
+<div class="flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-27rem)] custom-scrollbar pr-1">
+<!-- Player 1: Verified -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 hover:border-outline p-2 flex items-center justify-between transition-all">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="person">person</span>
+<span class="absolute bottom-0 right-0 w-2 h-2 bg-secondary-container rounded-full border border-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-telemetry text-xs font-bold text-white">#09 E. Haaland</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container-high text-primary">ST</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-secondary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Photo Verified • 4K Alpha PNG
+              </span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" title="View Cutout">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+<!-- Player 2: Verified -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 hover:border-outline p-2 flex items-center justify-between transition-all">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="person">person</span>
+<span class="absolute bottom-0 right-0 w-2 h-2 bg-secondary-container rounded-full border border-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-telemetry text-xs font-bold text-white">#17 K. De Bruyne</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container-high text-primary">CAM</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-secondary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Photo Verified • Background Cut OK
+              </span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" title="View Cutout">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+<!-- Player 3: Pending -->
+<div class="bg-surface-container-lowest border border-[#eab308]/40 p-2 flex items-center justify-between transition-all">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-sm bg-surface-container-high border border-dashed border-[#eab308] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#eab308] text-base" data-icon="pending">pending</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-telemetry text-xs font-bold text-white">#47 P. Foden</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container-high text-outline">RW</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-[#eab308] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#eab308] animate-pulse"></span>
+                Awaiting Upload • Link Opened 2m ago
+              </span>
+</div>
+</div>
+<button class="px-2 py-1 bg-surface-container border border-[#eab308]/60 text-[#eab308] hover:bg-[#eab308]/10 text-[10px] font-label-telemetry flex items-center gap-1" title="Resend ping">
+<span class="material-symbols-outlined text-xs" data-icon="outgoing_mail">outgoing_mail</span>
+            Ping
+          </button>
+</div>
+<!-- Player 4: Rejected -->
+<div class="bg-surface-container-lowest border border-error/50 p-2 flex items-center justify-between transition-all">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-sm bg-error-container/20 border border-error flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-base" data-icon="error_outline">error_outline</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-telemetry text-xs font-bold text-white">#03 R. Dias</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container-high text-outline">CB</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-error flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Rejected • Low-Res (480p blur)
+              </span>
+</div>
+</div>
+<button class="px-2 py-1 bg-error-container/30 border border-error text-error hover:bg-error-container/50 text-[10px] font-label-telemetry flex items-center gap-1" title="Request Re-upload">
+<span class="material-symbols-outlined text-xs" data-icon="restart_alt">restart_alt</span>
+            Redo
+          </button>
+</div>
+<!-- Player 5: Verified -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 hover:border-outline p-2 flex items-center justify-between transition-all">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="person">person</span>
+<span class="absolute bottom-0 right-0 w-2 h-2 bg-secondary-container rounded-full border border-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-telemetry text-xs font-bold text-white">#31 Ederson M.</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container-high text-primary">GK</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-secondary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Photo Verified • 4K Alpha PNG
+              </span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" title="View Cutout">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+<!-- Player 6: Verified -->
+<div class="bg-surface-container-lowest border border-outline-variant/80 hover:border-outline p-2 flex items-center justify-between transition-all">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="person">person</span>
+<span class="absolute bottom-0 right-0 w-2 h-2 bg-secondary-container rounded-full border border-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-telemetry text-xs font-bold text-white">#16 Rodri H.</span>
+<span class="font-label-badge text-[9px] px-1 bg-surface-container-high text-primary">CDM</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-secondary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Photo Verified • Cutout OK
+              </span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" title="View Cutout">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Quick WhatsApp Token Dispatch Form -->
+<div class="border-t border-outline-variant pt-3 flex flex-col gap-2">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider">Direct WhatsApp Token Ping</span>
+<div class="flex gap-1.5">
+<input class="bg-surface-container-lowest border border-outline-variant px-2.5 py-1 text-xs font-label-telemetry text-white flex-1 focus:outline-none focus:border-primary-container" placeholder="+44 7911 123456" type="text"/>
+<button class="px-3 py-1 bg-surface-container-highest border border-outline-variant hover:border-primary text-primary-container font-label-telemetry text-xs font-bold">
+            Send Ping
+          </button>
+</div>
+</div>
+</div>
+<!-- Sidebar Footer Diagnostics -->
+<div class="p-3 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between text-on-surface-variant text-xs">
+<div class="flex items-center gap-1.5 text-secondary-container font-label-telemetry text-[11px]">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+        Webhook Listener: Port 9042
+      </div>
+<button class="flex items-center gap-1 hover:text-primary text-[11px] font-label-telemetry">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+        Bulk Sync
+      </button>
+</div>
+</aside>
+<!-- CENTER & RIGHT WORKSPACE: TACTICAL FORMATION STUDIO -->
+<main class="flex-1 flex flex-col xl:flex-row overflow-hidden bg-background">
+<!-- CENTER SECTION: TACTICAL PITCH & FORMATION BUILDER -->
+<section class="flex-1 flex flex-col h-full border-r border-outline-variant overflow-y-auto custom-scrollbar">
+<!-- Studio Control Bar -->
+<div class="p-3.5 bg-surface-container-lowest border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<!-- Left: Preset Formations & Sport Category -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 border-r border-outline-variant pr-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="stadium">stadium</span>
+<span class="font-headline-md text-sm font-bold text-white uppercase tracking-wider">TACTICAL ARENA STUDIO</span>
+</div>
+<!-- Multi-Sport & Formation Selectors -->
+<div class="flex items-center gap-2">
+<span class="font-label-badge text-label-badge text-outline uppercase">Sport Preset:</span>
+<select class="bg-surface-container border border-outline-variant text-xs font-label-telemetry text-white px-2.5 py-1 focus:outline-none focus:border-primary-container">
+<option selected="">Football 11v11 (Standard Pitch)</option>
+<option>Futsal 5v5 (Indoor Diamond)</option>
+<option>Basketball 5v5 (Hardcourt Zone)</option>
+<option>Rugby Sevens (Open Field)</option>
+</select>
+<span class="font-label-badge text-label-badge text-outline uppercase ml-2">Formation:</span>
+<div class="flex items-center gap-1 bg-surface-container-low p-0.5 border border-outline-variant text-xs font-label-telemetry">
+<button class="px-2 py-0.5 bg-primary-container text-surface-container-lowest font-bold">4-3-3 ATTACK</button>
+<button class="px-2 py-0.5 text-on-surface-variant hover:text-white">4-4-2 FLAT</button>
+<button class="px-2 py-0.5 text-on-surface-variant hover:text-white">3-4-2-1</button>
+<button class="px-2 py-0.5 text-on-surface-variant hover:text-white">1-2-1 FUTSAL</button>
+</div>
+</div>
+</div>
+<!-- Right: Drawing & Tactical Board Tools -->
+<div class="flex items-center gap-1.5">
+<button class="p-1.5 bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-colors" title="Select Pointer">
+<span class="material-symbols-outlined" data-icon="pan_tool">pan_tool</span>
+</button>
+<button class="p-1.5 bg-surface-container-highest border border-primary-container text-primary-container shadow-[0_0_8px_rgba(0,242,254,0.3)] transition-colors" title="Tactical Arrow">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="p-1.5 bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary transition-colors" title="High Press Line">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+</button>
+<button class="p-1.5 bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary transition-colors" title="Defensive Zone Box">
+<span class="material-symbols-outlined" data-icon="crop_square">crop_square</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-1"></div>
+<button class="px-2.5 py-1 bg-error-container/20 border border-error/50 text-error hover:bg-error-container/40 text-xs font-label-telemetry flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="clear_all">clear_all</span>
+            Clear Markings
+          </button>
+</div>
+</div>
+<!-- INTERACTIVE PITCH SURFACE -->
+<div class="relative flex-1 min-h-[480px] p-6 flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+<!-- Pitch Markings Graphic Container (Vector Styled) -->
+<div class="relative w-full max-w-[820px] aspect-[16/10] bg-[#0c1618] border-2 border-outline-variant pitch-grid shadow-[inset_0_0_80px_rgba(0,0,0,0.85)] flex flex-col justify-between p-4 overflow-hidden rounded-sm">
+<!-- Pitch SVG Lines Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none stroke-outline-variant/50 stroke-1" xmlns="http://www.w3.org/2000/svg">
+<!-- Center Line -->
+<line x1="50%" x2="50%" y1="0%" y2="100%"></line>
+<!-- Center Circle -->
+<circle cx="50%" cy="50%" fill="none" r="12%" stroke="rgba(58, 73, 75, 0.45)"></circle>
+<circle cx="50%" cy="50%" fill="#00dce6" r="2"></circle>
+<!-- Left Penalty Box -->
+<rect fill="none" height="52%" stroke="rgba(58, 73, 75, 0.4)" width="16%" x="0" y="24%"></rect>
+<rect fill="none" height="28%" stroke="rgba(58, 73, 75, 0.4)" width="6%" x="0" y="36%"></rect>
+<!-- Right Penalty Box -->
+<rect fill="none" height="52%" stroke="rgba(58, 73, 75, 0.4)" width="16%" x="84%" y="24%"></rect>
+<rect fill="none" height="28%" stroke="rgba(58, 73, 75, 0.4)" width="6%" x="94%" y="36%"></rect>
+<!-- Press Lines Drawn via Coach Tool -->
+<path d="M 620 180 L 680 140" marker-end="url(#arrow-cyan)" stroke="#00f2fe" stroke-dasharray="4" stroke-width="2"></path>
+<path d="M 430 250 L 510 240" marker-end="url(#arrow-green)" stroke="#0affa1" stroke-width="2"></path>
+<path d="M 430 360 L 520 370" marker-end="url(#arrow-green)" stroke="#0affa1" stroke-width="2"></path>
+<!-- Arrow Definitions -->
+<defs>
+<marker id="arrow-cyan" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="5" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#00f2fe"></path>
+</marker>
+<marker id="arrow-green" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="5" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#0affa1"></path>
+</marker>
+</defs>
+</svg>
+<!-- TACTICAL FORMATION LAYER: 4-3-3 Attack (Home Team: Light Blue / Cyan Kit) -->
+<div class="relative w-full h-full z-10">
+<!-- GOALKEEPER (#31 Ederson) -->
+<div class="absolute left-[3%] top-1/2 -translate-y-1/2 flex flex-col items-center group cursor-grab">
+<div class="relative w-12 h-12 bg-surface-container-high border-2 border-primary-container shadow-[0_0_12px_rgba(0,242,254,0.4)] flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-primary">31</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[11px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">EDERSON</span>
+<span class="font-label-badge text-[8px] text-primary-container">GK // SWEEPER</span>
+</div>
+<!-- BACK 4 DEFENDERS -->
+<!-- Left Back (#24 Gvardiol) -->
+<div class="absolute left-[22%] top-[12%] flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-outline-variant hover:border-primary flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-white">24</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">GVARDIOL</span>
+<span class="font-label-badge text-[8px] text-outline">LB</span>
+</div>
+<!-- Left Center Back (#03 Dias - Rejected status badge) -->
+<div class="absolute left-[20%] top-[37%] flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border-2 border-error flex items-center justify-center rounded-sm animate-pulse">
+<span class="font-headline-md text-xs font-bold text-error">03</span>
+<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-error rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-white">!</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-error mt-1 bg-surface-container-lowest/90 px-1 border border-error">R. DIAS</span>
+<span class="font-label-badge text-[8px] text-error font-bold">RE-UPLOAD REQ</span>
+</div>
+<!-- Right Center Back (#25 Akanji) -->
+<div class="absolute left-[20%] top-[63%] flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-outline-variant hover:border-primary flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-white">25</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">AKANJI</span>
+<span class="font-label-badge text-[8px] text-outline">RCB</span>
+</div>
+<!-- Right Back (#02 Walker) -->
+<div class="absolute left-[22%] top-[88%] -translate-y-full flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-outline-variant hover:border-primary flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-white">02</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">WALKER (C)</span>
+<span class="font-label-badge text-[8px] text-outline">RB</span>
+</div>
+<!-- MIDFIELD 3 -->
+<!-- Defensive Mid (#16 Rodri - Anchor) -->
+<div class="absolute left-[42%] top-1/2 -translate-y-1/2 flex flex-col items-center group cursor-grab">
+<div class="relative w-12 h-12 bg-surface-container border-2 border-secondary-container flex items-center justify-center rounded-sm shadow-[0_0_12px_rgba(10,255,161,0.3)]">
+<span class="font-headline-md text-xs font-bold text-secondary-container">16</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">RODRI</span>
+<span class="font-label-badge text-[8px] text-secondary-container">CDM // PIVOT</span>
+</div>
+<!-- Left Attacking Mid (#17 De Bruyne) -->
+<div class="absolute left-[54%] top-[24%] flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-primary-container flex items-center justify-center rounded-sm shadow-[0_0_8px_rgba(0,242,254,0.3)]">
+<span class="font-headline-md text-xs font-bold text-primary">17</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">DE BRUYNE</span>
+<span class="font-label-badge text-[8px] text-primary-container">CAM // CREATOR</span>
+</div>
+<!-- Right Attacking Mid (#20 Bernardo Silva) -->
+<div class="absolute left-[54%] top-[72%] -translate-y-full flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-outline-variant hover:border-primary flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-white">20</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">B. SILVA</span>
+<span class="font-label-badge text-[8px] text-outline">RAM</span>
+</div>
+<!-- FORWARD 3 (ATTACK) -->
+<!-- Left Wing (#10 Grealish) -->
+<div class="absolute left-[78%] top-[14%] flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-outline-variant hover:border-primary flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-white">10</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">GREALISH</span>
+<span class="font-label-badge text-[8px] text-outline">LW</span>
+</div>
+<!-- Striker / Center Forward (#09 Haaland - Target) -->
+<div class="absolute left-[84%] top-1/2 -translate-y-1/2 flex flex-col items-center group cursor-grab scale-110">
+<div class="relative w-12 h-12 bg-surface-container-lowest border-2 border-primary-container shadow-[0_0_16px_rgba(0,242,254,0.6)] flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-sm font-bold text-primary-container">09</span>
+<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-secondary-container rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black">✓</span>
+</div>
+<span class="font-headline-md text-[11px] font-bold text-primary-container mt-1 bg-surface-container-lowest px-1.5 border border-primary-container/60">HAALAND</span>
+<span class="font-label-badge text-[8px] text-primary">CF // FINISHER</span>
+</div>
+<!-- Right Wing (#47 Foden - Pending Upload state) -->
+<div class="absolute left-[78%] top-[86%] -translate-y-full flex flex-col items-center group cursor-grab">
+<div class="relative w-11 h-11 bg-surface-container-high border border-dashed border-[#eab308] flex items-center justify-center rounded-sm">
+<span class="font-headline-md text-xs font-bold text-[#eab308]">47</span>
+<span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-[#eab308] rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black animate-pulse">?</span>
+</div>
+<span class="font-headline-md text-[10px] font-bold text-white mt-1 bg-surface-container-lowest/80 px-1 border border-outline-variant">FODEN</span>
+<span class="font-label-badge text-[8px] text-[#eab308]">AWAITING PHOTO</span>
+</div>
+</div>
+<!-- Pitch Status Overlay -->
+<div class="absolute bottom-2 left-3 flex items-center gap-2 bg-surface-container-lowest/90 px-2.5 py-1 border border-outline-variant z-20">
+<span class="font-label-telemetry text-[11px] text-outline">FORMATION:</span>
+<span class="font-label-telemetry text-[11px] text-primary-container font-bold">4-3-3 OFFENSIVE HIGH-PRESS</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-telemetry text-[11px] text-secondary-container">AVG POSITION DEPTH: 58.4m</span>
+</div>
+</div>
+</div>
+<!-- BENCH & RESERVE SQUAD TRAY (Drag-and-Drop Sub Swaps) -->
+<div class="p-3 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="swap_vert">swap_vert</span>
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider">Tactical Reserves &amp; Substitutes Tray (Drag to swap)</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-on-surface-variant">MAX 7 SUBS ALLOWED</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+<!-- Sub 1 -->
+<div class="bg-surface-container border border-outline-variant hover:border-primary p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing transition-all">
+<div class="w-7 h-7 bg-surface-container-highest flex items-center justify-center font-bold text-xs text-white">18</div>
+<div class="overflow-hidden">
+<span class="font-headline-md text-xs font-bold text-white block truncate leading-tight">S. Ortega</span>
+<span class="font-label-badge text-[9px] text-secondary-container">GK • VERIFIED</span>
+</div>
+</div>
+<!-- Sub 2 -->
+<div class="bg-surface-container border border-outline-variant hover:border-primary p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing transition-all">
+<div class="w-7 h-7 bg-surface-container-highest flex items-center justify-center font-bold text-xs text-white">05</div>
+<div class="overflow-hidden">
+<span class="font-headline-md text-xs font-bold text-white block truncate leading-tight">J. Stones</span>
+<span class="font-label-badge text-[9px] text-secondary-container">CB • VERIFIED</span>
+</div>
+</div>
+<!-- Sub 3 -->
+<div class="bg-surface-container border border-outline-variant hover:border-primary p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing transition-all">
+<div class="w-7 h-7 bg-surface-container-highest flex items-center justify-center font-bold text-xs text-white">08</div>
+<div class="overflow-hidden">
+<span class="font-headline-md text-xs font-bold text-white block truncate leading-tight">M. Kovacic</span>
+<span class="font-label-badge text-[9px] text-secondary-container">CM • VERIFIED</span>
+</div>
+</div>
+<!-- Sub 4 -->
+<div class="bg-surface-container border border-outline-variant hover:border-primary p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing transition-all">
+<div class="w-7 h-7 bg-surface-container-highest flex items-center justify-center font-bold text-xs text-white">11</div>
+<div class="overflow-hidden">
+<span class="font-headline-md text-xs font-bold text-white block truncate leading-tight">J. Doku</span>
+<span class="font-label-badge text-[9px] text-secondary-container">LW • VERIFIED</span>
+</div>
+</div>
+<!-- Sub 5 -->
+<div class="bg-surface-container border border-outline-variant hover:border-primary p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing transition-all">
+<div class="w-7 h-7 bg-surface-container-highest flex items-center justify-center font-bold text-xs text-white">19</div>
+<div class="overflow-hidden">
+<span class="font-headline-md text-xs font-bold text-white block truncate leading-tight">J. Alvarez</span>
+<span class="font-label-badge text-[9px] text-secondary-container">ST • VERIFIED</span>
+</div>
+</div>
+<!-- Sub 6 -->
+<div class="bg-surface-container border border-outline-variant hover:border-primary p-2 flex items-center gap-2 cursor-grab active:cursor-grabbing transition-all">
+<div class="w-7 h-7 bg-surface-container-highest flex items-center justify-center font-bold text-xs text-white">82</div>
+<div class="overflow-hidden">
+<span class="font-headline-md text-xs font-bold text-white block truncate leading-tight">R. Lewis</span>
+<span class="font-label-badge text-[9px] text-secondary-container">RB • VERIFIED</span>
+</div>
+</div>
+<!-- Sub 7 -->
+<div class="bg-surface-container border border-dashed border-outline-variant p-2 flex items-center justify-center text-on-surface-variant hover:text-white cursor-pointer transition-colors">
+<div class="flex items-center gap-1 font-label-telemetry text-xs">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+              Add Extra
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT SECTION: LIVE OBS LINEUP LOWER-THIRD & BROADCAST PREVIEW -->
+<aside class="w-full xl:w-[420px] bg-surface-container-low flex flex-col justify-between flex-shrink-0 border-l border-outline-variant custom-scrollbar overflow-y-auto">
+<div class="p-4 flex flex-col gap-4">
+<!-- Header -->
+<div class="border-b border-outline-variant pb-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="live_tv">live_tv</span>
+<div>
+<h3 class="font-headline-md text-sm font-bold text-white tracking-wide">BROADCAST DSK PREVIEW</h3>
+<span class="font-label-telemetry text-[11px] text-outline">OBS STARTING XI LOWER-THIRD FLY-IN</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge px-2 py-0.5 bg-primary-container/20 border border-primary-container text-primary-container font-semibold">
+            DSK-02 SYNC
+          </span>
+</div>
+<!-- Live Rendered Lower-Third Card -->
+<div class="flex flex-col gap-2">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider">Live On-Air Graphics Sim</span>
+<!-- Mockup Screen / OBS Canvas -->
+<div class="relative w-full aspect-[16/9] bg-surface-container-lowest border-2 border-outline-variant p-3 overflow-hidden flex flex-col justify-end shadow-2xl">
+<!-- Stadium Atmosphere Background Effect -->
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent pointer-events-none z-0"></div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 bg-error text-surface-container-lowest font-label-badge text-[9px] font-bold uppercase flex items-center gap-1 z-10">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+              ON AIR • PGM-1
+            </div>
+<!-- Lower Third Banner Overlay -->
+<div class="relative z-10 flex flex-col border-l-4 border-primary-container bg-surface-container-low/95 backdrop-blur-md p-2.5 border-t border-r border-b border-outline-variant">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-1 mb-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-xs font-bold text-white">MANCHESTER CITY FC</span>
+<span class="font-label-badge text-[8px] px-1 bg-primary-container text-surface-container-lowest font-bold">4-3-3</span>
+</div>
+<span class="font-label-telemetry text-[10px] text-primary-container">MATCHDAY 32</span>
+</div>
+<!-- Selected Active Card Spotlight: Erling Haaland -->
+<div class="flex items-center gap-3">
+<div class="relative w-12 h-14 bg-gradient-to-b from-surface-container-high to-surface-container-lowest border border-outline-variant flex items-end justify-center overflow-hidden flex-shrink-0">
+<span class="material-symbols-outlined text-4xl text-primary/40 -mb-1" data-icon="person">person</span>
+<span class="absolute top-1 left-1 font-headline-md text-[10px] font-bold text-primary-container">#09</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-sm font-bold text-white leading-tight">ERLING HAALAND</span>
+<span class="font-label-telemetry text-[10px] text-outline">STRIKER • 29 GOALS THIS SEASON</span>
+<span class="font-label-badge text-[9px] text-secondary-container mt-0.5">ALPHACUT TRANSPARENCY: 100% OK</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Broadcast Readiness Compliance Checklist -->
+<div class="bg-surface-container border border-outline-variant p-3 flex flex-col gap-2.5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-2">
+<span class="font-headline-md text-xs font-bold text-white flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="check_circle">check_circle</span>
+              Broadcast Readiness Engine
+            </span>
+<span class="font-label-telemetry text-[10px] text-secondary-container font-semibold">91% CERTIFIED</span>
+</div>
+<!-- Compliance Items -->
+<div class="flex flex-col gap-1.5 text-xs font-label-telemetry">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Starting Lineup Count
+              </span>
+<span class="text-white font-bold">11 / 11 Players</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Alpha Channel Cutouts
+              </span>
+<span class="text-secondary-container font-bold">10 / 11 Approved</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                High-Res Headshot Flag
+              </span>
+<span class="text-error font-bold">1 Pending (R. Dias)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Official Jersey Numbers
+              </span>
+<span class="text-white font-bold">All Unique</span>
+</div>
+</div>
+<!-- Auto Fix Button -->
+<button class="w-full mt-1 py-1.5 px-3 bg-surface-container-high border border-outline-variant hover:border-primary-container text-primary-container font-label-telemetry text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="auto_fix_high">auto_fix_high</span>
+            Auto-Fallback Low-Res with Vector Silhouette
+          </button>
+</div>
+<!-- Tactical Notes Dispatch to Commentator Desk -->
+<div class="bg-surface-container border border-outline-variant p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge text-outline uppercase">Commentary &amp; Production Feed</span>
+<span class="font-label-telemetry text-[10px] text-primary-container">AUDIO CH 4</span>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant p-2 text-xs font-label-telemetry text-white focus:outline-none focus:border-primary-container resize-none" placeholder="Enter tactical notes for broadcast team... (e.g. Inverted fullbacks pressing high against 4-4-2)" rows="2"></textarea>
+<button class="self-end px-3 py-1 bg-surface-container-high border border-outline-variant hover:border-primary text-white text-xs font-label-telemetry flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="broadcast_on_personal">broadcast_on_personal</span>
+            Push to Comm Box
+          </button>
+</div>
+</div>
+<!-- Right Panel Bottom Sticky Action -->
+<div class="p-3 border-t border-outline-variant bg-surface-container-lowest flex flex-col gap-2">
+<button class="w-full py-2 px-3 bg-primary-container text-surface-container-lowest font-headline-md text-xs font-bold hover:brightness-110 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,242,254,0.35)] transition-all">
+<span class="material-symbols-outlined text-surface-container-lowest text-base" data-icon="send_to_mobile">send_to_mobile</span>
+          DEPLOY OFFICIAL SQUAD TO LEAGUE MCR
+        </button>
+</div>
+</aside>
+</main>
+</div>
+<!-- BOTTOM STATUS TELEMETRY STRIP -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant p-3 flex flex-col md:flex-row items-center justify-between gap-3 flex-shrink-0">
+<div class="flex items-center gap-6 text-xs font-label-telemetry overflow-x-auto w-full md:w-auto">
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">ACTIVE SQUAD:</span>
+<span class="text-white font-bold">11 STARTERS + 7 SUBS</span>
+</div>
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">MAGIC TOKENS CLAIMED:</span>
+<span class="text-secondary-container font-bold">13 / 14 (92.8%)</span>
+</div>
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4">
+<span class="text-outline">OBS SCENE READY:</span>
+<span class="text-primary-container font-bold">SCENE_STARTING_XI_4K</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">BROADCAST DSK FEED:</span>
+<span class="text-[#eab308] font-bold">ONLINE (1080p60 NDI)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full md:w-auto justify-end">
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="share">share</span>
+      Export WhatsApp Roster Summary
+    </button>
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface hover:text-primary transition-all text-xs font-label-telemetry flex items-center gap-1.5 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[#eab308] text-sm" data-icon="settings_backup_restore">settings_backup_restore</span>
+      Reset Tactical Board
+    </button>
+</div>
+</footer>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

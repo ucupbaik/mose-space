@@ -1,0 +1,707 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS - Tennis Suite Broadcast OBS DSK</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#002022",
+            "on-primary": "#00373a",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#b9cacb",
+            "tertiary": "#fff5f5",
+            "outline": "#849495",
+            "surface": "#10141a",
+            "surface-bright": "#353940",
+            "surface-container-highest": "#31353c",
+            "surface-tint": "#00dce6",
+            "on-tertiary-container": "#c00043",
+            "on-primary-fixed-variant": "#004f53",
+            "inverse-surface": "#dfe2eb",
+            "primary": "#e0fdff",
+            "surface-container-high": "#262a31",
+            "surface-container": "#1c2026",
+            "tertiary-fixed": "#ffd9dc",
+            "primary-fixed-dim": "#00dce6",
+            "secondary": "#f5fff4",
+            "primary-container": "#00f2fe",
+            "on-secondary-container": "#007145",
+            "secondary-container": "#0affa1",
+            "outline-variant": "#3a494b",
+            "on-primary-container": "#006a70",
+            "inverse-primary": "#00696f",
+            "on-secondary-fixed-variant": "#005230",
+            "background": "#10141a",
+            "on-surface": "#dfe2eb",
+            "on-error": "#690005",
+            "tertiary-container": "#ffcfd3",
+            "primary-fixed": "#6ff6ff",
+            "on-tertiary": "#670020",
+            "error-container": "#93000a",
+            "surface-variant": "#31353c",
+            "on-tertiary-fixed": "#400011",
+            "surface-dim": "#10141a",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#54ffaa",
+            "on-background": "#dfe2eb",
+            "on-tertiary-fixed-variant": "#910030",
+            "on-secondary-fixed": "#002110",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "on-secondary": "#003920",
+            "surface-container-lowest": "#0a0e14",
+            "secondary-fixed-dim": "#00e38e",
+            "inverse-on-surface": "#2d3137",
+            "surface-container-low": "#181c22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "margin-desktop": "2.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "gutter-desktop": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl": ["Space Grotesk"],
+            "display-jumbotron": ["Space Grotesk"],
+            "label-telemetry": ["JetBrains Mono"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "label-badge": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-jumbotron": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-telemetry": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "display-jumbotron-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-scoreboard-mobile": ["32px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-scoreboard": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.18); }
+    }
+    .animate-live-dot {
+      animation: pulse-live 1.4s ease-in-out infinite;
+    }
+    .broadcast-scanlines {
+      background: linear-gradient(rgba(10, 14, 20, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+      background-size: 100% 4px, 6px 100%;
+    }
+    .glass-broadcast {
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased select-none overflow-x-hidden">
+<!-- TopNavBar (Shared Component Execution) -->
+<header class="w-full h-16 px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-6 bg-primary-container inline-block shadow-[0_0_12px_rgba(0,242,254,0.6)]"></span>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase leading-tight">ARENA TELEMETRY OS</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant tracking-widest uppercase">ATP/WTA BROADCAST DSK-02</span>
+</div>
+</div>
+<div class="hidden xl:flex items-center gap-2 pl-4 border-l border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-live-dot"></span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container">NDI 4K 60FPS ALPHA SYNCED</span>
+<span class="text-outline-variant">|</span>
+<span class="font-label-telemetry text-label-telemetry text-on-surface-variant">WS: 0.08ms LOCKED</span>
+<span class="text-outline-variant">|</span>
+<span class="font-label-badge text-label-badge bg-error-container text-on-error-container px-1.5 py-0.5 rounded">REC ON-AIR</span>
+</div>
+</div>
+<!-- Navigation items with active state lock on Jumbotron & OBS -->
+<nav class="hidden md:flex h-full items-center">
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Referee Desk</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">Bracket Tree</a>
+<a class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 hover:bg-surface-container-high transition-colors duration-150" href="#">Jumbotron &amp; OBS</a>
+</nav>
+<!-- Trailing Actions from JSON -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-1.5">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">brightness_medium</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<button class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant hover:bg-surface-container-high text-on-surface font-label-telemetry text-label-telemetry transition-colors duration-150 active:scale-[0.98]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+        WebSocket Sync
+      </button>
+<button class="px-4 py-1.5 bg-primary-container text-on-primary-fixed font-headline-md text-headline-md tracking-wide shadow-[0_0_16px_rgba(0,242,254,0.3)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-on-primary-fixed animate-live-dot"></span>
+        Go Live
+      </button>
+</div>
+</header>
+<!-- Production Studio Workspace Container -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar (Shared Component Execution) -->
+<aside class="hidden lg:flex flex-col justify-between h-[calc(100vh-4rem)] w-64 p-4 border-r border-outline-variant bg-surface-container-low shrink-0 z-40">
+<div class="space-y-4">
+<!-- Profile / Header block -->
+<div class="p-3 bg-surface-container-lowest border border-outline-variant flex items-center gap-3">
+<div class="w-9 h-9 bg-surface-container-high flex items-center justify-center border border-primary-container text-primary">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+</div>
+<div class="overflow-hidden">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight truncate">COURT-01 FEED</div>
+<div class="font-label-badge text-label-badge text-secondary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-live-dot"></span>
+              STATUS: LIVE ON-AIR
+            </div>
+</div>
+</div>
+<!-- Tab Links (OBS Overlays marked active) -->
+<nav class="space-y-1">
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150 active:translate-x-0.5" href="#">
+<span class="material-symbols-outlined text-[18px]">sensors</span>
+<span>Live Switcher</span>
+</a>
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150 active:translate-x-0.5" href="#">
+<span class="material-symbols-outlined text-[18px]">sports_score</span>
+<span>Match Overview</span>
+</a>
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150 active:translate-x-0.5" href="#">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+<span>Roster &amp; Fouls</span>
+</a>
+<a class="bg-surface-container-highest text-primary-container border-l-4 border-primary-container font-headline-md text-headline-md rounded-none px-3 py-2.5 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+<span>OBS Overlays</span>
+</a>
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150 active:translate-x-0.5" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Telemetry Feed</span>
+</a>
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150 active:translate-x-0.5" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Stream Settings</span>
+</a>
+</nav>
+<!-- CTA Trigger VAR Review from JSON -->
+<button class="w-full py-2.5 px-3 bg-surface-container border border-error text-error hover:bg-error-container hover:text-on-error-container font-label-telemetry text-label-telemetry font-bold uppercase transition-all duration-150 flex items-center justify-center gap-2 active:translate-x-0.5">
+<span class="material-symbols-outlined text-[16px]">videocam_alert</span>
+          Trigger VAR Review
+        </button>
+</div>
+<!-- Footer Tabs from JSON -->
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">bug_report</span>
+<span>Diagnostic Mode</span>
+</a>
+<a class="text-on-surface-variant font-body-md text-body-md px-3 py-2 flex items-center gap-3 rounded-none hover:bg-surface-container-highest hover:text-primary transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Lock Screen</span>
+</a>
+<div class="pt-3 px-3 text-[10px] font-label-badge text-outline tracking-wider uppercase">
+          CORE V3.4.1 — DSK BROADCAST
+        </div>
+</div>
+</aside>
+<!-- Main Broadcast Canvas Simulation & Right Control Deck -->
+<main class="flex-1 flex flex-col xl:flex-row overflow-y-auto bg-surface-container-lowest">
+<!-- Primary Broadcast Output Simulation Canvas (16:9 Aspect Video Engine with Real-Time Graphic Overlays) -->
+<section class="flex-1 p-4 lg:p-6 flex flex-col gap-4 min-w-0">
+<!-- Canvas Status & Control Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-low p-3 border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 bg-surface-container-high border border-outline-variant font-label-badge text-label-badge text-primary-container">
+              OBS PGM MONITOR: COURT 1 (GBK MAIN ARENA)
+            </span>
+<span class="hidden sm:inline font-label-telemetry text-label-telemetry text-on-surface-variant">
+              RESOLUTION: 3840 x 2160 @ 59.94 FPS
+            </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 bg-surface-container border border-outline-variant text-on-surface hover:border-primary-container text-body-sm font-body-sm transition-colors">
+              Switch Cam PGM
+            </button>
+<button class="px-2.5 py-1 bg-surface-container border border-outline-variant text-on-surface hover:border-primary-container text-body-sm font-body-sm transition-colors">
+              Reset Scorebug
+            </button>
+<button class="px-2.5 py-1 bg-surface-container border border-error text-error hover:bg-error-container hover:text-on-error-container text-body-sm font-body-sm transition-colors">
+              DSK Bypass
+            </button>
+</div>
+</div>
+<!-- 16:9 Virtual Production Monitor -->
+<div class="relative w-full aspect-video rounded-none overflow-hidden border border-outline-variant bg-[#06080b] shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex flex-col justify-between p-4 sm:p-6 lg:p-8">
+<!-- Live Tennis Background Feed Simulation with Broadcaster Watermark -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity filter contrast-125" data-alt="A cinematic wide-angle broadcast view of a premier international tennis tournament stadium court under dramatic arena stadium floodlights with hyper-detailed blue hardcourt surface and stadium spectators in deep shadow. Futuristic electric cyan glow accents and broadcast arena banners surround the sidelines. Deep blacks, crisp white court lines, and vibrant neon electric mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB94XlfiZAqKyXh80gQGFyDM7Gcer-o0vvCPciL5BII9oeJroLPv7VYPzx32NNgMtyIH5PXEWm4riq-2MwhziuApBd6MHgbHaHchEv0tVf0TEckZeSh8s1wvOOk9j903WlLNIHDKwV5b99wyOLONZHcL2IUytvD3-uf-k1fjRZE7GutuzphohfY6NXOeopxbkwaMnfb5W52AwNYJTIdtRPKW3F6Rw3W5BOCzm2q17fU4j8VSqudd3ew')"></div>
+<div class="absolute inset-0 broadcast-scanlines pointer-events-none opacity-25"></div>
+<!-- Safe Area Guidelines (Broadcast 90% Safe Title Overlay) -->
+<div class="absolute inset-4 sm:inset-8 border border-white/[0.04] pointer-events-none flex justify-between items-start text-[9px] font-label-badge text-outline tracking-widest">
+<span>ACTION SAFE 90%</span>
+<span>TITLE SAFE 80%</span>
+</div>
+<!-- TOP ZONE: Standard ATP 500 / Grand Slam Canonical Broadcast Scorebug (DSK-1) -->
+<div class="relative z-20 max-w-3xl">
+<!-- Alert Pill Bar -->
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-lowest/90 border-l-2 border-primary-container text-primary-container font-label-telemetry text-label-telemetry mb-2 shadow-[0_0_15px_rgba(0,242,254,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span>GAME POINT ALCARAZ (5-3)</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary-fixed">DEUCE RECOVERY</span>
+</div>
+<!-- Main Split Canonical Scorebug Container -->
+<div class="glass-broadcast border border-outline-variant divide-y divide-outline-variant shadow-2xl">
+<!-- Tournament & Match Timing Header Strip -->
+<div class="bg-surface-container-lowest/95 px-3.5 py-1.5 flex items-center justify-between text-on-surface-variant font-label-telemetry text-label-telemetry border-b border-outline-variant">
+<div class="flex items-center gap-2 font-headline-md text-body-sm text-primary tracking-wide">
+<span class="px-1 bg-surface-container-high border border-outline-variant text-[10px] font-label-badge text-on-surface-variant">ATP 500</span>
+<span>FINAL • CENTER COURT GBK</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-outline">schedule</span>
+<span>MATCH <strong class="text-on-surface font-label-telemetry">02:24:35</strong></span>
+</div>
+<!-- 25s Shot Clock Widget -->
+<div class="flex items-center gap-1.5 bg-surface-container px-2 py-0.5 border border-outline-variant">
+<span class="text-[10px] font-label-badge text-on-surface-variant">SHOT CLK</span>
+<span class="font-label-scoreboard-mobile text-headline-md text-primary-container font-bold leading-none">11</span>
+<span class="text-[10px] font-label-badge text-outline">S</span>
+</div>
+</div>
+</div>
+<!-- Row: Carlos Alcaraz (Serving) -->
+<div class="flex items-stretch justify-between bg-surface-container-lowest/70 hover:bg-surface-container-high/40 transition-colors">
+<!-- Player Name + Seed + Nat -->
+<div class="flex items-center gap-3 px-4 py-2.5 flex-1 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shadow-[0_0_10px_rgba(10,255,161,0.8)] shrink-0" title="Serving"></span>
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-1.5 py-0.5 bg-surface-container-high text-[10px] font-label-badge text-primary-container border border-outline-variant font-bold">1</span>
+<span class="font-label-badge text-label-badge px-1 bg-error-container text-tertiary">ESP</span>
+<span class="font-headline-md text-headline-md text-primary font-bold tracking-tight truncate">C. ALCARAZ</span>
+</div>
+</div>
+<!-- Sets & Current Game Points Strip -->
+<div class="flex items-stretch divide-x divide-outline-variant font-label-scoreboard text-headline-lg font-bold">
+<div class="w-12 flex items-center justify-center text-on-surface-variant font-label-telemetry">6</div>
+<div class="w-12 flex items-center justify-center text-on-surface-variant font-label-telemetry">5</div>
+<div class="w-12 flex items-center justify-center bg-surface-container-high text-primary font-label-telemetry border-b-2 border-primary-container">4</div>
+<div class="w-20 flex items-center justify-center bg-primary-container text-on-primary-fixed shadow-[inset_0_0_12px_rgba(0,0,0,0.2)]">
+                    40
+                  </div>
+</div>
+</div>
+<!-- Row: Jannik Sinner -->
+<div class="flex items-stretch justify-between bg-surface-container-lowest/70 hover:bg-surface-container-high/40 transition-colors">
+<!-- Player Name + Seed + Nat -->
+<div class="flex items-center gap-3 px-4 py-2.5 flex-1 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-transparent border border-outline-variant shrink-0"></span>
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-1.5 py-0.5 bg-surface-container-high text-[10px] font-label-badge text-primary-container border border-outline-variant font-bold">2</span>
+<span class="font-label-badge text-label-badge px-1 bg-surface-container-highest text-primary">ITA</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight truncate">J. SINNER</span>
+</div>
+</div>
+<!-- Sets & Current Game Points Strip -->
+<div class="flex items-stretch divide-x divide-outline-variant font-label-scoreboard text-headline-lg font-bold">
+<div class="w-12 flex items-center justify-center text-on-surface-variant font-label-telemetry">4</div>
+<div class="w-12 flex items-center justify-center text-on-surface-variant font-label-telemetry">7</div>
+<div class="w-12 flex items-center justify-center bg-surface-container-high text-on-surface font-label-telemetry">3</div>
+<div class="w-20 flex items-center justify-center bg-surface-container-high text-on-surface font-label-telemetry">
+                    30
+                  </div>
+</div>
+</div>
+<!-- Telemetry Sub-ribbon (Serve Speed & Placement Sensor) -->
+<div class="px-3.5 py-1.5 bg-surface-container-lowest/95 flex flex-wrap items-center justify-between gap-2 text-on-surface-variant font-label-telemetry text-label-telemetry">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-secondary-container">speed</span>
+<span>1ST SERVE: <strong class="text-primary-container">218 KM/H</strong></span>
+<span class="text-outline-variant">•</span>
+<span>FLAT T-LINE PLACEMENT</span>
+</div>
+<div class="flex items-center gap-3 text-[11px]">
+<span class="text-secondary-fixed">WINNER PTS: +4 IN SET</span>
+<span class="text-outline-variant">|</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">DECIDING SET 3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM ZONE: Broadcast Lower-Third Banner Spotlight (DSK-2) -->
+<div class="relative z-20 w-full max-w-4xl mx-auto">
+<div class="glass-broadcast border border-outline-variant shadow-[0_12px_40px_rgba(0,0,0,0.85)]">
+<!-- Match Title Banner Bar -->
+<div class="bg-surface-container-lowest px-4 py-2 border-b border-outline-variant flex flex-wrap items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-4 bg-primary-container"></span>
+<h2 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">
+                    INDONESIA OPEN ATP 500 — MEN'S SINGLES FINAL (CENTER COURT GBK)
+                  </h2>
+</div>
+<div class="flex items-center gap-2 font-label-telemetry text-label-telemetry text-on-surface-variant">
+<span class="px-2 py-0.5 bg-surface-container-high text-[10px] font-label-badge text-primary-container border border-outline-variant">
+                    CHAMPIONSHIP MATCHUP METRICS
+                  </span>
+</div>
+</div>
+<!-- Split Duel Comparison Card -->
+<div class="p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+<!-- Alcaraz Column (Left) -->
+<div class="md:col-span-4 space-y-2">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">C. ALCARAZ</span>
+<span class="text-[11px] font-label-badge text-secondary-container">[1] ESP</span>
+</div>
+<span class="text-secondary-container font-label-badge text-label-badge bg-secondary-container/10 px-1.5 py-0.5">CURRENT LEAD</span>
+</div>
+<div class="space-y-1.5 font-label-telemetry text-body-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>Aces / Double Faults:</span>
+<strong class="text-primary">14 / 1 DF</strong>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>1st Serve Percentage:</span>
+<strong class="text-primary">68% (54/79)</strong>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Net Points Won:</span>
+<strong class="text-secondary-container">82% (18/22)</strong>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Total Clean Winners:</span>
+<strong class="text-primary">29 Winners</strong>
+</div>
+</div>
+</div>
+<!-- Center Telemetry: Hawk-Eye & Serve Radar Gauge -->
+<div class="md:col-span-4 bg-surface-container-lowest/80 p-3 border border-outline-variant flex flex-col justify-between h-full space-y-3">
+<!-- Hawk-Eye In/Out Mini Visual Footprint -->
+<div class="space-y-1">
+<div class="flex items-center justify-between font-label-badge text-label-badge">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary-container">radar</span>
+                        HAWK-EYE TELEMETRY
+                      </span>
+<span class="text-secondary-fixed">IN BOUNDS</span>
+</div>
+<!-- Mini Court Footprint Visualizer -->
+<div class="h-12 w-full bg-surface-container border border-outline-variant relative flex items-center justify-center overflow-hidden">
+<div class="absolute inset-y-0 left-1/2 w-0.5 bg-white/40"></div>
+<div class="absolute inset-x-0 top-1/2 h-0.5 bg-white/40"></div>
+<!-- Impact Point Graphic -->
+<div class="absolute left-[54%] top-[42%] w-3 h-3 rounded-full bg-secondary-container/30 flex items-center justify-center shadow-[0_0_12px_rgba(10,255,161,1)]">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-container"></div>
+</div>
+<span class="absolute bottom-1 right-2 text-[9px] font-label-badge text-outline">LINE DIST: +2.1mm</span>
+</div>
+<div class="text-[11px] font-label-telemetry text-secondary-fixed text-center font-bold">
+                      LAST BALL IMPACT: 2.1mm IN (OVERRULE CONFIRMED)
+                    </div>
+</div>
+<!-- Serve Speed Radar Bar -->
+<div class="pt-2 border-t border-outline-variant flex items-center justify-between font-label-telemetry text-[11px]">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span>PEAK RADAR:</span>
+<strong class="text-primary-container">218 KM/H</strong>
+</div>
+<div class="text-outline-variant">|</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span>AVG 1ST:</span>
+<strong class="text-on-surface">196 KM/H</strong>
+</div>
+</div>
+</div>
+<!-- Sinner Column (Right) -->
+<div class="md:col-span-4 space-y-2 text-right">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">J. SINNER</span>
+<span class="text-[11px] font-label-badge text-primary-container">[2] ITA</span>
+</div>
+<span class="text-tertiary-fixed font-label-badge text-label-badge bg-surface-container-high px-1.5 py-0.5">CHALLENGER</span>
+</div>
+<div class="space-y-1.5 font-label-telemetry text-body-sm">
+<div class="flex justify-between flex-row-reverse text-on-surface-variant">
+<span>Aces / Double Faults:</span>
+<strong class="text-on-surface">11 / 3 DF</strong>
+</div>
+<div class="flex justify-between flex-row-reverse text-on-surface-variant">
+<span>1st Serve Percentage:</span>
+<strong class="text-on-surface">64% (48/75)</strong>
+</div>
+<div class="flex justify-between flex-row-reverse text-on-surface-variant">
+<span>Break Points Won:</span>
+<strong class="text-primary-container">3/7 (43%)</strong>
+</div>
+<div class="flex justify-between flex-row-reverse text-on-surface-variant">
+<span>Total Clean Winners:</span>
+<strong class="text-on-surface">31 Winners</strong>
+</div>
+</div>
+</div>
+</div>
+<!-- Lower-Third Sub-Footer Auto-Hide Ticker -->
+<div class="bg-surface-container-lowest px-4 py-1.5 border-t border-outline-variant flex items-center justify-between text-on-surface-variant font-label-telemetry text-label-telemetry">
+<div class="flex items-center gap-2 text-primary-container">
+<span class="material-symbols-outlined text-[14px]">auto_videocam</span>
+<span>OBS GRAPHICS ENGINE • AUTO-TRANSITION IN 00:08s</span>
+</div>
+<div class="flex items-center gap-4 text-outline">
+<span>DSK-2 SYNC ID: #L3-DUEL-889</span>
+<span>BROADCAST SAFE: SMPTE-2110</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Secondary Operator Timeline Strip under Canvas -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="p-3 bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div>
+<div class="font-label-badge text-label-badge text-on-surface-variant">POINT HISTORY</div>
+<div class="font-headline-md text-body-lg text-primary font-bold">15-0, 15-15, 30-15, 40-15, 40-30</div>
+</div>
+<span class="material-symbols-outlined text-outline">history</span>
+</div>
+<div class="p-3 bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div>
+<div class="font-label-badge text-label-badge text-on-surface-variant">CHALLENGES REMAINING</div>
+<div class="font-headline-md text-body-lg text-secondary-container font-bold">ALC [2] • SIN [1]</div>
+</div>
+<span class="material-symbols-outlined text-secondary-container">rule</span>
+</div>
+<div class="p-3 bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div>
+<div class="font-label-badge text-label-badge text-on-surface-variant">BALL CHANGE IN</div>
+<div class="font-headline-md text-body-lg text-primary-container font-bold">2 GAMES (GAME 10)</div>
+</div>
+<span class="material-symbols-outlined text-primary-container">sports_baseball</span>
+</div>
+<div class="p-3 bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div>
+<div class="font-label-badge text-label-badge text-on-surface-variant">VAR / UMPIRE STATUS</div>
+<div class="font-headline-md text-body-lg text-tertiary-fixed font-bold">CHAIR CONFIRMED</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed">verified</span>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: OBS DSK Broadcast Control Deck & Quick Telemetry Triggers -->
+<aside class="w-full xl:w-96 border-t xl:border-t-0 xl:border-l border-outline-variant bg-surface-container-low p-4 lg:p-6 space-y-6 shrink-0">
+<!-- Deck Header -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[22px]">tune</span>
+<h3 class="font-headline-md text-headline-md text-primary font-bold">DSK CONTROL DECK</h3>
+</div>
+<span class="px-2 py-0.5 bg-primary-container/10 border border-primary-container text-primary-container text-[10px] font-label-badge">
+            ONLINE
+          </span>
+</div>
+<!-- DSK Layer Switcher Matrix -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-telemetry text-label-telemetry text-on-surface-variant uppercase">OVERLAY LAYERS (DSK ROUTING)</span>
+<span class="text-[10px] font-label-badge text-outline">AUTO CUT / FADE</span>
+</div>
+<!-- DSK 1 -->
+<div class="p-3 bg-surface-container border border-primary-container/60 shadow-[0_0_12px_rgba(0,242,254,0.15)] flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-live-dot"></span>
+<span class="font-headline-md text-body-md text-primary font-bold">DSK-1: ATP Scorebug</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-telemetry text-[11px]">Top-Left Canonical • Active On-Air</p>
+</div>
+<button class="px-3 py-1 bg-error-container text-on-error-container font-label-badge text-label-badge font-bold uppercase hover:brightness-110 active:scale-95 transition-all">
+              CUT PGM
+            </button>
+</div>
+<!-- DSK 2 -->
+<div class="p-3 bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-headline-md text-body-md text-on-surface font-bold">DSK-2: Matchup Spotlight L3</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-telemetry text-[11px]">Auto-Hide in 8s • Queue Armed</p>
+</div>
+<button class="px-3 py-1 bg-surface-container-high border border-outline-variant text-primary font-label-badge text-label-badge font-bold uppercase hover:bg-surface-container-highest active:scale-95 transition-all">
+              HIDE NOW
+            </button>
+</div>
+<!-- DSK 3 -->
+<div class="p-3 bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-headline-md text-body-md text-on-surface-variant font-bold">DSK-3: Hawk-Eye In/Out 3D</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-telemetry text-[11px]">Standby Trajectory Ready</p>
+</div>
+<button class="px-3 py-1 bg-primary-container text-on-primary-fixed font-label-badge text-label-badge font-bold uppercase hover:brightness-110 active:scale-95 transition-all">
+              TAKE PGM
+            </button>
+</div>
+</div>
+<!-- Rapid Broadcast Action Trigger Buttons (Control Deck) -->
+<div class="space-y-3 pt-2 border-t border-outline-variant">
+<div class="font-label-telemetry text-label-telemetry text-on-surface-variant uppercase">RAPID GRAPHIC TRIGGERS</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- Push Hawk-Eye 3D -->
+<button class="w-full py-2.5 px-3 bg-primary-container text-on-primary-fixed font-headline-md text-body-md font-bold tracking-wide rounded-none hover:brightness-110 shadow-[0_0_16px_rgba(0,242,254,0.3)] active:scale-[0.98] transition-all flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sports_tennis</span>
+<span>Push Hawk-Eye 3D Trajectory</span>
+</div>
+<span class="text-[10px] font-label-badge bg-on-primary-fixed text-primary-container px-1.5 py-0.5">F1</span>
+</button>
+<!-- Championship Point Alert -->
+<button class="w-full py-2.5 px-3 bg-error-container text-tertiary font-headline-md text-body-md font-bold tracking-wide rounded-none hover:bg-error-container/80 shadow-[0_0_16px_rgba(255,51,102,0.3)] active:scale-[0.98] transition-all flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+<span>Championship Point Alert</span>
+</div>
+<span class="text-[10px] font-label-badge bg-tertiary text-on-tertiary-container px-1.5 py-0.5">F2</span>
+</button>
+<!-- Tiebreak Matrix Graphic -->
+<button class="w-full py-2.5 px-3 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-headline-md text-body-md font-semibold tracking-wide rounded-none active:scale-[0.98] transition-all flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">grid_4x4</span>
+<span>Tiebreak Matrix Graphic</span>
+</div>
+<span class="text-[10px] font-label-badge bg-surface-container-high text-outline px-1.5 py-0.5">F3</span>
+</button>
+<!-- Medical Timeout Timer L3 -->
+<button class="w-full py-2.5 px-3 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface font-headline-md text-body-md font-semibold tracking-wide rounded-none active:scale-[0.98] transition-all flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+<span>Medical Timeout Timer L3</span>
+</div>
+<span class="text-[10px] font-label-badge bg-surface-container-high text-outline px-1.5 py-0.5">F4</span>
+</button>
+</div>
+</div>
+<!-- Live Diagnostics & Stream Health Metrics -->
+<div class="p-4 bg-surface-container-lowest border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-body-sm text-primary font-bold">STREAM &amp; NDI METRICS</span>
+<span class="font-label-badge text-label-badge text-secondary-container">OPTIMAL</span>
+</div>
+<div class="space-y-2 font-label-telemetry text-body-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>NDI Frame Drop:</span>
+<span class="text-secondary-fixed font-bold">0% (0 / 518,400)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 overflow-hidden">
+<div class="bg-secondary-container h-full w-[100%]"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant pt-1">
+<span>Encoding Bitrate:</span>
+<span class="text-primary font-bold">48.2 Mbps (NDI HX3)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 overflow-hidden">
+<div class="bg-primary-container h-full w-[78%]"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant pt-1">
+<span>Audio PGM Delay:</span>
+<span class="text-secondary-fixed font-bold">0.00 ms (PHASE LOCKED)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant flex items-center justify-between text-[10px] font-label-badge text-outline">
+<span>OBS STUDIO v30.1.2 ENGINE</span>
+<span>GPU MEM: 3.4 / 16 GB</span>
+</div>
+</div>
+<!-- Quick Score Adjustment Keyboard Matrix (Operator Convenience) -->
+<div class="space-y-2">
+<span class="font-label-telemetry text-label-telemetry text-on-surface-variant uppercase">RAPID SCORE INCREMENT</span>
+<div class="grid grid-cols-2 gap-2 font-label-telemetry text-body-sm">
+<button class="py-2 bg-surface-container border border-outline-variant hover:bg-surface-container-high text-primary font-bold active:scale-95 transition-all">
+              +1 PT ALCARAZ [A]
+            </button>
+<button class="py-2 bg-surface-container border border-outline-variant hover:bg-surface-container-high text-primary font-bold active:scale-95 transition-all">
+              +1 PT SINNER [S]
+            </button>
+<button class="py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface-variant text-[11px] active:scale-95 transition-all">
+              UNDO LAST PT [Z]
+            </button>
+<button class="py-1.5 bg-surface-container border border-outline-variant hover:border-primary-container text-on-surface-variant text-[11px] active:scale-95 transition-all">
+              LET / RE-SERVE [X]
+            </button>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<!-- Persistent Bottom Status Strip for Control Room -->
+<footer class="h-8 px-6 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between text-[11px] font-label-telemetry text-on-surface-variant z-50 shrink-0">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5 text-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+        OBS WEBSOCKET: 127.0.0.1:4455 CONNECTED
+      </span>
+<span class="text-outline-variant">|</span>
+<span>DSK OVERLAYS: 3 ACTIVE CHANNELS</span>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<span class="hidden sm:inline">TENNIS ENGINE: ATP WORLD TOUR SPEC V4.8</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-outline">SYSTEM CLOCK: 20:45:18 UTC+7 (JAKARTA)</span>
+<span class="px-1.5 py-0.5 bg-surface-container text-primary font-bold">DSK MASTER LIVE</span>
+</div>
+</footer>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

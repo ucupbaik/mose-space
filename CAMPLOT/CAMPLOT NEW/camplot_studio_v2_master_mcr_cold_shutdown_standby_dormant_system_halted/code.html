@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Master MCR Cold Shutdown &amp; Standby Dormant (System Halted)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#006c3b",
+            "primary-fixed-dim": "#00dbe9",
+            "on-surface-variant": "#b9cacb",
+            "surface-container-highest": "#31353e",
+            "on-error": "#690005",
+            "tertiary-container": "#ffcecc",
+            "surface-container-low": "#181c24",
+            "secondary-fixed": "#5bffa0",
+            "on-surface": "#dfe2ee",
+            "primary": "#dbfcff",
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0a0e16",
+            "on-background": "#dfe2ee",
+            "surface-bright": "#353942",
+            "on-secondary-fixed": "#00210e",
+            "primary-container": "#00f0ff",
+            "inverse-on-surface": "#2c3039",
+            "on-tertiary": "#680012",
+            "secondary-fixed-dim": "#00e382",
+            "inverse-primary": "#006970",
+            "surface-container": "#1c2028",
+            "tertiary-fixed": "#ffdad8",
+            "on-secondary-fixed-variant": "#00522b",
+            "background": "#0f131c",
+            "surface-container-high": "#262a33",
+            "outline-variant": "#3b494b",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "outline": "#849495",
+            "tertiary": "#fff4f3",
+            "on-tertiary-fixed": "#410007",
+            "secondary": "#d0ffda",
+            "on-primary": "#00363a",
+            "surface": "#0f131c",
+            "on-primary-container": "#006970",
+            "surface-tint": "#00dbe9",
+            "on-primary-fixed": "#002022",
+            "on-primary-fixed-variant": "#004f54",
+            "surface-variant": "#31353e",
+            "secondary-container": "#07f68e",
+            "primary-fixed": "#7df4ff",
+            "on-tertiary-fixed-variant": "#92001d",
+            "on-secondary": "#00391c",
+            "surface-dim": "#0f131c",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "on-tertiary-container": "#c00029",
+            "inverse-surface": "#dfe2ee"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.375rem",
+            "margin": "0.75rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "gutter-mobile": "0.25rem",
+            "margin-mobile": "0.5rem",
+            "space-xl": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "label-tally": ["JetBrains Mono"],
+            "label-timecode": ["JetBrains Mono"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-xl": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "headline-xl-mobile": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cold-grid {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(59, 73, 75, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 73, 75, 0.15) 1px, transparent 1px);
+    }
+    .scanline {
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25) 1px, transparent 1px, transparent 2px);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col font-body-md select-none overflow-x-hidden">
+<!-- Top Master Broadcast Header (Shared Component: TopNavBar Anchor) -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant z-50 shrink-0">
+<!-- Brand / Title -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 bg-outline-variant rounded-full inline-block"></span>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+</div>
+<div class="h-4 w-px bg-outline-variant mx-space-xs"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant">LTC MASTER CLOCK:</span>
+<span class="text-label-timecode font-label-timecode text-on-surface tracking-widest bg-surface-container px-space-xs py-0.5 border border-outline-variant">00:00:00:00</span>
+<span class="px-space-xs py-0.5 text-label-data-sm font-label-data-sm bg-error-container text-on-error-container font-bold border border-error">HALTED</span>
+</div>
+</div>
+<!-- Center Status Banner -->
+<div class="hidden lg:flex items-center gap-space-sm bg-surface-container px-space-md py-1 border border-outline-variant">
+<span class="material-symbols-outlined text-outline">power_settings_new</span>
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant tracking-wider font-semibold">SESSION STATUS:</span>
+<span class="text-label-data-sm font-label-data-sm text-primary-fixed-dim">COLD SLEEP // POWER DISENGAGED // ALL SYSTEMS DORMANT</span>
+</div>
+<!-- Navigation & Terminal Controls -->
+<div class="flex items-center gap-space-sm">
+<nav class="hidden md:flex items-center gap-space-md mr-space-sm">
+<span class="text-on-surface-variant font-headline-sm hover:text-primary transition-none cursor-pointer">MCR Switcher</span>
+<span class="text-on-surface-variant font-headline-sm hover:text-primary transition-none cursor-pointer">2D Stage</span>
+<span class="text-on-surface-variant font-headline-sm hover:text-primary transition-none cursor-pointer">3D Viewfinder</span>
+<span class="text-on-surface-variant font-headline-sm hover:text-primary transition-none cursor-pointer">PTZ Telemetry</span>
+<span class="text-primary-container border-b-2 border-primary-container pb-1 font-headline-sm">Shot Rundown</span>
+</nav>
+<div class="flex items-center gap-1 border-l border-outline-variant pl-space-sm">
+<button class="w-8 h-8 flex items-center justify-center bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant" title="Sync Standby">
+<span class="material-symbols-outlined">sync</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant" title="Camera Sensors Disengaged">
+<span class="material-symbols-outlined">sensors</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant" title="Fullscreen Monitor">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs ml-space-xs">
+<button class="px-space-sm py-1 bg-surface-container-high text-on-surface-variant text-label-data-sm font-label-data-sm border border-outline-variant cursor-not-allowed">AUTO / TRANS</button>
+<button class="px-space-sm py-1 bg-error-container text-on-error-container text-label-data-sm font-label-data-sm border border-error font-bold tracking-wider">CUT / PGM</button>
+</div>
+</div>
+</header>
+<!-- Sub-Header Rack Telemetry Line -->
+<div class="h-6 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant shrink-0">
+<div class="flex items-center gap-space-lg">
+<span>UNIT: <strong class="text-on-surface">MCR-CONSOLE-04</strong></span>
+<span>GENLOCK: <span class="text-outline">UNCOUPLED [SMPTE 2110-10 OFF]</span></span>
+<span>SMPTE TIMECODE: <span class="text-outline">FREE-RUN DISENGAGED</span></span>
+<span>FACILITY NODE: <span class="text-primary-container">STAGE B / VOL-01 [DORMANT]</span></span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> TRICKLE 100%</span>
+<span class="text-on-surface">SYS ID: #HALT-9921-X</span>
+</div>
+</div>
+<!-- Primary Canvas Viewport -->
+<main class="flex-1 cold-grid relative p-space-md flex flex-col gap-space-md overflow-y-auto">
+<div class="absolute inset-0 scanline pointer-events-none opacity-40"></div>
+<!-- Master Decommission Status Banner (Avionics / High-Density Telemetry Brutalism) -->
+<section class="relative z-10 bg-surface-container border border-outline-variant p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-none">
+<div class="flex items-center gap-space-lg">
+<div class="w-14 h-14 bg-surface-container-lowest border-2 border-outline-variant flex items-center justify-center relative">
+<span class="material-symbols-outlined text-outline text-3xl">terminal</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full animate-pulse"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">SYSTEM HALTED</h1>
+<span class="bg-surface-container-lowest border border-outline-variant px-space-sm py-0.5 text-label-tally font-label-tally text-primary-container tracking-widest">COLD SLEEP ENGAGED</span>
+<span class="bg-surface-container-lowest border border-outline-variant px-space-sm py-0.5 text-label-data-sm font-label-data-sm text-outline">STBY CODE: 0x00000000_HALT</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5 flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+            FACILITY IN COLD STANDBY (0.00 W ATTENUATION) — VOL-01 RACK HARDWARE POWER ISOLATED
+          </p>
+</div>
+</div>
+<!-- Right Telemetry Badges -->
+<div class="flex items-center gap-space-md shrink-0 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 pt-space-sm md:pt-0 border-outline-variant">
+<div class="text-right">
+<div class="text-label-data-sm font-label-data-sm text-on-surface-variant">ISOLATION TIMER</div>
+<div class="text-headline-md font-headline-md font-label-timecode text-on-surface">14h 28m 09s</div>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="text-right">
+<div class="text-label-data-sm font-label-data-sm text-on-surface-variant">CORE LEAKAGE</div>
+<div class="text-headline-md font-headline-md font-label-data-lg text-secondary-container">0.000 mA</div>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="text-right">
+<div class="text-label-data-sm font-label-data-sm text-on-surface-variant">MASTER TALLY</div>
+<span class="inline-block px-space-sm py-0.5 text-label-tally font-label-tally bg-surface-container-lowest text-outline border border-outline-variant">OFFLINE</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Telemetry Modules (4 Systems Cards) -->
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: NVRAM & Cryptographic Ledger -->
+<div class="bg-surface-container border border-outline-variant flex flex-col justify-between">
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm">lock</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface text-xs uppercase tracking-wider">NVRAM &amp; CRYPTO LEDGER</h2>
+</div>
+<span class="text-label-data-sm font-label-data-sm text-secondary-container">VERIFIED</span>
+</div>
+<div class="p-space-md flex-1 space-y-space-sm">
+<div class="bg-surface-container-lowest p-space-sm border border-outline-variant">
+<div class="text-label-data-sm font-label-data-sm text-on-surface-variant flex justify-between">
+<span>STATE COMMIT</span>
+<span class="text-secondary-container font-bold">100% COMMITTED</span>
+</div>
+<div class="w-full bg-surface-container h-1 mt-1">
+<div class="bg-secondary-container h-1 w-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs text-label-data-sm font-label-data-sm">
+<div class="p-space-xs bg-surface-container-low border border-outline-variant">
+<span class="text-on-surface-variant block">FLASH MEM:</span>
+<span class="text-on-surface font-semibold">VERIFIED / WRITE-LOCK</span>
+</div>
+<div class="p-space-xs bg-surface-container-low border border-outline-variant">
+<span class="text-on-surface-variant block">HSM KEYS:</span>
+<span class="text-error font-semibold">ZEROIZED PURGE OK</span>
+</div>
+</div>
+<div class="p-space-xs bg-surface-container-lowest border border-outline-variant font-label-data-sm text-label-data-sm">
+<span class="text-on-surface-variant block text-[9px]">ARN RECEIPT SIGNATURE:</span>
+<span class="text-outline truncate block">arn:aws:kms:us-west-2:8912:mcr-lock-77af9c024</span>
+</div>
+</div>
+<div class="px-space-md py-space-xs bg-surface-container-low border-t border-outline-variant text-label-data-sm font-label-data-sm text-on-surface-variant flex justify-between">
+<span>ROOT ENCLAVE</span>
+<span class="text-outline">COLD-STORED</span>
+</div>
+</div>
+<!-- Card 2: Facility & Stage B Status -->
+<div class="bg-surface-container border border-outline-variant flex flex-col justify-between">
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm">view_in_ar</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface text-xs uppercase tracking-wider">FACILITY &amp; STAGE B STATUS</h2>
+</div>
+<span class="text-label-data-sm font-label-data-sm text-outline">DE-ENERGIZED</span>
+</div>
+<div class="p-space-md flex-1 space-y-space-sm">
+<div class="bg-surface-container-lowest p-space-sm border border-outline-variant flex justify-between items-center">
+<div>
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant block">LED VOLUME WALL:</span>
+<span class="text-body-sm font-body-sm text-on-surface font-bold">DEEP SLEEP</span>
+</div>
+<div class="text-right">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant block">SURFACE LUX</span>
+<span class="text-label-data-lg font-label-data-lg text-primary-container">0.00 LUX</span>
+</div>
+</div>
+<div class="space-y-1 text-label-data-sm font-label-data-sm">
+<div class="flex justify-between items-center bg-surface-container-low px-space-sm py-1 border border-outline-variant">
+<span class="text-on-surface-variant">CAM 01 - 05:</span>
+<span class="text-on-surface">PARKED &amp; DORMANT</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low px-space-sm py-1 border border-outline-variant">
+<span class="text-on-surface-variant">DMX-512 UNIVERSE:</span>
+<span class="text-outline">OFF-AIR / MUTE</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low px-space-sm py-1 border border-outline-variant">
+<span class="text-on-surface-variant">PTP IEEE 1588:</span>
+<span class="text-error font-semibold">UNCOUPLED</span>
+</div>
+</div>
+</div>
+<div class="px-space-md py-space-xs bg-surface-container-low border-t border-outline-variant text-label-data-sm font-label-data-sm text-on-surface-variant flex justify-between">
+<span>OPTICS FRUSTUM</span>
+<span class="text-outline">COLLAPSED</span>
+</div>
+</div>
+<!-- Card 3: Data Integrity & Archive Audit -->
+<div class="bg-surface-container border border-outline-variant flex flex-col justify-between">
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm">archive</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface text-xs uppercase tracking-wider">DATA INTEGRITY &amp; ARCHIVE</h2>
+</div>
+<span class="text-label-data-sm font-label-data-sm text-secondary-container">LOCKED</span>
+</div>
+<div class="p-space-md flex-1 space-y-space-sm">
+<div class="bg-surface-container-lowest p-space-sm border border-outline-variant">
+<div class="flex justify-between items-center text-label-data-sm font-label-data-sm">
+<span class="text-on-surface-variant">S3 GLACIER DEEP VAULT</span>
+<span class="text-secondary-container font-semibold">WORM ACTIVE</span>
+</div>
+<div class="text-[10px] text-outline font-label-data-sm mt-1">RETENTION COMPLIANCE: 7 YEARS STRICT</div>
+</div>
+<div class="bg-surface-container-low p-space-xs border border-outline-variant text-label-data-sm font-label-data-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>LTO-9 TAPE COLD RUN:</span>
+<span class="text-on-surface">BARCODE #98124L9</span>
+</div>
+<div class="text-outline text-[10px] mt-0.5">SLOT: VAULT RACK 02-B // REPOSITORY SAFE</div>
+</div>
+<div class="p-space-xs bg-surface-container-lowest border border-outline-variant text-[10px] font-label-data-sm">
+<div class="text-on-surface-variant mb-0.5">DUAL AS-RUN LOG AUDIT SIGNATURES:</div>
+<div class="text-primary-fixed-dim">✓ Marcus Vance (EIC Director)</div>
+<div class="text-primary-fixed-dim">✓ Elena Rostova (Lead VP Supervisor)</div>
+</div>
+</div>
+<div class="px-space-md py-space-xs bg-surface-container-low border-t border-outline-variant text-label-data-sm font-label-data-sm text-on-surface-variant flex justify-between">
+<span>SHA-256 CHECK:</span>
+<span class="text-on-surface font-label-data-sm">MATCHED [0x9B4E...]</span>
+</div>
+</div>
+<!-- Card 4: Power & Thermal Subsystem -->
+<div class="bg-surface-container border border-outline-variant flex flex-col justify-between">
+<div class="h-8 bg-surface-container-low border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-sm">thermostat</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface text-xs uppercase tracking-wider">POWER &amp; THERMAL SUBSYSTEM</h2>
+</div>
+<span class="text-label-data-sm font-label-data-sm text-primary-container">NOMINAL</span>
+</div>
+<div class="p-space-md flex-1 space-y-space-sm">
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="bg-surface-container-lowest p-space-sm border border-outline-variant">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant block">RACK THERMAL</span>
+<span class="text-headline-md font-headline-md font-label-data-lg text-primary-container">18.2°C</span>
+<span class="text-[10px] text-outline block">STABLE AMBIENT</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm border border-outline-variant">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant block">PRIMARY BREAKER</span>
+<span class="text-label-tally font-label-tally text-outline mt-1 inline-block">STANDBY</span>
+<span class="text-[10px] text-outline block">FEED AIR-GAPPED</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm border border-outline-variant space-y-1">
+<div class="flex justify-between items-center text-label-data-sm font-label-data-sm">
+<span class="text-on-surface-variant">AUX BATTERY UPS:</span>
+<span class="text-secondary-container font-semibold">100.0% (TRICKLE)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-secondary-container h-1 w-full"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline font-label-data-sm pt-0.5">
+<span>DRAIN: 0.04 A</span>
+<span>RUNTIME RES: 72.4 HRS</span>
+</div>
+</div>
+</div>
+<div class="px-space-md py-space-xs bg-surface-container-low border-t border-outline-variant text-label-data-sm font-label-data-sm text-on-surface-variant flex justify-between">
+<span>HVAC STAGE CYCLE</span>
+<span class="text-outline">LOW AIR CURTAIN</span>
+</div>
+</div>
+</div>
+<!-- Cold Standby Multi-Terminal Inspector Console -->
+<section class="relative z-10 bg-surface-container-low border border-outline-variant flex-1 min-h-[220px] flex flex-col">
+<div class="h-8 bg-surface-container border-b border-outline-variant px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm text-label-data-sm font-label-data-sm">
+<span class="inline-flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-outline text-xs">receipt_long</span>
+            MCR STANDBY AUDIT MANIFEST
+          </span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant">SESSION ID: SES-VOL01-20250228-ALPHA</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant">DECOMMISSION SIGN-OFF: 04:00:00 UTC</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 bg-surface-container-lowest text-label-data-sm font-label-data-sm text-outline border border-outline-variant">AIR GAP ISOLATED</span>
+<span class="px-space-xs py-0.5 bg-surface-container-lowest text-label-data-sm font-label-data-sm text-secondary-container border border-outline-variant">NO BUS CONTENTION</span>
+</div>
+</div>
+<div class="p-space-md grid grid-cols-1 lg:grid-cols-3 gap-space-md flex-1 text-label-data-sm font-label-data-sm font-mono">
+<!-- Terminal Column 1: Cold Log Feed -->
+<div class="bg-surface-container-lowest border border-outline-variant p-space-sm flex flex-col justify-between">
+<div class="text-on-surface-variant font-bold border-b border-outline-variant pb-1 mb-space-xs flex justify-between text-xs font-headline-sm">
+<span>COLD SLEEP LOG SEQUENCE</span>
+<span class="text-outline text-[10px]">T-00:00:00</span>
+</div>
+<div class="space-y-1 text-on-surface-variant overflow-y-auto max-h-36 pr-1">
+<div class="text-outline">[03:58:12] MCR Router 32x32 crosspoint routes zeroed.</div>
+<div class="text-outline">[03:58:45] LED Volume processor panels parked to 0.00% brightness.</div>
+<div class="text-outline">[03:59:10] PTZ Optitrack telemetry clusters entered low-energy beacon mode.</div>
+<div class="text-outline">[03:59:41] LTO-9 media write cache flushed and hardware unmounted.</div>
+<div class="text-secondary-container">[04:00:00] Master cold sleep latch engaged by supervisor console.</div>
+<div class="text-primary-container">[04:00:01] System halt finalized. Awaiting cryptographic re-authorization.</div>
+</div>
+<div class="pt-2 border-t border-outline-variant text-[10px] text-outline flex justify-between">
+<span>DAEMON: Dormant (PID: 0)</span>
+<span>MEM FOOTPRINT: 128 MB</span>
+</div>
+</div>
+<!-- Terminal Column 2: Tracked Hardware States -->
+<div class="bg-surface-container-lowest border border-outline-variant p-space-sm flex flex-col justify-between">
+<div class="text-on-surface-variant font-bold border-b border-outline-variant pb-1 mb-space-xs flex justify-between text-xs font-headline-sm">
+<span>DISENGAGED PERIPHERALS</span>
+<span class="text-outline text-[10px]">ALL DORMANT</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">RED V-RAPTOR XL (CAM-A)</span>
+<span class="text-outline">SHUTDOWN // 12V ISOLATED</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">ARRI ALEXA 35 (CAM-B)</span>
+<span class="text-outline">SHUTDOWN // 12V ISOLATED</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">STYPE REDSPY ENCODER</span>
+<span class="text-outline">OPTICS ZEROED // SLEEP</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">DISGUISE VX4+ SERVERS (x4)</span>
+<span class="text-outline">IPMI STANDBY // 0 RPM</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">ROE BLACK PEARL BP2V2</span>
+<span class="text-outline">TILES MATRIX UNPOWERED</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant text-[10px] text-outline flex justify-between">
+<span>HW NODES: 5/5 PARKED</span>
+<span>VOLTAGE: 0.0 V RAIL</span>
+</div>
+</div>
+<!-- Terminal Column 3: MCR Vault Signatures & Verification -->
+<div class="bg-surface-container-lowest border border-outline-variant p-space-sm flex flex-col justify-between">
+<div class="text-on-surface-variant font-bold border-b border-outline-variant pb-1 mb-space-xs flex justify-between text-xs font-headline-sm">
+<span>SECURITY SEAL &amp; ATTESTATION</span>
+<span class="text-secondary-container text-[10px]">VERIFIED TAMPER-FREE</span>
+</div>
+<div class="space-y-1 text-xs">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">SEAL ID:</span>
+<span class="text-on-surface">#MCR-STDBY-8841-SEC</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">COLD VAULT CERT:</span>
+<span class="text-primary-fixed-dim">CAMPLOT-V2-HALT-2025</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">RE-ENGAGE POLICY:</span>
+<span class="text-on-surface">2-PERSON INTEGRITY (PIN+CARD)</span>
+</div>
+<div class="bg-surface-container p-1 border border-outline-variant text-[10px] text-outline mt-1 font-mono">
+              DIGITAL FINGERPRINT: 7e89 bc01 92aa de44 11f0 8821 cc99 03bb
+            </div>
+</div>
+<div class="pt-2 border-t border-outline-variant text-[10px] text-outline flex justify-between">
+<span>SECURITY LEVEL: CLASS-4</span>
+<span class="text-secondary-container">AIR-GAP ACTIVE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Action Console / Secure Wake Deck -->
+<footer class="relative z-10 bg-surface-container border border-outline-variant p-space-sm flex flex-col md:flex-row items-center justify-between gap-space-sm shrink-0">
+<!-- Authentication Notice -->
+<div class="flex items-center gap-space-sm text-label-data-sm font-label-data-sm text-on-surface-variant">
+<span class="w-7 h-7 bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-sm">security</span>
+</span>
+<div>
+<div class="text-on-surface font-semibold text-xs">AUTHORIZED PERSONNEL ONLY</div>
+<div class="text-[10px] text-outline">PHYSICAL KEYCARD OR HARDWARE TOKEN REQUIRED FOR SYSTEM WAKE</div>
+</div>
+</div>
+<!-- Action Buttons Grid -->
+<div class="flex flex-wrap items-center gap-space-xs w-full md:w-auto justify-end">
+<!-- Physical Archive Manifest -->
+<button class="h-9 px-space-md bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-on-surface text-label-data-sm font-label-data-sm flex items-center gap-space-xs transition-none active:scale-[0.99]" title="View Archive Manifest">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+<span>VIEW PHYSICAL ARCHIVE MANIFEST</span>
+</button>
+<!-- Export Cold Shutdown Audit Certificate -->
+<button class="h-9 px-space-md bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-on-surface text-label-data-sm font-label-data-sm flex items-center gap-space-xs transition-none active:scale-[0.99]" title="Export Audit Certificate">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>EXPORT AUDIT CERTIFICATE (.PDF / JSON)</span>
+</button>
+<!-- Run Pre-Flight Diagnostic -->
+<button class="h-9 px-space-md bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-primary-container text-label-data-sm font-label-data-sm flex items-center gap-space-xs transition-none active:scale-[0.99]" title="Run Diagnostic">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span>RUN PRE-FLIGHT HARDWARE DIAGNOSTIC</span>
+</button>
+<!-- Master Cold Boot Button -->
+<button class="h-9 px-space-lg bg-surface-container-lowest hover:bg-surface-container-highest border border-primary-container text-primary-container font-headline-sm text-xs font-bold flex items-center gap-space-sm tracking-wider transition-none active:scale-[0.99] shadow-[0_0_10px_rgba(0,240,255,0.2)]">
+<span class="material-symbols-outlined text-primary-container text-sm">badge</span>
+<span>REBOOT / WAKE SYSTEM (COLD BOOT)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+</button>
+</div>
+</footer>
+</main>
+<!-- Ambient Micro-Interaction / Telemetry Clock Update Script -->
+<script>
+    // Subdued master telemetry clock simulation for halted timer display
+    let secondsStandby = 52089;
+    const updateTimerDisplay = () => {
+      secondsStandby++;
+      const hrs = Math.floor(secondsStandby / 3600);
+      const mins = Math.floor((secondsStandby % 3600) / 60);
+      const secs = secondsStandby % 60;
+      const formatted = `${hrs}h ${mins < 10 ? '0' : ''}${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+      const el = document.querySelector('section div:nth-child(2) div:nth-child(1) .text-headline-md');
+      if (el) {
+        el.textContent = formatted;
+      }
+    };
+    setInterval(updateTimerDisplay, 1000);
+  </script>
+</body></html>

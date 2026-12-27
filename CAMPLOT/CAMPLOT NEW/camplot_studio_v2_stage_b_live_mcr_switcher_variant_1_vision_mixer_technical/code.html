@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Stage B Live MCR Switcher (Technical Director &amp; Vision Mixer Command)</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#00dbe9",
+            "secondary-fixed": "#5bffa0",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#2c3039",
+            "surface-bright": "#353942",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "inverse-primary": "#006970",
+            "on-background": "#dfe2ee",
+            "surface-container-high": "#262a33",
+            "on-secondary-fixed-variant": "#00522b",
+            "primary-fixed": "#7df4ff",
+            "outline-variant": "#3b494b",
+            "on-secondary": "#00391c",
+            "on-primary-container": "#006970",
+            "on-surface": "#dfe2ee",
+            "secondary": "#d0ffda",
+            "surface-variant": "#31353e",
+            "tertiary-container": "#ffcecc",
+            "surface-container-low": "#181c24",
+            "on-primary": "#00363a",
+            "surface-tint": "#00dbe9",
+            "on-secondary-fixed": "#00210e",
+            "tertiary": "#fff4f3",
+            "surface-container": "#1c2028",
+            "on-secondary-container": "#006c3b",
+            "primary": "#dbfcff",
+            "inverse-surface": "#dfe2ee",
+            "surface": "#0f131c",
+            "on-primary-fixed": "#002022",
+            "outline": "#849495",
+            "on-primary-fixed-variant": "#004f54",
+            "secondary-container": "#07f68e",
+            "surface-dim": "#0f131c",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-container": "#c00029",
+            "on-tertiary-fixed-variant": "#92001d",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#410007",
+            "secondary-fixed-dim": "#00e382",
+            "surface-container-highest": "#31353e",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#0a0e16",
+            "on-tertiary": "#680012",
+            "primary-container": "#00f0ff",
+            "tertiary-fixed": "#ffdad8",
+            "background": "#0f131c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-sm": "0.375rem",
+            "margin-mobile": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "1.5rem",
+            "margin": "0.75rem",
+            "gutter-mobile": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-tally": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "label-timecode": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2d4a;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 36, 66, 0.9)); }
+      50% { opacity: 0.35; }
+    }
+    .pulse-record {
+      animation: pulse-red 1.2s infinite;
+    }
+    /* Broadcast tactile switcher push-button styling */
+    .switcher-btn {
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 2px 4px rgba(0,0,0,0.6);
+      transition: all 0.04s ease;
+    }
+    .switcher-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased overflow-x-hidden select-none font-body-sm">
+<!-- TOP BROADCAST HEADER -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant fixed top-0 left-0 right-0 z-50">
+<!-- Left: Brand & TD Role Flag -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+<span class="bg-surface-container-high text-primary-container px-1 py-0.5 rounded text-label-data-sm font-label-data-sm uppercase tracking-wider border border-outline-variant">VISION MIXER PRO</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs pl-space-md border-l border-outline-variant">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+<div class="flex flex-col">
+<span class="text-label-tally font-label-tally text-red-400 leading-none">TD CONSOLE • M/E 1 LIVE DIRECT</span>
+<span class="text-label-data-sm font-label-data-sm text-primary-container leading-tight">STAGE B // REHEARSAL CUE 01.0</span>
+</div>
+</div>
+</div>
+<!-- Center Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-headline-sm text-headline-sm flex items-center gap-1" href="#">
+<span>MCR Switcher (TD Deck)</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>2D Stage</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>3D Viewfinder</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>PTZ Telemetry</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-primary px-space-xs py-0.5 rounded transition-none" href="#">
+<span>Shot Rundown</span>
+</a>
+</nav>
+<!-- Right: Master TC & Sync -->
+<div class="flex items-center gap-space-md">
+<div class="hidden xl:flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1 border border-outline-variant rounded">
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant">TC:</span>
+<span class="text-label-timecode font-label-timecode text-primary-fixed tracking-wider">07:15:28:14</span>
+<span class="text-label-data-sm font-label-data-sm text-amber-400 bg-amber-950/60 px-1 border border-amber-800 rounded">DF</span>
+<span class="text-outline-variant">|</span>
+<span class="text-label-data-sm font-label-data-sm text-secondary-fixed flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">lock</span> ST 2059-2 PTP: LOCKED (0.00µs)
+      </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded border border-transparent hover:border-outline-variant" title="Frame Genlock">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded border border-transparent hover:border-outline-variant" title="Routing Grid">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded border border-transparent hover:border-outline-variant" title="Full Master Deck">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="bg-surface-container hover:bg-surface-container-high text-secondary-fixed border border-secondary-fixed/40 px-2 py-1 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider">
+        AUTO / TRANS
+      </button>
+<button class="bg-error-container hover:bg-red-700 text-tertiary border border-error px-2.5 py-1 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider shadow-[0_0_8px_rgba(255,36,66,0.4)]">
+        CUT / PGM
+      </button>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-red-500/50">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600 pulse-record"></span>
+<span class="text-label-data-sm font-label-data-sm text-red-400 font-bold uppercase">REC STBY</span>
+</div>
+</div>
+</div>
+</header>
+<!-- COMPACT LEFT DOCK NAV (ERGO OPTIMIZED FOR TD WORKFLOW) -->
+<aside class="fixed left-0 top-12 bottom-0 w-52 z-40 flex flex-col justify-between py-space-sm border-r border-outline-variant bg-surface-container-low hidden lg:flex">
+<div>
+<div class="px-space-md pb-space-sm border-b border-outline-variant">
+<div class="flex items-center gap-space-xs text-headline-sm font-headline-sm font-bold text-on-surface text-[13px]">
+<span class="material-symbols-outlined text-primary-container text-[16px]">tune</span>
+<span>ATEM 4 M/E CONSTELLATION</span>
+</div>
+<p class="text-[9px] font-label-data-sm text-on-surface-variant uppercase mt-0.5">VISION MIXER // DESK #1</p>
+</div>
+<nav class="mt-space-sm flex flex-col text-[12px]">
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-primary-container bg-surface-container border-l-2 border-primary-container font-bold" href="#">
+<span class="material-symbols-outlined text-[16px]">radio_button_checked</span>
+<span>Vision Mixer Deck</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>Multiview Tally</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span>
+<span>270° Volume Frustum</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span>Downstream Keyers</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[16px]">equalizer</span>
+<span>Dante Master Audio</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[16px]">format_list_numbered</span>
+<span>Shot Rundown</span>
+</a>
+</nav>
+<!-- Switcher Engine Health Badge -->
+<div class="mx-space-sm mt-space-md p-space-xs bg-surface-container-lowest border border-outline-variant rounded text-[10px]">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant">
+<span class="font-bold text-on-surface">M/E 1 MATRIX BUS</span>
+<span class="text-secondary-fixed bg-green-950/70 px-1 rounded">16x16 READY</span>
+</div>
+<div class="mt-1 space-y-1 font-label-data-sm text-[9px]">
+<div class="flex justify-between">
+<span class="text-outline">Latency:</span>
+<span class="text-primary-fixed">0.1ms (Zero delay)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">T-Bar Detent:</span>
+<span class="text-amber-400">Position 65%</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">DSK 1 &amp; 2:</span>
+<span class="text-secondary-fixed">ARMED &amp; ON-AIR</span>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-space-xs text-[10px]">
+<div class="px-space-md py-1 text-[9px] font-label-data-sm text-outline flex justify-between">
+<span>FIRMWARE 9.6.2</span>
+<span class="text-primary-container">IP: 192.168.10.50</span>
+</div>
+</div>
+</aside>
+<!-- MAIN VISION MIXER WORKSPACE -->
+<main class="lg:pl-52 pt-12 pb-14 min-h-screen bg-surface-container-lowest">
+<div class="p-space-sm space-y-space-sm">
+<!-- ========================================================================= -->
+<!-- SECTION 1: MASSIVE VISION MIXER MONITORS (PGM & PVW) WITH AUDIO & SCOPES -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-sm">
+<!-- PGM LIVE ON-AIR MONITOR (ARRI Alexa 35 Technocrane) (7 cols on 2XL / 6 on XL) -->
+<div class="xl:col-span-6 bg-surface-container-low border-2 border-red-500 rounded p-1.5 shadow-[0_0_16px_rgba(255,36,66,0.38)] flex flex-col">
+<!-- Live Header Bar with Tally & Camera Stats -->
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-lowest/95 border-b border-red-500/40 text-label-data-sm">
+<div class="flex items-center gap-2">
+<span class="bg-red-600 text-white font-label-tally px-2 py-0.5 rounded tracking-widest text-[11px] flex items-center gap-1 font-bold shadow-[0_0_8px_rgba(255,36,66,0.8)]">
+<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> PGM LIVE ON-AIR
+            </span>
+<span class="font-bold text-on-surface text-[12px]">CAM 01: 30ft Technocrane</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant text-[11px]">ARRI Alexa 35 • 21mm T1.8</span>
+</div>
+<div class="flex items-center gap-2 text-[10px]">
+<span class="text-secondary-fixed font-bold">STYPE REDSPY: LOCKED</span>
+<span class="text-primary-container bg-surface-container px-1 rounded border border-outline-variant">12G-SDI 4:4:4 UHD</span>
+</div>
+</div>
+<!-- Video Viewport Frame with Waveform / Vectorscope and Dual Dante Audio Meters -->
+<div class="relative w-full aspect-video bg-black overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="Cinematic live master program monitor view of an actor inside the cryogenic chamber set surrounded by glowing cyan holographic LED volume panels on Stage B, with framing crosshairs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK4rbbx0eGuXT1aT4BtH7vJCpOxrOuUTWGGtNJRIU2reKUyIOEaw9cP2sW2-KAjCp5jzMpmuCQb6zTFKYolOo-1DQZOr5xIovWqahBKpzuwXho1L_f3dAb9NbA4elA6IitWmqatpMy3RevJK4XaByQy43UTMTQuT0z0Hk5K_fgaCdkRt8Asgi-6oGFY83bTGpcboWzPS3xCv0Ty2b49XN1Ud5ih-HltmIDq-Lz0a5nzN00GmgwMrPt"/>
+<!-- Overlaid Safe Action / Center Reticle -->
+<div class="absolute inset-0 pointer-events-none p-2 flex flex-col justify-between">
+<div class="absolute inset-5 border border-white/20 border-dashed"></div>
+<div class="absolute inset-10 border border-white/10"></div>
+<!-- Center Reticle with Red Tally Dot -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-8 h-8 border-t border-b border-primary-container/90"></div>
+<div class="h-8 w-8 border-l border-r border-primary-container/90 absolute"></div>
+<div class="w-2 h-2 rounded-full bg-red-600 shadow-[0_0_6px_#ff2442]"></div>
+</div>
+<!-- Top HUD Tag -->
+<div class="relative z-10 bg-surface-container-lowest/85 backdrop-blur-sm border border-outline-variant p-1 rounded max-w-max text-[9px] font-label-data-sm text-on-surface">
+<span class="text-primary-container font-bold">HERO FRUSTUM: CAM 01</span> • ENC FOC: 21.2mm • DIST: 11' 4"
+            </div>
+<!-- Bottom Left Integrated Broadcast Waveform Overlay -->
+<div class="self-start bg-black/80 backdrop-blur-md border border-outline-variant rounded p-1 w-36 h-20 relative pointer-events-auto">
+<div class="flex justify-between text-[8px] font-label-data-sm text-on-surface-variant border-b border-outline-variant/60 pb-0.5 mb-0.5">
+<span class="text-secondary-fixed font-bold">RGB WAVEFORM</span>
+<span>IRE 100</span>
+</div>
+<svg class="w-full h-12" viewbox="0 0 100 45">
+<line stroke="#3b494b" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="5" y2="5"></line>
+<line stroke="#3b494b" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="22" y2="22"></line>
+<line stroke="#3b494b" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="40" y2="40"></line>
+<!-- Green/Cyan luminance trace -->
+<path d="M 0,38 Q 15,30 25,18 T 45,28 T 65,12 T 85,24 T 100,10" fill="none" opacity="0.85" stroke="#00f0ff" stroke-width="1.2"></path>
+<path d="M 0,40 Q 18,34 30,22 T 50,30 T 70,16 T 90,26 T 100,14" fill="none" opacity="0.7" stroke="#07f68e" stroke-width="1"></path>
+<path d="M 0,36 Q 12,28 22,14 T 42,24 T 62,8 T 82,20 T 100,8" fill="none" opacity="0.6" stroke="#ff2442" stroke-width="0.8"></path>
+</svg>
+<div class="text-[7px] font-label-data-sm text-outline flex justify-between">
+<span>0 IRE</span>
+<span class="text-primary-fixed">ACEScg 10-BIT</span>
+</div>
+</div>
+</div>
+<!-- Dual Dante Audio Level Bar (Right side inset) -->
+<div class="absolute top-2 right-2 bottom-2 bg-black/85 backdrop-blur-md border border-outline-variant rounded px-1 py-1 flex flex-col justify-between items-center w-8 pointer-events-none">
+<span class="text-[7px] font-label-data-sm text-outline">CH1/2</span>
+<div class="flex gap-1 h-full py-1">
+<!-- Left Channel VU -->
+<div class="w-2 h-full bg-surface-container-high rounded-xs flex flex-col justify-end overflow-hidden">
+<div class="w-full bg-gradient-to-t from-green-500 via-amber-400 to-red-500" style="height: 78%;"></div>
+</div>
+<!-- Right Channel VU -->
+<div class="w-2 h-full bg-surface-container-high rounded-xs flex flex-col justify-end overflow-hidden">
+<div class="w-full bg-gradient-to-t from-green-500 via-amber-400 to-red-500" style="height: 74%;"></div>
+</div>
+</div>
+<span class="text-[7px] font-label-data-sm text-secondary-fixed font-bold">-14dB</span>
+</div>
+</div>
+<!-- Telemetry Bottom Bar -->
+<div class="px-space-sm py-1 bg-surface-container-lowest flex items-center justify-between text-label-data-sm text-on-surface-variant border-t border-outline-variant text-[10px]">
+<span class="text-red-400 font-bold">ROUTED TO: QNAP PRORES 4444 XQ &amp; TRANSMISSION BUS</span>
+<span>GAIN: 800 EI • 180.0° • 4300K • FPS: 59.94p</span>
+</div>
+</div>
+<!-- PVW NEXT QUEUED MONITOR (RED V-Raptor Motorized Pedestal) (6 cols on XL) -->
+<div class="xl:col-span-6 bg-surface-container-low border-2 border-secondary-container rounded p-1.5 shadow-[0_0_14px_rgba(0,245,141,0.28)] flex flex-col">
+<!-- Preview Header Bar with Tally & Camera Stats -->
+<div class="flex items-center justify-between px-space-sm py-1 bg-surface-container-lowest/95 border-b border-secondary-container/40 text-label-data-sm">
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container text-surface font-label-tally px-2 py-0.5 rounded tracking-widest text-[11px] flex items-center gap-1 font-bold shadow-[0_0_8px_rgba(7,246,142,0.6)]">
+<span class="w-2 h-2 rounded-full bg-surface"></span> PVW NEXT QUEUED
+            </span>
+<span class="font-bold text-on-surface text-[12px]">CAM 02: Motorized Pedestal</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant text-[11px]">RED V-Raptor 8K • Cooke 50mm Anamorphic</span>
+</div>
+<div class="flex items-center gap-2 text-[10px]">
+<span class="text-secondary-fixed font-bold">MO-SYS STARTRACKER: 24/24</span>
+<span class="text-primary-container bg-surface-container px-1 rounded border border-outline-variant">8K VV DCI</span>
+</div>
+</div>
+<!-- Video Viewport Frame with Vectorscope Overlay & Dual Audio -->
+<div class="relative w-full aspect-video bg-black overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="Technical preview video monitor view from a RED V-Raptor 8K camera framing actor Mark Beta before the cyan illuminated console terminal on the LED stage with green preview frame border." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm-S6WkVn7BDfqG5y7dP0KkjbviLJd0wMYhEABqIVI1IBcWYA9agI_vgDgSK54m9EG6pvTBncdTIZeiEAvjDuDYvB0ehu8ACmlxXdoZS9Jcs4BAQSUYe4xU5YzaXHfi2EF6_ew1fpp8tbGOQ5E81Bw7kcjABaPi07o7x-HQHoTMIKAI85h-Pj0HyvDvQFOc36KQY6-epHgJMWc1DloiXb0cC9lpFzWQi9-3YvnBcLyb8Z4d_Qw95Vz"/>
+<div class="absolute inset-0 pointer-events-none p-2 flex flex-col justify-between">
+<div class="absolute inset-5 border border-secondary-container/30 border-dashed"></div>
+<!-- Center Reticle -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-6 h-6 border border-secondary-fixed/80"></div>
+</div>
+<!-- Top Left Stats HUD -->
+<div class="relative z-10 bg-surface-container-lowest/85 backdrop-blur-sm border border-outline-variant p-1 rounded max-w-max text-[9px] font-label-data-sm text-on-surface">
+<span class="text-secondary-fixed font-bold">QUEUED FOR CUT: CUE 02.0</span> • PED XYZ: [+1.42m, -3.80m, +1.15m]
+            </div>
+<!-- Bottom Left Vectorscope Circle Overlay -->
+<div class="self-start bg-black/80 backdrop-blur-md border border-outline-variant rounded p-1 w-32 h-20 relative pointer-events-auto flex flex-col justify-between">
+<div class="flex justify-between text-[8px] font-label-data-sm text-on-surface-variant border-b border-outline-variant/60 pb-0.5">
+<span class="text-primary-container font-bold">VECTORSCOPE</span>
+<span class="text-secondary-fixed">75% BARS</span>
+</div>
+<div class="relative flex items-center justify-center h-12">
+<div class="w-10 h-10 rounded-full border border-outline-variant/80 flex items-center justify-center">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline/50"></div>
+<!-- Target hue clouds -->
+<span class="absolute w-1 h-1 bg-red-400 rounded-full" style="top: 8px; right: 14px;"></span>
+<span class="absolute w-1.5 h-1.5 bg-cyan-400 rounded-full" style="bottom: 10px; left: 16px;"></span>
+<span class="absolute w-1 h-1 bg-green-400 rounded-full" style="top: 12px; left: 12px;"></span>
+<div class="w-1 h-1 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="text-[7px] font-label-data-sm text-outline flex justify-between">
+<span>SKIN TONE OK</span>
+<span class="text-secondary-fixed">DELTA-E &lt; 0.4</span>
+</div>
+</div>
+</div>
+<!-- Dual Dante Audio Level Bar (Right side inset) -->
+<div class="absolute top-2 right-2 bottom-2 bg-black/85 backdrop-blur-md border border-outline-variant rounded px-1 py-1 flex flex-col justify-between items-center w-8 pointer-events-none">
+<span class="text-[7px] font-label-data-sm text-outline">CH3/4</span>
+<div class="flex gap-1 h-full py-1">
+<div class="w-2 h-full bg-surface-container-high rounded-xs flex flex-col justify-end overflow-hidden">
+<div class="w-full bg-gradient-to-t from-green-500 via-amber-400 to-red-500" style="height: 65%;"></div>
+</div>
+<div class="w-2 h-full bg-surface-container-high rounded-xs flex flex-col justify-end overflow-hidden">
+<div class="w-full bg-gradient-to-t from-green-500 via-amber-400 to-red-500" style="height: 62%;"></div>
+</div>
+</div>
+<span class="text-[7px] font-label-data-sm text-secondary-fixed font-bold">-18dB</span>
+</div>
+</div>
+<!-- Telemetry Bottom Bar -->
+<div class="px-space-sm py-1 bg-surface-container-lowest flex items-center justify-between text-label-data-sm text-on-surface-variant border-t border-outline-variant text-[10px]">
+<span class="text-secondary-fixed font-bold">READY FOR TRANSITION: DISSOLVE 1.0 SEC OR HARD CUT</span>
+<span>SENSOR TEMP: 38.2°C • SHUTTER: 1/48s • ISO 800</span>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 2: HERO PHYSICAL M/E SWITCHER HARDWARE DECK (16-INPUT CROSSBAR)    -->
+<!-- ========================================================================= -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-space-sm shadow-lg space-y-space-sm">
+<!-- Deck Top Bar & Mode Selectors -->
+<div class="flex flex-wrap items-center justify-between pb-space-xs border-b border-outline-variant gap-2">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">view_comfy</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface uppercase tracking-wide">
+            Broadcast Vision Mixer Control Deck (16-Input M/E 1 Matrix)
+          </span>
+</div>
+<!-- Operational Modes & Aux Bus Route -->
+<div class="flex items-center gap-2 text-label-data-sm">
+<span class="bg-surface-container px-2 py-0.5 rounded text-outline border border-outline-variant">
+            AUX 1: <strong class="text-primary-container">PRODUCER OLED</strong>
+</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-outline border border-outline-variant">
+            AUX 2: <strong class="text-secondary-fixed">LED VOL SKY</strong>
+</span>
+<span class="bg-red-950/80 text-red-300 border border-red-700/80 px-2 py-0.5 rounded font-bold">
+            M/E 1 DIRECT ARMED
+          </span>
+</div>
+</div>
+<!-- THE 16-INPUT BUS ROWS -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-sm space-y-3">
+<!-- ROW 1: PROGRAM BUS (16 INPUTS - ILLUMINATED RED) -->
+<div>
+<div class="flex items-center justify-between text-[10px] font-label-tally mb-1.5">
+<span class="text-red-400 font-bold uppercase flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+              PROGRAM BUS (ON-AIR CUT ROUTE)
+            </span>
+<span class="text-red-400 bg-red-950/60 px-1.5 py-0.5 rounded border border-red-800/80 font-bold">
+              ACTIVE: BUTTON 1 [CAM 1 CRANE]
+            </span>
+</div>
+<div class="grid grid-cols-8 md:grid-cols-16 gap-1">
+<!-- 1: Active Live (Red Illuminated) -->
+<button class="switcher-btn py-2.5 bg-red-600 text-white font-label-tally rounded text-[10px] font-extrabold border-2 border-red-300 shadow-[0_0_14px_rgba(255,36,66,0.85)] active:scale-95 transition-none flex flex-col items-center justify-center">
+<span>01</span>
+<span class="text-[8px] font-bold">CAM 1</span>
+</button>
+<!-- 2 to 16 -->
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>02</span><span class="text-[8px] text-outline">CAM 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>03</span><span class="text-[8px] text-outline">CAM 3</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>04</span><span class="text-[8px] text-outline">CAM 4</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>05</span><span class="text-[8px] text-outline">CAM 5</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>06</span><span class="text-[8px] text-outline">UNREAL</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>07</span><span class="text-[8px] text-outline">GFX 1</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>08</span><span class="text-[8px] text-outline">GFX 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>09</span><span class="text-[8px] text-outline">PBK 1</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>10</span><span class="text-[8px] text-outline">PBK 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>11</span><span class="text-[8px] text-outline">REPLAY</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>12</span><span class="text-[8px] text-outline">REMOTE</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>13</span><span class="text-[8px] text-outline">BARS</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>14</span><span class="text-[8px] text-outline">COLOR 1</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>15</span><span class="text-[8px] text-outline">COLOR 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>16</span><span class="text-[8px] text-outline">BLACK</span>
+</button>
+</div>
+</div>
+<!-- ROW 2: PREVIEW BUS (16 INPUTS - ILLUMINATED EMERALD GREEN) -->
+<div>
+<div class="flex items-center justify-between text-[10px] font-label-tally mb-1.5">
+<span class="text-secondary-fixed font-bold uppercase flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+              PREVIEW BUS (NEXT TRANSITION CUE)
+            </span>
+<span class="text-secondary-fixed bg-green-950/60 px-1.5 py-0.5 rounded border border-green-800/80 font-bold">
+              ARMED: BUTTON 2 [CAM 2 PEDESTAL]
+            </span>
+</div>
+<div class="grid grid-cols-8 md:grid-cols-16 gap-1">
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>01</span><span class="text-[8px] text-outline">CAM 1</span>
+</button>
+<!-- 2: Active Preview (Emerald Illuminated) -->
+<button class="switcher-btn py-2.5 bg-secondary-container text-surface font-label-tally rounded text-[10px] font-extrabold border-2 border-secondary-fixed shadow-[0_0_14px_rgba(7,246,142,0.7)] active:scale-95 transition-none flex flex-col items-center justify-center">
+<span>02</span>
+<span class="text-[8px] font-bold">CAM 2</span>
+</button>
+<!-- 3 to 16 -->
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>03</span><span class="text-[8px] text-outline">CAM 3</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>04</span><span class="text-[8px] text-outline">CAM 4</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>05</span><span class="text-[8px] text-outline">CAM 5</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>06</span><span class="text-[8px] text-outline">UNREAL</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>07</span><span class="text-[8px] text-outline">GFX 1</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>08</span><span class="text-[8px] text-outline">GFX 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>09</span><span class="text-[8px] text-outline">PBK 1</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>10</span><span class="text-[8px] text-outline">PBK 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>11</span><span class="text-[8px] text-outline">REPLAY</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>12</span><span class="text-[8px] text-outline">REMOTE</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>13</span><span class="text-[8px] text-outline">BARS</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>14</span><span class="text-[8px] text-outline">COLOR 1</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>15</span><span class="text-[8px] text-outline">COLOR 2</span>
+</button>
+<button class="switcher-btn py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant hover:text-white flex flex-col items-center justify-center">
+<span>16</span><span class="text-[8px] text-outline">BLACK</span>
+</button>
+</div>
+</div>
+<!-- ROW 3: AUX & KEYER SOURCE SELECTOR BUS (YELLOW KEYERS / CYAN AUX) -->
+<div>
+<div class="flex items-center justify-between text-[10px] font-label-tally mb-1.5">
+<span class="text-amber-400 font-bold uppercase flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              KEYER SOURCE &amp; AUX DESTINATION BUS
+            </span>
+<div class="flex items-center gap-2 text-[9px]">
+<span class="text-amber-400">KEY 1: YELLOW</span>
+<span class="text-primary-container">AUX 1: CYAN</span>
+</div>
+</div>
+<div class="grid grid-cols-8 md:grid-cols-16 gap-1">
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>01</span><span class="text-[8px] text-outline">CAM 1</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>02</span><span class="text-[8px] text-outline">CAM 2</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>03</span><span class="text-[8px] text-outline">CAM 3</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>04</span><span class="text-[8px] text-outline">CAM 4</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>05</span><span class="text-[8px] text-outline">CAM 5</span>
+</button>
+<!-- 6: Active Keyer Source (Yellow) -->
+<button class="switcher-btn py-2 bg-amber-400 text-surface font-label-tally rounded text-[10px] font-extrabold border border-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.6)] flex flex-col items-center justify-center">
+<span>06</span><span class="text-[8px] font-bold">UNREAL KEY</span>
+</button>
+<!-- 7: Active Aux Source (Cyan) -->
+<button class="switcher-btn py-2 bg-primary-container text-surface font-label-tally rounded text-[10px] font-extrabold border border-primary shadow-[0_0_10px_rgba(0,240,255,0.6)] flex flex-col items-center justify-center">
+<span>07</span><span class="text-[8px] font-bold">GFX 1 AUX</span>
+</button>
+<!-- 8 to 16 -->
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>08</span><span class="text-[8px] text-outline">GFX 2</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>09</span><span class="text-[8px] text-outline">PBK 1</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>10</span><span class="text-[8px] text-outline">PBK 2</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>11</span><span class="text-[8px] text-outline">REPLAY</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>12</span><span class="text-[8px] text-outline">REMOTE</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>13</span><span class="text-[8px] text-outline">BARS</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>14</span><span class="text-[8px] text-outline">COLOR 1</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>15</span><span class="text-[8px] text-outline">COLOR 2</span>
+</button>
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally rounded text-[10px] border border-outline-variant flex flex-col items-center justify-center">
+<span>16</span><span class="text-[8px] text-outline">BLACK</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TRANSITION EXECUTION ENGINE & PHYSICAL MECHANICAL T-BAR CONSOLE -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-sm items-center bg-surface-container-lowest p-space-sm border border-outline-variant rounded">
+<!-- Transition Style & Rate Selector (5 cols) -->
+<div class="lg:col-span-5 space-y-2">
+<div class="flex justify-between items-center text-[10px] font-label-tally text-outline">
+<span>TRANSITION TYPE SELECTOR</span>
+<span class="text-primary-container font-bold">M/E 1 TRANS BUS</span>
+</div>
+<div class="grid grid-cols-5 gap-1">
+<!-- Cut -->
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-data-sm rounded border border-outline-variant text-[10px] flex flex-col items-center">
+<span class="font-bold">CUT</span>
+<span class="text-[8px] text-outline">0 FR</span>
+</button>
+<!-- Mix 1.0s -->
+<button class="switcher-btn py-2 bg-primary-container/20 text-primary-container font-label-data-sm rounded border border-primary-container text-[10px] font-bold flex flex-col items-center shadow-[0_0_8px_rgba(0,240,255,0.3)]">
+<span>MIX</span>
+<span class="text-[8px] text-primary-fixed">1.0s / 60F</span>
+</button>
+<!-- Dip to Black -->
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-data-sm rounded border border-outline-variant text-[10px] flex flex-col items-center">
+<span>DIP BLK</span>
+<span class="text-[8px] text-outline">0.5s</span>
+</button>
+<!-- DVE Squeeze -->
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-data-sm rounded border border-outline-variant text-[10px] flex flex-col items-center">
+<span>DVE SQZ</span>
+<span class="text-[8px] text-outline">1.5s</span>
+</button>
+<!-- Stinger -->
+<button class="switcher-btn py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-data-sm rounded border border-outline-variant text-[10px] flex flex-col items-center">
+<span>STINGER</span>
+<span class="text-[8px] text-outline">UE5 CUE</span>
+</button>
+</div>
+<!-- Rate Quick Adjust buttons -->
+<div class="flex items-center justify-between text-[9px] font-label-data-sm text-outline pt-0.5">
+<span>QUICK RATES:</span>
+<div class="flex gap-1">
+<button class="px-1.5 py-0.5 bg-surface-container border border-outline-variant rounded hover:text-white">0.5s</button>
+<button class="px-1.5 py-0.5 bg-surface-container border border-primary-container text-primary-fixed rounded">1.0s</button>
+<button class="px-1.5 py-0.5 bg-surface-container border border-outline-variant rounded hover:text-white">1.5s</button>
+<button class="px-1.5 py-0.5 bg-surface-container border border-outline-variant rounded hover:text-white">2.0s</button>
+</div>
+</div>
+</div>
+<!-- Mechanical T-Bar Crossbar Console with Tactile Detent Markers (7 cols) -->
+<div class="lg:col-span-7 flex flex-col justify-center space-y-1.5 pl-0 lg:pl-space-md border-t lg:border-t-0 lg:border-l border-outline-variant">
+<div class="flex justify-between text-label-data-sm">
+<span class="text-on-surface font-bold text-[12px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[16px]">linear_scale</span>
+              MECHANICAL T-BAR MANUAL POSITION
+            </span>
+<span class="text-primary-container font-bold text-[12px] bg-surface-container px-2 py-0.5 rounded border border-outline-variant">
+              65% (FRAME 39 OF 60)
+            </span>
+</div>
+<!-- Tactile T-Bar Rail -->
+<div class="relative w-full h-8 bg-surface-container rounded flex items-center px-1.5 border border-outline-variant">
+<!-- Detent notches: 0%, 25%, 50%, 75%, 100% -->
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-red-500"></div>
+<div class="absolute left-[25%] top-1 bottom-1 w-0.5 bg-outline-variant/60"></div>
+<div class="absolute left-1/2 top-0 bottom-0 w-1 bg-amber-400"></div>
+<div class="absolute left-[75%] top-1 bottom-1 w-0.5 bg-outline-variant/60"></div>
+<div class="absolute right-0 top-0 bottom-0 w-0.5 bg-secondary-container"></div>
+<!-- Gradient Crossfade Travel Track -->
+<div class="h-3.5 bg-gradient-to-r from-red-600 via-amber-400 to-secondary-container rounded-xs" style="width: 65%;"></div>
+<!-- Heavy Tactile Handle Thumb -->
+<div class="absolute h-9 w-5 bg-gradient-to-b from-gray-200 to-gray-400 border-2 border-primary-container rounded shadow-xl flex items-center justify-center cursor-ew-resize" style="left: calc(65% - 10px);">
+<div class="w-1 h-5 bg-gray-700 rounded-full"></div>
+</div>
+</div>
+<div class="flex justify-between text-[9px] font-label-data-sm text-outline">
+<span class="text-red-400 font-bold">0% [PGM ON-AIR: CAM 1]</span>
+<span class="text-amber-400 font-bold">50% DUAL COMBINE SPLIT</span>
+<span class="text-secondary-fixed font-bold">100% [PVW TAKE: CAM 2]</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 3: DSK BAY & CONDENSED MULTIVIEW / 270° VOLUME TELEMETRY         -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-sm">
+<!-- LEFT: COMPREHENSIVE DOWNSTREAM KEYER (DSK) CONTROL BAY (7 cols) -->
+<div class="xl:col-span-7 bg-surface-container-low border border-outline-variant rounded p-space-sm flex flex-col justify-between space-y-space-xs">
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[18px]">layers</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Downstream Keyer (DSK) Composite Bay</span>
+</div>
+<span class="text-[10px] font-label-data-sm text-primary-fixed bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800">
+            UE5 COMPOSITING ENGINE SYNC
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+<!-- DSK 1: On-Air Active Bug -->
+<div class="bg-surface-container-lowest border border-red-500/70 rounded p-space-xs flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] font-label-tally text-red-400 font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span> DSK 1: ON-AIR
+              </span>
+<span class="text-[8px] bg-red-950 text-red-300 px-1 rounded">LOWER BUG</span>
+</div>
+<div class="text-[9px] text-on-surface-variant font-label-data-sm">
+              SRC: CHRONO-CORE LOGO BUG 4K
+            </div>
+<!-- Clip / Gain Rotaries Simulation -->
+<div class="grid grid-cols-2 gap-1 bg-surface-container p-1 rounded text-[9px] font-label-data-sm">
+<div class="flex flex-col items-center">
+<span class="text-outline text-[8px]">CLIP LEVEL</span>
+<span class="text-primary-container font-bold">48.5%</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-outline text-[8px]">GAIN</span>
+<span class="text-secondary-fixed font-bold">100%</span>
+</div>
+</div>
+<!-- Key / Fill status -->
+<div class="flex justify-between text-[8px] font-label-data-sm text-outline">
+<span>FILL: SDI-IN 07</span>
+<span>KEY: INTERNAL α</span>
+</div>
+<div class="flex gap-1 pt-1">
+<button class="flex-1 py-1 bg-red-600 text-white font-label-tally text-[9px] rounded font-bold shadow-[0_0_6px_rgba(255,36,66,0.6)]">
+                CUT ON
+              </button>
+<button class="flex-1 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-tally text-[9px] rounded border border-outline-variant">
+                AUTO OFF
+              </button>
+</div>
+</div>
+<!-- DSK 2: Armed AR Overlay -->
+<div class="bg-surface-container-lowest border border-secondary-container/70 rounded p-space-xs flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] font-label-tally text-secondary-fixed font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span> DSK 2: ARMED
+              </span>
+<span class="text-[8px] bg-green-950 text-green-300 px-1 rounded">AR HUD</span>
+</div>
+<div class="text-[9px] text-on-surface-variant font-label-data-sm">
+              SRC: HOLOGRAPHIC TERMINAL HUD
+            </div>
+<div class="grid grid-cols-2 gap-1 bg-surface-container p-1 rounded text-[9px] font-label-data-sm">
+<div class="flex flex-col items-center">
+<span class="text-outline text-[8px]">CLIP LEVEL</span>
+<span class="text-primary-container font-bold">62.0%</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-outline text-[8px]">GAIN</span>
+<span class="text-secondary-fixed font-bold">92%</span>
+</div>
+</div>
+<div class="flex justify-between text-[8px] font-label-data-sm text-outline">
+<span>FILL: UE5 NDISPLAY</span>
+<span>KEY: FRUSTUM α</span>
+</div>
+<div class="flex gap-1 pt-1">
+<button class="flex-1 py-1 bg-secondary-container text-surface font-label-tally text-[9px] rounded font-bold shadow-[0_0_6px_rgba(7,246,142,0.6)]">
+                AUTO TAKE
+              </button>
+<button class="flex-1 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-tally text-[9px] rounded border border-outline-variant">
+                CUT TIE
+              </button>
+</div>
+</div>
+<!-- DSK 3: Standby Lighting / CG Cue -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-xs flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between border-b border-outline-variant pb-1">
+<span class="text-[10px] font-label-tally text-outline font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> DSK 3: STANDBY
+              </span>
+<span class="text-[8px] bg-surface-container text-outline px-1 rounded">DMX CUE</span>
+</div>
+<div class="text-[9px] text-on-surface-variant font-label-data-sm">
+              SRC: VIRTUAL LIGHTING CUE SYNC
+            </div>
+<div class="grid grid-cols-2 gap-1 bg-surface-container p-1 rounded text-[9px] font-label-data-sm">
+<div class="flex flex-col items-center">
+<span class="text-outline text-[8px]">CLIP LEVEL</span>
+<span class="text-on-surface font-bold">0.0%</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-outline text-[8px]">GAIN</span>
+<span class="text-on-surface font-bold">0%</span>
+</div>
+</div>
+<div class="flex justify-between text-[8px] font-label-data-sm text-outline">
+<span>FILL: ARTNET-DMX</span>
+<span>KEY: OFF</span>
+</div>
+<div class="flex gap-1 pt-1">
+<button class="flex-1 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally text-[9px] rounded border border-outline-variant">
+                CUT ARM
+              </button>
+<button class="flex-1 py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-tally text-[9px] rounded border border-outline-variant">
+                AUTO ARM
+              </button>
+</div>
+</div>
+</div>
+<!-- Key/Fill Preview Thumbnail Bar -->
+<div class="flex items-center justify-between text-[9px] font-label-data-sm text-outline px-1 pt-1 border-t border-outline-variant/60">
+<span>KEY 1 / FILL 1 MONITOR ROUTE: NOMINAL</span>
+<span class="text-secondary-fixed">CHROMA KEY SPILL SUPPRESSION: ACTIVE (-12dB CYAN)</span>
+</div>
+</div>
+<!-- RIGHT: CONDENSED 5-RIG MULTIVIEW TALLY & 270° VOLUME TELEMETRY (5 cols) -->
+<div class="xl:col-span-5 bg-surface-container-low border border-outline-variant rounded p-space-sm flex flex-col justify-between space-y-space-xs">
+<!-- Header -->
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[18px]">grid_view</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">5-Rig Multiview &amp; 270° Stage Arc</span>
+</div>
+<span class="text-[9px] font-label-data-sm text-outline">GENLOCK 59.94p</span>
+</div>
+<!-- Condensed 5-Rig Camera Multiview Strip -->
+<div class="grid grid-cols-5 gap-1 bg-surface-container-lowest p-1 rounded border border-outline-variant">
+<!-- Cam 1 -->
+<div class="border-2 border-red-500 rounded p-0.5 bg-black flex flex-col">
+<div class="flex justify-between text-[7px] font-label-tally">
+<span class="text-red-400 font-bold">CAM 01</span>
+<span class="bg-red-600 text-white px-0.5 rounded">PGM</span>
+</div>
+<div class="relative aspect-video overflow-hidden mt-0.5">
+<img class="w-full h-full object-cover" data-alt="Multiview thumbnail feed for Camera 1 on a 30-foot Technocrane viewing the central cryo chamber set inside the virtual production volume, accented by vibrant red tally border and data overlays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgp6-ll34bJl5mzErzSXClCYPXSjO4KPXCNLJ3bS-CJyRELrn9imCX1YZs6SEQhDlm9zL1sKmuR96Qv_-8QpEZ5UWMJC4rZsKhtS9EGJOWSIgzpn7XMRvnqTQ4pxHfTmpSq2-Di3orIR8j6enQUSi0UjGw36KrPK1qvvx3UGCwsPfFsVm5W0ZWgLbOzsXWfSbeuZt8rCE4WYknptJZWjHyAxpXRrh0wwNUnrads2WYs5RLrVtzn__q"/>
+</div>
+<span class="text-[7px] text-outline truncate mt-0.5">Crane 21mm</span>
+</div>
+<!-- Cam 2 -->
+<div class="border-2 border-secondary-container rounded p-0.5 bg-black flex flex-col">
+<div class="flex justify-between text-[7px] font-label-tally">
+<span class="text-secondary-fixed font-bold">CAM 02</span>
+<span class="bg-secondary-container text-surface px-0.5 rounded font-bold">PVW</span>
+</div>
+<div class="relative aspect-video overflow-hidden mt-0.5">
+<img class="w-full h-full object-cover" data-alt="Multiview thumbnail feed for Camera 2 mounted on a motorized studio pedestal framing the sci-fi computer terminal station with crisp green preview tally border and telemetry tags." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb8K9uF_3v-_zdIUgMvz-v3YIvGpMvNFA5JfquXliRxwF2BcE3wcV4gA92J8zgpoi5jwtpinUkIsAB_idWc4TzVjRVsD-JE4mU-fR9r5BMMZyGfujGw9lYuflsE8KYzjKy1XV5H1Ka_hQLzgLmYNN0iNKrrSbNAojlJAVTrRR4bj9E26ejHb1yf0DOwZnx8S7DXUNCSiujBYM7bTs1dFWI0PssV2rReifUoddhBkG7IKbRY8SB3upQ"/>
+</div>
+<span class="text-[7px] text-outline truncate mt-0.5">Ped 50mm</span>
+</div>
+<!-- Cam 3 -->
+<div class="border border-outline-variant rounded p-0.5 bg-black flex flex-col">
+<div class="flex justify-between text-[7px] font-label-tally">
+<span class="text-on-surface">CAM 03</span>
+<span class="bg-amber-950 text-amber-300 px-0.5 rounded">STBY</span>
+</div>
+<div class="relative aspect-video overflow-hidden mt-0.5">
+<img class="w-full h-full object-cover" data-alt="Multiview thumbnail feed for Camera 3 on a Trinity hybrid steadicam rig walking down an airlock corridor set on an LED soundstage with dark mood lighting and amber standby indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1pkUd4L6NW8A7JVGglEcrINgWEya5lbZSQW-LdbhsGPoL2IaIpRDqE68E5bp1OwsvSUbzG0wG6HxulqkwSB-qeqE9eLeXvHhYpYbq512EImlsU68u4Y36OoXKRilOAQk_54n3IIbfIUqf53mx3AmeXM-NSiFmxVIHrPS0xuwpnewABMtMkcj73md5cMU9P-3ZKwd2dY5l1nwCG1ABpUBETOfd2_K3yKB6Gv8epsJEOIv8XHj6dm2N"/>
+</div>
+<span class="text-[7px] text-outline truncate mt-0.5">Trinity 28mm</span>
+</div>
+<!-- Cam 4 -->
+<div class="border border-outline-variant rounded p-0.5 bg-black flex flex-col">
+<div class="flex justify-between text-[7px] font-label-tally">
+<span class="text-on-surface">CAM 04</span>
+<span class="bg-amber-950 text-amber-300 px-0.5 rounded">STBY</span>
+</div>
+<div class="relative aspect-video overflow-hidden mt-0.5">
+<img class="w-full h-full object-cover" data-alt="Multiview thumbnail feed from a high overhead ceiling PTZ robotic camera overlooking the entire curved LED volume stage floor and production lighting rig." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC177LT13p1sBDQu9zIdEJ2oEozFti1Yqw7VfNtBTnti9xtolFi1EOUiVZbkap6fg-wIy5niNexDz6zHSUG64vxLLjwhSmp9b1nUWmS6qKAlYfRavmp1j-c_1yxLSvUUYb1YM7WMv7jygSinNlxWA6n715L4M9zkGSwIqo55y-K6wHrevJ9lG703SjS3EgnPXX-EYZSrUr7O2ug66zM5eIchVGF2xSGkI-wMevTuSyIMfNA3jE0shTK"/>
+</div>
+<span class="text-[7px] text-outline truncate mt-0.5">Tower PTZ</span>
+</div>
+<!-- Cam 5 -->
+<div class="border border-primary-container/70 rounded p-0.5 bg-black flex flex-col">
+<div class="flex justify-between text-[7px] font-label-tally">
+<span class="text-primary-container">CAM 05</span>
+<span class="bg-cyan-950 text-cyan-300 px-0.5 rounded">VIRT</span>
+</div>
+<div class="relative aspect-video overflow-hidden mt-0.5">
+<img class="w-full h-full object-cover" data-alt="Multiview thumbnail feed displaying the pure Unreal Engine 5 nDisplay synthetic render feed depicting deep outer space starfield and the exterior of the cryo reactor vessel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD05ooII9LmfgXfRavg0-SmiWUf8E0ZHQaHHSnKjEk2Re1zrxMORmHbOYMwxYX_HiUXu9_mBiN-otwKgnp6kxJMGtqxsfHLmctMbrZUKIbk3HhrLWKpeOwzaM30yaC6zbcZos3d3aYVNH4SHuFiCTDYArc8IUz3IDgki14A83Kqec0d3wRJLmaG8-Ltxgq1NFTsmbjzXgrHG3QUpKum0Cij2xMMbbUyXQ03nRiPWYEOT_brPDnlJpeC"/>
+</div>
+<span class="text-[7px] text-outline truncate mt-0.5">UE5 nDisplay</span>
+</div>
+</div>
+<!-- Quick Stage B 270° Volume Telemetry Thumbnail Widget -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded p-2 flex items-center justify-between overflow-hidden h-28">
+<svg class="w-44 h-24" viewbox="0 0 200 110">
+<!-- Curved 270deg Arc -->
+<path d="M 25,95 A 75,75 0 0,1 175,95" fill="none" stroke="#3b494b" stroke-width="4"></path>
+<path d="M 25,95 A 75,75 0 0,1 175,95" fill="none" stroke="#00f0ff" stroke-dasharray="3 2" stroke-width="1.5"></path>
+<!-- Frustum Cone Cam 1 (Red) -->
+<polygon fill="rgba(255, 36, 66, 0.18)" points="100,102 60,25 140,25" stroke="#ff2442" stroke-width="1"></polygon>
+<!-- Frustum Intersection Bounds -->
+<path d="M 68,36 A 75,75 0 0,1 132,36" fill="none" stroke="#ff2442" stroke-width="2.5"></path>
+<!-- Cam 1 Dot -->
+<circle cx="100" cy="102" fill="#ff2442" r="3.5" stroke="#ffffff" stroke-width="1"></circle>
+<!-- Cam 2 Dot -->
+<circle cx="155" cy="85" fill="#07f68e" r="3" stroke="#ffffff" stroke-width="0.8"></circle>
+<line stroke="#07f68e" stroke-dasharray="2 2" stroke-width="0.8" x1="155" x2="120" y1="85" y2="60"></line>
+<!-- Marks Alpha & Beta -->
+<circle cx="90" cy="55" fill="#00f0ff" r="2.5"></circle>
+<circle cx="120" cy="60" fill="#07f68e" r="2.5"></circle>
+</svg>
+<!-- Telemetry Quick Readouts -->
+<div class="flex flex-col justify-between h-full text-[9px] font-label-data-sm text-right pl-2 border-l border-outline-variant">
+<div>
+<span class="text-primary-container font-bold block">ROE RUBY 2.3 VOL</span>
+<span class="text-outline">9800 x 2880 px</span>
+</div>
+<div>
+<span class="text-secondary-fixed block">4x RTX 6000 Ada</span>
+<span class="text-outline">60.0 FPS LOCKED</span>
+</div>
+<div>
+<span class="text-amber-400 block">BROMPTON SX40</span>
+<span class="text-outline">0.000ms DRIFT</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SYSTEM METRICS STRIP -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-space-xs grid grid-cols-2 sm:grid-cols-4 gap-space-sm text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">network_check</span>
+<div>
+<span class="text-outline block text-[9px]">ST 2110-20 BANDWIDTH</span>
+<span class="text-on-surface font-bold text-[11px]">48.2 Gbps / 100G LINK</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]">hard_drive</span>
+<div>
+<span class="text-outline block text-[9px]">QNAP MASTER REC 01</span>
+<span class="text-secondary-fixed font-bold text-[11px]">WRITING: ProRes 4444 XQ</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">graphic_eq</span>
+<div>
+<span class="text-outline block text-[9px]">DANTE AUDIO BUS</span>
+<span class="text-on-surface font-bold text-[11px]">16-CH PTP SYNC NOMINAL</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-400 text-[18px]">bolt</span>
+<div>
+<span class="text-outline block text-[9px]">STAGE DMX LIGHTING BRIDGE</span>
+<span class="text-amber-400 font-bold text-[11px]">ART-NET ARMED • UNIVERSE 4</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BOTTOM DOCKED DIRECTOR / VISION MIXER EXECUTION BAR -->
+<footer class="fixed bottom-0 left-0 right-0 h-14 bg-surface-container-lowest border-t border-outline-variant z-50 flex items-center justify-between px-space-md lg:pl-56">
+<!-- Cue Rundown Banner -->
+<div class="flex items-center gap-space-md overflow-hidden">
+<!-- Live Cue Tag -->
+<div class="flex items-center gap-space-xs bg-red-950/60 border border-red-600/80 px-2 py-1 rounded text-label-data-sm font-label-data-sm">
+<span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+<span class="text-red-400 font-bold">LIVE CUE 01.0</span>
+<span class="text-on-surface font-headline-sm text-[12px] truncate max-w-[140px] sm:max-w-none">Cold Teaser (Holographic Core Reveal)</span>
+<span class="text-primary-fixed bg-surface-container px-1 py-0.5 rounded text-[9px]">00:42 / 03:00</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px] hidden sm:inline">arrow_forward</span>
+<!-- Next Armed Cue Tag -->
+<div class="hidden md:flex items-center gap-space-xs bg-secondary-container/10 border border-secondary-container/40 px-2 py-1 rounded text-label-data-sm font-label-data-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="text-secondary-fixed font-bold">NEXT CUE 02.0</span>
+<span class="text-on-surface truncate">Actor Dialog (Terminal Station)</span>
+<span class="text-amber-400 text-[9px] bg-amber-950/70 px-1 py-0.5 rounded border border-amber-700/50">ARMED T-02:18</span>
+</div>
+</div>
+<!-- Right Quick Action Triggers for Vision Mixer -->
+<div class="flex items-center gap-space-xs">
+<button class="bg-secondary-container hover:bg-secondary-fixed text-surface px-3 py-1.5 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider active:scale-[0.99] transition-none flex items-center gap-1 shadow-[0_0_10px_rgba(7,246,142,0.4)]" title="Auto Transition (1.0s Mix)">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span class="hidden sm:inline">AUTO TRANSITION (1.0s)</span>
+<span class="sm:hidden">AUTO</span>
+</button>
+<button class="bg-error-container hover:bg-red-700 text-tertiary px-3.5 py-1.5 rounded text-label-data-sm font-label-data-sm font-bold tracking-wider active:scale-[0.99] transition-none flex items-center gap-1 shadow-[0_0_12px_rgba(255,36,66,0.6)]" title="Cut / Take Master">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>HARD CUT TAKE</span>
+</button>
+<button class="hidden xl:flex items-center gap-1 px-2.5 py-1.5 bg-surface-container hover:bg-surface-container-high text-primary-container border border-outline-variant rounded text-label-data-sm font-label-data-sm" title="DMX Flash Pulse">
+<span class="material-symbols-outlined text-[16px]">lightbulb</span>
+<span>DMX PULSE</span>
+</button>
+<button class="p-1.5 bg-black hover:bg-red-950 text-red-500 hover:text-red-400 border border-red-700 rounded text-label-data-sm font-label-data-sm flex items-center gap-1" onclick="alert('SAFETY OVERRIDE: Stage B LED Volume Emergency Blackout Triggered.')" title="Emergency Volume Blackout">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+<span class="hidden 2xl:inline">BLACKOUT</span>
+</button>
+</div>
+</footer>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Tactile switcher button feedback simulation
+    const buttons = document.querySelectorAll('.switcher-btn, button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const origTransform = btn.style.transform;
+        btn.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+          btn.style.transform = origTransform;
+        }, 50);
+      });
+    });
+  });
+</script>
+</body></html>

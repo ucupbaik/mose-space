@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mose Control Center — Akun Pengguna &amp; RBAC</title>
+<!-- Google Fonts: Cormorant Garamond / EB Garamond & Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#201f1f",
+            "on-primary": "#3f2e00",
+            "tertiary": "#81e6b0",
+            "on-background": "#e5e2e1",
+            "on-primary-container": "#5b4400",
+            "primary-fixed-dim": "#e7c26c",
+            "on-secondary-fixed": "#241a00",
+            "surface-container-highest": "#353534",
+            "primary-container": "#d6b25e",
+            "tertiary-fixed-dim": "#75daa4",
+            "on-primary-fixed-variant": "#5a4300",
+            "on-primary-fixed": "#251a00",
+            "inverse-on-surface": "#313030",
+            "error": "#ffb4ab",
+            "secondary": "#e3c373",
+            "inverse-primary": "#765a0b",
+            "outline-variant": "#4d4638",
+            "tertiary-container": "#65ca95",
+            "secondary-container": "#5e4800",
+            "primary-fixed": "#ffdf9a",
+            "on-secondary": "#3e2e00",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-low": "#1c1b1b",
+            "on-secondary-fixed-variant": "#594400",
+            "on-surface": "#e5e2e1",
+            "on-error": "#690005",
+            "background": "#131313",
+            "surface-variant": "#353534",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#91f7bf",
+            "surface-tint": "#e7c26c",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary": "#003822",
+            "primary": "#f4cd76",
+            "on-tertiary-container": "#005334",
+            "surface-dim": "#131313",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#3a3939",
+            "on-surface-variant": "#d0c5b3",
+            "on-tertiary-fixed-variant": "#005233",
+            "surface-container-high": "#2a2a2a",
+            "outline": "#99907f",
+            "surface": "#131313",
+            "secondary-fixed-dim": "#e3c373",
+            "on-secondary-container": "#d7b969",
+            "secondary-fixed": "#ffdf92",
+            "on-tertiary-fixed": "#002112"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["EB Garamond"],
+            "body-lg": ["Manrope"],
+            "headline-xl": ["EB Garamond"],
+            "body-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "headline-sm": ["EB Garamond"],
+            "headline-xl-mobile": ["EB Garamond"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* Custom scrollbar styling for pure editorial dark mode */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4d4638;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased min-h-screen overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- ========================================================================= -->
+<!-- 1. GLOBAL SIDEBAR (250px Pinned Left Rail)                               -->
+<!-- ========================================================================= -->
+<aside class="fixed top-0 left-0 h-full w-[250px] z-40 bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant">
+<!-- Brand Top Area -->
+<div class="flex flex-col">
+<div class="flex items-center gap-3 px-2 py-3 mb-4">
+<div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline-lg font-bold">
+          M
+        </div>
+<div class="flex flex-col">
+<div class="text-headline-sm font-headline-sm text-on-surface tracking-tight flex items-center gap-1.5">
+<span>Mose</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+</div>
+<span class="text-label-sm font-label-sm text-outline tracking-wider">mose-official.space</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 overflow-y-auto max-h-[calc(100vh-220px)] pr-1">
+<!-- Inactive tab -->
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Pembayaran</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Kelola Paket &amp; Fitur</span>
+</a>
+<!-- ACTIVE TAB: Akun Pengguna & RBAC -->
+<a class="relative flex items-center gap-3 px-3.5 h-10 text-on-surface bg-gradient-to-r from-primary/15 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-primary font-semibold">Akun Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">article</span>
+<span>Konten Situs (CMS)</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Generator Konten</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">photo_library</span>
+<span>Media &amp; Galeri</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>SEO &amp; Analisis</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Pengaturan</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Email &amp; Konfirmasi</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 h-10 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Akses API &amp; Log</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Bottom Footer Area -->
+<div class="pt-4 border-t border-outline-variant/60 flex flex-col gap-2">
+<div class="flex items-center justify-between px-2 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-outline">mose-node-01</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary">24ms</span>
+</div>
+<div class="flex items-center justify-between px-1">
+<a class="flex items-center gap-1.5 text-label-sm font-label-sm text-outline hover:text-primary transition-colors py-1" href="https://mose-official.space" target="_blank">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Buka situs</span>
+</a>
+<button class="flex items-center gap-1.5 text-label-sm font-label-sm text-outline hover:text-on-surface transition-colors py-1" title="Mode Tampilan" type="button">
+<span class="material-symbols-outlined text-[16px]">dark_mode</span>
+<span>Tema</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- 2. TOP APP BAR (Fixed right of sidebar)                                  -->
+<!-- ========================================================================= -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-8 w-[calc(100%-250px)] bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+<!-- Breadcrumb & Search Input -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-label-sm font-label-sm uppercase tracking-wider text-outline">
+<span class="hover:text-primary transition-colors cursor-pointer">PUSAT KENDALI MOSE</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">MANAJEMEN PENGGUNA</span>
+</div>
+<!-- Quick Left Search Input -->
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline">search</span>
+<input class="w-full h-9 pl-9 pr-4 bg-surface-container-low text-on-surface text-body-sm font-body-sm rounded-lg border border-outline-variant focus:outline-none focus:border-primary transition-colors placeholder:text-outline/60" placeholder="Cari nama akun, email, atau ID..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions & Profile -->
+<div class="flex items-center gap-4">
+<!-- Status Indicator -->
+<div class="hidden xl:flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sistem Normal (WIB)</span>
+</div>
+<div class="flex items-center gap-1 border-r border-outline-variant/60 pr-4">
+<!-- Schedule / Audit Log -->
+<button class="w-9 h-9 flex items-center justify-center rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Riwayat Aktivitas">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</button>
+<!-- Security Shield -->
+<button class="w-9 h-9 flex items-center justify-center rounded-lg text-outline hover:text-primary hover:bg-surface-container transition-colors" title="Audit Keamanan">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</button>
+<!-- Notification with Badge -->
+<button class="relative w-9 h-9 flex items-center justify-center rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Notifikasi Sistem">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary border-2 border-surface-container-lowest"></span>
+</button>
+</div>
+<!-- User Profile Badge -->
+<div class="flex items-center gap-3 pl-1">
+<div class="relative w-8 h-8 rounded-full bg-gradient-to-tr from-surface-container-high to-surface-bright border border-primary/40 flex items-center justify-center text-primary text-label-md font-bold overflow-hidden shadow-sm">
+          DW
+        </div>
+<div class="flex flex-col text-left">
+<span class="text-label-md font-label-md text-on-surface font-semibold leading-tight">Danur Wibawa</span>
+<span class="text-label-sm font-label-sm text-primary tracking-wide">Super Admin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE CANVAS                                                     -->
+<!-- ========================================================================= -->
+<main class="ml-[250px] pt-20 p-8 min-h-screen">
+<div class="max-w-[1600px] mx-auto space-y-8">
+<!-- ===================================================================== -->
+<!-- 3. PAGE HEADER & ACTIONS                                              -->
+<!-- ===================================================================== -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-outline-variant/40">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">Akun Pengguna &amp; RBAC</h1>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/10 border border-primary/30 text-primary uppercase">
+              Role-Based Access Control
+            </span>
+</div>
+<p class="text-body-md font-body-md text-outline max-w-3xl">
+            Kelola akun tim dan pelanggan, penetapan peran hierarkis, langganan paket aktif, kuota pemakaian, serta audit keamanan autentikasi.
+          </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-10 px-4 rounded-lg border border-primary text-primary hover:bg-primary/10 font-label-md text-label-md flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Ekspor CSV</span>
+</button>
+<button class="h-10 px-5 rounded-lg bg-primary hover:bg-secondary text-on-primary font-label-md text-label-md font-semibold flex items-center gap-2 shadow-[0_0_16px_-2px_rgba(214,178,94,0.35)] transition-all" onclick="document.getElementById('drawer-detail').classList.toggle('translate-x-full')" type="button">
+<span class="material-symbols-outlined text-[18px] font-bold">add</span>
+<span>Tambah Akun Baru</span>
+</button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 4. QUICK METRICS / KPI BAR (4 COMPACT CARDS)                          -->
+<!-- ===================================================================== -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Metric 1: Total Akun Aktif (Gilded Hero Card) -->
+<div class="relative bg-surface-container-lowest p-5 rounded-xl border border-outline-variant overflow-hidden group hover:border-primary/50 transition-all">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-70 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Total Akun Aktif</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface font-bold">1.428</span>
+<span class="text-label-sm font-label-sm text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +8.4%
+            </span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-1">124 pengguna terdaftar bulan ini</p>
+</div>
+<!-- Metric 2: Pengguna Internal -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant hover:border-outline transition-colors">
+<div class="flex justify-between items-start mb-3">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Pengguna Internal (RBAC)</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface font-bold">18 Staf</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-1">4 Super Admin, 6 Admin, 5 Editor, 3 Keuangan</p>
+</div>
+<!-- Metric 3: Kuota Terpakai (Puncak) -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant hover:border-outline transition-colors">
+<div class="flex justify-between items-start mb-3">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Kuota Terpakai (Puncak)</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">pie_chart</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface font-bold">84%</span>
+<span class="text-label-sm font-label-sm text-outline">rata-rata kapasitas</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+<!-- Metric 4: Akun Butuh Perhatian -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant hover:border-error-container transition-colors">
+<div class="flex justify-between items-start mb-3">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Akun Butuh Perhatian</span>
+<div class="w-8 h-8 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-error font-bold">2 Terkunci</span>
+<span class="text-label-sm font-label-sm text-error bg-error-container/30 px-2 py-0.5 rounded">Perlu Aksi</span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-1">Upaya login mencurigakan berulang (Brute Force)</p>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 5. FILTER & SEARCH CONTROLS BAR                                       -->
+<!-- ===================================================================== -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant space-y-4">
+<!-- Top Row: Quick Pill Tabs -->
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/40 pb-3">
+<div class="flex items-center gap-2 overflow-x-auto py-1">
+<button class="px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-primary text-on-primary font-semibold transition-all">
+              Semua Akun (1.428)
+            </button>
+<button class="px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors">
+              Internal Tim (18)
+            </button>
+<button class="px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors">
+              Pelanggan Aktif (1.408)
+            </button>
+<button class="px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container text-outline hover:text-error hover:bg-error-container/20 transition-colors flex items-center gap-1.5">
+<span>Terkunci</span>
+<span class="px-1.5 py-0.2 bg-error-container text-error rounded-full text-[10px]">2</span>
+</button>
+</div>
+<div class="text-label-sm font-label-sm text-outline">
+            Menampilkan <span class="text-on-surface font-semibold">1-6</span> dari 1.428 data
+          </div>
+</div>
+<!-- Bottom Row: Filter Dropdowns & Detailed Search -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+<!-- Search input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline">filter_list</span>
+<input class="w-full h-10 pl-9 pr-3 bg-surface-container-low text-on-surface text-body-sm font-body-sm rounded-lg border border-outline-variant focus:outline-none focus:border-primary placeholder:text-outline/60" placeholder="Cari nama, email pelanggan..." type="text"/>
+</div>
+<!-- Dropdown: Peran -->
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-low text-on-surface text-body-sm font-body-sm rounded-lg border border-outline-variant focus:outline-none focus:border-primary appearance-none pr-8 cursor-pointer">
+<option value="">Semua Peran (RBAC)</option>
+<option value="superadmin">Super Admin</option>
+<option value="admin">Admin</option>
+<option value="editor">Editor</option>
+<option value="keuangan">Keuangan</option>
+<option value="pelanggan">Pelanggan</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Dropdown: Paket -->
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-low text-on-surface text-body-sm font-body-sm rounded-lg border border-outline-variant focus:outline-none focus:border-primary appearance-none pr-8 cursor-pointer">
+<option value="">Semua Paket Langganan</option>
+<option value="starter">Starter Luxe</option>
+<option value="pro">Exclusive Pro</option>
+<option value="bespoke">Bespoke Business</option>
+<option value="enterprise">Enterprise Sovereign</option>
+<option value="internal">Internal Suite</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Dropdown: Status -->
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-low text-on-surface text-body-sm font-body-sm rounded-lg border border-outline-variant focus:outline-none focus:border-primary appearance-none pr-8 cursor-pointer">
+<option value="">Semua Status Akun</option>
+<option value="aktif">Aktif</option>
+<option value="diblokir">Diblokir / Terkunci</option>
+<option value="verifikasi">Menunggu Verifikasi</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 6. MAIN ACCOUNTS TABLE (DATA TABLE)                                   -->
+<!-- ===================================================================== -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-sm font-label-sm uppercase tracking-wider text-outline bg-surface-container-low/50">
+<th class="py-3.5 px-4 font-semibold">Nama &amp; Identitas</th>
+<th class="py-3.5 px-4 font-semibold">Email &amp; Kontak</th>
+<th class="py-3.5 px-4 font-semibold">Peran (RBAC)</th>
+<th class="py-3.5 px-4 font-semibold">Paket Langganan</th>
+<th class="py-3.5 px-4 font-semibold">Pemakaian Kuota</th>
+<th class="py-3.5 px-4 font-semibold">Status</th>
+<th class="py-3.5 px-4 font-semibold">Terakhir Masuk</th>
+<th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-body-sm font-body-sm">
+<!-- Row 1: Danur Wibawa -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openDetailModal('Danur Wibawa', 'Super Admin', 'Internal Suite', 'danur@mose-official.space', 'Aktif', 'Unlimited', 'Internal Staff', 'Rp0 (Internal)', '24 Nov 2026')">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container border border-primary/40 text-primary font-bold flex items-center justify-center shrink-0">
+                      DW
+                    </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Danur Wibawa</div>
+<div class="text-label-sm font-label-sm text-outline">ID: ACC-00109 • Founder</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>danur@mose-official.space</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-weight="fill" style="font-variation-settings: 'FILL' 1;" title="Email Terverifikasi">verified</span>
+</div>
+<div class="text-label-sm text-outline">+62 811-202-9901</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary/10 border border-primary/40 text-primary font-medium">
+                    Super Admin
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface">
+                    Internal Staff
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="text-outline italic text-label-sm">Tak Terbatas (N/A)</span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/30 bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div>12 Menit lalu</div>
+<div class="text-label-sm text-outline">103.18.24.1 (Jakarta)</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Edit Akun">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Pilihan Lain">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Sarah Wijaya (Selected / Highlighted) -->
+<tr class="bg-surface-container/30 hover:bg-surface-container/50 transition-colors group cursor-pointer border-l-2 border-l-primary" onclick="openDetailModal('Sarah Wijaya', 'Pelanggan', 'Bespoke Business', 'sarah@wijayadesign.com', 'Aktif', '72%', 'Wijaya Atelier Design', 'Rp3.850.000', '24 Nov 2025')">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-semibold flex items-center justify-center shrink-0">
+                      SW
+                    </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors flex items-center gap-2">
+                        Sarah Wijaya
+                        <span class="px-1.5 py-0.2 bg-primary/20 text-primary text-[10px] rounded font-mono">SELECTED</span>
+</div>
+<div class="text-label-sm font-label-sm text-outline">ID: ACC-09821 • Wijaya Atelier</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>sarah@wijayadesign.com</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-weight="fill" style="font-variation-settings: 'FILL' 1;" title="Email Terverifikasi">verified</span>
+</div>
+<div class="text-label-sm text-outline">+62 812-9844-0192</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface font-medium">
+                    Pelanggan
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary/10 border border-primary/30 text-primary font-medium">
+                    Bespoke Business
+                  </span>
+</td>
+<td class="py-4 px-4">
+<div class="w-36">
+<div class="flex justify-between text-label-sm text-outline mb-1">
+<span>72% Kuota</span>
+<span class="text-on-surface">8/10 Hal</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/30 bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div>35 Menit lalu</div>
+<div class="text-label-sm text-outline">182.253.11.45 (Bandung)</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Edit Akun">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Pilihan Lain">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Alexander Vance -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openDetailModal('Alexander Vance', 'Admin', 'Internal Suite', 'alexander.v@mose-official.space', 'Aktif', 'Unlimited', 'Operasional Mose', 'Rp0 (Internal)', '24 Nov 2026')">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface font-semibold flex items-center justify-center shrink-0">
+                      AV
+                    </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Alexander Vance</div>
+<div class="text-label-sm font-label-sm text-outline">ID: ACC-00142 • Ops Lead</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>alexander.v@mose-official.space</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-weight="fill" style="font-variation-settings: 'FILL' 1;" title="Email Terverifikasi">verified</span>
+</div>
+<div class="text-label-sm text-outline">+62 821-4433-8871</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 border border-secondary/40 text-secondary font-medium">
+                    Admin
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface">
+                    Internal Staff
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="text-outline italic text-label-sm">Tak Terbatas (N/A)</span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/30 bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div>1 Jam lalu</div>
+<div class="text-label-sm text-outline">36.72.190.22 (Jakarta)</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Edit Akun">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Pilihan Lain">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Dimas Dananjaya -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openDetailModal('Dimas Dananjaya', 'Pelanggan', 'Starter Luxe', 'dananjaya@craft.co', 'Aktif', '95%', 'Craft Luxury Studio', 'Rp1.200.000', '15 Des 2025')">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface font-semibold flex items-center justify-center shrink-0">
+                      DD
+                    </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Dimas Dananjaya</div>
+<div class="text-label-sm font-label-sm text-outline">ID: ACC-07731 • Craft Studio</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>dananjaya@craft.co</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-weight="fill" style="font-variation-settings: 'FILL' 1;" title="Email Terverifikasi">verified</span>
+</div>
+<div class="text-label-sm text-outline">+62 813-8821-3990</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface font-medium">
+                    Pelanggan
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-high border border-outline-variant text-on-surface-variant font-medium">
+                    Starter Luxe
+                  </span>
+</td>
+<td class="py-4 px-4">
+<div class="w-36">
+<div class="flex justify-between text-label-sm text-outline mb-1">
+<span class="text-secondary font-semibold">95% Kuota</span>
+<span class="text-on-surface">4/5 Hal</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 95%;"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/30 bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div>3 Jam lalu</div>
+<div class="text-label-sm text-outline">114.125.77.89 (Surabaya)</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Edit Akun">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Pilihan Lain">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: PT Nusantara Kreatif (Kezia Natalie) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openDetailModal('PT Nusantara Kreatif', 'Pelanggan', 'Enterprise Sovereign', 'kezia@nusantarakreatif.id', 'Aktif', '45%', 'Kezia Natalie (PIC)', 'Rp14.500.000', '10 Jan 2026')">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container border border-primary/40 text-primary font-semibold flex items-center justify-center shrink-0">
+                      NK
+                    </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">PT Nusantara Kreatif</div>
+<div class="text-label-sm font-label-sm text-outline">ID: ACC-00511 • Kezia Natalie</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>kezia@nusantarakreatif.id</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary" data-weight="fill" style="font-variation-settings: 'FILL' 1;" title="Email Terverifikasi">verified</span>
+</div>
+<div class="text-label-sm text-outline">+62 21-5099-2233</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface font-medium">
+                    Pelanggan
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-gradient-to-r from-primary/20 to-primary/5 border border-primary text-primary font-semibold">
+                    Enterprise Sovereign
+                  </span>
+</td>
+<td class="py-4 px-4">
+<div class="w-36">
+<div class="flex justify-between text-label-sm text-outline mb-1">
+<span>45% Kuota</span>
+<span class="text-on-surface">45/100 Hal</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/30 bg-tertiary/10 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div>6 Jam lalu</div>
+<div class="text-label-sm text-outline">180.252.61.12 (Jakarta)</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Edit Akun">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Pilihan Lain">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Hendra Setiawan (DIBLOKIR / LOCKOUT) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer bg-error-container/5" onclick="openDetailModal('Hendra Setiawan', 'Pelanggan', 'Exclusive Pro', 'hendra.s@cybertech.id', 'Diblokir', '30%', 'Cybertech Studio', 'Rp2.400.000', '02 Okt 2025')">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-error-container/20 border border-error/40 text-error font-semibold flex items-center justify-center shrink-0">
+                      HS
+                    </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-error transition-colors">Hendra Setiawan</div>
+<div class="text-label-sm font-label-sm text-error/80">ID: ACC-04199 • 5x Percobaan Gagal</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>hendra.s@cybertech.id</span>
+<span class="material-symbols-outlined text-[15px] text-error" title="Perhatian Keamanan">warning</span>
+</div>
+<div class="text-label-sm text-outline">+62 856-1192-3344</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface font-medium">
+                    Pelanggan
+                  </span>
+</td>
+<td class="py-4 px-4">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container border border-outline-variant text-on-surface">
+                    Exclusive Pro
+                  </span>
+</td>
+<td class="py-4 px-4">
+<div class="w-36">
+<div class="flex justify-between text-label-sm text-outline mb-1">
+<span>30% Kuota</span>
+<span class="text-on-surface">3/10 Hal</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-error/40 bg-error/10 text-error font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Diblokir
+                  </span>
+</td>
+<td class="py-4 px-4 text-error">
+<div>1 Hari lalu</div>
+<div class="text-label-sm text-error/80">45.112.87.19 (Unknown)</div>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2" onclick="event.stopPropagation()">
+<button class="px-3 py-1 bg-error-container/20 border border-error/50 hover:bg-error-container/40 text-error text-label-sm font-label-sm rounded-lg transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span>Buka Blokir</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Pilihan Lain">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Controls Footer -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-low/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="text-body-sm font-body-sm text-outline">
+            Halaman <span class="text-on-surface font-semibold">1</span> dari <span class="text-on-surface font-semibold">238</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-lg border border-outline-variant text-outline hover:text-on-surface hover:bg-surface-container flex items-center justify-center disabled:opacity-40 transition-colors" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-semibold text-label-sm flex items-center justify-center shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant text-outline hover:text-on-surface hover:bg-surface-container font-label-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant text-outline hover:text-on-surface hover:bg-surface-container font-label-sm flex items-center justify-center transition-colors">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 rounded-lg border border-outline-variant text-outline hover:text-on-surface hover:bg-surface-container font-label-sm flex items-center justify-center transition-colors">238</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant text-outline hover:text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 7. SLIDE-OVER QUICK PREVIEW / ACCOUNT DETAIL DRAWER                   -->
+<!-- ===================================================================== -->
+<!-- Pinned side panel or overlay drawer -->
+<div class="fixed top-0 right-0 h-full w-[460px] bg-surface-container-lowest border-l border-outline-variant shadow-[-20px_0_40px_rgba(0,0,0,0.85)] z-50 transform transition-transform duration-300 ease-in-out translate-x-0 flex flex-col justify-between" id="drawer-detail">
+<!-- Drawer Header -->
+<div class="p-6 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">admin_panel_settings</span>
+<span class="text-label-lg font-label-lg text-on-surface font-semibold tracking-wide">Detail Akun &amp; Hak Akses</span>
+</div>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors" onclick="document.getElementById('drawer-detail').classList.add('translate-x-full')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Drawer Body Content (Scrollable) -->
+<div class="p-6 overflow-y-auto space-y-6 flex-1 text-body-sm font-body-sm">
+<!-- Selected Account Summary Profile Card -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-primary/40 text-primary font-bold text-headline-sm flex items-center justify-center" id="modal-avatar">
+                  SW
+                </div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface font-semibold" id="modal-name">Sarah Wijaya</h3>
+<p class="text-outline text-label-sm font-label-sm" id="modal-email">sarah@wijayadesign.com</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/40 bg-tertiary/10 text-tertiary" id="modal-status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Aktif
+              </span>
+</div>
+<!-- Subscription & Renewal Meta -->
+<div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-outline-variant/40">
+<div>
+<span class="text-label-sm text-outline block">Paket Berlangganan</span>
+<span class="text-label-md font-label-md text-primary font-semibold" id="modal-plan">Bespoke Business</span>
+</div>
+<div>
+<span class="text-label-sm text-outline block">Masa Aktif s/d</span>
+<span class="text-label-md font-label-md text-on-surface" id="modal-expiry">24 Nov 2025</span>
+<span class="text-[10px] text-tertiary block">Auto-renew Aktif</span>
+</div>
+</div>
+</div>
+<!-- Section: Batasan Khusus Akun (Override Quota) -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h4 class="text-label-md font-label-md uppercase tracking-wider text-outline font-semibold">Batasan Khusus Akun (Override)</h4>
+<span class="text-label-sm text-primary cursor-pointer hover:underline">Pulihkan Default</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant space-y-4">
+<!-- Limit 1: Halaman -->
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-on-surface">Batas Halaman Aktif</span>
+<span class="text-primary font-semibold">12 Halaman (Default: 10)</span>
+</div>
+<input class="w-full accent-[#D6B25E] bg-surface-container h-1.5 rounded-lg appearance-none cursor-pointer" max="25" min="1" type="range" value="12"/>
+</div>
+<!-- Limit 2: Storage -->
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-on-surface">Penyimpanan Media (Cloud Storage)</span>
+<span class="text-primary font-semibold">25 GB (Terpakai: 14 GB)</span>
+</div>
+<input class="w-full accent-[#D6B25E] bg-surface-container h-1.5 rounded-lg appearance-none cursor-pointer" max="100" min="5" type="range" value="25"/>
+</div>
+<!-- Limit 3: AI Generator Credit -->
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-on-surface">Kredit AI Content Generator</span>
+<span class="text-primary font-semibold">350 Generasi / Bulan</span>
+</div>
+<input class="w-full accent-[#D6B25E] bg-surface-container h-1.5 rounded-lg appearance-none cursor-pointer" max="1000" min="50" step="50" type="range" value="350"/>
+</div>
+<button class="w-full py-2 bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface text-label-sm font-label-sm rounded-lg transition-colors font-medium" type="button">
+                Simpan Batasan Khusus
+              </button>
+</div>
+</div>
+<!-- Section: Riwayat Pembayaran Terakhir -->
+<div class="space-y-2">
+<h4 class="text-label-md font-label-md uppercase tracking-wider text-outline font-semibold">Riwayat Faktur Terakhir</h4>
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">receipt</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface text-label-md">INV-2025-0688</div>
+<div class="text-label-sm text-outline">Bespoke Annual Plan • BCA VA</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-label-md font-semibold text-on-surface" id="modal-invoice-amount">Rp3.850.000</div>
+<span class="text-[10px] text-tertiary bg-tertiary/10 border border-tertiary/30 px-1.5 py-0.2 rounded uppercase font-semibold">Lunas</span>
+</div>
+</div>
+</div>
+<!-- Section: Audit Log & Keamanan Akun -->
+<div class="space-y-2">
+<h4 class="text-label-md font-label-md uppercase tracking-wider text-outline font-semibold">Log Keamanan &amp; Audit</h4>
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant space-y-2 text-label-sm font-label-sm">
+<div class="flex items-start gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">history</span>
+<div>
+<span class="text-on-surface">Peran diperbarui</span> menjadi <em>Bespoke Business</em> oleh <span class="text-primary font-medium">Danur Wibawa</span>
+<div class="text-[11px] text-outline/70">24 Okt 2024, 14:22 WIB • Log #AUD-8812</div>
+</div>
+</div>
+<div class="flex items-start gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">vpn_key</span>
+<div>
+<span class="text-on-surface">2FA Terverifikasi</span> via Google Authenticator
+                  <div class="text-[11px] text-outline/70">12 Sep 2024, 09:11 WIB</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Action Bar -->
+<div class="p-5 border-t border-outline-variant bg-surface-container-low/60 flex flex-col gap-2.5">
+<div class="flex items-center gap-2">
+<button class="flex-1 h-10 px-3 rounded-lg border border-outline-variant hover:bg-surface-container text-on-surface text-label-sm font-label-sm flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+<span>Kirim Ulang Undangan</span>
+</button>
+<button class="flex-1 h-10 px-3 rounded-lg border border-outline-variant hover:bg-surface-container text-on-surface text-label-sm font-label-sm flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+<span>Reset Sandi (30m)</span>
+</button>
+</div>
+<button class="w-full h-10 px-4 rounded-lg bg-error-container/20 border border-error/40 text-error hover:bg-error-container/40 text-label-sm font-label-sm font-semibold flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Tangguhkan / Kunci Akun Sementara</span>
+</button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 8. SYSTEM FOOTER                                                      -->
+<!-- ===================================================================== -->
+<footer class="pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between text-body-sm font-body-sm text-outline gap-4">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-on-surface font-semibold tracking-wide">MOSE</span>
+<span>•</span>
+<span>Mose Luxury Management Suite <strong class="text-on-surface font-medium">v4.8.2</strong></span>
+<span>•</span>
+<span>Integritas Database: <span class="text-tertiary">PostgreSQL + Prisma</span></span>
+</div>
+<div class="flex items-center gap-4 text-label-sm font-label-sm">
+<span>Audit Hash: <code class="font-mono text-primary">Argon2-ID-0x9F</code></span>
+<span>•</span>
+<span>© 2025 mose-official.space. Hak Cipta Dilindungi.</span>
+</div>
+</footer>
+</div>
+</main>
+<!-- Script for quick interactions -->
+<script>
+    function openDetailModal(name, role, plan, email, status, quota, note, invoice, expiry) {
+      document.getElementById('modal-name').innerText = name;
+      document.getElementById('modal-email').innerText = email;
+      document.getElementById('modal-plan').innerText = plan;
+      document.getElementById('modal-expiry').innerText = expiry;
+      document.getElementById('modal-invoice-amount').innerText = invoice;
+      
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2);
+      document.getElementById('modal-avatar').innerText = initials;
+
+      const badge = document.getElementById('modal-status-badge');
+      if (status === 'Diblokir') {
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-error/40 bg-error/10 text-error';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Diblokir';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm border border-tertiary/40 bg-tertiary/10 text-tertiary';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Aktif';
+      }
+
+      // Ensure drawer is visible
+      document.getElementById('drawer-detail').classList.remove('translate-x-full');
+    }
+  </script>
+</body></html>

@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS | Multi-Sport Arena Matrix &amp; Project Wizard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        surface: "#10141a",
+        "surface-dark": "#0a0e14",
+        "surface-card": "#181c22",
+        "surface-hover": "#262a31",
+        "surface-bright": "#31353c",
+        cyan: { 400: "#00f2fe", 300: "#38f9d7" },
+        neonGreen: "#0affa1",
+        neonAmber: "#fbbf24"
+      },
+      fontFamily: {
+        headline: ["Space Grotesk", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+        telemetry: ["JetBrains Mono", "monospace"]
+      }
+    }
+  }
+};
+</script>
+<style>
+.glow-cyan { box-shadow: 0 0 20px rgba(0, 242, 254, 0.25); }
+.glow-amber { box-shadow: 0 0 20px rgba(251, 191, 36, 0.25); }
+.sport-card:hover { transform: translateY(-3px); border-color: #00f2fe; box-shadow: 0 10px 25px -5px rgba(0,242,254,0.3); }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.pulse-dot { animation: pulseDot 1.5s infinite; }
+</style>
+</head>
+<body class="bg-[#10141a] text-[#dfe2eb] font-body min-h-screen flex flex-col selection:bg-cyan-400 selection:text-black">
+
+<!-- HEADER TOPBAR -->
+<header class="w-full h-16 px-6 bg-[#0a0e14] border-b border-[#3a494b] flex items-center justify-between sticky top-0 z-40">
+  <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('hub')">
+      <div class="w-9 h-9 rounded bg-[#181c22] border border-cyan-400 flex items-center justify-center text-cyan-400 font-bold glow-cyan">
+        <span class="material-symbols-outlined text-xl">hub</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-headline font-bold text-white text-lg tracking-wider">ARENA TELEMETRY OS</span>
+          <span class="px-1.5 py-0.5 text-[9px] font-telemetry bg-cyan-400/20 text-cyan-300 rounded border border-cyan-400/40">10 CABOR PRO</span>
+        </div>
+        <div class="text-[10px] font-telemetry text-[#849495]">MULTI-SPORT TOURNAMENT ENGINE &amp; BROADCAST DISPATCHER</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="hidden md:flex items-center h-full gap-1">
+    <button id="tab-btn-hub" class="px-4 h-full border-b-2 border-cyan-400 text-white font-headline text-xs font-bold flex items-center gap-2" onclick="switchTab('hub')">
+      <span class="material-symbols-outlined text-sm">grid_view</span>
+      <span>10 Cabang Olahraga</span>
+    </button>
+    <button id="tab-btn-referee" class="px-4 h-full border-b-2 border-transparent text-[#b9cacb] hover:text-white font-headline text-xs font-bold flex items-center gap-2" onclick="switchTab('referee')">
+      <span class="material-symbols-outlined text-sm">sports_score</span>
+      <span>Meja Wasit &amp; Timer</span>
+    </button>
+    <button id="tab-btn-bracket" class="px-4 h-full border-b-2 border-transparent text-[#b9cacb] hover:text-white font-headline text-xs font-bold flex items-center gap-2" onclick="switchTab('bracket')">
+      <span class="material-symbols-outlined text-sm">account_tree</span>
+      <span>Bagan Pertandingan (Bracket)</span>
+    </button>
+    <button id="tab-btn-broadcast" class="px-4 h-full border-b-2 border-transparent text-[#b9cacb] hover:text-white font-headline text-xs font-bold flex items-center gap-2" onclick="switchTab('broadcast')">
+      <span class="material-symbols-outlined text-sm">sensors</span>
+      <span>Jumbotron &amp; OBS</span>
+    </button>
+  </nav>
+
+  <!-- ACTIONS -->
+  <div class="flex items-center gap-3">
+    <button onclick="openModal()" class="px-4 py-2 bg-gradient-to-r from-cyan-400 to-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded flex items-center gap-1.5 shadow-[0_0_15px_rgba(0,242,254,0.35)] hover:brightness-110 active:scale-95 transition-all">
+      <span class="material-symbols-outlined text-base">add_circle</span>
+      <span>Buat Projek Turnamen</span>
+    </button>
+  </div>
+</header>
+
+<!-- MAIN CONTAINER -->
+<main class="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
+
+  <!-- ========================================== -->
+  <!-- VIEW 1: SPORT HUB (10 PILIHAN OLAHRAGA)   -->
+  <!-- ========================================== -->
+  <section id="view-hub" class="space-y-6">
+    <div class="bg-[#181c22] border border-[#3a494b] p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0affa1] pulse-dot"></span>
+          <span class="font-telemetry text-xs text-[#0affa1] font-bold">10 CABANG OLAHRAGA SIAP AKTIF</span>
+        </div>
+        <h1 class="font-headline text-2xl font-bold text-white mt-1">Multi-Sport Arena Operations &amp; Rule Engines</h1>
+        <p class="text-sm text-[#b9cacb] mt-0.5">Pilih cabang olahraga sebelum membuat projek untuk memuat preset wasit meja, bagan gugur/grup, dan overlay siaran otomatis.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="filterSports('all')" class="sport-filter-btn px-3 py-1.5 bg-cyan-400 text-black text-xs font-headline font-bold rounded">Semua (10)</button>
+        <button onclick="filterSports('ball')" class="sport-filter-btn px-3 py-1.5 bg-[#262a31] text-[#b9cacb] hover:text-white text-xs font-headline font-bold rounded">Bola Besar</button>
+        <button onclick="filterSports('racket')" class="sport-filter-btn px-3 py-1.5 bg-[#262a31] text-[#b9cacb] hover:text-white text-xs font-headline font-bold rounded">Raket &amp; Net</button>
+        <button onclick="filterSports('combat')" class="sport-filter-btn px-3 py-1.5 bg-[#262a31] text-[#b9cacb] hover:text-white text-xs font-headline font-bold rounded">Bela Diri</button>
+        <button onclick="filterSports('esports')" class="sport-filter-btn px-3 py-1.5 bg-[#262a31] text-[#b9cacb] hover:text-white text-xs font-headline font-bold rounded">Esports</button>
+      </div>
+    </div>
+
+    <!-- 10 CARDS GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4" id="cards-container">
+
+      <!-- 1. BASKET -->
+      <div class="sport-card bg-[#181c22] border-2 border-amber-500/50 rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="ball" onclick="activateSport('basketball')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_basketball</span>
+            </div>
+            <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 font-telemetry text-[10px] font-bold rounded">FIBA / NBA</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-amber-300">1. Bola Basket</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">24s/14s Shot Clock • 4 Quarter</p>
+          <p class="text-xs text-[#849495] mt-1.5">Game timer stop-clock, akumulasi team fouls, bonus free throws, Playoff Best-of-3/5/7 tree.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-amber-500 text-black font-headline text-xs font-bold rounded hover:bg-amber-400" onclick="event.stopPropagation(); activateSport('basketball'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('basketball');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 2. SEPAK BOLA -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="ball" onclick="activateSport('football')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-[#0affa1] flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_soccer</span>
+            </div>
+            <span class="px-2 py-0.5 bg-emerald-500/20 text-[#0affa1] font-telemetry text-[10px] font-bold rounded">FIFA LAWS</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-[#0affa1]">2. Sepak Bola</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">2 x 45 Menit • Injury Time</p>
+          <p class="text-xs text-[#849495] mt-1.5">Pencatat Kartu Kuning/Merah, substitusi 5 pemain, VAR Stoppage, Babak Grup &amp; Knockout 16 Besar.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-[#0affa1] hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('football'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('football');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 3. BULU TANGKIS -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="racket" onclick="activateSport('badminton')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_tennis</span>
+            </div>
+            <span class="px-2 py-0.5 bg-cyan-400/20 text-cyan-300 font-telemetry text-[10px] font-bold rounded">BWF OFFICIAL</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-cyan-300">3. Bulu Tangkis</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">Best of 3 Sets • 21 Pts</p>
+          <p class="text-xs text-[#849495] mt-1.5">Rally point system, interval 11 poin, deuce maks 30 poin, BWF Draw Elimination Tree (32/64 draw).</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('badminton'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('badminton');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 4. BOLA VOLI -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="ball" onclick="activateSport('volleyball')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-yellow-500/20 text-yellow-300 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_volleyball</span>
+            </div>
+            <span class="px-2 py-0.5 bg-yellow-500/20 text-yellow-300 font-telemetry text-[10px] font-bold rounded">FIVB PRO</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-yellow-300">4. Bola Voli</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">Best of 5 Sets • 25 Pts</p>
+          <p class="text-xs text-[#849495] mt-1.5">Rotasi 6 posisi lapangan, set decider ke-5 (15 pts), libero swap tracking, Technical Time-out.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-yellow-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('volleyball'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('volleyball');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 5. TENIS LAPANGAN -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="racket" onclick="activateSport('tennis')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_baseball</span>
+            </div>
+            <span class="px-2 py-0.5 bg-lime-500/20 text-lime-300 font-telemetry text-[10px] font-bold rounded">ATP / WTA</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-lime-300">5. Tenis Lapangan</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">15 - 30 - 40 - Adv • Sets</p>
+          <p class="text-xs text-[#849495] mt-1.5">Game &amp; set counter, tiebreak engine 7 poin, radar serve speed, Grand Slam Draw Bracket.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-lime-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('tennis'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('tennis');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 6. TENIS MEJA -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="racket" onclick="activateSport('tabletennis')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_kabaddi</span>
+            </div>
+            <span class="px-2 py-0.5 bg-orange-500/20 text-orange-300 font-telemetry text-[10px] font-bold rounded">ITTF TABLE</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-orange-300">6. Tenis Meja</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">Best of 5/7 • 11 Points</p>
+          <p class="text-xs text-[#849495] mt-1.5">Servis bergantian tiap 2 poin, deuce 10-10 selisih 2, timeout wasit 60 detik, Round Robin Pool.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-orange-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('tabletennis'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('tabletennis');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 7. BELA DIRI -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="combat" onclick="activateSport('martialarts')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_martial_arts</span>
+            </div>
+            <span class="px-2 py-0.5 bg-red-500/20 text-red-300 font-telemetry text-[10px] font-bold rounded">SILAT / TKD</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-red-300">7. Bela Diri</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">3 Babak x 2 Menit • Sudut B/M</p>
+          <p class="text-xs text-[#849495] mt-1.5">Pukulan (+1), tendangan (+2), bantingan (+3), teguran/peringatan Shido/Gam-jeom juri digital.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-red-500 hover:text-white text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('martialarts'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('martialarts');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 8. ESPORTS -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="esports" onclick="activateSport('esports')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_esports</span>
+            </div>
+            <span class="px-2 py-0.5 bg-purple-500/20 text-purple-300 font-telemetry text-[10px] font-bold rounded">MOBA / VAL</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-purple-300">8. Esports</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">Best of 3/5 • Round/Kill Feed</p>
+          <p class="text-xs text-[#849495] mt-1.5">Gold lead counter, Spike defuse timer, kill feed OBS HUD, Double Elimination Upper/Lower bracket.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-purple-500 hover:text-white text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('esports'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('esports');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 9. SEPAK TAKRAW -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="racket" onclick="activateSport('sepaktakraw')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">sports_handball</span>
+            </div>
+            <span class="px-2 py-0.5 bg-teal-500/20 text-teal-300 font-telemetry text-[10px] font-bold rounded">ISTAF OFFICIAL</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-teal-300">9. Sepak Takraw</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">Best of 3 Sets • 21 Pts (Tie 25)</p>
+          <p class="text-xs text-[#849495] mt-1.5">Servis Tekong 3 kali bergantian, rotasi Feeder &amp; Killer, timeout wasit 60 detik, Single Elimination.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-teal-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('sepaktakraw'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('sepaktakraw');">+ Projek</button>
+        </div>
+      </div>
+
+      <!-- 10. FUTSAL -->
+      <div class="sport-card bg-[#181c22] border border-[#3a494b] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer group" data-category="ball" onclick="activateSport('futsal')">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-2xl">timer</span>
+            </div>
+            <span class="px-2 py-0.5 bg-blue-500/20 text-blue-300 font-telemetry text-[10px] font-bold rounded">AMF / FIFA PRO</span>
+          </div>
+          <h3 class="font-headline font-bold text-white text-base mt-3 group-hover:text-blue-300">10. Futsal Pro</h3>
+          <p class="font-telemetry text-xs text-cyan-300 mt-0.5">2 x 20m Bersih • Akumulasi Foul</p>
+          <p class="text-xs text-[#849495] mt-1.5">Stop clock otomatis saat bola mati, akumulasi foul ke-6 (second penalty 10m), Power Play flying keeper.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+          <button class="flex-1 py-1.5 bg-[#262a31] hover:bg-blue-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); activateSport('futsal'); switchTab('referee');">Buka Wasit</button>
+          <button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithSport('futsal');">+ Projek</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- VIEW 2: MEJA WASIT & TIMER                 -->
+  <!-- ========================================== -->
+  <section id="view-referee" class="space-y-6 hidden">
+    <div class="flex flex-col md:flex-row items-center justify-between bg-[#181c22] p-4 border border-[#3a494b] rounded-xl gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-3.5 h-3.5 rounded-full bg-cyan-400 pulse-dot shadow-[0_0_10px_#00f2fe]"></span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-headline text-lg font-bold text-white" id="ref-cabor-title">KONTROL WASIT MEJA: BOLA BASKET</h2>
+            <span class="px-2 py-0.5 bg-cyan-400/20 text-cyan-300 font-telemetry text-xs rounded border border-cyan-400/40" id="ref-ruleset-badge">FIBA 24s/14s SHOT CLOCK</span>
+          </div>
+          <p class="text-xs text-[#b9cacb]">Court 01 • Chief Commissioner &amp; Table Operator Console</p>
+        </div>
+      </div>
+      <button onclick="switchTab('hub')" class="px-3 py-1.5 bg-[#262a31] text-cyan-300 hover:bg-[#31353c] text-xs font-telemetry rounded border border-[#3a494b]">
+        ← Ganti Cabang Olahraga
+      </button>
+    </div>
+
+    <!-- MAIN REFEREE CONSOLE -->
+    <div class="max-w-4xl mx-auto bg-[#0a0e14] border-2 border-[#3a494b] rounded-xl p-6 shadow-2xl space-y-6">
+      
+      <!-- TIMERS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Game Clock -->
+        <div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-lg text-center space-y-2">
+          <div class="flex justify-between items-center text-xs font-telemetry">
+            <span class="text-amber-400 font-bold" id="period-name">QUARTER 4</span>
+            <span class="text-[#0affa1]">STOP-CLOCK READY</span>
+          </div>
+          <div class="bg-[#0a0e14] border border-[#3a494b] py-3 rounded-lg">
+            <span class="font-headline text-5xl font-bold text-white tracking-tight" id="main-timer">02:44.8</span>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button class="flex-1 py-2 bg-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded" onclick="toggleMainClock()">START / PAUSE</button>
+            <button class="px-3 py-2 bg-[#262a31] text-white font-telemetry text-xs rounded" onclick="adjustClock(1)">+1s</button>
+            <button class="px-3 py-2 bg-[#262a31] text-white font-telemetry text-xs rounded" onclick="adjustClock(-1)">-1s</button>
+          </div>
+        </div>
+
+        <!-- Shot Clock / Special Rule Clock -->
+        <div class="bg-[#181c22] border-2 border-amber-500/50 p-4 rounded-lg text-center space-y-2 glow-amber" id="shot-clock-box">
+          <div class="flex justify-between items-center text-xs font-telemetry">
+            <span class="text-amber-400 font-bold" id="special-clock-label">SHOT CLOCK (FIBA)</span>
+            <span class="text-amber-400 font-bold">14s ACTIVE</span>
+          </div>
+          <div class="bg-[#0a0e14] border border-amber-500/60 py-3 rounded-lg">
+            <span class="font-headline text-5xl font-bold text-amber-400 tracking-tight" id="shot-timer">14</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1" id="shot-clock-actions">
+            <button class="py-2 bg-amber-500 text-black font-headline text-xs font-bold rounded" onclick="setShot(24)">24s</button>
+            <button class="py-2 bg-[#31353c] text-amber-300 font-headline text-xs font-bold rounded" onclick="setShot(14)">14s</button>
+            <button class="py-2 bg-red-950 text-red-300 font-headline text-xs font-bold rounded" onclick="buzzerTest()">HORN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCOREBOARD CONTROLS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Team A -->
+        <div class="p-4 bg-[#181c22] border-2 border-cyan-400/40 rounded-lg text-center space-y-3">
+          <div class="flex justify-between items-center border-b border-[#3a494b] pb-2 text-xs">
+            <span class="font-headline font-bold text-white" id="team-a-name">Satria Muda (Home)</span>
+            <span class="font-telemetry text-cyan-300" id="team-a-meta">2 Timeouts</span>
+          </div>
+          <div class="font-headline text-6xl font-bold text-cyan-300" id="team-a-score">86</div>
+          <div class="grid grid-cols-4 gap-1.5" id="score-btns-a">
+            <button class="py-2 bg-[#31353c] hover:bg-[#353940] text-white font-headline text-xs font-bold rounded" onclick="addScore('a', 1)">+1 FT</button>
+            <button class="py-2 bg-cyan-400 text-black font-headline text-xs font-bold rounded" onclick="addScore('a', 2)">+2 FG</button>
+            <button class="py-2 bg-amber-400 text-black font-headline text-xs font-bold rounded" onclick="addScore('a', 3)">+3 3PT</button>
+            <button class="py-2 bg-[#262a31] text-red-400 font-headline text-xs font-bold rounded" onclick="addScore('a', -1)">-1</button>
+          </div>
+        </div>
+
+        <!-- Team B -->
+        <div class="p-4 bg-[#181c22] border-2 border-amber-500/40 rounded-lg text-center space-y-3">
+          <div class="flex justify-between items-center border-b border-[#3a494b] pb-2 text-xs">
+            <span class="font-headline font-bold text-white" id="team-b-name">Pelita Jaya (Away)</span>
+            <span class="font-telemetry text-amber-400" id="team-b-meta">3 Timeouts</span>
+          </div>
+          <div class="font-headline text-6xl font-bold text-amber-300" id="team-b-score">82</div>
+          <div class="grid grid-cols-4 gap-1.5" id="score-btns-b">
+            <button class="py-2 bg-[#31353c] hover:bg-[#353940] text-white font-headline text-xs font-bold rounded" onclick="addScore('b', 1)">+1 FT</button>
+            <button class="py-2 bg-amber-500 text-black font-headline text-xs font-bold rounded" onclick="addScore('b', 2)">+2 FG</button>
+            <button class="py-2 bg-amber-400 text-black font-headline text-xs font-bold rounded" onclick="addScore('b', 3)">+3 3PT</button>
+            <button class="py-2 bg-[#262a31] text-red-400 font-headline text-xs font-bold rounded" onclick="addScore('b', -1)">-1</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- VIEW 3: BRACKET MATRIX (BAGAN PERTANDINGAN)-->
+  <!-- ========================================== -->
+  <section id="view-bracket" class="space-y-6 hidden">
+    <div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-xl flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-lg font-bold text-white" id="bracket-heading">PLAYOFFS MATRIX: BOLA BASKET (BEST OF 3)</h2>
+        <p class="text-xs text-[#b9cacb]">Bagan turnamen tersinkron real-time dengan meja wasit untuk setiap cabang olahraga.</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="px-3 py-1.5 bg-[#262a31] text-white text-xs font-headline rounded" onclick="alert('Export PDF Vector Bracket!')">Export PDF</button>
+        <button class="px-3 py-1.5 bg-cyan-400 text-black text-xs font-headline font-bold rounded" onclick="alert('Link Publik Dibagikan!')">Share Link</button>
+      </div>
+    </div>
+
+    <!-- BRACKET NODES -->
+    <div class="bg-[#0a0e14] border border-[#3a494b] rounded-xl p-6 overflow-x-auto">
+      <div class="grid grid-cols-3 gap-8 min-w-[760px]">
+        <!-- Round 1 -->
+        <div class="space-y-4">
+          <div class="font-telemetry text-xs text-[#849495] font-bold border-b border-[#3a494b] pb-2">ROUND 1 (QUARTER-FINALS)</div>
+          <div class="p-3 bg-[#181c22] border border-[#3a494b] rounded space-y-1">
+            <div class="flex justify-between text-xs text-white font-bold"><span>Satria Muda</span><span class="text-cyan-300">2</span></div>
+            <div class="flex justify-between text-xs text-[#849495]"><span>Tangerang Hawks</span><span>0</span></div>
+          </div>
+          <div class="p-3 bg-[#181c22] border border-[#3a494b] rounded space-y-1">
+            <div class="flex justify-between text-xs text-white font-bold"><span>Prawira Bandung</span><span class="text-cyan-300">2</span></div>
+            <div class="flex justify-between text-xs text-[#849495]"><span>RANS PIK</span><span>1</span></div>
+          </div>
+          <div class="p-3 bg-[#181c22] border border-[#3a494b] rounded space-y-1">
+            <div class="flex justify-between text-xs text-white font-bold"><span>Pelita Jaya</span><span class="text-cyan-300">2</span></div>
+            <div class="flex justify-between text-xs text-[#849495]"><span>Bali United</span><span>0</span></div>
+          </div>
+        </div>
+
+        <!-- Semis -->
+        <div class="space-y-12">
+          <div class="font-telemetry text-xs text-cyan-300 font-bold border-b border-[#3a494b] pb-2">SEMIFINALS</div>
+          <div class="p-3 bg-[#181c22] border-2 border-cyan-400/50 rounded space-y-1">
+            <div class="flex justify-between text-xs text-white font-bold"><span>Satria Muda</span><span class="text-cyan-300">2</span></div>
+            <div class="flex justify-between text-xs text-[#849495]"><span>Prawira Bandung</span><span>1</span></div>
+          </div>
+          <div class="p-3 bg-[#181c22] border-2 border-cyan-400/50 rounded space-y-1">
+            <div class="flex justify-between text-xs text-white font-bold"><span>Pelita Jaya</span><span class="text-cyan-300">2</span></div>
+            <div class="flex justify-between text-xs text-[#849495]"><span>Dewa United</span><span>1</span></div>
+          </div>
+        </div>
+
+        <!-- Finals -->
+        <div class="space-y-4">
+          <div class="font-telemetry text-xs text-amber-400 font-bold border-b border-[#3a494b] pb-2">GRAND FINALS (LIVE DECIDER)</div>
+          <div class="p-4 bg-[#181c22] border-2 border-amber-400 rounded-lg glow-amber space-y-3">
+            <div class="flex justify-between text-xs font-telemetry border-b border-[#3a494b] pb-1">
+              <span class="text-amber-400 font-bold">● LIVE COURT 01</span>
+              <span class="text-white">SERIES 1-1</span>
+            </div>
+            <div class="flex justify-between items-center text-sm font-headline">
+              <span class="font-bold text-white">Satria Muda</span>
+              <span class="text-2xl font-bold text-cyan-300" id="brk-score-a">86</span>
+            </div>
+            <div class="flex justify-between items-center text-sm font-headline">
+              <span class="font-bold text-white">Pelita Jaya</span>
+              <span class="text-2xl font-bold text-amber-300" id="brk-score-b">82</span>
+            </div>
+            <div class="text-[11px] font-telemetry text-[#849495] pt-1 border-t border-[#3a494b]">
+              Q4 02:44.8 • Shot Clock 14s
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- VIEW 4: JUMBOTRON & OBS BROADCAST          -->
+  <!-- ========================================== -->
+  <section id="view-broadcast" class="space-y-6 hidden">
+    <div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-xl flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-amber-400">sensors</span>
+        <h2 class="font-headline text-base font-bold text-white">ARENA BROADCAST OUTPUT MATRIX</h2>
+      </div>
+      <div class="flex gap-2">
+        <button class="px-3 py-1 bg-cyan-400 text-black text-xs font-headline font-bold rounded" onclick="setBroadcastMode('jumbotron')">Stadium Jumbotron 4K</button>
+        <button class="px-3 py-1 bg-[#262a31] text-[#b9cacb] text-xs font-headline font-bold rounded" onclick="setBroadcastMode('obs')">OBS HUD Scorebug</button>
+      </div>
+    </div>
+
+    <!-- Jumbotron Panel -->
+    <div id="panel-jumbotron" class="w-full bg-[#05070a] border-2 border-amber-400/40 rounded-xl p-8 text-center space-y-6 shadow-2xl">
+      <div class="flex justify-between text-xs font-telemetry border-b border-[#3a494b] pb-2 text-[#849495]">
+        <span class="text-amber-400 font-bold">● STADIUM CENTER SCREEN 4K</span>
+        <span id="jumbo-sport-title">CABOR: BOLA BASKET</span>
+      </div>
+      <div class="grid grid-cols-3 items-center">
+        <div>
+          <h3 class="font-headline text-2xl font-bold text-white" id="jumbo-team-a">SATRIA MUDA</h3>
+          <span class="text-xs font-telemetry text-cyan-300">HOME</span>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-center items-center gap-4">
+            <span class="font-headline text-6xl font-bold text-white" id="jumbo-score-a">86</span>
+            <span class="text-4xl text-[#849495]">:</span>
+            <span class="font-headline text-6xl font-bold text-amber-400" id="jumbo-score-b">82</span>
+          </div>
+          <div class="inline-block px-4 py-1 bg-[#181c22] rounded-full border border-[#3a494b]">
+            <span class="font-headline text-lg font-bold text-[#0affa1]" id="jumbo-clk">02:44.8</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-headline text-2xl font-bold text-amber-300" id="jumbo-team-b">PELITA JAYA</h3>
+          <span class="text-xs font-telemetry text-amber-400">AWAY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBS Panel -->
+    <div id="panel-obs" class="hidden w-full aspect-video bg-black/95 rounded-xl border border-[#3a494b] p-6 relative flex flex-col justify-between">
+      <div class="flex items-center bg-[#07090c] border border-[#3a494b] rounded overflow-hidden max-w-fit shadow-2xl">
+        <div class="px-4 py-2 bg-cyan-950/80 border-r border-[#3a494b] flex items-center gap-2">
+          <span class="font-headline text-xs font-bold text-white" id="obs-team-a">SM</span>
+          <span class="font-telemetry text-sm font-bold text-cyan-300" id="obs-score-a">86</span>
+        </div>
+        <div class="px-4 py-2 bg-amber-950/80 border-r border-[#3a494b] flex items-center gap-2">
+          <span class="font-headline text-xs font-bold text-amber-300" id="obs-team-b">PJ</span>
+          <span class="font-telemetry text-sm font-bold text-amber-400" id="obs-score-b">82</span>
+        </div>
+        <div class="px-3 py-2 bg-[#10141a] font-telemetry text-xs text-[#0affa1] font-bold" id="obs-clk">
+          Q4 02:44.8
+        </div>
+      </div>
+      <div class="self-end text-[11px] font-telemetry text-[#849495] bg-black/80 px-2 py-1 rounded border border-[#3a494b]">
+        NDI ALPHA CHANNEL 1080p60 OBS DOCK
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================== -->
+<!-- MODAL: BUAT PROJEK BARU                   -->
+<!-- ========================================== -->
+<div id="modal-project" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+  <div class="bg-[#181c22] border-2 border-cyan-400/60 w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl flex flex-col">
+    <!-- Header -->
+    <div class="px-6 py-4 bg-[#0a0e14] border-b border-[#3a494b] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-cyan-400">add_circle</span>
+        <h3 class="font-headline text-base font-bold text-white">Buat Projek Turnamen Baru</h3>
+      </div>
+      <button onclick="closeModal()" class="text-[#849495] hover:text-white">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+      <div>
+        <label class="block font-telemetry text-xs text-[#849495] mb-1.5">1. PILIH CABANG OLAHRAGA (10 TERSEDIA)</label>
+        <select id="modal-sport-select" class="w-full bg-[#0a0e14] border border-[#3a494b] text-white p-2.5 rounded font-body text-sm focus:border-cyan-400 focus:outline-none">
+          <option value="basketball">🏀 1. Bola Basket (FIBA 24s/14s Shot Clock)</option>
+          <option value="football">⚽ 2. Sepak Bola Lapangan (FIFA 2x45m)</option>
+          <option value="badminton">🏸 3. Bulu Tangkis (BWF 21 Pts Rally)</option>
+          <option value="volleyball">🏐 4. Bola Voli (FIVB 25 Pts &amp; Rotasi)</option>
+          <option value="tennis">🎾 5. Tenis Lapangan (ATP Sets &amp; 15-30-40)</option>
+          <option value="tabletennis">🏓 6. Tenis Meja (ITTF 11 Pts Servis 2)</option>
+          <option value="martialarts">🥋 7. Bela Diri (Silat/Taekwondo 3 Babak)</option>
+          <option value="esports">🎮 8. Esports MOBA/FPS (Best of 3/5)</option>
+          <option value="sepaktakraw">⚽ 9. Sepak Takraw (ISTAF 21 Pts Tekong)</option>
+          <option value="futsal">⚡ 10. Futsal Pro (20m Bersih &amp; Akumulasi Foul)</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-telemetry text-xs text-[#849495] mb-1">NAMA TURNAMEN</label>
+          <input type="text" value="Kejuaraan Nasional Pro 2025" class="w-full bg-[#0a0e14] border border-[#3a494b] text-white p-2 rounded text-sm">
+        </div>
+        <div>
+          <label class="block font-telemetry text-xs text-[#849495] mb-1">FORMAT BAGAN (BRACKET)</label>
+          <select class="w-full bg-[#0a0e14] border border-[#3a494b] text-white p-2 rounded text-sm">
+            <option>Single Elimination (Sistem Gugur)</option>
+            <option>Double Elimination (Upper &amp; Lower)</option>
+            <option>Group Stage + Knockout</option>
+            <option>Round Robin Pool</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-3 bg-[#0a0e14] border border-[#3a494b] rounded-lg space-y-2">
+        <span class="font-telemetry text-xs text-amber-400 font-bold block">OUTPUT BROADCAST TELEMETRY OTOMATIS:</span>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="flex items-center gap-2 text-white"><input type="checkbox" checked="" class="text-cyan-400"> NDI® Scorebug Overlay</label>
+          <label class="flex items-center gap-2 text-white"><input type="checkbox" checked="" class="text-cyan-400"> Jumbotron 4K Center LED</label>
+          <label class="flex items-center gap-2 text-white"><input type="checkbox" checked="" class="text-cyan-400"> Meja Wasit Web Controller</label>
+          <label class="flex items-center gap-2 text-white"><input type="checkbox" class="text-cyan-400"> Public Link Viewer</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-6 py-3.5 bg-[#0a0e14] border-t border-[#3a494b] flex justify-end gap-2">
+      <button onclick="closeModal()" class="px-4 py-2 text-xs text-[#849495] hover:text-white font-headline">Batal</button>
+      <button onclick="submitNewProject()" class="px-5 py-2 bg-gradient-to-r from-cyan-400 to-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded shadow-[0_0_12px_rgba(0,242,254,0.3)]">
+        Buat Projek &amp; Buka Meja Wasit ➔
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATA 10 CABOR
+const sportsData = {
+  basketball: {
+    name: "Bola Basket",
+    ruleset: "FIBA 24s/14s SHOT CLOCK",
+    period: "QUARTER 4",
+    timer: "02:44.8",
+    hasShot: true,
+    shotName: "SHOT CLOCK (FIBA)",
+    teamA: "Satria Muda",
+    teamB: "Pelita Jaya",
+    scoreA: 86,
+    scoreB: 82,
+    btnA: [
+      { text: "+1 FT", val: 1, cls: "bg-[#31353c] text-white" },
+      { text: "+2 FG", val: 2, cls: "bg-cyan-400 text-black" },
+      { text: "+3 3PT", val: 3, cls: "bg-amber-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "+1 FT", val: 1, cls: "bg-[#31353c] text-white" },
+      { text: "+2 FG", val: 2, cls: "bg-amber-500 text-black" },
+      { text: "+3 3PT", val: 3, cls: "bg-amber-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  football: {
+    name: "Sepak Bola Lapangan",
+    ruleset: "FIFA 2x45M + INJURY TIME",
+    period: "BABAK 2 (88')",
+    timer: "88:24",
+    hasShot: false,
+    teamA: "Persija Jakarta",
+    teamB: "Persib Bandung",
+    scoreA: 2,
+    scoreB: 1,
+    btnA: [
+      { text: "⚽ GOAL", val: 1, cls: "bg-[#0affa1] text-[#003920]" },
+      { text: "🟨 K.Kuning", val: 0, cls: "bg-yellow-400 text-black" },
+      { text: "🟥 K.Merah", val: 0, cls: "bg-red-600 text-white" },
+      { text: "-1 Gol", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "⚽ GOAL", val: 1, cls: "bg-cyan-400 text-black" },
+      { text: "🟨 K.Kuning", val: 0, cls: "bg-yellow-400 text-black" },
+      { text: "🟥 K.Merah", val: 0, cls: "bg-red-600 text-white" },
+      { text: "-1 Gol", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  badminton: {
+    name: "Bulu Tangkis (Badminton)",
+    ruleset: "BWF BEST OF 3 • 21 PTS",
+    period: "SET 3 (DECIDER)",
+    timer: "46:12",
+    hasShot: false,
+    teamA: "J. Christie",
+    teamB: "V. Axelsen",
+    scoreA: 20,
+    scoreB: 19,
+    btnA: [
+      { text: "+1 Point", val: 1, cls: "bg-cyan-400 text-black" },
+      { text: "🎾 Servis", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Challenge", val: 0, cls: "bg-amber-400 text-black" },
+      { text: "-1 Poin", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "+1 Point", val: 1, cls: "bg-amber-400 text-black" },
+      { text: "🎾 Servis", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Challenge", val: 0, cls: "bg-amber-400 text-black" },
+      { text: "-1 Poin", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  volleyball: {
+    name: "Bola Voli",
+    ruleset: "FIVB BEST OF 5 • 25 PTS",
+    period: "SET 4 (2-1)",
+    timer: "01:15:30",
+    hasShot: false,
+    teamA: "Jakarta LavAni",
+    teamB: "Jakarta Bhayangkara",
+    scoreA: 24,
+    scoreB: 23,
+    btnA: [
+      { text: "+1 Poin", val: 1, cls: "bg-yellow-400 text-black" },
+      { text: "Rotasi", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Timeout", val: 0, cls: "bg-cyan-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "+1 Poin", val: 1, cls: "bg-amber-400 text-black" },
+      { text: "Rotasi", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Timeout", val: 0, cls: "bg-cyan-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  tennis: {
+    name: "Tenis Lapangan",
+    ruleset: "ATP 15-30-40 ADV • SETS",
+    period: "SET 3 (TIEBREAK)",
+    timer: "02:18:40",
+    hasShot: false,
+    teamA: "C. Alcaraz",
+    teamB: "J. Sinner",
+    scoreA: "40",
+    scoreB: "30",
+    btnA: [
+      { text: "+15/30/40", val: 1, cls: "bg-lime-400 text-black" },
+      { text: "Ace ⚡", val: 0, cls: "bg-cyan-400 text-black" },
+      { text: "Game +1", val: 1, cls: "bg-[#31353c] text-white" },
+      { text: "Fault", val: 0, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "+15/30/40", val: 1, cls: "bg-lime-400 text-black" },
+      { text: "Ace ⚡", val: 0, cls: "bg-amber-400 text-black" },
+      { text: "Game +1", val: 1, cls: "bg-[#31353c] text-white" },
+      { text: "Fault", val: 0, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  tabletennis: {
+    name: "Tenis Meja",
+    ruleset: "ITTF 11 PTS • SERVIS 2",
+    period: "SET 5 (2-2)",
+    timer: "28:10",
+    hasShot: false,
+    teamA: "Fan Zhendong",
+    teamB: "Ma Long",
+    scoreA: 10,
+    scoreB: 9,
+    btnA: [
+      { text: "+1 Poin", val: 1, cls: "bg-orange-400 text-black" },
+      { text: "Servis 🏓", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Timeout", val: 0, cls: "bg-cyan-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "+1 Poin", val: 1, cls: "bg-amber-400 text-black" },
+      { text: "Servis 🏓", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Timeout", val: 0, cls: "bg-cyan-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  martialarts: {
+    name: "Bela Diri Silat/Taekwondo",
+    ruleset: "3 BABAK x 2 MENIT • SUDUT B/M",
+    period: "BABAK 3",
+    timer: "01:14",
+    hasShot: false,
+    teamA: "Sudut Biru (Jawa Barat)",
+    teamB: "Sudut Merah (DKI Jakarta)",
+    scoreA: 26,
+    scoreB: 24,
+    btnA: [
+      { text: "Pukulan +1", val: 1, cls: "bg-blue-500 text-white" },
+      { text: "Tendangan +2", val: 2, cls: "bg-cyan-400 text-black" },
+      { text: "Bantingan +3", val: 3, cls: "bg-[#0affa1] text-black" },
+      { text: "Teguran -1", val: -1, cls: "bg-red-600 text-white" }
+    ],
+    btnB: [
+      { text: "Pukulan +1", val: 1, cls: "bg-red-500 text-white" },
+      { text: "Tendangan +2", val: 2, cls: "bg-amber-400 text-black" },
+      { text: "Bantingan +3", val: 3, cls: "bg-orange-500 text-black" },
+      { text: "Teguran -1", val: -1, cls: "bg-red-700 text-white" }
+    ]
+  },
+  esports: {
+    name: "Esports MOBA/FPS",
+    ruleset: "VALORANT / MLBB BEST OF 5",
+    period: "MAP 3 (ROUND 22)",
+    timer: "00:38",
+    hasShot: true,
+    shotName: "SPIKE / DEFUSE TIMER",
+    teamA: "Paper Rex",
+    teamB: "Fnatic",
+    scoreA: 12,
+    scoreB: 10,
+    btnA: [
+      { text: "Round +1", val: 1, cls: "bg-purple-500 text-white" },
+      { text: "Kill Feed", val: 0, cls: "bg-cyan-400 text-black" },
+      { text: "Spike Plant", val: 0, cls: "bg-amber-400 text-black" },
+      { text: "-1 Round", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "Round +1", val: 1, cls: "bg-orange-500 text-white" },
+      { text: "Kill Feed", val: 0, cls: "bg-amber-400 text-black" },
+      { text: "Defuse", val: 0, cls: "bg-[#0affa1] text-black" },
+      { text: "-1 Round", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  sepaktakraw: {
+    name: "Sepak Takraw",
+    ruleset: "ISTAF 21 PTS • TEKONG 3-BALL",
+    period: "SET 2 (1-0)",
+    timer: "34:20",
+    hasShot: false,
+    teamA: "Indonesia Regu A",
+    teamB: "Malaysia Regu A",
+    scoreA: 20,
+    scoreB: 18,
+    btnA: [
+      { text: "+1 Poin", val: 1, cls: "bg-teal-400 text-black" },
+      { text: "Servis ⚽", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Smash Poin", val: 1, cls: "bg-cyan-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "+1 Poin", val: 1, cls: "bg-amber-400 text-black" },
+      { text: "Servis ⚽", val: 0, cls: "bg-[#31353c] text-white" },
+      { text: "Smash Poin", val: 1, cls: "bg-amber-400 text-black" },
+      { text: "-1", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  },
+  futsal: {
+    name: "Futsal Pro League",
+    ruleset: "AMF/FIFA 20M BERSIH • ACC. FOUL",
+    period: "BABAK 2 (18')",
+    timer: "18:42",
+    hasShot: false,
+    teamA: "Bintang Timur Surabaya",
+    teamB: "Black Steel Papua",
+    scoreA: 4,
+    scoreB: 3,
+    btnA: [
+      { text: "⚽ GOL", val: 1, cls: "bg-blue-400 text-black" },
+      { text: "+ Foul (5)", val: 0, cls: "bg-red-500 text-white" },
+      { text: "Power Play", val: 0, cls: "bg-yellow-400 text-black" },
+      { text: "-1 Gol", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ],
+    btnB: [
+      { text: "⚽ GOL", val: 1, cls: "bg-amber-400 text-black" },
+      { text: "+ Foul (4)", val: 0, cls: "bg-red-500 text-white" },
+      { text: "Power Play", val: 0, cls: "bg-yellow-400 text-black" },
+      { text: "-1 Gol", val: -1, cls: "bg-[#262a31] text-red-400" }
+    ]
+  }
+};
+
+let currentSport = 'basketball';
+
+function switchTab(tabId) {
+  ['hub', 'referee', 'bracket', 'broadcast'].forEach(t => {
+    document.getElementById('view-' + t).classList.add('hidden');
+    const b = document.getElementById('tab-btn-' + t);
+    b.classList.remove('border-cyan-400', 'text-white');
+    b.classList.add('border-transparent', 'text-[#b9cacb]');
+  });
+  document.getElementById('view-' + tabId).classList.remove('hidden');
+  const activeBtn = document.getElementById('tab-btn-' + tabId);
+  activeBtn.classList.remove('border-transparent', 'text-[#b9cacb]');
+  activeBtn.classList.add('border-cyan-400', 'text-white');
+}
+
+function activateSport(sportKey) {
+  currentSport = sportKey;
+  const d = sportsData[sportKey];
+  document.getElementById('ref-cabor-title').innerText = "KONTROL WASIT MEJA: " + d.name.toUpperCase();
+  document.getElementById('ref-ruleset-badge').innerText = d.ruleset;
+  document.getElementById('period-name').innerText = d.period;
+  document.getElementById('main-timer').innerText = d.timer;
+  document.getElementById('team-a-name').innerText = d.teamA;
+  document.getElementById('team-b-name').innerText = d.teamB;
+  document.getElementById('team-a-score').innerText = d.scoreA;
+  document.getElementById('team-b-score').innerText = d.scoreB;
+  
+  // Update shot clock visibility
+  const shotBox = document.getElementById('shot-clock-box');
+  if (d.hasShot) {
+    shotBox.style.display = 'block';
+    document.getElementById('special-clock-label').innerText = d.shotName;
+  } else {
+    shotBox.style.display = 'none';
+  }
+
+  // Jumbotron & OBS sync
+  document.getElementById('jumbo-sport-title').innerText = "CABOR: " + d.name.toUpperCase();
+  document.getElementById('jumbo-team-a').innerText = d.teamA.toUpperCase();
+  document.getElementById('jumbo-team-b').innerText = d.teamB.toUpperCase();
+  document.getElementById('jumbo-score-a').innerText = d.scoreA;
+  document.getElementById('jumbo-score-b').innerText = d.scoreB;
+  document.getElementById('jumbo-clk').innerText = d.timer;
+
+  document.getElementById('obs-team-a').innerText = d.teamA.substring(0, 3).toUpperCase();
+  document.getElementById('obs-team-b').innerText = d.teamB.substring(0, 3).toUpperCase();
+  document.getElementById('obs-score-a').innerText = d.scoreA;
+  document.getElementById('obs-score-b').innerText = d.scoreB;
+  document.getElementById('obs-clk').innerText = d.period + " " + d.timer;
+
+  // Bracket Heading sync
+  document.getElementById('bracket-heading').innerText = "PLAYOFFS MATRIX: " + d.name.toUpperCase() + " (" + d.ruleset + ")";
+  document.getElementById('brk-score-a').innerText = d.scoreA;
+  document.getElementById('brk-score-b').innerText = d.scoreB;
+
+  // Render score buttons
+  renderScoreBtns('score-btns-a', d.btnA, 'a');
+  renderScoreBtns('score-btns-b', d.btnB, 'b');
+}
+
+function renderScoreBtns(containerId, btns, team) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  btns.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = `py-2 font-headline text-xs font-bold rounded ${b.cls}`;
+    btn.innerText = b.text;
+    btn.onclick = () => {
+      if (b.val !== 0) addScore(team, b.val);
+      else alert(b.text + " dicatat ke telemetri!");
+    };
+    c.appendChild(btn);
+  });
+}
+
+function addScore(team, val) {
+  const el = document.getElementById(team === 'a' ? 'team-a-score' : 'team-b-score');
+  let cur = parseInt(el.innerText) || 0;
+  cur = Math.max(0, cur + val);
+  el.innerText = cur;
+  if (team === 'a') {
+    document.getElementById('jumbo-score-a').innerText = cur;
+    document.getElementById('obs-score-a').innerText = cur;
+    document.getElementById('brk-score-a').innerText = cur;
+  } else {
+    document.getElementById('jumbo-score-b').innerText = cur;
+    document.getElementById('obs-score-b').innerText = cur;
+    document.getElementById('brk-score-b').innerText = cur;
+  }
+}
+
+function toggleMainClock() {
+  alert("Stop-Clock Meja Wasit di-toggle!");
+}
+
+function adjustClock(sec) {
+  alert("Penyesuaian waktu: " + (sec > 0 ? "+" : "") + sec + "s");
+}
+
+function setShot(sec) {
+  document.getElementById('shot-timer').innerText = sec;
+}
+
+function buzzerTest() {
+  alert("🚨 KLAKSON WASIT / SHOT CLOCK BUZZER BERBUNYI!");
+}
+
+function setBroadcastMode(mode) {
+  if (mode === 'jumbotron') {
+    document.getElementById('panel-jumbotron').classList.remove('hidden');
+    document.getElementById('panel-obs').classList.add('hidden');
+  } else {
+    document.getElementById('panel-jumbotron').classList.add('hidden');
+    document.getElementById('panel-obs').classList.remove('hidden');
+  }
+}
+
+function filterSports(cat) {
+  const cards = document.querySelectorAll('.sport-card');
+  cards.forEach(card => {
+    if (cat === 'all' || card.dataset.category === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Modal logic
+function openModal() {
+  document.getElementById('modal-project').classList.remove('hidden');
+  document.getElementById('modal-project').classList.add('flex');
+}
+function openModalWithSport(s) {
+  document.getElementById('modal-sport-select').value = s;
+  openModal();
+}
+function closeModal() {
+  document.getElementById('modal-project').classList.add('hidden');
+  document.getElementById('modal-project').classList.remove('flex');
+}
+function submitNewProject() {
+  const chosen = document.getElementById('modal-sport-select').value;
+  activateSport(chosen);
+  closeModal();
+  switchTab('referee');
+}
+
+// Init with Basketball
+activateSport('basketball');
+</script>
+
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

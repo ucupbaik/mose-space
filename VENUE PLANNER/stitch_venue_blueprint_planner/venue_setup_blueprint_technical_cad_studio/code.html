@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RIG-CAD // VENUE OPS v4.2 - Technical Event Blueprint Studio</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Verbatim Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#89ceff",
+            "secondary-fixed": "#6ffbbe",
+            "tertiary-container": "#d88a00",
+            "on-primary-fixed-variant": "#004c6e",
+            "on-tertiary-fixed-variant": "#653e00",
+            "primary-fixed-dim": "#89ceff",
+            "on-error": "#690005",
+            "surface-container-low": "#131b2e",
+            "surface-variant": "#2d3449",
+            "on-surface-variant": "#bec8d2",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#060e20",
+            "on-tertiary-container": "#4a2c00",
+            "on-secondary-container": "#00311f",
+            "surface-container-high": "#222a3d",
+            "inverse-on-surface": "#283044",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-highest": "#2d3449",
+            "tertiary": "#ffb95f",
+            "surface-tint": "#89ceff",
+            "primary-container": "#0ea5e9",
+            "on-surface": "#dae2fd",
+            "surface-container": "#171f33",
+            "tertiary-fixed": "#ffddb8",
+            "on-tertiary-fixed": "#2a1700",
+            "on-primary-fixed": "#001e2f",
+            "error": "#ffb4ab",
+            "inverse-primary": "#006591",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#003751",
+            "inverse-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#ffb95f",
+            "outline-variant": "#3e4850",
+            "on-secondary": "#003824",
+            "on-background": "#dae2fd",
+            "on-tertiary": "#472a00",
+            "surface-dim": "#0b1326",
+            "secondary": "#4edea3",
+            "background": "#0b1326",
+            "primary-fixed": "#c9e6ff",
+            "on-secondary-fixed": "#002113",
+            "secondary-fixed-dim": "#4edea3",
+            "outline": "#88929b",
+            "surface-bright": "#31394d",
+            "secondary-container": "#00a572",
+            "surface": "#0b1326",
+            "on-primary": "#00344d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter-lg": "0.75rem",
+            "margin-sm": "0.5rem",
+            "gutter": "0.5rem",
+            "space-xl": "1rem",
+            "margin": "0.75rem",
+            "space-lg": "0.75rem",
+            "margin-lg": "1rem",
+            "space-md": "0.5rem",
+            "space-xs": "0.125rem",
+            "space-sm": "0.25rem",
+            "gutter-sm": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-sm": ["Geist"],
+            "body-md": ["Geist"],
+            "code": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Geist"]
+          },
+          "fontSize": {
+            "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-lg-mobile": ["20px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-sm": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+            "body-md": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "code": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "400" }],
+            "label-lg": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "body-lg": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* CAD Blueprint precise grid overlay */
+    .cad-major-grid {
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(62, 72, 80, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(62, 72, 80, 0.45) 1px, transparent 1px);
+    }
+    .cad-minor-grid {
+      background-size: 10px 10px;
+      background-image: 
+        linear-gradient(to right, rgba(62, 72, 80, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(62, 72, 80, 0.18) 1px, transparent 1px);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #0b1326;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #3e4850;
+      border-radius: 2px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #89ceff;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 0.2; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .ping-ring {
+      animation: pulse-ring 2.4s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body-md text-body-md select-none overflow-hidden h-screen flex flex-col antialiased">
+<!-- ================================================================= -->
+<!-- 1. TOP TECHNICAL DOCKED NAVIGATION (TopNavBar Anchor from JSON)    -->
+<!-- ================================================================= -->
+<header class="flex justify-between items-center h-9 px-gutter-lg w-full bg-surface-container border-b border-outline-variant z-40 shrink-0">
+<!-- Left: Brand Logo & Context Anchor -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">architecture</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary uppercase">RIG-CAD // VENUE OPS</span>
+<span class="font-label-sm text-label-sm px-1 py-0.5 rounded bg-surface-container-highest text-secondary border border-secondary/30">v4.2 PRO</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Active Project Name -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[14px]">stadium</span>
+<span class="font-code text-code text-on-surface font-medium truncate max-w-[260px]">Grand Arena Hall - Music Festival Stage Setup</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Real-time Calibration & Coordinates Telemetry -->
+<div class="flex items-center gap-3 font-code text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 bg-surface-container-lowest px-1.5 py-0.5 rounded border border-outline-variant/60">
+<span class="text-primary font-bold">SCALE</span> 1:100 (1 Grid = 1.0m)
+        </span>
+<span class="flex items-center gap-1 bg-surface-container-lowest px-1.5 py-0.5 rounded border border-outline-variant/60">
+<span class="text-tertiary">X:</span> <span class="text-on-surface" id="pos-x">18.42m</span>
+<span class="text-tertiary ml-1">Y:</span> <span class="text-on-surface" id="pos-y">-04.15m</span>
+<span class="text-secondary ml-1">Z:</span> <span class="text-on-surface">+10.50m</span>
+</span>
+<span class="flex items-center gap-1 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+          SNAP: 0.5m
+        </span>
+</div>
+</div>
+<!-- Center: CAD Layer / Tooling Links (from TopNavBar Navigation Links) -->
+<nav class="hidden xl:flex items-center gap-4 h-full">
+<button class="text-primary font-bold border-b border-primary h-full flex items-center px-1 font-label-md text-label-md">Layers</button>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface h-full flex items-center px-1 transition-colors duration-150">Snapping</button>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface h-full flex items-center px-1 transition-colors duration-150">Calipers</button>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface h-full flex items-center px-1 transition-colors duration-150">Units: M</button>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface h-full flex items-center px-1 transition-colors duration-150">Load Check</button>
+</nav>
+<!-- Right: Trailing Actions, Icon Triggers & Verification Status -->
+<div class="flex items-center gap-2">
+<!-- Trailing Icon Actions mapped from JSON -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded p-0.5">
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors duration-150" title="Toggle Grid">
+<span class="material-symbols-outlined text-[15px]">grid_4x4</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center text-primary bg-surface-container-highest rounded transition-colors duration-150" title="Calipers Measure">
+<span class="material-symbols-outlined text-[15px]">straighten</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors duration-150" title="Fixture Tune">
+<span class="material-symbols-outlined text-[15px]">tune</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors duration-150" title="Share Crew Blueprint">
+<span class="material-symbols-outlined text-[15px]">share</span>
+</button>
+</div>
+<!-- Load Status Pill -->
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-secondary-container/20 border border-secondary/40 text-secondary font-code text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>LOAD VERIFICATION: PASSED</span>
+</div>
+<!-- Trailing Secondary: Calc Loads -->
+<button class="px-2 py-1 rounded bg-surface-container-high border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-variant active:bg-surface-container-highest transition-colors duration-150">
+        Calc Loads
+      </button>
+<!-- Trailing Primary: Export DWG/PDF -->
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center gap-1 hover:brightness-110 active:brightness-95 transition-all">
+<span class="material-symbols-outlined text-[14px]">file_download</span>
+<span>Export DWG/PDF</span>
+</button>
+</div>
+</header>
+<!-- ================================================================= -->
+<!-- MAIN WORKSPACE: LEFT PALETTE + BLUEPRINT CANVAS + RIGHT INSPECTOR -->
+<!-- ================================================================= -->
+<div class="flex-1 flex overflow-hidden relative">
+<!-- =============================================================== -->
+<!-- 2. LEFT EQUIPMENT STAGING LIBRARY (SideNavBar Anchor from JSON) -->
+<!-- =============================================================== -->
+<aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between shrink-0 z-20">
+<!-- Top Section: Category Header & Filter -->
+<div class="flex flex-col h-full overflow-hidden">
+<div class="p-space-md border-b border-outline-variant bg-surface-container/60">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-wide uppercase">EQUIPMENT LIB</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">78 ITEMS</span>
+</div>
+<div class="text-body-sm text-on-surface-variant font-code mt-0.5">Active: Arena Spec v4.2</div>
+<!-- Search / Quick Category Input -->
+<div class="mt-2 relative">
+<input class="w-full h-6 bg-surface-container-lowest border border-outline-variant rounded px-2 pl-6 font-code text-label-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary" placeholder="Search fixture, truss, d&amp;b..." type="text"/>
+<span class="material-symbols-outlined text-[13px] text-outline absolute left-1.5 top-1.5">search</span>
+</div>
+</div>
+<!-- Scrollable Category List with Equipment Catalog -->
+<div class="flex-1 overflow-y-auto custom-scroll p-space-sm space-y-1">
+<!-- Category 1: Truss & Rigging (ACTIVE Tab from JSON) -->
+<div class="rounded border border-primary/40 bg-surface-container-high/60 overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container-highest text-primary border-l-2 border-primary font-medium cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">precision_manufacturing</span>
+<span class="font-label-md text-label-md">Truss &amp; Rigging</span>
+</div>
+<span class="font-code text-label-sm text-primary font-bold">14</span>
+</div>
+<!-- Sub-items (BIM blocks ready to drag) -->
+<div class="p-1 space-y-0.5 bg-surface-container-lowest/40 font-code text-label-sm">
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab active:cursor-grabbing border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-1.5 truncate">
+<span class="w-2 h-2 rounded-sm bg-primary inline-block"></span>
+<span>Prolyte F34 3.0m</span>
+</div>
+<span class="text-on-surface-variant">18.4kg</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab active:cursor-grabbing border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-1.5 truncate">
+<span class="w-2 h-2 rounded-sm bg-primary/70 inline-block"></span>
+<span>Eurotruss F44 2.5m</span>
+</div>
+<span class="text-on-surface-variant">24.2kg</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab active:cursor-grabbing border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-1.5 truncate">
+<span class="w-2 h-2 rounded-sm bg-primary/40 inline-block"></span>
+<span>Heavy 52x52 Box Truss</span>
+</div>
+<span class="text-on-surface-variant">42.0kg</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-tertiary cursor-grab active:cursor-grabbing border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[12px]">hardware</span>
+<span>CM Lodestar 2T Hoist</span>
+</div>
+<span class="text-on-surface-variant">74.0kg</span>
+</div>
+</div>
+</div>
+<!-- Category 2: Audio Array -->
+<div class="rounded border border-outline-variant/40 bg-surface-container-low overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">speaker</span>
+<span class="font-label-md text-label-md">Audio Array</span>
+</div>
+<span class="font-code text-label-sm text-outline">18</span>
+</div>
+<div class="p-1 space-y-0.5 font-code text-label-sm">
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab">
+<span class="truncate">d&amp;b GSL8 Line Array (x16)</span>
+<span class="text-secondary">80°/120°</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab">
+<span class="truncate">d&amp;b B22-SUB Dual 18"</span>
+<span class="text-secondary">Omni/Cardio</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab">
+<span class="truncate">JBL VTX A12 Delay</span>
+<span class="text-secondary">90°</span>
+</div>
+</div>
+</div>
+<!-- Category 3: Stage Decking -->
+<div class="rounded border border-outline-variant/40 bg-surface-container-low overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">view_quilt</span>
+<span class="font-label-md text-label-md">Stage Decking</span>
+</div>
+<span class="font-code text-label-sm text-outline">12</span>
+</div>
+<div class="p-1 space-y-0.5 font-code text-label-sm">
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab">
+<span>Prolyte Stagedeck 2x1m</span>
+<span class="text-on-surface-variant">750kg/m²</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab">
+<span>Catwalk Module 2.4x1m</span>
+<span class="text-on-surface-variant">+1.80m</span>
+</div>
+<div class="flex items-center justify-between p-1 rounded hover:bg-surface-variant text-on-surface cursor-grab">
+<span>ADA Wheelchair Ramp (1:12)</span>
+<span class="text-on-surface-variant">Slope L:9m</span>
+</div>
+</div>
+</div>
+<!-- Category 4: Lighting Fixtures -->
+<div class="rounded border border-outline-variant/40 bg-surface-container-low">
+<div class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">wb_iridescent</span>
+<span class="font-label-md text-label-md">Lighting Fixtures</span>
+</div>
+<span class="font-code text-label-sm text-outline">24</span>
+</div>
+</div>
+<!-- Category 5: LED Screens -->
+<div class="rounded border border-outline-variant/40 bg-surface-container-low">
+<div class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">tv</span>
+<span class="font-label-md text-label-md">LED Screens</span>
+</div>
+<span class="font-code text-label-sm text-outline">6</span>
+</div>
+</div>
+<!-- Category 6: Cable Runs -->
+<div class="rounded border border-outline-variant/40 bg-surface-container-low">
+<div class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">settings_ethernet</span>
+<span class="font-label-md text-label-md">Cable Runs</span>
+</div>
+<span class="font-code text-label-sm text-outline">8</span>
+</div>
+</div>
+<!-- Category 7: Safety Barriers -->
+<div class="rounded border border-outline-variant/40 bg-surface-container-low">
+<div class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+<span class="font-label-md text-label-md">Safety Barriers</span>
+</div>
+<span class="font-code text-label-sm text-outline">5</span>
+</div>
+</div>
+</div>
+<!-- CTA from JSON: Add Custom Fixture -->
+<div class="p-space-sm border-t border-outline-variant bg-surface-container-low">
+<button class="w-full py-1.5 px-space-md rounded bg-surface-container-high border border-outline hover:border-primary text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Add Custom Fixture</span>
+</button>
+</div>
+<!-- Footer Tabs from JSON: DMX Patch & Rigging Config -->
+<div class="border-t border-outline-variant bg-surface-container-lowest p-1 grid grid-cols-2 gap-1 text-center font-label-sm text-label-sm">
+<button class="flex items-center justify-center gap-1 py-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[13px]">hub</span>
+<span>DMX Patch</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[13px]">tune</span>
+<span>Rigging Config</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- =============================================================== -->
+<!-- 3. CENTRAL BLUEPRINT CANVAS (Architectural 2D Top-Down Vector)   -->
+<!-- =============================================================== -->
+<main class="flex-1 bg-surface-dim relative overflow-hidden flex flex-col justify-between">
+<!-- Architectural Drafting Canvas Workspace -->
+<div class="w-full h-full relative cad-minor-grid cad-major-grid cursor-crosshair overflow-hidden select-none" id="blueprint-canvas">
+<!-- Measurement Calipers & Axis Zero Origin Marker -->
+<div class="absolute left-6 top-6 z-10 flex items-center gap-2 bg-surface-container-lowest/90 px-2.5 py-1 rounded border border-outline-variant text-label-sm font-code backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="text-on-surface-variant">DATUM ORIGIN:</span>
+<span class="text-primary font-bold">GRID (0.00m, 0.00m)</span>
+<span class="text-outline">|</span>
+<span class="text-secondary">ARENA BOUNDARY: 48.0m x 36.0m</span>
+</div>
+<!-- Floating HUD Compass / Orientation Indicator -->
+<div class="absolute right-6 top-6 z-10 bg-surface-container-lowest/90 p-2 rounded border border-outline-variant font-code text-label-sm flex flex-col items-center">
+<div class="text-primary font-bold text-[10px]">NORTH ↑</div>
+<div class="w-6 h-6 rounded-full border border-primary/40 flex items-center justify-center relative mt-0.5">
+<span class="w-0.5 h-3 bg-primary block"></span>
+<span class="w-3 h-0.5 bg-primary/40 absolute"></span>
+</div>
+<div class="text-outline text-[9px] mt-0.5">STAGE REAR</div>
+</div>
+<!-- SVG VECTOR GRAPHICS LAYER FOR VENUE DRAFTING -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="xMidYMid meet" viewbox="0 0 1000 650">
+<defs>
+<!-- Caliper Arrow Markers -->
+<marker id="arrow-start" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="5" refy="5" viewbox="0 0 10 10">
+<path d="M 10 2 L 0 5 L 10 8 z" fill="#89ceff"></path>
+</marker>
+<marker id="arrow-end" markerheight="6" markerwidth="6" orient="auto" refx="5" refy="5" viewbox="0 0 10 10">
+<path d="M 0 2 L 10 5 L 0 8 z" fill="#89ceff"></path>
+</marker>
+<marker id="arrow-amber" markerheight="6" markerwidth="6" orient="auto" refx="5" refy="5" viewbox="0 0 10 10">
+<path d="M 0 2 L 10 5 L 0 8 z" fill="#ffb95f"></path>
+</marker>
+<!-- Audio Coverage Gradient Arc -->
+<radialgradient cx="50%" cy="0%" id="audio-dispersion" r="90%">
+<stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35"></stop>
+<stop offset="60%" stop-color="#89ceff" stop-opacity="0.12"></stop>
+<stop offset="100%" stop-color="#89ceff" stop-opacity="0.0"></stop>
+</radialgradient>
+<!-- Subwoofer Cardio Beam Pattern -->
+<radialgradient cx="50%" cy="0%" id="sub-cardio" r="100%">
+<stop offset="0%" stop-color="#ffb95f" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#ffb95f" stop-opacity="0.0"></stop>
+</radialgradient>
+<!-- Hazard Caution Strip Pattern -->
+<pattern height="20" id="caution-hatch" patterntransform="rotate(45 0 0)" patternunits="userSpaceOnUse" width="20">
+<line stroke="#f59e0b" stroke-opacity="0.35" stroke-width="6" x1="0" x2="0" y1="0" y2="20"></line>
+</pattern>
+</defs>
+<!-- 1. VENUE ARENA PERIMETER WALLS -->
+<rect fill="none" height="580" stroke="#3e4850" stroke-dasharray="8 4" stroke-width="2" width="900" x="50" y="30"></rect>
+<text fill="#88929b" font-family="JetBrains Mono" font-size="10" x="65" y="48">VENUE HALL ENCLOSURE // PERIMETER ACOUSTIC SHELL</text>
+<!-- 2. EMERGENCY EVACUATION SAFETY CORRIDORS -->
+<rect fill="url(#caution-hatch)" height="576" stroke="#d88a00" stroke-width="1" width="55" x="52" y="32"></rect>
+<text fill="#ffddb8" font-family="JetBrains Mono" font-size="9" transform="rotate(-90 60 310)" x="60" y="310">EMERGENCY FIRE EXIT CORRIDOR // 3.50m CLEAR</text>
+<rect fill="url(#caution-hatch)" height="576" stroke="#d88a00" stroke-width="1" width="55" x="893" y="32"></rect>
+<text fill="#ffddb8" font-family="JetBrains Mono" font-size="9" transform="rotate(90 930 330)" x="930" y="330">EMERGENCY FIRE EXIT CORRIDOR // 3.50m CLEAR</text>
+<!-- 3. MAIN STAGE CONSTRUCTION (18.0m x 12.0m, +1.80m Height) -->
+<!-- Main Deck Outline -->
+<g id="main-stage-group">
+<rect fill="#171f33" height="220" stroke="#89ceff" stroke-width="1.8" width="420" x="290" y="80"></rect>
+<!-- Inner deck grid subdivisions (2x1m Prolyte decks) -->
+<line stroke="#2d3449" stroke-dasharray="2 2" stroke-width="0.8" x1="290" x2="710" y1="135" y2="135"></line>
+<line stroke="#2d3449" stroke-dasharray="2 2" stroke-width="0.8" x1="290" x2="710" y1="190" y2="190"></line>
+<line stroke="#2d3449" stroke-dasharray="2 2" stroke-width="0.8" x1="290" x2="710" y1="245" y2="245"></line>
+<line stroke="#2d3449" stroke-dasharray="2 2" stroke-width="0.8" x1="430" x2="430" y1="80" y2="300"></line>
+<line stroke="#2d3449" stroke-dasharray="2 2" stroke-width="0.8" x1="570" x2="570" y1="80" y2="300"></line>
+<!-- Main Stage Center Label -->
+<text fill="#dae2fd" font-family="Space Grotesk" font-size="14" font-weight="700" text-anchor="middle" x="500" y="180">MAIN PERFORMANCE STAGE</text>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="500" y="196">18.00m x 12.00m | ELEVATION +1.80m A.F.F.L.</text>
+<!-- Catwalk Runway (8.0m x 2.4m extending into crowd) -->
+<rect fill="#131b2e" height="150" stroke="#89ceff" stroke-width="1.5" width="70" x="465" y="300"></rect>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="9" text-anchor="middle" transform="rotate(-90 500 375)" x="500" y="375">RUNWAY CATWALK 8.0m x 2.4m</text>
+</g>
+<!-- 4. MAIN UPSTAGE LED BACKDROP WALL (16.00m x 6.00m, 2840kg) -->
+<rect fill="#003751" height="14" stroke="#0ea5e9" stroke-width="1.5" width="380" x="310" y="86"></rect>
+<circle cx="500" cy="93" fill="#6ffbbe" r="3"></circle>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="500" y="74">MAIN UPSTAGE LED BACKDROP (16.0m x 6.0m) // LOAD: 2,840 kg</text>
+<!-- 5. RIGGING TRUSS GRID VECTOR (Cyan hairline technical drawing) -->
+<!-- Mothergrid & Sub-hangs -->
+<rect fill="none" height="270" opacity="0.6" stroke="#89ceff" stroke-dasharray="4 2" stroke-width="1" width="500" x="250" y="60"></rect>
+<!-- Downstage Lighting Truss Bar -->
+<line stroke="#89ceff" stroke-width="3" x1="260" x2="740" y1="290" y2="290"></line>
+<!-- Midstage Truss -->
+<line stroke="#89ceff" stroke-width="2.5" x1="280" x2="720" y1="190" y2="190"></line>
+<!-- Upstage Lighting Truss -->
+<line stroke="#89ceff" stroke-width="2.5" x1="280" x2="720" y1="105" y2="105"></line>
+<!-- Lighting Fixtures Plotted with DMX Universe / Channel Markers -->
+<!-- Downstage Sharpy Moving Heads -->
+<g id="lighting-fixtures">
+<!-- Left cluster -->
+<rect fill="#0b1326" height="12" stroke="#4edea3" stroke-width="1" width="12" x="280" y="284"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="286" y="278">U1:01</text>
+<rect fill="#0b1326" height="12" stroke="#4edea3" stroke-width="1" width="12" x="330" y="284"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="336" y="278">U1:17</text>
+<rect fill="#0b1326" height="12" stroke="#4edea3" stroke-width="1" width="12" x="380" y="284"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="386" y="278">U1:33</text>
+<!-- Right cluster -->
+<rect fill="#0b1326" height="12" stroke="#4edea3" stroke-width="1" width="12" x="620" y="284"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="626" y="278">U1:49</text>
+<rect fill="#0b1326" height="12" stroke="#4edea3" stroke-width="1" width="12" x="670" y="284"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="676" y="278">U1:65</text>
+<rect fill="#0b1326" height="12" stroke="#4edea3" stroke-width="1" width="12" x="710" y="284"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="716" y="278">U1:81</text>
+</g>
+<!-- 6. HOIST RIGGING HANGING POINTS (Crosshairs with load capacity values) -->
+<!-- Point H-01 -->
+<g transform="translate(260, 70)">
+<circle cx="0" cy="0" fill="#060e20" r="7" stroke="#89ceff" stroke-width="1.2"></circle>
+<line stroke="#89ceff" stroke-width="1" x1="-10" x2="10" y1="0" y2="0"></line>
+<line stroke="#89ceff" stroke-width="1" x1="0" x2="0" y1="-10" y2="10"></line>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" font-weight="700" x="12" y="-3">H-01 [920kg / 2T]</text>
+</g>
+<!-- Point H-02 -->
+<g transform="translate(740, 70)">
+<circle cx="0" cy="0" fill="#060e20" r="7" stroke="#89ceff" stroke-width="1.2"></circle>
+<line stroke="#89ceff" stroke-width="1" x1="-10" x2="10" y1="0" y2="0"></line>
+<line stroke="#89ceff" stroke-width="1" x1="0" x2="0" y1="-10" y2="10"></line>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" font-weight="700" x="-95" y="-3">H-02 [940kg / 2T]</text>
+</g>
+<!-- Point H-03 (Downstage Rig) -->
+<g transform="translate(260, 290)">
+<circle cx="0" cy="0" fill="#060e20" r="7" stroke="#89ceff" stroke-width="1.2"></circle>
+<line stroke="#89ceff" stroke-width="1" x1="-10" x2="10" y1="0" y2="0"></line>
+<line stroke="#89ceff" stroke-width="1" x1="0" x2="0" y1="-10" y2="10"></line>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" font-weight="700" x="12" y="-4">H-03 [880kg / 2T]</text>
+</g>
+<!-- Point H-04 (SELECTED OBJECT - Main Audio Left Array Hang) -->
+<g class="cursor-pointer" transform="translate(210, 240)">
+<!-- Pulsing selection aura -->
+<circle class="ping-ring" cx="0" cy="0" fill="none" r="14" stroke="#0ea5e9" stroke-width="1.5"></circle>
+<circle cx="0" cy="0" fill="#0ea5e9" fill-opacity="0.2" r="9" stroke="#0ea5e9" stroke-width="2"></circle>
+<line stroke="#0ea5e9" stroke-width="1.5" x1="-13" x2="13" y1="0" y2="0"></line>
+<line stroke="#0ea5e9" stroke-width="1.5" x1="0" x2="0" y1="-13" y2="13"></line>
+<!-- High-contrast badge tag -->
+<rect fill="#060e20" height="24" rx="2" stroke="#0ea5e9" stroke-width="1" width="100" x="-95" y="10"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle" x="-45" y="22">POINT H-04 [SELECTED]</text>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="-45" y="31">1,480kg (74% CAP)</text>
+</g>
+<!-- Point H-05 (Audio Right Hang) -->
+<g transform="translate(790, 240)">
+<circle cx="0" cy="0" fill="#060e20" r="7" stroke="#89ceff" stroke-width="1.2"></circle>
+<line stroke="#89ceff" stroke-width="1" x1="-10" x2="10" y1="0" y2="0"></line>
+<line stroke="#89ceff" stroke-width="1" x1="0" x2="0" y1="-10" y2="10"></line>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" font-weight="700" x="12" y="3">H-05 [1,480kg / 2T]</text>
+</g>
+<!-- 7. AUDIO COVERAGE DISPERSION CONES (d&b GSL8 Arrays) -->
+<!-- Left Main Hang Array Dispersion Cone Arc -->
+<path d="M 210 240 L 70 540 A 380 380 0 0 0 380 570 Z" fill="url(#audio-dispersion)" opacity="0.85" stroke="#0ea5e9" stroke-dasharray="3 3" stroke-width="1"></path>
+<!-- Right Main Hang Array Dispersion Cone Arc -->
+<path d="M 790 240 L 620 570 A 380 380 0 0 0 930 540 Z" fill="url(#audio-dispersion)" opacity="0.85" stroke="#0ea5e9" stroke-dasharray="3 3" stroke-width="1"></path>
+<!-- Line Array Speaker Box Graphic -->
+<rect fill="#00311f" height="35" rx="1" stroke="#4edea3" stroke-width="1.5" width="20" x="200" y="230"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="210" y="278">d&amp;b GSL (L)</text>
+<rect fill="#00311f" height="35" rx="1" stroke="#4edea3" stroke-width="1.5" width="20" x="780" y="230"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="790" y="278">d&amp;b GSL (R)</text>
+<!-- 8. SUBWOOFER SUB-ARC ARRAY (12x Dual-18" spaced center-to-center) -->
+<g id="sub-arc-array">
+<!-- 12 subs distributed along front stage perimeter -->
+<path d="M 310 320 Q 500 340 690 320" fill="none" stroke="#ffb95f" stroke-dasharray="2 2" stroke-width="1"></path>
+<!-- Subwoofer enclosures -->
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="310" y="306"></rect>
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="345" y="308"></rect>
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="380" y="310"></rect>
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="415" y="312"></rect>
+<!-- Center Catwalk split -->
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="565" y="312"></rect>
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="600" y="310"></rect>
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="635" y="308"></rect>
+<rect fill="#2a1700" height="12" stroke="#ffb95f" stroke-width="1" width="22" x="670" y="306"></rect>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="500" y="338">12x SUB ARC ARRAY (1.25m C-C DELAY GRADIENT)</text>
+</g>
+<!-- 9. AUDIENCE MOJO CRUSH BARRIERS (Mojo Pit) -->
+<!-- 2.50m buffer clearance from edge of stage -->
+<path d="M 270 350 L 445 350 L 445 470 L 555 470 L 555 350 L 730 350" fill="none" stroke="#6ffbbe" stroke-linecap="round" stroke-width="2"></path>
+<text fill="#6ffbbe" font-family="JetBrains Mono" font-size="8" x="350" y="365">MOJO PIT AUDIENCE SAFETY BARRIER // 2.50m BUFFER</text>
+<!-- 10. FOH CONTROL BOOTH (Front of House Audio / Lighting / Video Console) -->
+<!-- 28.50m from stage center -->
+<g id="foh-control" transform="translate(420, 520)">
+<rect fill="#131b2e" height="70" rx="2" stroke="#89ceff" stroke-width="1.5" width="160" x="0" y="0"></rect>
+<line stroke="#2d3449" stroke-width="1" x1="0" x2="160" y1="20" y2="20"></line>
+<text fill="#dae2fd" font-family="Space Grotesk" font-size="10" font-weight="600" text-anchor="middle" x="80" y="14">FOH PRODUCTION CONTROL</text>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="80" y="36">DiGiCo Quantum 338 | MA3 Full-Size</text>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="80" y="48">Dist to Stage: 28.50m (Reference Axis)</text>
+<!-- Sound Pressure Measurement Mic Point -->
+<circle cx="80" cy="62" fill="#ffb95f" r="3"></circle>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="6" text-anchor="middle" x="80" y="65">SPL MIC</text>
+</g>
+<!-- 11. CABLE BRIDGE / SNAKE TRENCH (32.00m run from FOH to Stage Right Dimmer City) -->
+<path d="M 580 550 L 780 550 L 780 200 L 725 200" fill="none" stroke="#d88a00" stroke-dasharray="6 3" stroke-width="2.5"></path>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="8" transform="rotate(90 790 390)" x="790" y="390">32.00m HEAVY CABLE BRIDGE (SOCAPEX + CAT6A + DANTE FIBER)</text>
+<!-- Stage Right Dimmer City / Power Distro Station -->
+<rect fill="#2a1700" height="30" stroke="#ffddb8" stroke-width="1" width="22" x="715" y="180"></rect>
+<text fill="#ffddb8" font-family="JetBrains Mono" font-size="8" x="705" y="174">DIMMER CITY</text>
+<!-- 12. ARCHITECTURAL CALIPER DIMENSION LINES (Double-ended arrows with exact metric text) -->
+<!-- Caliper 1: Stage to FOH Distance -->
+<g>
+<line marker-end="url(#arrow-end)" marker-start="url(#arrow-start)" stroke="#89ceff" stroke-width="1.2" x1="500" x2="500" y1="305" y2="515"></line>
+<!-- Dimension Tag Floating Pill -->
+<rect fill="#060e20" height="18" rx="2" stroke="#89ceff" stroke-width="1" width="160" x="420" y="485"></rect>
+<text fill="#f8fafc" font-family="JetBrains Mono" font-size="9" font-weight="500" text-anchor="middle" x="500" y="497">Stage to FOH: 28.50 m</text>
+</g>
+<!-- Caliper 2: Main Stage Width & Left/Right Wall Clearances -->
+<g>
+<line marker-end="url(#arrow-end)" marker-start="url(#arrow-start)" stroke="#89ceff" stroke-width="1.2" x1="290" x2="710" y1="52" y2="52"></line>
+<rect fill="#060e20" height="18" rx="2" stroke="#89ceff" stroke-width="1" width="160" x="420" y="42"></rect>
+<text fill="#f8fafc" font-family="JetBrains Mono" font-size="9" font-weight="500" text-anchor="middle" x="500" y="54">Stage Width: 18.00 m</text>
+</g>
+<!-- Left Venue Wall Clearance -->
+<g>
+<line marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)" stroke="#ffb95f" stroke-width="1" x1="107" x2="290" y1="120" y2="120"></line>
+<rect fill="#060e20" height="16" rx="2" stroke="#ffb95f" stroke-width="0.8" width="118" x="140" y="111"></rect>
+<text fill="#ffddb8" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="199" y="122">Wall Clear: 4.50 m</text>
+</g>
+<!-- Line Array Hang Distance from Center (±9.20m) -->
+<g>
+<line marker-end="url(#arrow-end)" stroke="#89ceff" stroke-dasharray="2 2" stroke-width="1" x1="500" x2="210" y1="230" y2="230"></line>
+<line marker-end="url(#arrow-end)" stroke="#89ceff" stroke-dasharray="2 2" stroke-width="1" x1="500" x2="790" y1="230" y2="230"></line>
+<rect fill="#060e20" height="16" rx="2" stroke="#89ceff" stroke-width="0.8" width="140" x="430" y="221"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="500" y="232">Audio Span: ±9.20 m (Trim 9.50m)</text>
+</g>
+<!-- Stage Wedge Monitors plotted with angles -->
+<g transform="translate(430, 285) rotate(-25)">
+<polygon fill="#131b2e" points="0,0 12,0 10,8 2,8" stroke="#4edea3" stroke-width="1"></polygon>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="6" x="5" y="-3">W1 35°</text>
+</g>
+<g transform="translate(570, 285) rotate(25)">
+<polygon fill="#131b2e" points="0,0 12,0 10,8 2,8" stroke="#4edea3" stroke-width="1"></polygon>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="6" x="5" y="-3">W2 35°</text>
+</g>
+</svg>
+<!-- Dynamic Hover Caliper HUD Pill (Follows cursor simulation) -->
+<div class="absolute bottom-4 left-4 bg-surface-container-lowest/90 px-3 py-1.5 rounded border border-outline-variant font-code text-label-sm text-on-surface-variant flex items-center gap-3 backdrop-blur-md">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">navigation</span>
+<span>VECTOR CAD VIEW: 2D OVERHEAD</span>
+</span>
+<span class="text-outline">|</span>
+<span>CURSOR ELEVATION: <span class="text-primary font-bold">Z: +0.00m (FLOOR)</span></span>
+<span class="text-outline">|</span>
+<span class="text-secondary">RIG TRIM: 11.20m CEILING CLEAR</span>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- 5. BOTTOM TECHNICAL SEQUENCER & QUICK SWITCHES                -->
+<!-- ============================================================= -->
+<footer class="h-10 bg-surface-container-low border-t border-outline-variant flex items-center justify-between px-gutter-lg z-30 shrink-0">
+<!-- View Mode Switcher -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-0.5 rounded border border-outline-variant">
+<button class="px-2.5 py-1 rounded bg-surface-container-highest text-primary font-label-md text-label-md font-medium border border-primary/30 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">floor</span>
+<span>Top CAD Plan</span>
+</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md hover:text-on-surface flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]">view_in_ar</span>
+<span>Rigging Section Cut (Elevation Z)</span>
+</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md hover:text-on-surface flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]">graphic_eq</span>
+<span>Audio SPL Dispersion</span>
+</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md hover:text-on-surface flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]">cable</span>
+<span>Cable Route &amp; Power Map</span>
+</button>
+</div>
+<!-- Quick Drafting Caliper & Protractor Utility Buttons -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1">
+<button class="h-7 px-2 bg-surface-container border border-outline-variant hover:border-primary text-on-surface rounded font-code text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">square_foot</span>
+<span>Caliper Tape</span>
+</button>
+<button class="h-7 px-2 bg-surface-container border border-outline-variant hover:border-primary text-on-surface rounded font-code text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">architecture</span>
+<span>Laser Protractor</span>
+</button>
+<button class="h-7 px-2 bg-surface-container border border-secondary/40 text-secondary rounded font-code text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Clearance Highlight: ON</span>
+</button>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Print Scale Legend -->
+<div class="flex items-center gap-1 font-code text-label-sm text-outline">
+<span>GRID: 1m²</span>
+<div class="w-12 h-1.5 bg-outline-variant relative flex">
+<span class="w-1/2 h-full bg-primary block"></span>
+<span class="w-1/2 h-full bg-surface-bright block"></span>
+</div>
+<span>5.0m</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- =============================================================== -->
+<!-- 4. RIGHT TECHNICAL INSPECTOR & TELEMETRY PANEL (Docked 320px)   -->
+<!-- =============================================================== -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant flex flex-col justify-between shrink-0 z-20 overflow-y-auto custom-scroll">
+<!-- Top Inspector Header -->
+<div>
+<div class="p-space-md border-b border-outline-variant bg-surface-container/80 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">info</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface uppercase">BIM INSPECTOR</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-container/20 text-secondary border border-secondary/30">RIG POINT LIVE</span>
+</div>
+<!-- 1. SELECTED OBJECT CARD: Rigging Point H-04 -->
+<div class="p-space-md border-b border-outline-variant bg-surface-container-high/40">
+<div class="flex items-start justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary">Rigging Point H-04</div>
+<div class="font-code text-label-sm text-on-surface-variant mt-0.5">Main Audio Left Hang (d&amp;b GSL)</div>
+</div>
+<span class="font-code text-label-sm px-2 py-0.5 rounded bg-primary/20 text-primary border border-primary/40">HOIST #04</span>
+</div>
+<!-- Micro Parameter Inputs (X, Y, Z coordinates from Design System) -->
+<div class="grid grid-cols-3 gap-1.5 mt-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-1">
+<div class="font-code text-[9px] text-tertiary uppercase flex justify-between">
+<span>AXIS X</span>
+<span class="text-outline">STAGE L</span>
+</div>
+<div class="font-code text-label-md text-on-surface font-semibold">-09.200 m</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-1">
+<div class="font-code text-[9px] text-tertiary uppercase flex justify-between">
+<span>AXIS Y</span>
+<span class="text-outline">PLN</span>
+</div>
+<div class="font-code text-label-md text-on-surface font-semibold">+03.450 m</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-1">
+<div class="font-code text-[9px] text-secondary uppercase flex justify-between">
+<span>AXIS Z</span>
+<span class="text-secondary">TRIM</span>
+</div>
+<div class="font-code text-label-md text-secondary font-semibold">+11.200 m</div>
+</div>
+</div>
+</div>
+<!-- 2. STRUCTURAL & SAFETY TELEMETRY -->
+<div class="p-space-md border-b border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold">Load &amp; Tension Telemetry</span>
+<span class="font-code text-label-sm text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> SAFE
+            </span>
+</div>
+<!-- Capacity Bar Gauge -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-2">
+<div class="flex justify-between font-code text-label-sm mb-1">
+<span class="text-on-surface-variant">Point Load / WLL Limit</span>
+<span class="text-primary font-bold">1,480 kg <span class="text-on-surface-variant font-normal">/ 2,000 kg</span></span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full rounded-full transition-all duration-300" style="width: 74%"></div>
+</div>
+<div class="flex justify-between font-code text-[10px] mt-1 text-on-surface-variant">
+<span>Factor of Safety: <strong>5:1 (Eurocode)</strong></span>
+<span class="text-primary font-semibold">74% CAPACITY</span>
+</div>
+</div>
+<!-- Technical Specs Key-Value Table -->
+<div class="space-y-1 font-code text-label-sm bg-surface-container-lowest/50 p-2 rounded border border-outline-variant/60">
+<div class="flex justify-between py-0.5 border-b border-outline-variant/30">
+<span class="text-outline">Hoist Specification:</span>
+<span class="text-on-surface font-medium">CM Lodestar Model RR (2-Ton)</span>
+</div>
+<div class="flex justify-between py-0.5 border-b border-outline-variant/30">
+<span class="text-outline">Bridle Rigging:</span>
+<span class="text-on-surface font-medium">2x 16mm Steel Wire Rope (60°)</span>
+</div>
+<div class="flex justify-between py-0.5 border-b border-outline-variant/30">
+<span class="text-outline">Vertical Trim Clearance:</span>
+<span class="text-on-surface font-medium">11.20 m A.F.F.L.</span>
+</div>
+<div class="flex justify-between py-0.5">
+<span class="text-outline">Speaker Low Point:</span>
+<span class="text-secondary font-medium">4.80 m (Headroom Clear)</span>
+</div>
+</div>
+</div>
+<!-- 3. ELECTRICAL & PHASE DISTRIBUTION TELEMETRY -->
+<div class="p-space-md border-b border-outline-variant space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold">Stage Power Distribution</span>
+<span class="font-code text-label-sm text-tertiary">250 kVA TWIN FEED</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-2 space-y-2">
+<div class="flex justify-between font-code text-label-sm">
+<span class="text-outline">Total Venue AV Draw:</span>
+<span class="text-tertiary font-bold text-[13px]">142.4 kW</span>
+</div>
+<!-- 3-Phase Amperage Readout -->
+<div class="grid grid-cols-3 gap-1 font-code text-center">
+<div class="bg-surface-container-high/60 p-1 rounded border border-outline-variant/40">
+<div class="text-[9px] text-outline">PHASE L1</div>
+<div class="text-primary font-bold text-label-sm">215 A</div>
+</div>
+<div class="bg-surface-container-high/60 p-1 rounded border border-outline-variant/40">
+<div class="text-[9px] text-outline">PHASE L2</div>
+<div class="text-primary font-bold text-label-sm">208 A</div>
+</div>
+<div class="bg-surface-container-high/60 p-1 rounded border border-outline-variant/40">
+<div class="text-[9px] text-outline">PHASE L3</div>
+<div class="text-primary font-bold text-label-sm">212 A</div>
+</div>
+</div>
+<div class="flex justify-between items-center font-code text-[10px] text-secondary pt-0.5">
+<span>Balance Status: <strong>96% Equalized</strong></span>
+<span class="text-outline">Freq: 50.02 Hz</span>
+</div>
+</div>
+</div>
+<!-- 4. PRE-FLIGHT VENUE CREW CHECKLIST -->
+<div class="p-space-md space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold">Pre-Flight Safety Checklist</span>
+<span class="font-code text-[10px] text-primary">2 / 4 VERIFIED</span>
+</div>
+<div class="space-y-1.5 font-code text-label-sm">
+<!-- Item 1: Checked -->
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-lowest border border-outline-variant/50 cursor-pointer">
+<input checked="" class="w-3 h-3 text-primary bg-surface-container-lowest border-outline rounded focus:ring-0" type="checkbox"/>
+<span class="text-on-surface line-through opacity-80">Truss bolt torque check (85 Nm)</span>
+</label>
+<!-- Item 2: Checked -->
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-lowest border border-outline-variant/50 cursor-pointer">
+<input checked="" class="w-3 h-3 text-primary bg-surface-container-lowest border-outline rounded focus:ring-0" type="checkbox"/>
+<span class="text-on-surface line-through opacity-80">Secondary safety bonds on overheads</span>
+</label>
+<!-- Item 3: In Progress -->
+<label class="flex items-center gap-2 p-1.5 rounded bg-tertiary-container/10 border border-tertiary/40 cursor-pointer">
+<input class="w-3 h-3 text-tertiary bg-surface-container-lowest border-tertiary rounded focus:ring-0" type="checkbox"/>
+<span class="text-tertiary font-medium">FOH audio time-alignment laser sync</span>
+<span class="ml-auto text-[9px] px-1 bg-tertiary/20 text-tertiary rounded">ACTIVE</span>
+</label>
+<!-- Item 4: Pending -->
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-lowest border border-outline-variant/50 cursor-pointer">
+<input class="w-3 h-3 text-primary bg-surface-container-lowest border-outline rounded focus:ring-0" type="checkbox"/>
+<span class="text-on-surface-variant">Fire marshal aisle &amp; egress signoff</span>
+<span class="ml-auto text-[9px] px-1 bg-outline-variant/40 text-outline rounded">QUEUED</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Right Footer: Quick Sign-off Action -->
+<div class="p-space-sm border-t border-outline-variant bg-surface-container-lowest">
+<button class="w-full py-2 px-space-md rounded bg-surface-container-high border border-outline-variant hover:border-secondary text-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Sign Off Structural Loads</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- Micro-interaction Script for Coordinate Readout & Interactivity -->
+<script>
+    // Update live coordinate readouts on mouse move over the canvas
+    const canvas = document.getElementById('blueprint-canvas');
+    const posX = document.getElementById('pos-x');
+    const posY = document.getElementById('pos-y');
+
+    if (canvas && posX && posY) {
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        // Normalized metric calculation mapping 1000px to 48.0m
+        const normX = ((e.clientX - rect.left) / rect.width) * 48.0 - 24.0;
+        const normY = ((e.clientY - rect.top) / rect.height) * 36.0 - 18.0;
+        posX.textContent = (normX >= 0 ? '+' : '') + normX.toFixed(2) + 'm';
+        posY.textContent = (normY >= 0 ? '+' : '') + normY.toFixed(2) + 'm';
+      });
+    }
+  </script>
+</body></html>

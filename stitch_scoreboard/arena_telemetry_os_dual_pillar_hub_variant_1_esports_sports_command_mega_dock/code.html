@@ -1,0 +1,979 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS | Dual-Pillar Command &amp; Esports Pro League</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        surface: "#10141a",
+        "surface-lowest": "#0a0e14",
+        "surface-card": "#181c22",
+        "surface-hover": "#262a31",
+        "surface-bright": "#31353c",
+        cyan: { 400: "#00f2fe", 300: "#38f9d7" },
+        neonGreen: "#0affa1",
+        neonPurple: "#a855f7",
+        neonAmber: "#fbbf24",
+        neonCrimson: "#ff4655"
+      },
+      fontFamily: {
+        headline: ["Space Grotesk", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+        telemetry: ["JetBrains Mono", "monospace"]
+      }
+    }
+  }
+};
+</script>
+<style>
+.glow-cyan { box-shadow: 0 0 20px rgba(0, 242, 254, 0.25); }
+.glow-purple { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+.glow-crimson { box-shadow: 0 0 25px rgba(255, 70, 85, 0.35); }
+.glow-amber { box-shadow: 0 0 20px rgba(251, 191, 36, 0.25); }
+.sport-card:hover { transform: translateY(-3px); border-color: #00f2fe; box-shadow: 0 10px 25px -5px rgba(0,242,254,0.3); }
+.esport-card:hover { transform: translateY(-3px); border-color: #a855f7; box-shadow: 0 10px 25px -5px rgba(168,85,247,0.35); }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.pulse-dot { animation: pulseDot 1.5s infinite; }
+</style>
+</head>
+<body class="bg-[#10141a] text-[#dfe2eb] font-body min-h-screen flex flex-col selection:bg-cyan-400 selection:text-black">
+<!-- HEADER TOPBAR -->
+<header class="w-full h-16 px-6 bg-[#0a0e14] border-b border-[#3a494b] flex items-center justify-between sticky top-0 z-40">
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-3 cursor-pointer" onclick="setPillar('esports')">
+<div class="w-9 h-9 rounded bg-[#181c22] border border-cyan-400 flex items-center justify-center text-cyan-400 font-bold glow-cyan">
+<span class="material-symbols-outlined text-xl">hub</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-white text-lg tracking-wider">ARENA TELEMETRY OS</span>
+<span class="px-1.5 py-0.5 text-[9px] font-telemetry bg-purple-500/20 text-purple-300 rounded border border-purple-500/40">DUAL-PILLAR COMMAND</span>
+</div>
+<div class="text-[10px] font-telemetry text-[#849495] flex items-center gap-2">
+<span>BROADCAST DISPATCHER</span>
+<span class="text-cyan-400">● WS: 0.4ms</span>
+<span class="text-[#0affa1]">OBS NDI SYNC</span>
+</div>
+</div>
+</div>
+</div>
+<!-- NAVIGATION TABS -->
+<nav class="hidden xl:flex items-center h-full gap-1">
+<button class="px-4 h-full border-b-2 border-cyan-400 text-white font-headline text-xs font-bold flex items-center gap-2" id="tab-btn-hub" onclick="switchNavTab('hub')">
+<span class="material-symbols-outlined text-sm">dashboard</span>
+<span>Command Matrix</span>
+</button>
+<button class="px-4 h-full border-b-2 border-transparent text-[#b9cacb] hover:text-white font-headline text-xs font-bold flex items-center gap-2" id="tab-btn-referee" onclick="switchNavTab('referee')">
+<span class="material-symbols-outlined text-sm">sports_score</span>
+<span>Meja Wasit &amp; Timer</span>
+</button>
+<button class="px-4 h-full border-b-2 border-transparent text-[#b9cacb] hover:text-white font-headline text-xs font-bold flex items-center gap-2" id="tab-btn-bracket" onclick="switchNavTab('bracket')">
+<span class="material-symbols-outlined text-sm">account_tree</span>
+<span>Bagan (Double Elim)</span>
+</button>
+<button class="px-4 h-full border-b-2 border-transparent text-[#b9cacb] hover:text-white font-headline text-xs font-bold flex items-center gap-2" id="tab-btn-broadcast" onclick="switchNavTab('broadcast')">
+<span class="material-symbols-outlined text-sm">sensors</span>
+<span>Jumbotron &amp; OBS HUD</span>
+</button>
+</nav>
+<!-- ACTIONS -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center bg-[#181c22] border border-[#3a494b] px-3 py-1.5 rounded text-xs font-telemetry gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+<span class="text-[#849495]">Telemetry Bus:</span>
+<span class="text-white font-bold">120 FPS LOCK</span>
+</div>
+<button class="px-4 py-2 bg-gradient-to-r from-cyan-400 to-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded flex items-center gap-1.5 shadow-[0_0_15px_rgba(0,242,254,0.35)] hover:brightness-110 active:scale-95 transition-all" onclick="openModal()">
+<span class="material-symbols-outlined text-base">add_circle</span>
+<span>Buat Projek Turnamen</span>
+</button>
+</div>
+</header>
+<!-- ========================================== -->
+<!-- 1. DUAL-PILLAR COMMAND BAR & MEGA DOCK     -->
+<!-- ========================================== -->
+<section class="bg-[#0e1218] border-b border-[#3a494b] sticky top-16 z-30 shadow-xl backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 py-3">
+<!-- LEVEL 1: TWO CO-EQUAL PILLARS -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<!-- PILLAR A: ARENA SPORTS (TRADISIONAL) -->
+<div class="cursor-pointer p-3 rounded-lg border-2 border-transparent bg-[#181c22]/70 hover:bg-[#181c22] hover:border-cyan-400/50 transition-all flex items-center justify-between group" id="pillar-sports" onclick="setPillar('sports')">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-[#262a31] group-hover:bg-cyan-400/20 text-[#b9cacb] group-hover:text-cyan-300 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-2xl">stadium</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline font-bold text-sm text-white group-hover:text-cyan-300">Arena Sports (Olahraga Tradisional)</h2>
+<span class="text-[10px] font-telemetry px-1.5 py-0.2 bg-[#262a31] text-[#849495] rounded">9 Cabor</span>
+</div>
+<p class="text-xs text-[#849495] mt-0.5">Basket, Sepak Bola, Badminton, Voli, Tenis, Bela Diri, Takraw, Futsal</p>
+</div>
+</div>
+<div class="text-right pl-3 border-l border-[#3a494b]/60">
+<div class="flex items-center gap-1.5 justify-end">
+<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+<span class="font-telemetry text-xs font-bold text-white">8 Courts Live</span>
+</div>
+<span class="text-[10px] font-telemetry text-cyan-300/80">Switch to Sports Arena ➔</span>
+</div>
+</div>
+<!-- PILLAR B: ESPORTS PRO LEAGUE (ACTIVE) -->
+<div class="cursor-pointer p-3 rounded-lg border-2 border-purple-500 bg-purple-950/20 glow-purple transition-all flex items-center justify-between group" id="pillar-esports" onclick="setPillar('esports')">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">sports_esports</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline font-bold text-sm text-white group-hover:text-purple-300">Esports Pro League</h2>
+<span class="text-[10px] font-telemetry px-2 py-0.5 bg-purple-500/30 text-purple-300 rounded font-bold border border-purple-500/40">AKTIF</span>
+</div>
+<p class="text-xs text-[#b9cacb] mt-0.5">Valorant, MLBB, Dota 2, CS2, PUBG Mobile, Rocket League</p>
+</div>
+</div>
+<div class="text-right pl-3 border-l border-purple-500/40">
+<div class="flex items-center gap-1.5 justify-end">
+<span class="w-2 h-2 rounded-full bg-purple-400 pulse-dot"></span>
+<span class="font-telemetry text-xs font-bold text-purple-300">4 Servers Sync</span>
+</div>
+<span class="text-[10px] font-telemetry text-cyan-400">VCT Protocol Active ●</span>
+</div>
+</div>
+</div>
+<!-- LEVEL 2: DOCK SUB-MENU SWITCHER (WHEN ESPORTS ACTIVE) -->
+<div class="mt-3 pt-3 border-t border-[#3a494b]/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3" id="dock-esports">
+<!-- Games Selector Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+<span class="text-[11px] font-telemetry text-[#849495] uppercase font-bold mr-1 shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-purple-400">stadia_controller</span>
+          Game:
+        </span>
+<!-- Valorant (Active) -->
+<button class="px-3 py-1.5 rounded text-xs font-headline font-bold bg-gradient-to-r from-[#ff4655] to-purple-600 text-white shadow-[0_0_12px_rgba(255,70,85,0.4)] flex items-center gap-1.5 shrink-0 border border-white/20" id="pill-game-valorant" onclick="selectEsportGame('valorant')">
+<span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
+<span>Valorant (FPS Pro - VCT)</span>
+</button>
+<!-- MLBB -->
+<button class="px-3 py-1.5 rounded text-xs font-headline font-medium bg-[#181c22] text-[#b9cacb] hover:text-white hover:bg-[#262a31] border border-[#3a494b] flex items-center gap-1.5 shrink-0" id="pill-game-mlbb" onclick="selectEsportGame('mlbb')">
+<span class="text-amber-400 font-bold text-[10px]">MPL</span>
+<span>Mobile Legends: Bang Bang</span>
+</button>
+<!-- Dota 2 -->
+<button class="px-3 py-1.5 rounded text-xs font-headline font-medium bg-[#181c22] text-[#b9cacb] hover:text-white hover:bg-[#262a31] border border-[#3a494b] flex items-center gap-1.5 shrink-0" id="pill-game-dota2" onclick="selectEsportGame('dota2')">
+<span class="text-red-400 font-bold text-[10px]">TI</span>
+<span>Dota 2 (PC MOBA)</span>
+</button>
+<!-- CS2 -->
+<button class="px-3 py-1.5 rounded text-xs font-headline font-medium bg-[#181c22] text-[#b9cacb] hover:text-white hover:bg-[#262a31] border border-[#3a494b] flex items-center gap-1.5 shrink-0" id="pill-game-cs2" onclick="selectEsportGame('cs2')">
+<span class="text-cyan-400 font-bold text-[10px]">MR12</span>
+<span>Counter-Strike 2</span>
+</button>
+<!-- PUBG Mobile -->
+<button class="px-3 py-1.5 rounded text-xs font-headline font-medium bg-[#181c22] text-[#b9cacb] hover:text-white hover:bg-[#262a31] border border-[#3a494b] flex items-center gap-1.5 shrink-0" id="pill-game-pubgm" onclick="selectEsportGame('pubgm')">
+<span class="text-yellow-400 font-bold text-[10px]">BR</span>
+<span>PUBG Mobile</span>
+</button>
+<!-- Rocket League -->
+<button class="px-3 py-1.5 rounded text-xs font-headline font-medium bg-[#181c22] text-[#b9cacb] hover:text-white hover:bg-[#262a31] border border-[#3a494b] flex items-center gap-1.5 shrink-0" id="pill-game-rocketleague" onclick="selectEsportGame('rocketleague')">
+<span class="text-blue-400 font-bold text-[10px]">3v3</span>
+<span>Rocket League</span>
+</button>
+</div>
+<!-- Quick Mode Filters for the Selected Game -->
+<div class="flex items-center gap-1 shrink-0 border-t lg:border-t-0 pt-2 lg:pt-0 border-[#3a494b]/60">
+<span class="text-[10px] font-telemetry text-[#849495] mr-1 hidden sm:inline">MODE:</span>
+<button class="px-2.5 py-1 rounded bg-purple-500/30 text-purple-300 border border-purple-500/50 text-[11px] font-telemetry font-bold flex items-center gap-1" id="btn-mode-bracket" onclick="setEsportMode('bracket')">
+<span class="material-symbols-outlined text-xs">account_tree</span>
+<span>Double Elimination</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-[#181c22] hover:bg-[#262a31] text-[#b9cacb] hover:text-white border border-[#3a494b] text-[11px] font-telemetry flex items-center gap-1" id="btn-mode-veto" onclick="setEsportMode('veto')">
+<span class="material-symbols-outlined text-xs">tune</span>
+<span>Map Pick/Ban</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-[#181c22] hover:bg-[#262a31] text-[#b9cacb] hover:text-white border border-[#3a494b] text-[11px] font-telemetry flex items-center gap-1" id="btn-mode-telemetry" onclick="setEsportMode('telemetry')">
+<span class="material-symbols-outlined text-xs">query_stats</span>
+<span>Live Spike/Kill</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-cyan-400 text-black text-[11px] font-headline font-bold hover:brightness-110 flex items-center gap-1" onclick="switchNavTab('referee')">
+<span class="material-symbols-outlined text-xs">gavel</span>
+<span>Wasit Meja</span>
+</button>
+</div>
+</div>
+<!-- DOCK SUB-MENU SWITCHER (WHEN SPORTS ACTIVE) -->
+<div class="hidden mt-3 pt-3 border-t border-[#3a494b]/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3" id="dock-sports">
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+<span class="text-[11px] font-telemetry text-[#849495] uppercase font-bold mr-1 shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-cyan-400">sports</span>
+          Cabor:
+        </span>
+<button class="px-3 py-1.5 rounded text-xs font-headline font-bold bg-amber-500 text-black shrink-0" onclick="activateTraditionalSport('basketball')">1. Bola Basket</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('football')">2. Sepak Bola</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('badminton')">3. Bulu Tangkis</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('volleyball')">4. Bola Voli</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('tennis')">5. Tenis</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('tabletennis')">6. Tenis Meja</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('martialarts')">7. Bela Diri</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('sepaktakraw')">8. Sepak Takraw</button>
+<button class="px-3 py-1.5 rounded text-xs font-headline bg-[#181c22] text-[#b9cacb] hover:text-white border border-[#3a494b] shrink-0" onclick="activateTraditionalSport('futsal')">9. Futsal Pro</button>
+</div>
+<button class="px-3 py-1 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-telemetry hover:bg-purple-500 hover:text-white shrink-0" onclick="setPillar('esports')">
+        ➔ Switch to Esports Pro League (4 Servers)
+      </button>
+</div>
+</div>
+</section>
+<!-- MAIN CONTAINER -->
+<main class="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
+<!-- ========================================== -->
+<!-- VIEW 1: ESPORTS PRO COMMAND MATRIX (MAIN)  -->
+<!-- ========================================== -->
+<section class="space-y-6" id="view-hub">
+<!-- VALORANT ACTIVE HIGHLIGHT JUMBOTRON / TOURNAMENT STATUS -->
+<div class="bg-gradient-to-r from-[#181c22] via-[#1c1828] to-[#181c22] border-2 border-[#ff4655]/60 rounded-xl p-6 shadow-2xl relative overflow-hidden glow-crimson" id="esports-active-card">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-[#ff4655]/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+<div>
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-[#ff4655] pulse-dot"></span>
+<span class="font-telemetry text-xs text-[#ff4655] font-bold tracking-wider">LIVE TOURNAMENT ENGINE ACTIVE</span>
+<span class="px-2 py-0.5 bg-[#ff4655]/20 text-[#ff4655] border border-[#ff4655]/40 text-[10px] font-telemetry rounded">VCT PACIFIC MASTERS</span>
+<span class="px-2 py-0.5 bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 text-[10px] font-telemetry rounded">OBS SCENE: LIVE MATCH HUD</span>
+</div>
+<h1 class="font-headline text-3xl font-bold text-white mt-2 flex items-center gap-3">
+<span>Valorant Champions Tour: Grand Finals Decider</span>
+</h1>
+<p class="text-sm text-[#b9cacb] mt-1 max-w-2xl">
+            Map 3 (Bind) • Veto Sequence Picked • Anti-Cheat Client In-Sync (10 Slates Connected) • Spike Defuse Precision Telemetry: 0.01s.
+          </p>
+<!-- Veto Map Quick Preview -->
+<div class="flex items-center gap-2 mt-4 text-xs font-telemetry">
+<span class="text-[#849495]">VETO MAPS:</span>
+<span class="px-2 py-1 bg-[#0a0e14] border border-[#3a494b] text-[#849495] rounded line-through">Ascent (Banned PRX)</span>
+<span class="px-2 py-1 bg-[#0a0e14] border border-[#3a494b] text-[#849495] rounded line-through">Lotus (Banned FNC)</span>
+<span class="px-2 py-1 bg-emerald-950/60 border border-emerald-500 text-emerald-300 rounded font-bold">Haven 13-11 (PRX)</span>
+<span class="px-2 py-1 bg-amber-950/60 border border-amber-500 text-amber-300 rounded font-bold">Split 9-13 (FNC)</span>
+<span class="px-2 py-1 bg-[#ff4655]/20 border border-[#ff4655] text-white rounded font-bold animate-pulse">Bind (Map 3 Decider)</span>
+</div>
+</div>
+<!-- Live Scoreboard Telemetry Widget -->
+<div class="bg-[#0a0e14]/90 border border-[#3a494b] p-4 rounded-xl flex flex-col items-center justify-center min-w-[280px] shadow-inner">
+<div class="flex justify-between w-full text-xs font-telemetry text-[#849495] pb-2 border-b border-[#3a494b]">
+<span class="text-[#ff4655] font-bold">ROUND 22 • ATTACKING</span>
+<span class="text-cyan-400 font-bold">SPIKE PLANTED</span>
+</div>
+<div class="flex items-center justify-between w-full py-3">
+<div class="text-left">
+<div class="font-headline font-bold text-white text-base">Paper Rex</div>
+<div class="text-[10px] font-telemetry text-[#0affa1]">5 Alive (Eco: $18k)</div>
+</div>
+<div class="font-headline text-3xl font-bold text-white tracking-widest px-4">
+<span class="text-cyan-400" id="live-hud-score-a">12</span>
+<span class="text-[#849495] mx-1">:</span>
+<span class="text-[#ff4655]" id="live-hud-score-b">10</span>
+</div>
+<div class="text-right">
+<div class="font-headline font-bold text-white text-base">Fnatic</div>
+<div class="text-[10px] font-telemetry text-amber-400">3 Retake ($9.4k)</div>
+</div>
+</div>
+<div class="w-full bg-[#181c22] rounded p-2 flex items-center justify-between text-xs font-telemetry">
+<span class="text-amber-300 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-red-500">alarm</span>
+              DEFUSE TIMER: 24.8s
+            </span>
+<button class="px-2.5 py-0.5 bg-cyan-400 text-black font-headline text-[11px] font-bold rounded" onclick="switchNavTab('referee')">
+              Wasit Spike ➔
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- QUICK LAUNCH & PRO ESPORTS TITLES MANAGEMENT -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline text-lg font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400">sports_esports</span>
+<span>6 Esports Pro Ecosystem Switcher &amp; Tournaments</span>
+</h2>
+<p class="text-xs text-[#849495]">Pilih judul game untuk memuat engine ruleset, sync client LAN/Server, dan layout OBS HUD spesifik.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-telemetry text-[#849495]">Quick Filters:</span>
+<button class="px-2.5 py-1 bg-purple-500 text-white rounded text-xs font-headline font-bold">Semua (6 Pro)</button>
+<button class="px-2.5 py-1 bg-[#181c22] text-[#b9cacb] hover:text-white rounded text-xs font-headline">FPS Tactical</button>
+<button class="px-2.5 py-1 bg-[#181c22] text-[#b9cacb] hover:text-white rounded text-xs font-headline">MOBA Pro</button>
+</div>
+</div>
+<!-- 6 ESPORTS CARDS GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- CARD 1: VALORANT (CURRENTLY ACTIVE) -->
+<div class="esport-card bg-[#181c22] border-2 border-[#ff4655] rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer glow-crimson" onclick="selectEsportGame('valorant')">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-[#ff4655]/20 text-[#ff4655] flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">crosshair</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 bg-[#ff4655]/20 text-[#ff4655] font-telemetry text-[10px] font-bold rounded border border-[#ff4655]/40">VCT PRO RULES</span>
+<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+</div>
+</div>
+<h3 class="font-headline font-bold text-white text-base mt-3 flex items-center gap-2">
+<span>1. Valorant (VCT Circuit)</span>
+<span class="text-[10px] text-[#ff4655] font-telemetry font-bold">[ACTIVE ENGINE]</span>
+</h3>
+<p class="font-telemetry text-xs text-cyan-300 mt-0.5">Tactical 5v5 • Spike Defuse • Best of 3/5</p>
+<p class="text-xs text-[#849495] mt-1.5">
+              MR12 half switch, overtime win by 2, live spike defuse timer 45s/7s/3.5s, Kill Feed telemetry direct via Riot API / OBS NDI.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+<button class="flex-1 py-1.5 bg-[#ff4655] text-white font-headline text-xs font-bold rounded hover:brightness-110" onclick="event.stopPropagation(); switchNavTab('referee');">Buka Wasit Game</button>
+<button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); switchNavTab('bracket');">Double Elim</button>
+</div>
+</div>
+<!-- CARD 2: MLBB -->
+<div class="esport-card bg-[#181c22] border border-[#3a494b] hover:border-amber-400 rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer" onclick="selectEsportGame('mlbb')">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">swords</span>
+</div>
+<span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 font-telemetry text-[10px] font-bold rounded">MPL ID / M-SERIES</span>
+</div>
+<h3 class="font-headline font-bold text-white text-base mt-3">2. Mobile Legends: Bang Bang</h3>
+<p class="font-telemetry text-xs text-cyan-300 mt-0.5">5v5 Mobile MOBA • Gold Lead • Lord Timer</p>
+<p class="text-xs text-[#849495] mt-1.5">
+              Draft pick 10 hero bans, Turtle/Lord respawn synchronizer, Gold differential live graphs, turret damage feed.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+<button class="flex-1 py-1.5 bg-[#262a31] hover:bg-amber-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); selectEsportGame('mlbb');">Muat Preset MLBB</button>
+<button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithGame('Mobile Legends');">+ Projek</button>
+</div>
+</div>
+<!-- CARD 3: DOTA 2 -->
+<div class="esport-card bg-[#181c22] border border-[#3a494b] hover:border-red-500 rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer" onclick="selectEsportGame('dota2')">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">shield</span>
+</div>
+<span class="px-2 py-0.5 bg-red-500/20 text-red-300 font-telemetry text-[10px] font-bold rounded">VALVE DPC / TI</span>
+</div>
+<h3 class="font-headline font-bold text-white text-base mt-3">3. Dota 2</h3>
+<p class="font-telemetry text-xs text-cyan-300 mt-0.5">PC Hardcore MOBA • Buyback &amp; Aegis</p>
+<p class="text-xs text-[#849495] mt-1.5">
+              Captain's Mode draft timer, Networth graph telemetry, Roshan death timer, GSI (Game State Integration) direct bridge.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+<button class="flex-1 py-1.5 bg-[#262a31] hover:bg-red-500 hover:text-white text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); selectEsportGame('dota2');">Muat Preset Dota 2</button>
+<button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithGame('Dota 2');">+ Projek</button>
+</div>
+</div>
+<!-- CARD 4: COUNTER-STRIKE 2 -->
+<div class="esport-card bg-[#181c22] border border-[#3a494b] hover:border-cyan-400 rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer" onclick="selectEsportGame('cs2')">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">military_tech</span>
+</div>
+<span class="px-2 py-0.5 bg-cyan-400/20 text-cyan-300 font-telemetry text-[10px] font-bold rounded">MAJOR MR12 PRO</span>
+</div>
+<h3 class="font-headline font-bold text-white text-base mt-3">4. Counter-Strike 2</h3>
+<p class="font-telemetry text-xs text-cyan-300 mt-0.5">MR12 Rounds • C4 Timer 40s • Economy</p>
+<p class="text-xs text-[#849495] mt-1.5">
+              Loss bonus loss streaks tracking, equipment value radar, flash assist counter, Valve CS2 GSI server integration.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+<button class="flex-1 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); selectEsportGame('cs2');">Muat Preset CS2</button>
+<button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithGame('Counter-Strike 2');">+ Projek</button>
+</div>
+</div>
+<!-- CARD 5: PUBG MOBILE -->
+<div class="esport-card bg-[#181c22] border border-[#3a494b] hover:border-yellow-400 rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer" onclick="selectEsportGame('pubgm')">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-yellow-500/20 text-yellow-300 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">radar</span>
+</div>
+<span class="px-2 py-0.5 bg-yellow-500/20 text-yellow-300 font-telemetry text-[10px] font-bold rounded">PMSL / PMGC</span>
+</div>
+<h3 class="font-headline font-bold text-white text-base mt-3">5. PUBG Mobile</h3>
+<p class="font-telemetry text-xs text-cyan-300 mt-0.5">16 Teams Battle Royale • WWCD Points</p>
+<p class="text-xs text-[#849495] mt-1.5">
+              Overall leaderboard rank points calculator, kill points tally, bluezone shrink timer, 16-squad health bars.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+<button class="flex-1 py-1.5 bg-[#262a31] hover:bg-yellow-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); selectEsportGame('pubgm');">Muat Preset PUBGM</button>
+<button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithGame('PUBG Mobile');">+ Projek</button>
+</div>
+</div>
+<!-- CARD 6: ROCKET LEAGUE -->
+<div class="esport-card bg-[#181c22] border border-[#3a494b] hover:border-blue-400 rounded-xl p-4 flex flex-col justify-between transition-all cursor-pointer" onclick="selectEsportGame('rocketleague')">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">sports_motorsports</span>
+</div>
+<span class="px-2 py-0.5 bg-blue-500/20 text-blue-300 font-telemetry text-[10px] font-bold rounded">RLCS PRO 3v3</span>
+</div>
+<h3 class="font-headline font-bold text-white text-base mt-3">6. Rocket League</h3>
+<p class="font-telemetry text-xs text-cyan-300 mt-0.5">3v3 Vehicular Soccer • 5 Mins + OT</p>
+<p class="text-xs text-[#849495] mt-1.5">
+              5-minute countdown clock, Golden Goal overtime, shot speed radar (km/h), boost percentage gauge telemetry.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-[#3a494b] flex items-center gap-2">
+<button class="flex-1 py-1.5 bg-[#262a31] hover:bg-blue-400 hover:text-black text-white font-headline text-xs font-bold rounded" onclick="event.stopPropagation(); selectEsportGame('rocketleague');">Muat Preset RLCS</button>
+<button class="px-2.5 py-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black text-cyan-300 text-xs font-headline font-bold rounded" onclick="event.stopPropagation(); openModalWithGame('Rocket League');">+ Projek</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 2: MEJA WASIT & TIMER (ESPORTS MODE) -->
+<!-- ========================================== -->
+<section class="space-y-6 hidden" id="view-referee">
+<div class="flex flex-col md:flex-row items-center justify-between bg-[#181c22] p-4 border border-[#3a494b] rounded-xl gap-4">
+<div class="flex items-center gap-3">
+<span class="w-3.5 h-3.5 rounded-full bg-[#ff4655] pulse-dot shadow-[0_0_10px_#ff4655]"></span>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-lg font-bold text-white" id="ref-cabor-title">KONTROL WASIT MEJA ESPORTS: VALORANT (VCT)</h2>
+<span class="px-2 py-0.5 bg-[#ff4655]/20 text-[#ff4655] font-telemetry text-xs rounded border border-[#ff4655]/40" id="ref-ruleset-badge">MR12 • SPIKE DEFUSE 45S/7S</span>
+</div>
+<p class="text-xs text-[#b9cacb]">Server Singapore • Head Referee &amp; Tournament Observer Console</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 text-xs font-telemetry rounded flex items-center gap-1" onclick="toggleTacticalPause()">
+<span class="material-symbols-outlined text-sm">pause_circle</span>
+<span>Tactical Timeout (60s)</span>
+</button>
+<button class="px-3 py-1.5 bg-[#262a31] text-cyan-300 hover:bg-[#31353c] text-xs font-telemetry rounded border border-[#3a494b]" onclick="switchNavTab('hub')">
+          ← Command Matrix
+        </button>
+</div>
+</div>
+<!-- MAIN REFEREE CONSOLE -->
+<div class="max-w-4xl mx-auto bg-[#0a0e14] border-2 border-[#3a494b] rounded-xl p-6 shadow-2xl space-y-6">
+<!-- TIMERS -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Game Clock / Round Clock -->
+<div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-lg text-center space-y-2">
+<div class="flex justify-between items-center text-xs font-telemetry">
+<span class="text-cyan-300 font-bold" id="period-name">MAP 3 (ROUND 22)</span>
+<span class="text-[#0affa1]">ROUND TIMER ACTIVE</span>
+</div>
+<div class="bg-[#0a0e14] border border-[#3a494b] py-3 rounded-lg">
+<span class="font-headline text-5xl font-bold text-white tracking-tight" id="main-timer">00:38.4</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 bg-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded" onclick="toggleMainClock()">START / PAUSE ROUND</button>
+<button class="px-3 py-2 bg-[#262a31] text-white font-telemetry text-xs rounded" onclick="adjustClock(5)">+5s</button>
+<button class="px-3 py-2 bg-[#262a31] text-white font-telemetry text-xs rounded" onclick="adjustClock(-5)">-5s</button>
+</div>
+</div>
+<!-- Spike / Special Rule Clock -->
+<div class="bg-[#181c22] border-2 border-[#ff4655]/60 p-4 rounded-lg text-center space-y-2 glow-crimson" id="shot-clock-box">
+<div class="flex justify-between items-center text-xs font-telemetry">
+<span class="text-[#ff4655] font-bold" id="special-clock-label">SPIKE DEFUSE MONITOR</span>
+<span class="text-emerald-400 font-bold">PLANTED AT SITE A</span>
+</div>
+<div class="bg-[#0a0e14] border border-[#ff4655]/70 py-3 rounded-lg">
+<span class="font-headline text-5xl font-bold text-[#ff4655] tracking-tight" id="shot-timer">24.8s</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-1" id="shot-clock-actions">
+<button class="py-2 bg-[#ff4655] text-white font-headline text-xs font-bold rounded" onclick="triggerSpikePlant()">Spike Plant</button>
+<button class="py-2 bg-emerald-500 text-black font-headline text-xs font-bold rounded" onclick="triggerDefuse()">Defused (7s)</button>
+<button class="py-2 bg-red-950 text-red-300 font-headline text-xs font-bold rounded" onclick="triggerDetonation()">DETONATE</button>
+</div>
+</div>
+</div>
+<!-- SCOREBOARD CONTROLS -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Team A -->
+<div class="p-4 bg-[#181c22] border-2 border-cyan-400/40 rounded-lg text-center space-y-3">
+<div class="flex justify-between items-center border-b border-[#3a494b] pb-2 text-xs">
+<span class="font-headline font-bold text-white text-sm" id="team-a-name">Paper Rex (Attackers)</span>
+<span class="font-telemetry text-cyan-300" id="team-a-meta">1 Tech Timeout Left</span>
+</div>
+<div class="font-headline text-6xl font-bold text-cyan-300" id="team-a-score">12</div>
+<div class="grid grid-cols-4 gap-1.5" id="score-btns-a">
+<button class="py-2 bg-cyan-400 text-black font-headline text-xs font-bold rounded" onclick="addScore('a', 1)">+1 Round</button>
+<button class="py-2 bg-[#31353c] text-white font-headline text-xs font-bold rounded" onclick="alert('Kill Feed dicatat!')">+ Kill</button>
+<button class="py-2 bg-[#ff4655] text-white font-headline text-xs font-bold rounded" onclick="alert('First Blood PRX!')">First Blood</button>
+<button class="py-2 bg-[#262a31] text-red-400 font-headline text-xs font-bold rounded" onclick="addScore('a', -1)">-1</button>
+</div>
+</div>
+<!-- Team B -->
+<div class="p-4 bg-[#181c22] border-2 border-[#ff4655]/40 rounded-lg text-center space-y-3">
+<div class="flex justify-between items-center border-b border-[#3a494b] pb-2 text-xs">
+<span class="font-headline font-bold text-white text-sm" id="team-b-name">Fnatic (Defenders)</span>
+<span class="font-telemetry text-amber-400" id="team-b-meta">0 Timeout Left</span>
+</div>
+<div class="font-headline text-6xl font-bold text-[#ff4655]" id="team-b-score">10</div>
+<div class="grid grid-cols-4 gap-1.5" id="score-btns-b">
+<button class="py-2 bg-[#ff4655] text-white font-headline text-xs font-bold rounded" onclick="addScore('b', 1)">+1 Round</button>
+<button class="py-2 bg-[#31353c] text-white font-headline text-xs font-bold rounded" onclick="alert('Kill Feed dicatat!')">+ Kill</button>
+<button class="py-2 bg-emerald-500 text-black font-headline text-xs font-bold rounded" onclick="alert('Defuse Sukses Fnatic!')">Defused</button>
+<button class="py-2 bg-[#262a31] text-red-400 font-headline text-xs font-bold rounded" onclick="addScore('b', -1)">-1</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 3: BRACKET MATRIX (DOUBLE ELIMINATION)-->
+<!-- ========================================== -->
+<section class="space-y-6 hidden" id="view-bracket">
+<div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-xl flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-purple-500/20 text-purple-300 font-telemetry text-xs rounded border border-purple-500/40">PRO ESPORTS FORMAT</span>
+<h2 class="font-headline text-lg font-bold text-white" id="bracket-heading">DOUBLE ELIMINATION BRACKET: VALORANT MASTERS (BO3/BO5)</h2>
+</div>
+<p class="text-xs text-[#b9cacb]">Bagan Upper &amp; Lower Bracket tersinkron otomatis dengan Game Server dan Meja Wasit.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-[#262a31] text-white text-xs font-headline rounded" onclick="alert('Export PDF Vector Bracket!')">Export PDF</button>
+<button class="px-3 py-1.5 bg-purple-500 text-white text-xs font-headline font-bold rounded" onclick="alert('Link Publik Bracket Dibagikan!')">Share Bracket</button>
+</div>
+</div>
+<!-- DOUBLE ELIMINATION NODES -->
+<div class="bg-[#0a0e14] border border-[#3a494b] rounded-xl p-6 overflow-x-auto space-y-6">
+<!-- UPPER BRACKET -->
+<div>
+<div class="text-xs font-telemetry text-cyan-300 font-bold mb-3 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+<span>UPPER BRACKET (WINNERS ROUTE)</span>
+</div>
+<div class="grid grid-cols-3 gap-6 min-w-[780px]">
+<!-- Upper Semis -->
+<div class="space-y-3">
+<div class="text-[10px] font-telemetry text-[#849495]">UPPER SEMIS</div>
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded space-y-1">
+<div class="flex justify-between text-xs text-white font-bold"><span>Paper Rex</span><span class="text-cyan-300">2</span></div>
+<div class="flex justify-between text-xs text-[#849495]"><span>DRX</span><span>0</span></div>
+</div>
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded space-y-1">
+<div class="flex justify-between text-xs text-white font-bold"><span>Fnatic</span><span class="text-cyan-300">2</span></div>
+<div class="flex justify-between text-xs text-[#849495]"><span>Sentinels</span><span>1</span></div>
+</div>
+</div>
+<!-- Upper Finals -->
+<div class="space-y-3">
+<div class="text-[10px] font-telemetry text-cyan-300">UPPER FINALS</div>
+<div class="p-3 bg-[#181c22] border-2 border-cyan-400/50 rounded space-y-1">
+<div class="flex justify-between text-xs text-white font-bold"><span>Paper Rex</span><span class="text-cyan-300">2</span></div>
+<div class="flex justify-between text-xs text-[#849495]"><span>Fnatic</span><span>1</span></div>
+</div>
+<div class="text-[10px] font-telemetry text-[#849495]">➔ Fnatic drops to Lower Finals</div>
+</div>
+<!-- Grand Finals Qualifier -->
+<div class="space-y-3">
+<div class="text-[10px] font-telemetry text-purple-300">ADVANCE TO GRAND FINALS</div>
+<div class="p-3 bg-purple-950/40 border border-purple-500 rounded text-center">
+<span class="font-headline font-bold text-white text-sm">Paper Rex</span>
+<span class="block text-[10px] font-telemetry text-[#0affa1]">Upper Seed Advantage (2 Map Bans)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- LOWER BRACKET & GRAND FINALS -->
+<div class="pt-4 border-t border-[#3a494b]">
+<div class="text-xs font-telemetry text-[#ff4655] font-bold mb-3 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#ff4655]"></span>
+<span>LOWER BRACKET &amp; GRAND FINALS (BEST OF 5)</span>
+</div>
+<div class="grid grid-cols-3 gap-6 min-w-[780px]">
+<!-- Lower Finals -->
+<div class="space-y-3">
+<div class="text-[10px] font-telemetry text-[#849495]">LOWER FINALS (DECIDER)</div>
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded space-y-1">
+<div class="flex justify-between text-xs text-white font-bold"><span>Fnatic</span><span class="text-[#ff4655]">3</span></div>
+<div class="flex justify-between text-xs text-[#849495]"><span>Sentinels</span><span>2</span></div>
+</div>
+</div>
+<!-- Empty spacer -->
+<div></div>
+<!-- GRAND FINALS LIVE -->
+<div class="space-y-3">
+<div class="text-[10px] font-telemetry text-amber-400 font-bold">● GRAND FINALS DECIDER (LIVE)</div>
+<div class="p-4 bg-[#181c22] border-2 border-[#ff4655] rounded-lg glow-crimson space-y-2">
+<div class="flex justify-between text-xs font-telemetry border-b border-[#3a494b] pb-1">
+<span class="text-[#ff4655] font-bold">● MAP 3 (BIND)</span>
+<span class="text-white">SERIES 1-1</span>
+</div>
+<div class="flex justify-between items-center text-sm font-headline">
+<span class="font-bold text-white">Paper Rex</span>
+<span class="text-2xl font-bold text-cyan-300" id="brk-score-a">12</span>
+</div>
+<div class="flex justify-between items-center text-sm font-headline">
+<span class="font-bold text-white">Fnatic</span>
+<span class="text-2xl font-bold text-[#ff4655]" id="brk-score-b">10</span>
+</div>
+<div class="text-[11px] font-telemetry text-[#849495] pt-1 border-t border-[#3a494b]">
+                Spike Planted A Site • 24.8s
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- VIEW 4: JUMBOTRON & OBS BROADCAST          -->
+<!-- ========================================== -->
+<section class="space-y-6 hidden" id="view-broadcast">
+<div class="bg-[#181c22] border border-[#3a494b] p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400">sensors</span>
+<h2 class="font-headline text-base font-bold text-white">ESPORTS OBS NDI HUD &amp; JUMBOTRON DISPATCHER</h2>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-purple-600 text-white text-xs font-headline font-bold rounded" onclick="setBroadcastMode('obs')">OBS HUD Overlay (1080p60)</button>
+<button class="px-3 py-1 bg-[#262a31] text-[#b9cacb] text-xs font-headline font-bold rounded" onclick="setBroadcastMode('jumbotron')">Stadium Stage LED 4K</button>
+</div>
+</div>
+<!-- OBS Panel (Active) -->
+<div class="w-full aspect-video bg-black/95 rounded-xl border-2 border-purple-500/50 p-6 relative flex flex-col justify-between shadow-2xl overflow-hidden" id="panel-obs">
+<!-- Ingame Top HUD Bar -->
+<div class="flex items-center justify-center">
+<div class="flex items-center bg-[#07090c]/90 border border-[#3a494b] rounded-lg overflow-hidden shadow-2xl backdrop-blur-md">
+<!-- Team A (Attackers) -->
+<div class="px-5 py-2.5 bg-cyan-950/80 border-r border-[#3a494b] flex items-center gap-3">
+<span class="font-headline text-sm font-bold text-white" id="obs-team-a">PRX</span>
+<span class="px-1.5 py-0.5 text-[10px] bg-cyan-400/20 text-cyan-300 font-telemetry rounded">ATK</span>
+<span class="font-telemetry text-2xl font-bold text-cyan-300" id="obs-score-a">12</span>
+</div>
+<!-- Middle Timer & Spike Status -->
+<div class="px-5 py-2.5 bg-[#10141a] font-telemetry text-center border-r border-[#3a494b] flex flex-col items-center">
+<span class="text-xs text-amber-400 font-bold flex items-center gap-1" id="obs-clk">
+<span class="material-symbols-outlined text-xs text-[#ff4655]">alarm</span>
+              SPIKE 24.8s
+            </span>
+<span class="text-[9px] text-[#849495]">ROUND 22 • DECIDER</span>
+</div>
+<!-- Team B (Defenders) -->
+<div class="px-5 py-2.5 bg-red-950/80 flex items-center gap-3">
+<span class="font-telemetry text-2xl font-bold text-[#ff4655]" id="obs-score-b">10</span>
+<span class="px-1.5 py-0.5 text-[10px] bg-[#ff4655]/20 text-[#ff4655] font-telemetry rounded">DEF</span>
+<span class="font-headline text-sm font-bold text-white" id="obs-team-b">FNC</span>
+</div>
+</div>
+</div>
+<!-- Bottom Ingame Feed Overlays -->
+<div class="flex justify-between items-end">
+<div class="bg-black/80 border border-[#3a494b] p-3 rounded text-xs font-telemetry space-y-1">
+<div class="text-[#849495] font-bold">KILL FEED TELEMETRY:</div>
+<div class="text-cyan-300">PRX f0rsakeN ➔ [Vandal] ➔ FNC Boaster</div>
+<div class="text-[#ff4655]">FNC Derke ➔ [Operator] ➔ PRX something</div>
+</div>
+<div class="text-[11px] font-telemetry text-purple-300 bg-purple-950/80 px-3 py-1.5 rounded border border-purple-500/40 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+<span>NDI 1080p60 ALPHA • OBS DOCK VCT ENGINE READY</span>
+</div>
+</div>
+</div>
+<!-- Jumbotron Panel -->
+<div class="hidden w-full bg-[#05070a] border-2 border-purple-500/40 rounded-xl p-8 text-center space-y-6 shadow-2xl" id="panel-jumbotron">
+<div class="flex justify-between text-xs font-telemetry border-b border-[#3a494b] pb-2 text-[#849495]">
+<span class="text-purple-400 font-bold">● ARENA MAIN STAGE DISPLAY 4K</span>
+<span id="jumbo-sport-title">ESPORTS: VALORANT MASTERS</span>
+</div>
+<div class="grid grid-cols-3 items-center">
+<div>
+<h3 class="font-headline text-3xl font-bold text-white" id="jumbo-team-a">PAPER REX</h3>
+<span class="text-xs font-telemetry text-cyan-300">UPPER CHAMPION</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-center items-center gap-4">
+<span class="font-headline text-7xl font-bold text-white" id="jumbo-score-a">12</span>
+<span class="text-5xl text-[#849495]">:</span>
+<span class="font-headline text-7xl font-bold text-[#ff4655]" id="jumbo-score-b">10</span>
+</div>
+<div class="inline-block px-4 py-1 bg-[#181c22] rounded-full border border-[#3a494b]">
+<span class="font-headline text-lg font-bold text-[#0affa1]" id="jumbo-clk">SPIKE 24.8s</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold text-[#ff4655]" id="jumbo-team-b">FNATIC</h3>
+<span class="text-xs font-telemetry text-[#ff4655]">LOWER DECIDER</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ========================================== -->
+<!-- MODAL: BUAT PROJEK BARU                   -->
+<!-- ========================================== -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4" id="modal-project">
+<div class="bg-[#181c22] border-2 border-purple-500/60 w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl flex flex-col">
+<!-- Header -->
+<div class="px-6 py-4 bg-[#0a0e14] border-b border-[#3a494b] flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-purple-400">add_circle</span>
+<h3 class="font-headline text-base font-bold text-white">Buat Projek Turnamen (Dual-Pillar Dispatcher)</h3>
+</div>
+<button class="text-[#849495] hover:text-white" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Body -->
+<div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+<div>
+<label class="block font-telemetry text-xs text-[#849495] mb-1.5">1. PILIH PILAR KATEGORI UTAMA</label>
+<div class="grid grid-cols-2 gap-3 mb-3">
+<label class="p-3 bg-[#0a0e14] border-2 border-purple-500 rounded-lg cursor-pointer flex items-center gap-2 text-white font-headline text-xs font-bold">
+<input checked="" class="text-purple-500" name="pillarChoice" type="radio" value="esports">
+<span>Esports Pro League</span>
+</label>
+<label class="p-3 bg-[#0a0e14] border border-[#3a494b] hover:border-cyan-400 rounded-lg cursor-pointer flex items-center gap-2 text-[#b9cacb] font-headline text-xs font-bold">
+<input class="text-cyan-400" name="pillarChoice" type="radio" value="sports">
+<span>Arena Sports Tradisional</span>
+</label>
+</div>
+<label class="block font-telemetry text-xs text-[#849495] mb-1.5">2. PILIH GAME / CABOR SPESIFIK</label>
+<select class="w-full bg-[#0a0e14] border border-[#3a494b] text-white p-2.5 rounded font-body text-sm focus:border-purple-500 focus:outline-none" id="modal-sport-select">
+<optgroup label="🎮 ESPORTS PRO LEAGUE">
+<option value="valorant">🎯 Valorant (Tactical FPS - MR12 &amp; Spike)</option>
+<option value="mlbb">⚔️ Mobile Legends (MPL ID - Draft Pick 10)</option>
+<option value="dota2">🛡️ Dota 2 (TI Format - GSI Telemetry)</option>
+<option value="cs2">💣 Counter-Strike 2 (Valve Major MR12)</option>
+<option value="pubgm">🪂 PUBG Mobile (16 Squad Battle Royale)</option>
+<option value="rocketleague">🏎️ Rocket League (RLCS 3v3 OT)</option>
+</optgroup>
+<optgroup label="🏟️ ARENA SPORTS TRADISIONAL">
+<option value="basketball">🏀 Bola Basket (FIBA 24s/14s Shot Clock)</option>
+<option value="football">⚽ Sepak Bola Lapangan (FIFA 2x45m)</option>
+<option value="badminton">🏸 Bulu Tangkis (BWF 21 Pts Rally)</option>
+<option value="volleyball">🏐 Bola Voli (FIVB 25 Pts &amp; Rotasi)</option>
+<option value="tennis">🎾 Tenis Lapangan (ATP Sets &amp; 15-30-40)</option>
+<option value="tabletennis">🏓 Tenis Meja (ITTF 11 Pts Servis 2)</option>
+<option value="martialarts">🥋 Bela Diri (Silat/Taekwondo 3 Babak)</option>
+<option value="sepaktakraw">⚽ Sepak Takraw (ISTAF 21 Pts Tekong)</option>
+<option value="futsal">⚡ Futsal Pro (20m Bersih &amp; Akumulasi Foul)</option>
+</optgroup>
+</select>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-telemetry text-xs text-[#849495] mb-1">NAMA TURNAMEN</label>
+<input class="w-full bg-[#0a0e14] border border-[#3a494b] text-white p-2 rounded text-sm" type="text" value="VCT Pacific Invitational 2025">
+</div>
+<div>
+<label class="block font-telemetry text-xs text-[#849495] mb-1">FORMAT BAGAN (BRACKET)</label>
+<select class="w-full bg-[#0a0e14] border border-[#3a494b] text-white p-2 rounded text-sm">
+<option>Double Elimination (Upper &amp; Lower Bracket)</option>
+<option>Single Elimination (Sudden Death)</option>
+<option>Swiss System (CS2 / Dota)</option>
+<option>Round Robin Pool Stage</option>
+</select>
+</div>
+</div>
+<div class="p-3 bg-[#0a0e14] border border-[#3a494b] rounded-lg space-y-2">
+<span class="font-telemetry text-xs text-purple-400 font-bold block">OUTPUT BROADCAST TELEMETRY OTOMATIS:</span>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<label class="flex items-center gap-2 text-white"><input checked="" class="text-purple-500" type="checkbox"> OBS NDI® Alpha Overlay Dock</label>
+<label class="flex items-center gap-2 text-white"><input checked="" class="text-purple-500" type="checkbox"> Jumbotron 4K Stage Center</label>
+<label class="flex items-center gap-2 text-white"><input checked="" class="text-purple-500" type="checkbox"> Game State Integration API (0.4ms)</label>
+<label class="flex items-center gap-2 text-white"><input class="text-purple-500" type="checkbox"> Live Veto Map Interactive Pick/Ban</label>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-6 py-3.5 bg-[#0a0e14] border-t border-[#3a494b] flex justify-end gap-2">
+<button class="px-4 py-2 text-xs text-[#849495] hover:text-white font-headline" onclick="closeModal()">Batal</button>
+<button class="px-5 py-2 bg-gradient-to-r from-purple-500 to-[#ff4655] text-white font-headline text-xs font-bold rounded shadow-[0_0_12px_rgba(168,85,247,0.4)]" onclick="submitNewProject()">
+        Buat Projek &amp; Inisialisasi Engine ➔
+      </button>
+</div>
+</div>
+</div>
+<script>
+// CURRENT STATE
+let activePillar = 'esports'; // 'sports' or 'esports'
+let currentEsportGame = 'valorant';
+
+// DUAL-PILLAR LOGIC
+function setPillar(pillar) {
+  activePillar = pillar;
+  const pSports = document.getElementById('pillar-sports');
+  const pEsports = document.getElementById('pillar-esports');
+  const dockSports = document.getElementById('dock-sports');
+  const dockEsports = document.getElementById('dock-esports');
+
+  if (pillar === 'sports') {
+    // Sports Active
+    pSports.className = "cursor-pointer p-3 rounded-lg border-2 border-cyan-400 bg-cyan-950/20 glow-cyan transition-all flex items-center justify-between group";
+    pEsports.className = "cursor-pointer p-3 rounded-lg border-2 border-transparent bg-[#181c22]/70 hover:bg-[#181c22] hover:border-purple-500/50 transition-all flex items-center justify-between group";
+    dockSports.classList.remove('hidden');
+    dockEsports.classList.add('hidden');
+    alert("Pilar berpindah ke 'Arena Sports' (8 Courts Live). Anda dapat memilih 9 cabor tradisional.");
+  } else {
+    // Esports Active
+    pEsports.className = "cursor-pointer p-3 rounded-lg border-2 border-purple-500 bg-purple-950/20 glow-purple transition-all flex items-center justify-between group";
+    pSports.className = "cursor-pointer p-3 rounded-lg border-2 border-transparent bg-[#181c22]/70 hover:bg-[#181c22] hover:border-cyan-400/50 transition-all flex items-center justify-between group";
+    dockEsports.classList.remove('hidden');
+    dockSports.classList.add('hidden');
+  }
+}
+
+function selectEsportGame(gameKey) {
+  currentEsportGame = gameKey;
+  
+  // Highlight pill
+  const games = ['valorant', 'mlbb', 'dota2', 'cs2', 'pubgm', 'rocketleague'];
+  games.forEach(g => {
+    const el = document.getElementById('pill-game-' + g);
+    if (!el) return;
+    if (g === gameKey) {
+      el.className = "px-3 py-1.5 rounded text-xs font-headline font-bold bg-gradient-to-r from-[#ff4655] to-purple-600 text-white shadow-[0_0_12px_rgba(255,70,85,0.4)] flex items-center gap-1.5 shrink-0 border border-white/20";
+    } else {
+      el.className = "px-3 py-1.5 rounded text-xs font-headline font-medium bg-[#181c22] text-[#b9cacb] hover:text-white hover:bg-[#262a31] border border-[#3a494b] flex items-center gap-1.5 shrink-0";
+    }
+  });
+
+  if (gameKey === 'valorant') {
+    document.getElementById('ref-cabor-title').innerText = "KONTROL WASIT MEJA ESPORTS: VALORANT (VCT)";
+    document.getElementById('ref-ruleset-badge').innerText = "MR12 • SPIKE DEFUSE 45S/7S";
+    document.getElementById('team-a-name').innerText = "Paper Rex (Attackers)";
+    document.getElementById('team-b-name').innerText = "Fnatic (Defenders)";
+    document.getElementById('team-a-score').innerText = "12";
+    document.getElementById('team-b-score').innerText = "10";
+    document.getElementById('bracket-heading').innerText = "DOUBLE ELIMINATION BRACKET: VALORANT MASTERS (BO3/BO5)";
+  } else if (gameKey === 'mlbb') {
+    document.getElementById('ref-cabor-title').innerText = "KONTROL WASIT MEJA ESPORTS: MOBILE LEGENDS (MPL)";
+    document.getElementById('ref-ruleset-badge').innerText = "BO5 • DRAFT PICK 10 BANS";
+    document.getElementById('team-a-name').innerText = "ONIC Esports";
+    document.getElementById('team-b-name').innerText = "RRQ Hoshi";
+    document.getElementById('team-a-score').innerText = "2";
+    document.getElementById('team-b-score').innerText = "1";
+    document.getElementById('bracket-heading').innerText = "DOUBLE ELIMINATION PLAYOFFS: MPL ID SEASON 13";
+  } else {
+    alert("Ruleset & WebSocket server synced untuk game: " + gameKey.toUpperCase());
+  }
+}
+
+function setEsportMode(mode) {
+  if (mode === 'bracket') {
+    switchNavTab('bracket');
+  } else if (mode === 'veto') {
+    alert("Veto Map Pick/Ban Engine aktif: Map 1 Bind, Map 2 Haven, Decider Split.");
+  } else if (mode === 'telemetry') {
+    switchNavTab('broadcast');
+  }
+}
+
+function activateTraditionalSport(sport) {
+  alert("Memuat Telemetri Cabor Tradisional: " + sport.toUpperCase() + " (8 Courts Synchronized)");
+}
+
+// NAVIGATION TABS
+function switchNavTab(tabId) {
+  ['hub', 'referee', 'bracket', 'broadcast'].forEach(t => {
+    document.getElementById('view-' + t).classList.add('hidden');
+    const b = document.getElementById('tab-btn-' + t);
+    if (b) {
+      b.classList.remove('border-cyan-400', 'text-white');
+      b.classList.add('border-transparent', 'text-[#b9cacb]');
+    }
+  });
+  document.getElementById('view-' + tabId).classList.remove('hidden');
+  const activeBtn = document.getElementById('tab-btn-' + tabId);
+  if (activeBtn) {
+    activeBtn.classList.remove('border-transparent', 'text-[#b9cacb]');
+    activeBtn.classList.add('border-cyan-400', 'text-white');
+  }
+}
+
+// SCORE & CLOCK CONTROLS
+function addScore(team, val) {
+  const el = document.getElementById(team === 'a' ? 'team-a-score' : 'team-b-score');
+  let cur = parseInt(el.innerText) || 0;
+  cur = Math.max(0, cur + val);
+  el.innerText = cur;
+  if (team === 'a') {
+    document.getElementById('jumbo-score-a').innerText = cur;
+    document.getElementById('obs-score-a').innerText = cur;
+    document.getElementById('brk-score-a').innerText = cur;
+    document.getElementById('live-hud-score-a').innerText = cur;
+  } else {
+    document.getElementById('jumbo-score-b').innerText = cur;
+    document.getElementById('obs-score-b').innerText = cur;
+    document.getElementById('brk-score-b').innerText = cur;
+    document.getElementById('live-hud-score-b').innerText = cur;
+  }
+}
+
+function toggleMainClock() {
+  alert("Round Clock di-toggle (Start/Pause)!");
+}
+function adjustClock(sec) {
+  alert("Waktu ronde disesuaikan: " + (sec > 0 ? "+" : "") + sec + "s");
+}
+function toggleTacticalPause() {
+  alert("🚨 TACTICAL TIMEOUT (60s) DIPANGGIL OLEH TEAM COACH!");
+}
+function triggerSpikePlant() {
+  document.getElementById('shot-timer').innerText = "45.0s";
+  document.getElementById('obs-clk').innerHTML = '<span class="material-symbols-outlined text-xs text-[#ff4655]">alarm</span> SPIKE 45.0s';
+  alert("💥 SPIKE PLANTED! 45s DETONATION CLOCK STARTED!");
+}
+function triggerDefuse() {
+  document.getElementById('shot-timer').innerText = "DEFUSED";
+  document.getElementById('obs-clk').innerText = "DEFUSED (DEF ROUND WIN)";
+  alert("🛡️ SPIKE DEFUSED! Defenders memenangkan ronde!");
+}
+function triggerDetonation() {
+  document.getElementById('shot-timer').innerText = "00.0s (BOOM)";
+  alert("💥 SPIKE DETONATED! Attackers memenangkan ronde!");
+}
+
+function setBroadcastMode(mode) {
+  if (mode === 'obs') {
+    document.getElementById('panel-obs').classList.remove('hidden');
+    document.getElementById('panel-jumbotron').classList.add('hidden');
+  } else {
+    document.getElementById('panel-obs').classList.add('hidden');
+    document.getElementById('panel-jumbotron').classList.remove('hidden');
+  }
+}
+
+// MODAL
+function openModal() {
+  document.getElementById('modal-project').classList.remove('hidden');
+  document.getElementById('modal-project').classList.add('flex');
+}
+function openModalWithGame(gameName) {
+  openModal();
+}
+function closeModal() {
+  document.getElementById('modal-project').classList.add('hidden');
+  document.getElementById('modal-project').classList.remove('flex');
+}
+function submitNewProject() {
+  closeModal();
+  selectEsportGame('valorant');
+  switchNavTab('referee');
+}
+</script>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

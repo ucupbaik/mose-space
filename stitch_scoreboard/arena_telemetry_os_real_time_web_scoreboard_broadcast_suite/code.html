@@ -1,0 +1,1691 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS | Integrated Real-Time Web Scoreboard &amp; Broadcast Suite</title>
+<!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#006a70",
+            "on-surface-variant": "#b9cacb",
+            "on-primary": "#00373a",
+            "secondary-fixed": "#54ffaa",
+            "on-tertiary": "#670020",
+            "inverse-on-surface": "#2d3137",
+            "inverse-primary": "#00696f",
+            "surface-dim": "#10141a",
+            "on-primary-fixed-variant": "#004f53",
+            "primary-fixed": "#6ff6ff",
+            "surface-tint": "#00dce6",
+            "outline-variant": "#3a494b",
+            "tertiary-fixed": "#ffd9dc",
+            "on-error-container": "#ffdad6",
+            "surface": "#10141a",
+            "background": "#10141a",
+            "secondary-fixed-dim": "#00e38e",
+            "on-secondary-fixed": "#002110",
+            "surface-variant": "#31353c",
+            "surface-container-high": "#262a31",
+            "secondary": "#f5fff4",
+            "inverse-surface": "#dfe2eb",
+            "on-error": "#690005",
+            "surface-bright": "#353940",
+            "tertiary-container": "#ffcfd3",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#002022",
+            "surface-container-low": "#181c22",
+            "on-secondary-container": "#007145",
+            "primary": "#e0fdff",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#400011",
+            "on-secondary": "#003920",
+            "on-background": "#dfe2eb",
+            "on-surface": "#dfe2eb",
+            "on-tertiary-fixed-variant": "#910030",
+            "primary-fixed-dim": "#00dce6",
+            "surface-container-highest": "#31353c",
+            "on-tertiary-container": "#c00043",
+            "secondary-container": "#0affa1",
+            "primary-container": "#00f2fe",
+            "outline": "#849495",
+            "surface-container": "#1c2026",
+            "tertiary": "#fff5f5",
+            "on-secondary-fixed-variant": "#005230",
+            "surface-container-lowest": "#0a0e14",
+            "tertiary-fixed-dim": "#ffb2ba"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-xl": "2.5rem",
+            "margin-desktop": "2.5rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter", "sans-serif"],
+            "label-telemetry": ["JetBrains Mono", "monospace"],
+            "headline-xl-mobile": ["Space Grotesk", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "headline-xl": ["Space Grotesk", "sans-serif"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "display-jumbotron-mobile": ["Space Grotesk", "sans-serif"],
+            "label-scoreboard-mobile": ["Space Grotesk", "sans-serif"],
+            "display-jumbotron": ["Space Grotesk", "sans-serif"],
+            "label-scoreboard": ["Space Grotesk", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "label-badge": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+            "label-telemetry": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-jumbotron-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-scoreboard-mobile": ["32px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-jumbotron": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-scoreboard": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom Neon Radiance and Telemetry Scanlines */
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 16px rgba(10, 255, 161, 0.3);
+    }
+    .glow-crimson {
+      box-shadow: 0 0 24px rgba(255, 51, 102, 0.4);
+    }
+    .scanline-overlay {
+      background: linear-gradient(rgba(18, 22, 28, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      background-size: 100% 2px, 3px 100%;
+    }
+    .chroma-bg {
+      background-color: #00ff00 !important;
+    }
+    .checker-bg {
+      background-image: linear-gradient(45deg, #1c2026 25%, transparent 25%), linear-gradient(-45deg, #1c2026 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1c2026 75%), linear-gradient(-45deg, transparent 75%, #1c2026 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #10141a;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+    /* Hide scrollbar but allow touch */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary">
+<!-- ==================== SHARED TOP NAV BAR ==================== -->
+<header class="w-full h-16 px-4 md:px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<!-- Left: Brand Logo & WS Status Badge -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 cursor-pointer" onclick="switchNavTab('Dashboard')">
+<span class="material-symbols-outlined text-primary-container text-2xl" data-icon="sports_esports">sports_esports</span>
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase">ARENA TELEMETRY OS</span>
+</div>
+<!-- WebSocket Connectivity Live Telemetry Badge -->
+<div class="hidden lg:flex items-center gap-2 px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot shadow-[0_0_8px_#0affa1]"></span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container">WS CONNECTED</span>
+<span class="font-label-telemetry text-label-telemetry text-outline">| Room: #CR-2025-FINALS</span>
+<span class="font-label-telemetry text-label-telemetry text-on-surface-variant">| 12ms</span>
+</div>
+</div>
+<!-- Center: Interactive View Navigation Links (JSON Source of Truth) -->
+<nav class="hidden md:flex items-center h-full space-x-1" id="main-nav-links">
+<button class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 transition-colors duration-150" id="nav-Dashboard" onclick="switchNavTab('Dashboard')">
+        Dashboard
+      </button>
+<button class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" id="nav-Referee Desk" onclick="switchNavTab('Referee Desk')">
+        Referee Desk
+      </button>
+<button class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" id="nav-Bracket Tree" onclick="switchNavTab('Bracket Tree')">
+        Bracket Tree
+      </button>
+<button class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" id="nav-Jumbotron &amp; OBS" onclick="switchNavTab('Jumbotron &amp; OBS')">
+        Jumbotron &amp; OBS
+      </button>
+</nav>
+<!-- Right Controls: Actions & Profile -->
+<div class="flex items-center gap-2 md:gap-3">
+<!-- Sport Type Quick Selector -->
+<div class="relative hidden sm:block">
+<select class="bg-surface-container-low border border-outline-variant text-primary font-label-telemetry text-label-telemetry px-2.5 py-1.5 rounded focus:outline-none focus:border-primary-container" id="sport-selector" onchange="changeSport(this.value)">
+<option value="FUTSAL">⚽ FUTSAL</option>
+<option value="BASKETBALL">🏀 BASKETBALL</option>
+<option value="VOLLEYBALL">🏐 VOLLEYBALL</option>
+</select>
+</div>
+<!-- Live Stream Indicator Action -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container text-on-secondary font-headline-md text-[13px] font-bold rounded active:scale-[0.98] transition-transform shadow-[0_0_12px_rgba(10,255,161,0.25)]" id="live-broadcast-btn" onclick="triggerGoLive()">
+<span class="material-symbols-outlined text-[16px]" data-icon="videocam">videocam</span>
+<span>Go Live</span>
+</button>
+<!-- Theme Switcher (Dark/Light) -->
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+<span class="material-symbols-outlined" data-icon="brightness_medium" id="theme-icon">brightness_medium</span>
+</button>
+<!-- WebSocket Quick Sync Action -->
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" onclick="syncWebSocket()" title="Force WebSocket Sync">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<!-- Production Director Studio Profile Badge -->
+<div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center text-primary font-headline-md text-xs font-bold" title="Production Director Studio Profile Badge">
+          DIR
+        </div>
+</div>
+</div>
+</header>
+<!-- ==================== MAIN APPLICATION CONTAINER ==================== -->
+<div class="flex-1 flex overflow-hidden">
+<!-- ==================== SHARED SIDE NAV BAR ==================== -->
+<aside class="hidden lg:flex flex-col justify-between h-[calc(100vh-4rem)] w-64 p-4 border-r border-outline-variant bg-surface-container-low shrink-0 select-none">
+<!-- Side Nav Top / Feed Status -->
+<div class="space-y-6">
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">COURT-01 FEED</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-secondary-container/10 border border-secondary-container text-secondary-container font-label-badge text-label-badge rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse-dot"></span>
+              REC
+            </span>
+</div>
+<p class="font-label-telemetry text-[11px] text-secondary-container mt-1">STATUS: LIVE ON-AIR</p>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Encoder: DeckLink 4K Pro</p>
+</div>
+<!-- Tab Items (6 Tab List from JSON) -->
+<div class="space-y-1">
+<button class="w-full text-left bg-surface-container-highest text-primary-container border-l-4 border-primary-container font-headline-md text-body-md px-3 py-2.5 flex items-center gap-3 transition-colors" id="side-tab-0" onclick="switchNavTab('Dashboard')">
+<span class="material-symbols-outlined text-primary-container" data-icon="sensors">sensors</span>
+<span>Live Switcher</span>
+</button>
+<button class="w-full text-left text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 hover:bg-surface-container-highest hover:text-primary transition-all duration-150" id="side-tab-1" onclick="switchNavTab('Referee Desk')">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="sports_score">sports_score</span>
+<span>Match Overview</span>
+</button>
+<button class="w-full text-left text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 hover:bg-surface-container-highest hover:text-primary transition-all duration-150" id="side-tab-2" onclick="switchNavTab('Referee Desk'); openRefereeCardModal();">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="groups">groups</span>
+<span>Roster &amp; Fouls</span>
+</button>
+<button class="w-full text-left text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 hover:bg-surface-container-highest hover:text-primary transition-all duration-150" id="side-tab-3" onclick="switchNavTab('Jumbotron &amp; OBS')">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="layers">layers</span>
+<span>OBS Overlays</span>
+</button>
+<button class="w-full text-left text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 hover:bg-surface-container-highest hover:text-primary transition-all duration-150" id="side-tab-4" onclick="openDiagnosticModal()">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="terminal">terminal</span>
+<span>Telemetry Feed</span>
+</button>
+<button class="w-full text-left text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 hover:bg-surface-container-highest hover:text-primary transition-all duration-150" id="side-tab-5" onclick="switchNavTab('Dashboard')">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="tune">tune</span>
+<span>Stream Settings</span>
+</button>
+</div>
+<!-- Tactical Call to Action: Trigger VAR Review -->
+<div class="pt-2">
+<button class="w-full py-2.5 px-3 bg-error-container text-on-error-container border border-error/40 font-headline-md text-xs uppercase tracking-wider font-bold rounded flex items-center justify-center gap-2 hover:bg-error hover:text-on-error transition-colors glow-crimson" onclick="triggerVARReview()">
+<span class="material-symbols-outlined text-sm" data-icon="emergency">emergency</span>
+            Trigger VAR Review
+          </button>
+</div>
+</div>
+<!-- Side Nav Footer Tabs (From JSON) -->
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<button class="w-full text-left text-on-surface-variant font-body-sm text-body-sm px-3 py-2 flex items-center gap-2.5 hover:text-primary transition-colors" onclick="openDiagnosticModal()">
+<span class="material-symbols-outlined text-base" data-icon="bug_report">bug_report</span>
+<span>Diagnostic Mode</span>
+</button>
+<button class="w-full text-left text-on-surface-variant font-body-sm text-body-sm px-3 py-2 flex items-center gap-2.5 hover:text-primary transition-colors" onclick="lockScreenModal()">
+<span class="material-symbols-outlined text-base" data-icon="lock">lock</span>
+<span>Lock Screen</span>
+</button>
+</div>
+</aside>
+<!-- ==================== WORKSPACE CANVAS ==================== -->
+<main class="flex-1 overflow-y-auto bg-surface-dim p-4 md:p-6 space-y-6">
+<!-- ======================================================== -->
+<!-- VIEW 1: DASHBOARD ADMIN (Pusat Manajemen)                -->
+<!-- ======================================================== -->
+<section class="space-y-6 block" id="view-dashboard">
+<!-- Subheader & Quick Stats Bento Cards -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">Tournament Control Room</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Multi-Court Telemetry &amp; Central Dispatcher System</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3.5 py-2 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded flex items-center gap-2 hover:opacity-90 transition-opacity" onclick="simulateGoalEvent('A')">
+<span class="material-symbols-outlined text-sm" data-icon="sports_soccer">sports_soccer</span>
+              Simulasi Gol Tim A
+            </button>
+<button class="px-3.5 py-2 bg-surface-container-high border border-outline-variant text-primary font-headline-md text-xs font-bold rounded flex items-center gap-2 hover:bg-surface-container-highest transition-colors" onclick="openAddMatchModal()">
+<span class="material-symbols-outlined text-sm" data-icon="add_circle">add_circle</span>
+              Buat Jadwal Baru
+            </button>
+</div>
+</div>
+<!-- 4 Bento Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-telemetry text-label-telemetry">TURNAMEN AKTIF</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="emoji_events">emoji_events</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl font-bold text-primary">4</span>
+<span class="font-label-telemetry text-xs text-secondary-container">+1 Finals Week</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-3/4"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-telemetry text-label-telemetry">LIVE STREAM COURTS</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse-dot"></span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl font-bold text-secondary-container">3 Live</span>
+<span class="font-label-telemetry text-xs text-on-surface-variant">Court 1, 2, 4</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-5/6"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-telemetry text-label-telemetry">REGISTERED TEAMS</span>
+<span class="material-symbols-outlined text-outline" data-icon="shield">shield</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl font-bold text-primary">32 Tim</span>
+<span class="font-label-telemetry text-xs text-outline">16 Roosters Lock</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-outline h-full w-full"></div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-telemetry text-label-telemetry">ACTIVE WEBSOCKETS</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="hub">hub</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl font-bold text-primary-container">1,420</span>
+<span class="font-label-telemetry text-xs text-secondary-container">Live Spectators</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-3 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-4/5"></div>
+</div>
+</div>
+</div>
+<!-- Sub Tabs inside Admin Dashboard -->
+<div class="border-b border-outline-variant flex gap-6">
+<button class="font-headline-md text-body-md py-3 text-primary-container border-b-2 border-primary-container font-semibold" id="admin-sub-overview" onclick="switchAdminSubTab('overview')">Live Monitor</button>
+<button class="font-headline-md text-body-md py-3 text-on-surface-variant hover:text-primary transition-colors" id="admin-sub-team-setup" onclick="switchAdminSubTab('team-setup')">Team &amp; Roster Setup</button>
+<button class="font-headline-md text-body-md py-3 text-on-surface-variant hover:text-primary transition-colors" id="admin-sub-media-vault" onclick="switchAdminSubTab('media-vault')">Media Assets &amp; OBS Vault</button>
+</div>
+<!-- Sub-Tab Content 1: Live Monitor Table -->
+<div class="space-y-4" id="admin-section-overview">
+<div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">Active Arena Match Dispatcher</span>
+<span class="px-2 py-0.5 bg-surface-container-highest text-primary font-label-telemetry text-xs rounded">Court #1 to #4</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-outline">AUTO-REFRESH: REALTIME</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant font-label-telemetry text-xs text-outline">
+<th class="p-3.5">COURT / EVENT</th>
+<th class="p-3.5">MATCHUP (HOME vs AWAY)</th>
+<th class="p-3.5 text-center">SCORE</th>
+<th class="p-3.5 text-center">PERIOD / CLOCK</th>
+<th class="p-3.5 text-center">FOULS / CARDS</th>
+<th class="p-3.5 text-right">OPERATIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 font-body-md text-sm">
+<!-- Active Featured Row -->
+<tr class="bg-surface-container/60 hover:bg-surface-container-high transition-colors">
+<td class="p-3.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<span class="font-headline-md font-bold text-primary">Court 01 (Grand Final)</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">National Futsal Cup</span>
+</td>
+<td class="p-3.5">
+<div class="flex items-center gap-2 font-headline-md font-bold text-primary">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+<span id="admin-table-teamA">Rajawali FC</span>
+<span class="text-outline font-normal">vs</span>
+<span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+<span id="admin-table-teamB">Garuda Muda</span>
+</div>
+</td>
+<td class="p-3.5 text-center">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-container px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded" id="admin-table-score">3 - 2</span>
+</td>
+<td class="p-3.5 text-center">
+<span class="inline-block px-2.5 py-0.5 bg-secondary-container/10 border border-secondary-container text-secondary-container font-label-telemetry text-xs rounded">Babak 2</span>
+<p class="font-label-telemetry text-xs text-primary mt-1" id="admin-table-clock">14:35</p>
+</td>
+<td class="p-3.5 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="w-3 h-4 bg-yellow-400 rounded-sm inline-block" title="1 Yellow Card"></span>
+<span class="w-3 h-4 bg-red-500 rounded-sm inline-block" title="1 Red Card"></span>
+</div>
+</td>
+<td class="p-3.5 text-right space-x-2">
+<button class="px-3 py-1 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded hover:opacity-90" onclick="switchNavTab('Referee Desk')">Buka Controller</button>
+<button class="px-3 py-1 bg-surface-container-highest text-primary font-headline-md text-xs font-bold rounded hover:bg-surface-bright" onclick="switchNavTab('Jumbotron &amp; OBS')">View OBS</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-3.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-headline-md font-bold text-primary">Court 02</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">Semifinal B</span>
+</td>
+<td class="p-3.5">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="font-semibold">Badak Perkasa</span>
+<span class="text-outline">vs</span>
+<span class="font-semibold">Bintang Timur</span>
+</div>
+</td>
+<td class="p-3.5 text-center">
+<span class="font-headline-md font-bold text-on-surface">1 - 1</span>
+</td>
+<td class="p-3.5 text-center">
+<span class="px-2 py-0.5 bg-surface-container-high text-outline font-label-telemetry text-xs rounded">Babak 1</span>
+<p class="font-label-telemetry text-xs text-outline mt-1">04:12</p>
+</td>
+<td class="p-3.5 text-center">
+<span class="font-label-telemetry text-xs text-outline">0 Fouls</span>
+</td>
+<td class="p-3.5 text-right space-x-2">
+<button class="px-3 py-1 bg-surface-container-high text-on-surface font-headline-md text-xs font-medium rounded hover:bg-surface-bright">Inspect</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-3.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-headline-md font-bold text-outline">Court 03</span>
+</div>
+<span class="font-label-telemetry text-[11px] text-outline">Classification Match</span>
+</td>
+<td class="p-3.5">
+<div class="flex items-center gap-2 text-outline">
+<span>Singa Laut FC</span>
+<span>vs</span>
+<span>Harimau Rimba</span>
+</div>
+</td>
+<td class="p-3.5 text-center">
+<span class="font-headline-md font-bold text-outline">4 - 2</span>
+</td>
+<td class="p-3.5 text-center">
+<span class="px-2 py-0.5 bg-surface-container-lowest text-outline font-label-telemetry text-xs rounded">FINAL</span>
+<p class="font-label-telemetry text-xs text-outline mt-1">00:00</p>
+</td>
+<td class="p-3.5 text-center">
+<span class="font-label-telemetry text-xs text-outline">Ended</span>
+</td>
+<td class="p-3.5 text-right space-x-2">
+<button class="px-3 py-1 bg-surface-container-lowest text-outline font-headline-md text-xs rounded">Archived</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Sub-Tab Content 2: Team Setup Form (Hidden by default) -->
+<div class="hidden space-y-6" id="admin-section-team-setup">
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded">
+<h2 class="font-headline-md text-headline-md text-primary font-bold mb-4">Interactive Team Registration &amp; Uniform Color Picker</h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6" onsubmit="handleTeamSetup(event)">
+<div class="space-y-4">
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">NAMA TIM (HOME / SQUAD A)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-2 rounded focus:border-primary-container focus:outline-none font-body-md" id="setup-team-a-name" required="" type="text" value="Rajawali FC">
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">WARNA UTAMA (HEX)</label>
+<div class="flex items-center gap-2">
+<input class="h-9 w-12 bg-transparent border-0 cursor-pointer" id="setup-team-a-color" type="color" value="#00f2fe">
+<span class="font-label-telemetry text-xs text-primary">#00F2FE (Cyan)</span>
+</div>
+</div>
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">KODE SINGKATAN</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-1.5 rounded uppercase font-headline-md" maxlength="3" type="text" value="RJW">
+</div>
+</div>
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">KAPTEN TIM</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-2 rounded font-body-md" type="text" value="No. 10 - Dimas Nugroho (FWD)">
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">NAMA TIM (AWAY / SQUAD B)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-2 rounded focus:border-primary-container focus:outline-none font-body-md" id="setup-team-b-name" required="" type="text" value="Garuda Muda">
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">WARNA UTAMA (HEX)</label>
+<div class="flex items-center gap-2">
+<input class="h-9 w-12 bg-transparent border-0 cursor-pointer" id="setup-team-b-color" type="color" value="#ff3366">
+<span class="font-label-telemetry text-xs text-primary">#FF3366 (Red)</span>
+</div>
+</div>
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">KODE SINGKATAN</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-1.5 rounded uppercase font-headline-md" maxlength="3" type="text" value="GDA">
+</div>
+</div>
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">KAPTEN TIM</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-2 rounded font-body-md" type="text" value="No. 7 - Pratama Arhan (MID)">
+</div>
+</div>
+<div class="col-span-full pt-4 border-t border-outline-variant flex justify-end gap-3">
+<button class="px-4 py-2 border border-outline-variant text-primary font-headline-md text-xs font-bold rounded" onclick="showToast('Setup Disimpan dalam Cache')" type="button">Reset Defaults</button>
+<button class="px-5 py-2 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded glow-cyan hover:opacity-90" type="submit">Terapkan ke Telemetri &amp; Layar</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Sub-Tab Content 3: Media Assets Vault -->
+<div class="hidden space-y-4" id="admin-section-media-vault">
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded">
+<h2 class="font-headline-md text-headline-md text-primary font-bold mb-2">Broadcaster Asset Vault &amp; Overlay Packages</h2>
+<p class="font-body-md text-on-surface-variant mb-6">Logo sponsor resmi, watermark broadcaster, stinger transition, dan OBS lower-third bundles.</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="p-4 bg-surface-container border border-outline-variant rounded flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary-container mb-2" data-icon="image">image</span>
+<span class="font-headline-md text-sm text-primary font-semibold">Tournament Banner 4K</span>
+<span class="font-label-telemetry text-xs text-outline mt-1">3840x2160 PNG (Alpha)</span>
+<button class="mt-3 px-3 py-1 bg-surface-container-high text-xs text-primary font-headline-md rounded border border-outline-variant" onclick="showToast('Asset disalin ke OBS Memory')">Salin URL Sumber</button>
+</div>
+<div class="p-4 bg-surface-container border border-outline-variant rounded flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-2" data-icon="animation">animation</span>
+<span class="font-headline-md text-sm text-primary font-semibold">Goal Celebration Stinger</span>
+<span class="font-label-telemetry text-xs text-outline mt-1">WebM Alpha 60FPS</span>
+<button class="mt-3 px-3 py-1 bg-surface-container-high text-xs text-primary font-headline-md rounded border border-outline-variant" onclick="showToast('Stinger siap di-trigger')">Test Stinger</button>
+</div>
+<div class="p-4 bg-surface-container border border-outline-variant rounded flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-2" data-icon="qr_code_2">qr_code_2</span>
+<span class="font-headline-md text-sm text-primary font-semibold">Jumbotron Sponsor Bug</span>
+<span class="font-label-telemetry text-xs text-outline mt-1">Overlay QR Code</span>
+<button class="mt-3 px-3 py-1 bg-surface-container-high text-xs text-primary font-headline-md rounded border border-outline-variant" onclick="showToast('QR Code Bug Aktif')">Toggle Display</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 2: PANEL KONTROL WASIT (Touch & Responsive Controller) -->
+<!-- ======================================================== -->
+<section class="space-y-6 hidden" id="view-referee">
+<!-- Controller Header Toolbar with Viewport Simulator -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-container-low p-4 border border-outline-variant rounded">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">REFEREE TACTICAL DESK</h2>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container font-label-badge text-label-badge rounded">OFFICIAL ON-DUTY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Match ID: CR-2025-FNL-01 | Pitch Wasit: Bpk. Hendra S.</p>
+</div>
+</div>
+<!-- Tablet / Mobile Emulation Toggle -->
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 border border-outline-variant rounded">
+<button class="px-3 py-1 text-xs font-label-telemetry text-on-surface-variant hover:text-primary rounded flex items-center gap-1" id="ref-mode-mobile" onclick="setRefereeWidth('max-w-md')">
+<span class="material-symbols-outlined text-sm" data-icon="smartphone">smartphone</span> Mobile View
+            </button>
+<button class="px-3 py-1 text-xs font-label-telemetry bg-surface-container-high text-primary-container font-bold rounded flex items-center gap-1" id="ref-mode-tablet" onclick="setRefereeWidth('max-w-2xl')">
+<span class="material-symbols-outlined text-sm" data-icon="tablet">tablet</span> Tablet Desk
+            </button>
+<button class="px-3 py-1 text-xs font-label-telemetry text-on-surface-variant hover:text-primary rounded flex items-center gap-1" id="ref-mode-full" onclick="setRefereeWidth('max-w-full')">
+<span class="material-symbols-outlined text-sm" data-icon="desktop_windows">desktop_windows</span> Wide Console
+            </button>
+</div>
+</div>
+<!-- Touch Controller Device Housing Container -->
+<div class="flex justify-center transition-all duration-300">
+<div class="w-full max-w-2xl bg-surface-container-lowest border-2 border-outline-variant rounded-xl p-5 md:p-6 shadow-2xl space-y-6" id="referee-console-box">
+<!-- Match Identity & Game Clock Section -->
+<div class="text-center space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high border border-outline-variant rounded-full text-xs font-label-telemetry text-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<span>BABAK KE-2 | OFFICIAL MATCH TIMER</span>
+</div>
+<!-- Digital Giant Game Clock -->
+<div class="bg-surface-container-low border border-outline-variant py-4 px-6 rounded-lg inline-block glow-cyan">
+<div class="font-display-jumbotron text-display-jumbotron md:text-[80px] font-bold text-primary font-headline-xl tracking-tighter leading-none select-none" id="match-timer-display">
+                  14:35
+                </div>
+</div>
+<!-- Thumb-Friendly Clock Control Deck -->
+<div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+<button class="px-6 py-3 bg-secondary-container text-on-secondary font-headline-md text-sm font-bold rounded-lg flex items-center gap-2 active:scale-95 transition-transform shadow-[0_0_12px_rgba(10,255,161,0.3)]" id="timer-toggle-btn" onclick="toggleGameTimer()">
+<span class="material-symbols-outlined" data-icon="play_arrow" id="timer-icon">play_arrow</span>
+<span id="timer-btn-label">START CLOCK</span>
+</button>
+<button class="px-4 py-3 bg-surface-container-high border border-outline-variant text-primary font-label-telemetry text-xs font-bold rounded-lg hover:bg-surface-bright active:scale-95 transition-transform" onclick="adjustTimer(60)">
+                  +1 MIN
+                </button>
+<button class="px-4 py-3 bg-surface-container-high border border-outline-variant text-primary font-label-telemetry text-xs font-bold rounded-lg hover:bg-surface-bright active:scale-95 transition-transform" onclick="adjustTimer(-60)">
+                  -1 MIN
+                </button>
+<button class="px-4 py-3 bg-surface-container-high border border-outline-variant text-outline hover:text-error font-label-telemetry text-xs font-bold rounded-lg hover:bg-surface-bright active:scale-95 transition-transform" onclick="resetGameTimer()">
+                  RESET
+                </button>
+</div>
+</div>
+<!-- DUAL TEAM SCORE CONTROLLERS (Interactive Giant Touch Buttons) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Team A (Home / Rajawali FC) -->
+<div class="p-4 bg-surface-container-low border-2 border-primary-container/40 rounded-lg flex flex-col items-center relative overflow-hidden">
+<div class="w-full flex items-center justify-between pb-2 border-b border-outline-variant">
+<span class="font-headline-md text-sm font-bold text-primary" id="referee-team-a-title">Rajawali FC</span>
+<span class="px-2 py-0.5 bg-primary-container/20 text-primary-container font-label-badge text-xs rounded">HOME</span>
+</div>
+<!-- Large Tabular Score Display -->
+<div class="my-4 text-center">
+<span class="font-label-scoreboard text-label-scoreboard md:text-[64px] font-bold text-primary font-headline-xl" id="score-val-a">3</span>
+<span class="block font-label-telemetry text-[11px] text-outline mt-1">FOULS: <span id="foul-count-a">3</span>/5</span>
+</div>
+<!-- Increment / Decrement Buttons -->
+<div class="grid grid-cols-4 gap-1.5 w-full">
+<button class="py-3 bg-primary-container text-on-primary font-headline-md text-base font-bold rounded hover:opacity-90 active:scale-95 transition-transform" onclick="updateScore('A', 1)">+1</button>
+<button class="py-3 bg-surface-container-highest text-primary font-headline-md text-base font-bold rounded hover:bg-surface-bright active:scale-95 transition-transform" onclick="updateScore('A', 2)">+2</button>
+<button class="py-3 bg-surface-container-highest text-primary font-headline-md text-base font-bold rounded hover:bg-surface-bright active:scale-95 transition-transform" onclick="updateScore('A', 3)">+3</button>
+<button class="py-3 bg-surface-container-high text-error font-headline-md text-base font-bold rounded hover:bg-surface-bright active:scale-95 transition-transform" onclick="updateScore('A', -1)">-1</button>
+</div>
+</div>
+<!-- Team B (Away / Garuda Muda) -->
+<div class="p-4 bg-surface-container-low border-2 border-error/40 rounded-lg flex flex-col items-center relative overflow-hidden">
+<div class="w-full flex items-center justify-between pb-2 border-b border-outline-variant">
+<span class="font-headline-md text-sm font-bold text-primary" id="referee-team-b-title">Garuda Muda</span>
+<span class="px-2 py-0.5 bg-error/20 text-error font-label-badge text-xs rounded">AWAY</span>
+</div>
+<!-- Large Tabular Score Display -->
+<div class="my-4 text-center">
+<span class="font-label-scoreboard text-label-scoreboard md:text-[64px] font-bold text-primary font-headline-xl" id="score-val-b">2</span>
+<span class="block font-label-telemetry text-[11px] text-outline mt-1">FOULS: <span id="foul-count-b">4</span>/5 (PENALTY THRESHOLD)</span>
+</div>
+<!-- Increment / Decrement Buttons -->
+<div class="grid grid-cols-4 gap-1.5 w-full">
+<button class="py-3 bg-error text-on-error font-headline-md text-base font-bold rounded hover:opacity-90 active:scale-95 transition-transform" onclick="updateScore('B', 1)">+1</button>
+<button class="py-3 bg-surface-container-highest text-primary font-headline-md text-base font-bold rounded hover:bg-surface-bright active:scale-95 transition-transform" onclick="updateScore('B', 2)">+2</button>
+<button class="py-3 bg-surface-container-highest text-primary font-headline-md text-base font-bold rounded hover:bg-surface-bright active:scale-95 transition-transform" onclick="updateScore('B', 3)">+3</button>
+<button class="py-3 bg-surface-container-high text-error font-headline-md text-base font-bold rounded hover:bg-surface-bright active:scale-95 transition-transform" onclick="updateScore('B', -1)">-1</button>
+</div>
+</div>
+</div>
+<!-- Sanksi, Kartu & Action Panel Buttons -->
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded-lg space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-telemetry text-xs text-outline">SANCTION &amp; DISCIPLINE CONTROL</span>
+<span class="font-label-telemetry text-[11px] text-primary-container">SYNCED TO ON-AIR OVERLAY</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="py-3 px-4 bg-surface-container-high hover:bg-surface-bright border border-yellow-500/40 text-yellow-400 font-headline-md text-sm font-bold rounded-lg flex items-center justify-center gap-2 active:scale-98 transition-transform" onclick="openRefereeCardModal()">
+<span class="w-3.5 h-4.5 bg-yellow-400 rounded-sm inline-block shadow-sm"></span>
+<span>Catat Pelanggaran / Kartu</span>
+</button>
+<button class="py-3 px-4 bg-surface-container-high hover:bg-surface-bright border border-outline-variant text-primary font-headline-md text-sm font-bold rounded-lg flex items-center justify-center gap-2 active:scale-98 transition-transform" id="webrtc-cam-btn" onclick="toggleWebRTCCam()">
+<span class="material-symbols-outlined text-base text-secondary-container" data-icon="linked_camera">linked_camera</span>
+<span id="webrtc-cam-label">Aktifkan WebRTC Cam Feed</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 3: BRACKET TREE PUBLIK (Knockout Interactive Tree) -->
+<!-- ======================================================== -->
+<section class="space-y-6 hidden" id="view-bracket">
+<!-- Bracket Header & Controls -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface-container-low p-4 border border-outline-variant rounded">
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-xl text-headline-xl font-bold text-primary">PUBLIC KNOCKOUT BRACKET</h1>
+<span class="px-2 py-0.5 bg-secondary-container/10 border border-secondary-container text-secondary-container font-label-badge text-xs rounded-full">OFFICIAL SEEDING</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sistem Gugur 8 Besar Nasional | Klik setiap kotak node pertandingan untuk rincian live lineup &amp; kartu.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded">
+<span class="material-symbols-outlined text-sm text-outline" data-icon="share">share</span>
+<span class="font-label-telemetry text-xs text-primary select-all">scoreboard.live/bracket/bkt-899</span>
+</div>
+<button class="px-3 py-1.5 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded hover:opacity-90" onclick="copyShareableLink()">Salin Link</button>
+</div>
+</div>
+<!-- Zoomable / Draggable Knockout Bracket Canvas -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-lg p-6 overflow-x-auto min-h-[520px]">
+<!-- Stage Labels -->
+<div class="grid grid-cols-3 gap-8 min-w-[850px] mb-6 border-b border-outline-variant/60 pb-3">
+<div class="font-label-telemetry text-xs font-bold text-outline uppercase tracking-wider flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span> QUARTERFINALS (8 BESAR)
+            </div>
+<div class="font-label-telemetry text-xs font-bold text-primary-container uppercase tracking-wider flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> SEMIFINALS (4 BESAR)
+            </div>
+<div class="font-label-telemetry text-xs font-bold text-secondary-container uppercase tracking-wider flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot"></span> GRAND FINAL (CHAMPIONSHIP)
+            </div>
+</div>
+<!-- Tree Node Grid -->
+<div class="grid grid-cols-3 gap-8 min-w-[850px] items-center">
+<!-- COLUMN 1: QUARTERFINALS (4 Matches) -->
+<div class="space-y-6">
+<!-- QF Match 1 -->
+<div class="p-3 bg-surface-container border border-outline-variant hover:border-primary-container rounded cursor-pointer transition-all hover:translate-x-1 space-y-2" onclick="openMatchDrawer('QF1')">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline border-b border-outline-variant pb-1">
+<span>MATCH #QF-1</span>
+<span class="text-secondary-container">FT</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs">
+<span class="font-bold text-primary">Rajawali FC</span>
+<span class="font-headline-md font-bold text-primary-container">5</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs text-outline">
+<span>Elang Hitam</span>
+<span>1</span>
+</div>
+</div>
+<!-- QF Match 2 -->
+<div class="p-3 bg-surface-container border border-outline-variant hover:border-primary-container rounded cursor-pointer transition-all hover:translate-x-1 space-y-2" onclick="openMatchDrawer('QF2')">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline border-b border-outline-variant pb-1">
+<span>MATCH #QF-2</span>
+<span class="text-secondary-container">FT</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs">
+<span class="font-bold text-primary">Badak Perkasa</span>
+<span class="font-headline-md font-bold text-primary-container">3</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs text-outline">
+<span>Kancil Mas</span>
+<span>2</span>
+</div>
+</div>
+<!-- QF Match 3 -->
+<div class="p-3 bg-surface-container border border-outline-variant hover:border-primary-container rounded cursor-pointer transition-all hover:translate-x-1 space-y-2" onclick="openMatchDrawer('QF3')">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline border-b border-outline-variant pb-1">
+<span>MATCH #QF-3</span>
+<span class="text-secondary-container">FT</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs">
+<span class="font-bold text-primary">Garuda Muda</span>
+<span class="font-headline-md font-bold text-primary-container">4</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs text-outline">
+<span>Banteng Merah</span>
+<span>2</span>
+</div>
+</div>
+<!-- QF Match 4 -->
+<div class="p-3 bg-surface-container border border-outline-variant hover:border-primary-container rounded cursor-pointer transition-all hover:translate-x-1 space-y-2" onclick="openMatchDrawer('QF4')">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline border-b border-outline-variant pb-1">
+<span>MATCH #QF-4</span>
+<span class="text-secondary-container">FT</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs">
+<span class="font-bold text-primary">Bintang Timur</span>
+<span class="font-headline-md font-bold text-primary-container">3</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs text-outline">
+<span>Singa Jawa</span>
+<span>0</span>
+</div>
+</div>
+</div>
+<!-- COLUMN 2: SEMIFINALS (2 Matches) -->
+<div class="space-y-16">
+<!-- SF 1 -->
+<div class="p-3 bg-surface-container border-2 border-primary-container/60 hover:border-primary-container rounded cursor-pointer transition-all hover:translate-x-1 space-y-2 relative" onclick="openMatchDrawer('SF1')">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline border-b border-outline-variant pb-1">
+<span class="text-primary-container font-bold">MATCH #SF-1</span>
+<span class="text-secondary-container">FT (PK)</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs">
+<span class="font-bold text-primary">Rajawali FC</span>
+<span class="font-headline-md font-bold text-primary-container">3 (4)</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs text-outline">
+<span>Badak Perkasa</span>
+<span>3 (2)</span>
+</div>
+</div>
+<!-- SF 2 -->
+<div class="p-3 bg-surface-container border-2 border-primary-container/60 hover:border-primary-container rounded cursor-pointer transition-all hover:translate-x-1 space-y-2 relative" onclick="openMatchDrawer('SF2')">
+<div class="flex items-center justify-between text-[11px] font-label-telemetry text-outline border-b border-outline-variant pb-1">
+<span class="text-primary-container font-bold">MATCH #SF-2</span>
+<span class="text-secondary-container">FT</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs">
+<span class="font-bold text-primary">Garuda Muda</span>
+<span class="font-headline-md font-bold text-primary-container">2</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-xs text-outline">
+<span>Bintang Timur</span>
+<span>1</span>
+</div>
+</div>
+</div>
+<!-- COLUMN 3: GRAND FINAL (Active Match) -->
+<div class="space-y-4">
+<div class="p-4 bg-surface-container border-2 border-secondary-container rounded-lg cursor-pointer transition-all hover:scale-[1.02] space-y-3 glow-cyan" onclick="openMatchDrawer('FINAL')">
+<div class="flex items-center justify-between text-xs font-label-telemetry border-b border-outline-variant pb-2">
+<div class="flex items-center gap-1.5 text-secondary-container font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<span>LIVE ON-AIR</span>
+</div>
+<span class="text-primary-container font-bold">COURT 01</span>
+</div>
+<div class="flex items-center justify-between font-headline-md text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+<span class="font-bold text-primary" id="bracket-node-teamA">Rajawali FC</span>
+</div>
+<span class="font-headline-xl font-bold text-primary-container text-xl" id="bracket-node-scoreA">3</span>
+</div>
+<div class="flex items-center justify-between font-headline-md text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-red-500"></span>
+<span class="font-bold text-primary" id="bracket-node-teamB">Garuda Muda</span>
+</div>
+<span class="font-headline-xl font-bold text-primary-container text-xl" id="bracket-node-scoreB">2</span>
+</div>
+<div class="pt-2 border-t border-outline-variant/60 flex items-center justify-between text-[11px] font-label-telemetry text-outline">
+<span>Waktu: 14:35 (2nd Half)</span>
+<span class="text-secondary-container">Klik Rincian ➔</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 4: OUTPUT LIVE (Broadcasting, Jumbotron & WebRTC)   -->
+<!-- ======================================================== -->
+<section class="space-y-6 hidden" id="view-broadcast">
+<!-- Broadcast Mode Tabs Sub-Selector -->
+<div class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-low p-4 border border-outline-variant rounded">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="videocam">videocam</span>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">LIVE PRODUCTION SUITE</h2>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 border border-outline-variant rounded">
+<button class="px-3.5 py-1.5 font-headline-md text-xs font-bold rounded bg-primary-container text-on-primary" id="bmode-jumbotron" onclick="switchBroadcastMode('jumbotron')">
+              A. Jumbotron Stadium
+            </button>
+<button class="px-3.5 py-1.5 font-headline-md text-xs font-bold rounded text-on-surface-variant hover:text-primary" id="bmode-obs" onclick="switchBroadcastMode('obs')">
+              B. OBS / vMix Overlay
+            </button>
+<button class="px-3.5 py-1.5 font-headline-md text-xs font-bold rounded text-on-surface-variant hover:text-primary" id="bmode-webrtc" onclick="switchBroadcastMode('webrtc')">
+              C. Cam Video Stream
+            </button>
+</div>
+</div>
+<!-- MODE A: JUMBOTRON FULL VIEW -->
+<div class="block" id="broadcast-jumbotron-view">
+<div class="w-full bg-[#05070a] border-2 border-primary-container/30 rounded-xl p-6 md:p-12 text-center relative overflow-hidden shadow-2xl">
+<!-- Stadium Header -->
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-4 mb-8">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<span class="font-label-telemetry text-sm text-secondary-container font-bold">ISTORA GELORA ARENA - JUMBOTRON 01</span>
+</div>
+<div class="font-label-telemetry text-sm text-outline">
+                BABAK 2 | STOPPAGE TIME: +2'
+              </div>
+</div>
+<!-- Giant Score Display (50% Visual Weight) -->
+<div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 my-4">
+<!-- Home Team -->
+<div class="space-y-2">
+<div class="w-16 h-16 rounded-full bg-cyan-400/20 border-2 border-primary-container mx-auto flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<h3 class="font-headline-xl text-3xl font-bold text-primary tracking-wide" id="jumbo-team-a">RAJAWALI FC</h3>
+<span class="font-label-telemetry text-xs text-primary-container">HOME TEAM</span>
+</div>
+<!-- Scores & Clock -->
+<div class="space-y-3">
+<div class="flex items-center justify-center gap-4 md:gap-8">
+<span class="font-display-jumbotron text-display-jumbotron md:text-[96px] font-bold text-primary leading-none glow-cyan" id="jumbo-score-a">3</span>
+<span class="font-display-jumbotron text-4xl font-bold text-outline">:</span>
+<span class="font-display-jumbotron text-display-jumbotron md:text-[96px] font-bold text-error leading-none glow-crimson" id="jumbo-score-b">2</span>
+</div>
+<div class="inline-block px-6 py-2 bg-surface-container border border-outline-variant rounded-full">
+<span class="font-display-jumbotron text-2xl md:text-3xl font-bold text-secondary-container tracking-wider" id="jumbo-clock">14:35</span>
+</div>
+</div>
+<!-- Away Team -->
+<div class="space-y-2">
+<div class="w-16 h-16 rounded-full bg-red-500/20 border-2 border-error mx-auto flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="shield">shield</span>
+</div>
+<h3 class="font-headline-xl text-3xl font-bold text-primary tracking-wide" id="jumbo-team-b">GARUDA MUDA</h3>
+<span class="font-label-telemetry text-xs text-error">AWAY TEAM</span>
+</div>
+</div>
+<!-- Bottom Jumbotron Foul Bar Strip -->
+<div class="mt-12 pt-6 border-t border-outline-variant/40 grid grid-cols-2 gap-6 text-left">
+<div class="bg-surface-container-low p-3 rounded border border-outline-variant">
+<div class="flex justify-between items-center mb-1.5">
+<span class="font-label-telemetry text-xs text-outline">TEAM FOULS (HOME)</span>
+<span class="font-label-telemetry text-xs text-primary-container font-bold" id="jumbo-foul-a-txt">3 / 5 Limit</span>
+</div>
+<!-- 5-tick LED Indicator -->
+<div class="flex gap-1.5">
+<span class="h-2 flex-1 rounded bg-yellow-400"></span>
+<span class="h-2 flex-1 rounded bg-yellow-400"></span>
+<span class="h-2 flex-1 rounded bg-yellow-400"></span>
+<span class="h-2 flex-1 rounded bg-surface-container-high"></span>
+<span class="h-2 flex-1 rounded bg-surface-container-high"></span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-outline-variant">
+<div class="flex justify-between items-center mb-1.5">
+<span class="font-label-telemetry text-xs text-error font-bold">TEAM FOULS (AWAY - PENALTY WARN)</span>
+<span class="font-label-telemetry text-xs text-error font-bold" id="jumbo-foul-b-txt">4 / 5 Limit</span>
+</div>
+<!-- 5-tick LED Indicator -->
+<div class="flex gap-1.5">
+<span class="h-2 flex-1 rounded bg-red-500"></span>
+<span class="h-2 flex-1 rounded bg-red-500"></span>
+<span class="h-2 flex-1 rounded bg-red-500"></span>
+<span class="h-2 flex-1 rounded bg-red-500"></span>
+<span class="h-2 flex-1 rounded bg-surface-container-high"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MODE B: OBS / vMIX OVERLAY (Transparent / Chroma Mode) -->
+<div class="hidden space-y-4" id="broadcast-obs-view">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-outline">OBS Browser Source Resolution: 1920x1080 (Layer on Top of Match Video)</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 text-xs bg-surface-container-highest text-primary rounded font-label-telemetry" id="obs-bg-checker" onclick="setOBSSurface('checker')">Alpha Checker</button>
+<button class="px-2.5 py-1 text-xs bg-surface-container-high text-outline rounded font-label-telemetry" id="obs-bg-chroma" onclick="setOBSSurface('chroma')">Green Screen (#00FF00)</button>
+</div>
+</div>
+<!-- 16:9 OBS Simulated Canvas -->
+<div class="w-full aspect-video checker-bg rounded-lg relative overflow-hidden border border-outline-variant flex flex-col justify-between p-6" id="obs-canvas">
+<!-- Top-Left Compact Score Bug -->
+<div class="flex items-start gap-4">
+<div class="flex items-center bg-[#07090C]/90 backdrop-blur-md border border-[#21262D] rounded overflow-hidden shadow-2xl">
+<!-- Team A -->
+<div class="px-3 py-2 bg-cyan-950/80 border-r border-[#21262D] flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+<span class="font-headline-md text-xs font-bold text-primary" id="obs-team-a">RJW</span>
+<span class="font-label-telemetry text-sm font-bold text-primary-container px-1.5 py-0.5 bg-black/40 rounded" id="obs-score-a">3</span>
+</div>
+<!-- Team B -->
+<div class="px-3 py-2 bg-red-950/80 border-r border-[#21262D] flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+<span class="font-headline-md text-xs font-bold text-primary" id="obs-team-b">GDA</span>
+<span class="font-label-telemetry text-sm font-bold text-error px-1.5 py-0.5 bg-black/40 rounded" id="obs-score-b">2</span>
+</div>
+<!-- Period & Clock -->
+<div class="px-3 py-2 bg-black/60 flex items-center gap-2">
+<span class="font-label-telemetry text-xs text-outline">2H</span>
+<span class="font-label-telemetry text-xs font-bold text-secondary-container" id="obs-clock">14:35</span>
+</div>
+</div>
+<!-- OBS Slide-Out Dynamic Toast/Sanction Banner -->
+<div class="hidden items-center gap-2 px-3 py-2 bg-red-950/95 border border-red-500 rounded shadow-xl transition-all" id="obs-card-popup">
+<span class="w-3.5 h-4.5 bg-red-500 rounded-sm inline-block"></span>
+<div>
+<div class="font-headline-md text-xs font-bold text-white">RED CARD: #10 DIMAS</div>
+<div class="font-label-telemetry text-[10px] text-red-200">Rajawali FC - Serious Foul</div>
+</div>
+</div>
+</div>
+<!-- Bottom-Right Watermark / Broadcaster Bug -->
+<div class="self-end flex items-center gap-2 px-3 py-1 bg-black/70 backdrop-blur border border-[#21262D] rounded">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<span class="font-label-telemetry text-[11px] text-primary">ARENA LIVE HD</span>
+</div>
+</div>
+</div>
+<!-- MODE C: WEBRTC CAM VIEW SIMULATION -->
+<div class="hidden space-y-4" id="broadcast-webrtc-view">
+<div class="relative w-full aspect-video bg-[#0a0e14] border border-outline-variant rounded-lg overflow-hidden flex items-center justify-center">
+<!-- Simulated Match Video Canvas Simulation (Tactical Field Grid Animation) -->
+<div class="absolute inset-0 scanline-overlay opacity-60"></div>
+<div class="text-center z-10 space-y-3 p-4">
+<span class="material-symbols-outlined text-5xl text-secondary-container animate-bounce" data-icon="videocam">videocam</span>
+<h4 class="font-headline-md text-lg text-primary font-bold">Simulated WebRTC Court 01 Camera Stream</h4>
+<p class="font-body-sm text-outline max-w-md mx-auto">Active WebRTC P2P Room: #CR-2025-FINALS-CAM1 (Bitrate: 6.4 Mbps, 1080p60 Low Latency Glass-to-Glass).</p>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high border border-outline-variant rounded-full text-xs font-label-telemetry text-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse-dot"></span>
+<span>STREAM HEALTH: EXCELLENT (0 FRAMES DROPPED)</span>
+</div>
+</div>
+<!-- Scoreboard Overlay Superimposed on Live Video -->
+<div class="absolute top-4 left-4 z-20">
+<div class="flex items-center bg-[#07090C]/90 backdrop-blur-md border border-[#21262D] rounded overflow-hidden shadow-2xl">
+<div class="px-3 py-1.5 bg-cyan-950/80 border-r border-[#21262D] flex items-center gap-2">
+<span class="font-headline-md text-xs font-bold text-primary">RJW</span>
+<span class="font-label-telemetry text-sm font-bold text-primary-container" id="webrtc-score-a">3</span>
+</div>
+<div class="px-3 py-1.5 bg-red-950/80 border-r border-[#21262D] flex items-center gap-2">
+<span class="font-headline-md text-xs font-bold text-primary">GDA</span>
+<span class="font-label-telemetry text-sm font-bold text-error" id="webrtc-score-b">2</span>
+</div>
+<div class="px-3 py-1.5 bg-black/60 flex items-center gap-2">
+<span class="font-label-telemetry text-xs font-bold text-secondary-container" id="webrtc-clock">14:35</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- ==================== REAL-TIME SIMULATION CONTROLS FLOATING TOOLBAR ==================== -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 sm:gap-3">
+<span class="font-label-telemetry text-[11px] text-outline hidden md:inline">QUICK TELEMETRY DISPATCH:</span>
+<button class="px-3 py-1 bg-primary-container/20 hover:bg-primary-container text-primary-container hover:text-on-primary border border-primary-container/40 font-headline-md text-xs font-bold rounded-full transition-all flex items-center gap-1" onclick="simulateGoalEvent('A')">
+<span class="material-symbols-outlined text-xs" data-icon="sports_soccer">sports_soccer</span>
+<span>+ Gol RJW</span>
+</button>
+<button class="px-3 py-1 bg-error/20 hover:bg-error text-error hover:text-on-error border border-error/40 font-headline-md text-xs font-bold rounded-full transition-all flex items-center gap-1" onclick="simulateGoalEvent('B')">
+<span class="material-symbols-outlined text-xs" data-icon="sports_soccer">sports_soccer</span>
+<span>+ Gol GDA</span>
+</button>
+<button class="px-3 py-1 bg-yellow-500/20 hover:bg-yellow-500 text-yellow-400 hover:text-black border border-yellow-500/40 font-headline-md text-xs font-bold rounded-full transition-all flex items-center gap-1" onclick="simulateYellowCardQuick()">
+<span class="w-2.5 h-3 bg-yellow-400 rounded-[1px] inline-block"></span>
+<span>Simulasi Kartu</span>
+</button>
+<button class="px-2.5 py-1 text-outline hover:text-primary font-headline-md text-xs rounded-full hover:bg-surface-container-high transition-colors" onclick="resetMatchAllData()" title="Reset All Scores and Clock">
+<span class="material-symbols-outlined text-sm" data-icon="restart_alt">restart_alt</span>
+</button>
+</div>
+<!-- ==================== MODALS & DRAWERS ==================== -->
+<!-- MODAL 1: CATAT PELANGGARAN & KARTU (Wasit Desk) -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" id="modal-card-record">
+<div class="bg-surface-container-low border border-outline-variant w-full max-w-lg rounded-lg overflow-hidden shadow-2xl space-y-4">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-yellow-400" data-icon="warning">warning</span>
+<h3 class="font-headline-md text-headline-md text-primary font-bold">Catat Pelanggaran &amp; Sanksi Wasit</h3>
+</div>
+<button class="text-outline hover:text-primary" onclick="closeRefereeCardModal()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="p-5 space-y-4">
+<!-- Select Team -->
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1.5">TIM TERKAIT</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2 px-3 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded border border-primary-container text-center" id="btn-select-team-A" onclick="selectCardTeam('A')" type="button">
+              Rajawali FC (Home)
+            </button>
+<button class="py-2 px-3 bg-surface-container-high text-outline font-headline-md text-xs font-bold rounded border border-outline-variant text-center" id="btn-select-team-B" onclick="selectCardTeam('B')" type="button">
+              Garuda Muda (Away)
+            </button>
+</div>
+</div>
+<!-- Select Player -->
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1.5">PILIH PEMAIN DARI ROSTER</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-2 rounded font-body-md focus:border-primary-container focus:outline-none" id="card-player-select">
+<option value="10 - Dimas Nugroho (FWD)">No. 10 - Dimas Nugroho (FWD)</option>
+<option value="7 - Pratama Arhan (MID)">No. 7 - Pratama Arhan (MID)</option>
+<option value="4 - Bayu Pradana (DEF)">No. 4 - Bayu Pradana (DEF)</option>
+<option value="1 - Kurnia Meiga (GK)">No. 1 - Kurnia Meiga (GK)</option>
+<option value="9 - Ricky Kambuaya (FWD)">No. 9 - Ricky Kambuaya (FWD)</option>
+</select>
+</div>
+<!-- Sanction Type -->
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1.5">JENIS SANKSI DISIPLIN</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 px-2 bg-yellow-500/20 border-2 border-yellow-400 text-yellow-400 font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5" id="sanction-yellow" onclick="selectCardType('yellow')" type="button">
+<span class="w-3 h-4 bg-yellow-400 rounded-sm"></span>
+              K. Kuning
+            </button>
+<button class="py-2 px-2 bg-surface-container-high border border-outline-variant text-error font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5" id="sanction-red" onclick="selectCardType('red')" type="button">
+<span class="w-3 h-4 bg-red-500 rounded-sm"></span>
+              K. Merah
+            </button>
+<button class="py-2 px-2 bg-surface-container-high border border-outline-variant text-primary font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5" id="sanction-tech" onclick="selectCardType('technical')" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="gavel">gavel</span>
+              Tech Foul
+            </button>
+</div>
+</div>
+<div>
+<label class="block font-label-telemetry text-xs text-outline mb-1">CATATAN INSIDEN WASIT</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-primary px-3 py-2 rounded text-xs" id="card-incident-note" placeholder="Misal: Pelanggaran keras tackle telat menit 14" type="text">
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant flex justify-end gap-3">
+<button class="px-4 py-2 border border-outline-variant text-outline hover:text-primary text-xs font-headline-md font-bold rounded" onclick="closeRefereeCardModal()">Batal</button>
+<button class="px-5 py-2 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded glow-cyan hover:opacity-90" onclick="submitRefereeCard()">Kirim &amp; Siarkan Overlay</button>
+</div>
+</div>
+</div>
+<!-- DRAWER: MATCH DETAILS & LINEUPS (Triggered from Bracket Node Click) -->
+<div class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container-low border-l border-outline-variant shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between" id="bracket-drawer">
+<div>
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-telemetry text-xs text-secondary-container font-bold" id="drawer-match-id">MATCH #FINAL-01</span>
+<h3 class="font-headline-md text-base text-primary font-bold">Detail Pertandingan &amp; Roster</h3>
+</div>
+<button class="p-1 text-outline hover:text-primary" onclick="closeMatchDrawer()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Realtime Score Strip -->
+<div class="p-4 bg-surface-container border-b border-outline-variant flex items-center justify-between text-center">
+<div>
+<div class="font-headline-md text-sm font-bold text-primary">Rajawali FC</div>
+<span class="text-xs text-outline">Biru Cyan</span>
+</div>
+<div class="px-4 py-1 bg-surface-container-lowest border border-outline-variant rounded">
+<span class="font-headline-xl text-2xl font-bold text-primary-container" id="drawer-scores">3 - 2</span>
+<p class="font-label-telemetry text-[10px] text-secondary-container">LIVE 14:35</p>
+</div>
+<div>
+<div class="font-headline-md text-sm font-bold text-primary">Garuda Muda</div>
+<span class="text-xs text-outline">Merah Crimson</span>
+</div>
+</div>
+<!-- Play-by-Play Live Feed Log -->
+<div class="p-4 space-y-2 border-b border-outline-variant">
+<span class="font-label-telemetry text-xs text-outline">PLAY-BY-PLAY LIVE EVENTS</span>
+<div class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs" id="drawer-play-by-play">
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between">
+<span class="text-secondary-container font-bold">Menit 14:30</span>
+<span class="text-primary font-medium">⚽ GOAL! Dimas Nugroho (Rajawali FC)</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between">
+<span class="text-yellow-400 font-bold">Menit 11:15</span>
+<span class="text-on-surface">🟨 Kartu Kuning: #7 Pratama (Garuda Muda)</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between">
+<span class="text-error font-bold">Menit 08:20</span>
+<span class="text-error">🟥 DISKUALIFIKASI: #4 Bayu (Red Card)</span>
+</div>
+</div>
+</div>
+<!-- Lineup Roster with Disqualified Strikethrough Status -->
+<div class="p-4 space-y-3">
+<span class="font-label-telemetry text-xs text-outline">STATUS ROSTER &amp; DISKUALIFIKASI</span>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest rounded">
+<span>#10 Dimas Nugroho (C)</span>
+<span class="text-secondary-container font-bold">Active</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-lowest rounded">
+<span>#07 Pratama Arhan</span>
+<span class="text-yellow-400 font-bold">1 Yellow</span>
+</div>
+<!-- Disqualified Player -->
+<div class="flex items-center justify-between p-2 bg-red-950/40 border border-red-500/30 rounded text-outline line-through">
+<span>#04 Bayu Pradana (DEF)</span>
+<span class="text-red-400 font-bold no-underline inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="cancel">cancel</span>
+              DISKUALIFIKASI
+            </span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant">
+<button class="w-full py-2 bg-surface-container-high border border-outline-variant text-primary font-headline-md text-xs font-bold rounded" onclick="closeMatchDrawer()">Tutup Detail</button>
+</div>
+</div>
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div class="fixed top-20 right-6 z-50 space-y-2 pointer-events-none" id="toast-container"></div>
+<!-- ==================== JAVASCRIPT LOGIC SUITE ==================== -->
+<script>
+    // --- STATE MANAGEMENT ---
+    let currentActiveTab = 'Dashboard';
+    let teamAName = 'Rajawali FC';
+    let teamBName = 'Garuda Muda';
+    let scoreA = 3;
+    let scoreB = 2;
+    let foulA = 3;
+    let foulB = 4;
+    let timerSeconds = 14 * 60 + 35; // 14:35
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let selectedCardTeam = 'A';
+    let selectedCardType = 'yellow';
+    let isCameraActive = false;
+
+    // --- NAVIGATION CONTROLLER ---
+    function switchNavTab(tabName) {
+      currentActiveTab = tabName;
+      
+      // Update Top Nav Styles
+      const navKeys = ['Dashboard', 'Referee Desk', 'Bracket Tree', 'Jumbotron & OBS'];
+      navKeys.forEach(k => {
+        const btn = document.getElementById(`nav-${k}`);
+        if (btn) {
+          if (k === tabName) {
+            btn.className = "border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 transition-colors duration-150";
+          } else {
+            btn.className = "text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150";
+          }
+        }
+      });
+
+      // Update Side Nav Tabs
+      for (let i = 0; i < 6; i++) {
+        const sideBtn = document.getElementById(`side-tab-${i}`);
+        if (sideBtn) {
+          sideBtn.className = "w-full text-left text-on-surface-variant font-body-md text-body-md px-3 py-2.5 flex items-center gap-3 hover:bg-surface-container-highest hover:text-primary transition-all duration-150";
+        }
+      }
+      if (tabName === 'Dashboard') {
+        document.getElementById('side-tab-0').className = "w-full text-left bg-surface-container-highest text-primary-container border-l-4 border-primary-container font-headline-md text-body-md px-3 py-2.5 flex items-center gap-3 transition-colors";
+      } else if (tabName === 'Referee Desk') {
+        document.getElementById('side-tab-1').className = "w-full text-left bg-surface-container-highest text-primary-container border-l-4 border-primary-container font-headline-md text-body-md px-3 py-2.5 flex items-center gap-3 transition-colors";
+      } else if (tabName === 'Jumbotron & OBS') {
+        document.getElementById('side-tab-3').className = "w-full text-left bg-surface-container-highest text-primary-container border-l-4 border-primary-container font-headline-md text-body-md px-3 py-2.5 flex items-center gap-3 transition-colors";
+      }
+
+      // Hide all canvas views
+      document.getElementById('view-dashboard').classList.add('hidden');
+      document.getElementById('view-referee').classList.add('hidden');
+      document.getElementById('view-bracket').classList.add('hidden');
+      document.getElementById('view-broadcast').classList.add('hidden');
+
+      // Show selected canvas
+      if (tabName === 'Dashboard') {
+        document.getElementById('view-dashboard').classList.remove('hidden');
+      } else if (tabName === 'Referee Desk') {
+        document.getElementById('view-referee').classList.remove('hidden');
+      } else if (tabName === 'Bracket Tree') {
+        document.getElementById('view-bracket').classList.remove('hidden');
+      } else if (tabName === 'Jumbotron & OBS') {
+        document.getElementById('view-broadcast').classList.remove('hidden');
+      }
+    }
+
+    // --- GAME CLOCK ENGINE ---
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncAllClocks() {
+      const timeStr = formatTime(timerSeconds);
+      // Desk
+      const elTimer = document.getElementById('match-timer-display');
+      if (elTimer) elTimer.textContent = timeStr;
+      // Admin Table
+      const elAdmin = document.getElementById('admin-table-clock');
+      if (elAdmin) elAdmin.textContent = timeStr;
+      // Jumbotron
+      const elJumbo = document.getElementById('jumbo-clock');
+      if (elJumbo) elJumbo.textContent = timeStr;
+      // OBS
+      const elObs = document.getElementById('obs-clock');
+      if (elObs) elObs.textContent = timeStr;
+      // WebRTC
+      const elWeb = document.getElementById('webrtc-clock');
+      if (elWeb) elWeb.textContent = timeStr;
+    }
+
+    function toggleGameTimer() {
+      const btnLabel = document.getElementById('timer-btn-label');
+      const btnIcon = document.getElementById('timer-icon');
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+
+      if (!isTimerRunning) {
+        // Start
+        isTimerRunning = true;
+        btnLabel.textContent = "PAUSE CLOCK";
+        btnIcon.textContent = "pause";
+        toggleBtn.className = "px-6 py-3 bg-yellow-500 text-black font-headline-md text-sm font-bold rounded-lg flex items-center gap-2 active:scale-95 transition-transform";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            syncAllClocks();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btnLabel.textContent = "PERIOD END";
+            showToast("WAKTU HABIS! Babak ke-2 Selesai.");
+          }
+        }, 1000);
+        showToast("Official Match Clock: STARTED");
+      } else {
+        // Pause
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btnLabel.textContent = "RESUME CLOCK";
+        btnIcon.textContent = "play_arrow";
+        toggleBtn.className = "px-6 py-3 bg-secondary-container text-on-secondary font-headline-md text-sm font-bold rounded-lg flex items-center gap-2 active:scale-95 transition-transform shadow-[0_0_12px_rgba(10,255,161,0.3)]";
+        showToast("Official Match Clock: PAUSED");
+      }
+    }
+
+    function adjustTimer(delta) {
+      timerSeconds = Math.max(0, timerSeconds + delta);
+      syncAllClocks();
+      showToast(`Clock disesuaikan (${delta > 0 ? '+' : ''}${delta} detik)`);
+    }
+
+    function resetGameTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById('timer-btn-label').textContent = "START CLOCK";
+        document.getElementById('timer-icon').textContent = "play_arrow";
+      }
+      timerSeconds = 20 * 60; // Reset to 20:00
+      syncAllClocks();
+      showToast("Game Clock di-reset ke 20:00");
+    }
+
+    // --- SCORE CONTROLLER & SYNCHRONIZATION ---
+    function updateScore(team, delta) {
+      if (team === 'A') {
+        scoreA = Math.max(0, scoreA + delta);
+      } else {
+        scoreB = Math.max(0, scoreB + delta);
+      }
+      syncAllScores();
+      showToast(`Skor diperbarui: ${teamAName} ${scoreA} - ${scoreB} ${teamBName}`);
+    }
+
+    function syncAllScores() {
+      // Referee Desk
+      document.getElementById('score-val-a').textContent = scoreA;
+      document.getElementById('score-val-b').textContent = scoreB;
+      // Admin Table
+      document.getElementById('admin-table-score').textContent = `${scoreA} - ${scoreB}`;
+      // Bracket Tree
+      document.getElementById('bracket-node-scoreA').textContent = scoreA;
+      document.getElementById('bracket-node-scoreB').textContent = scoreB;
+      // Jumbotron
+      document.getElementById('jumbo-score-a').textContent = scoreA;
+      document.getElementById('jumbo-score-b').textContent = scoreB;
+      // OBS
+      document.getElementById('obs-score-a').textContent = scoreA;
+      document.getElementById('obs-score-b').textContent = scoreB;
+      // WebRTC
+      document.getElementById('webrtc-score-a').textContent = scoreA;
+      document.getElementById('webrtc-score-b').textContent = scoreB;
+      // Bracket Drawer
+      const drawerScores = document.getElementById('drawer-scores');
+      if (drawerScores) drawerScores.textContent = `${scoreA} - ${scoreB}`;
+    }
+
+    function simulateGoalEvent(team) {
+      updateScore(team, 1);
+      const teamLabel = team === 'A' ? teamAName : teamBName;
+      // Add event to play-by-play drawer
+      const feed = document.getElementById('drawer-play-by-play');
+      if (feed) {
+        const row = document.createElement('div');
+        row.className = "p-2 bg-surface-container-lowest rounded flex items-center justify-between animate-pulse";
+        row.innerHTML = `<span class="text-secondary-container font-bold">${formatTime(timerSeconds)}</span><span class="text-primary font-medium">⚽ GOAL! ${teamLabel}</span>`;
+        feed.prepend(row);
+      }
+    }
+
+    function simulateYellowCardQuick() {
+      foulB++;
+      document.getElementById('foul-count-b').textContent = foulB;
+      document.getElementById('jumbo-foul-b-txt').textContent = `${foulB} / 5 Limit`;
+      showToast("⚠️ KARTU KUNING: #7 Pratama (Garuda Muda)");
+
+      // Show temporary OBS toast
+      const popup = document.getElementById('obs-card-popup');
+      if (popup) {
+        popup.classList.remove('hidden');
+        popup.classList.add('flex');
+        setTimeout(() => {
+          popup.classList.add('hidden');
+          popup.classList.remove('flex');
+        }, 4000);
+      }
+    }
+
+    // --- REFEREE SANCTION MODAL ---
+    function openRefereeCardModal() {
+      document.getElementById('modal-card-record').classList.remove('hidden');
+      document.getElementById('modal-card-record').classList.add('flex');
+    }
+
+    function closeRefereeCardModal() {
+      document.getElementById('modal-card-record').classList.add('hidden');
+      document.getElementById('modal-card-record').classList.remove('flex');
+    }
+
+    function selectCardTeam(team) {
+      selectedCardTeam = team;
+      const btnA = document.getElementById('btn-select-team-A');
+      const btnB = document.getElementById('btn-select-team-B');
+      if (team === 'A') {
+        btnA.className = "py-2 px-3 bg-primary-container text-on-primary font-headline-md text-xs font-bold rounded border border-primary-container text-center";
+        btnB.className = "py-2 px-3 bg-surface-container-high text-outline font-headline-md text-xs font-bold rounded border border-outline-variant text-center";
+      } else {
+        btnB.className = "py-2 px-3 bg-error text-on-error font-headline-md text-xs font-bold rounded border border-error text-center";
+        btnA.className = "py-2 px-3 bg-surface-container-high text-outline font-headline-md text-xs font-bold rounded border border-outline-variant text-center";
+      }
+    }
+
+    function selectCardType(type) {
+      selectedCardType = type;
+      const yBtn = document.getElementById('sanction-yellow');
+      const rBtn = document.getElementById('sanction-red');
+      const tBtn = document.getElementById('sanction-tech');
+      
+      yBtn.className = type === 'yellow' ? "py-2 px-2 bg-yellow-500/20 border-2 border-yellow-400 text-yellow-400 font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5" : "py-2 px-2 bg-surface-container-high border border-outline-variant text-outline font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5";
+      rBtn.className = type === 'red' ? "py-2 px-2 bg-red-500/20 border-2 border-error text-error font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5" : "py-2 px-2 bg-surface-container-high border border-outline-variant text-outline font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5";
+      tBtn.className = type === 'technical' ? "py-2 px-2 bg-primary-container/20 border-2 border-primary-container text-primary-container font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5" : "py-2 px-2 bg-surface-container-high border border-outline-variant text-outline font-headline-md text-xs font-bold rounded flex items-center justify-center gap-1.5";
+    }
+
+    function submitRefereeCard() {
+      const player = document.getElementById('card-player-select').value;
+      const team = selectedCardTeam === 'A' ? teamAName : teamBName;
+      const sanctionName = selectedCardType === 'yellow' ? 'KARTU KUNING' : (selectedCardType === 'red' ? 'KARTU MERAH' : 'TECHNICAL FOUL');
+
+      closeRefereeCardModal();
+      showToast(`🔴 SANKSI DICATAT: ${sanctionName} untuk ${player} (${team})`);
+
+      // Trigger OBS lower-third card banner
+      const popup = document.getElementById('obs-card-popup');
+      if (popup) {
+        popup.innerHTML = `
+          <span class="w-3.5 h-4.5 ${selectedCardType === 'yellow' ? 'bg-yellow-400' : 'bg-red-500'} rounded-sm inline-block"></span>
+          <div>
+            <div class="font-headline-md text-xs font-bold text-white">${sanctionName}: ${player.split('-')[1] || player}</div>
+            <div class="font-label-telemetry text-[10px] text-gray-300">${team} - Live Recorded</div>
+          </div>
+        `;
+        popup.classList.remove('hidden');
+        popup.classList.add('flex');
+        setTimeout(() => {
+          popup.classList.add('hidden');
+          popup.classList.remove('flex');
+        }, 4500);
+      }
+    }
+
+    // --- BRACKET DRAWER CONTROLLER ---
+    function openMatchDrawer(nodeId) {
+      document.getElementById('drawer-match-id').textContent = `MATCH #${nodeId}-01`;
+      document.getElementById('bracket-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeMatchDrawer() {
+      document.getElementById('bracket-drawer').classList.add('translate-x-full');
+    }
+
+    // --- WEBRTC & CAM TOGGLE ---
+    function toggleWebRTCCam() {
+      isCameraActive = !isCameraActive;
+      const label = document.getElementById('webrtc-cam-label');
+      const btn = document.getElementById('webrtc-cam-btn');
+      if (isCameraActive) {
+        label.textContent = "Matikan WebRTC Cam Feed";
+        btn.classList.add('border-secondary-container', 'text-secondary-container');
+        showToast("WebRTC P2P Video Channel Connected!");
+      } else {
+        label.textContent = "Aktifkan WebRTC Cam Feed";
+        btn.classList.remove('border-secondary-container', 'text-secondary-container');
+        showToast("WebRTC Video Disconnected");
+      }
+    }
+
+    // --- BROADCAST SUB-MODE SWITCHER ---
+    function switchBroadcastMode(mode) {
+      document.getElementById('broadcast-jumbotron-view').classList.add('hidden');
+      document.getElementById('broadcast-obs-view').classList.add('hidden');
+      document.getElementById('broadcast-webrtc-view').classList.add('hidden');
+
+      const bJumbo = document.getElementById('bmode-jumbotron');
+      const bObs = document.getElementById('bmode-obs');
+      const bWeb = document.getElementById('bmode-webrtc');
+
+      bJumbo.className = "px-3.5 py-1.5 font-headline-md text-xs font-bold rounded text-on-surface-variant hover:text-primary";
+      bObs.className = "px-3.5 py-1.5 font-headline-md text-xs font-bold rounded text-on-surface-variant hover:text-primary";
+      bWeb.className = "px-3.5 py-1.5 font-headline-md text-xs font-bold rounded text-on-surface-variant hover:text-primary";
+
+      if (mode === 'jumbotron') {
+        document.getElementById('broadcast-jumbotron-view').classList.remove('hidden');
+        bJumbo.className = "px-3.5 py-1.5 font-headline-md text-xs font-bold rounded bg-primary-container text-on-primary";
+      } else if (mode === 'obs') {
+        document.getElementById('broadcast-obs-view').classList.remove('hidden');
+        bObs.className = "px-3.5 py-1.5 font-headline-md text-xs font-bold rounded bg-primary-container text-on-primary";
+      } else if (mode === 'webrtc') {
+        document.getElementById('broadcast-webrtc-view').classList.remove('hidden');
+        bWeb.className = "px-3.5 py-1.5 font-headline-md text-xs font-bold rounded bg-primary-container text-on-primary";
+      }
+    }
+
+    function setOBSSurface(type) {
+      const canvas = document.getElementById('obs-canvas');
+      const btnCheck = document.getElementById('obs-bg-checker');
+      const btnChroma = document.getElementById('obs-bg-chroma');
+      if (type === 'chroma') {
+        canvas.className = "w-full aspect-video chroma-bg rounded-lg relative overflow-hidden border border-outline-variant flex flex-col justify-between p-6";
+        btnChroma.className = "px-2.5 py-1 text-xs bg-surface-container-highest text-primary rounded font-label-telemetry";
+        btnCheck.className = "px-2.5 py-1 text-xs bg-surface-container-high text-outline rounded font-label-telemetry";
+      } else {
+        canvas.className = "w-full aspect-video checker-bg rounded-lg relative overflow-hidden border border-outline-variant flex flex-col justify-between p-6";
+        btnCheck.className = "px-2.5 py-1 text-xs bg-surface-container-highest text-primary rounded font-label-telemetry";
+        btnChroma.className = "px-2.5 py-1 text-xs bg-surface-container-high text-outline rounded font-label-telemetry";
+      }
+    }
+
+    // --- ADMIN SUB-TABS ---
+    function switchAdminSubTab(sub) {
+      document.getElementById('admin-section-overview').classList.add('hidden');
+      document.getElementById('admin-section-team-setup').classList.add('hidden');
+      document.getElementById('admin-section-media-vault').classList.add('hidden');
+
+      document.getElementById('admin-sub-overview').className = "font-headline-md text-body-md py-3 text-on-surface-variant hover:text-primary transition-colors";
+      document.getElementById('admin-sub-team-setup').className = "font-headline-md text-body-md py-3 text-on-surface-variant hover:text-primary transition-colors";
+      document.getElementById('admin-sub-media-vault').className = "font-headline-md text-body-md py-3 text-on-surface-variant hover:text-primary transition-colors";
+
+      if (sub === 'overview') {
+        document.getElementById('admin-section-overview').classList.remove('hidden');
+        document.getElementById('admin-sub-overview').className = "font-headline-md text-body-md py-3 text-primary-container border-b-2 border-primary-container font-semibold";
+      } else if (sub === 'team-setup') {
+        document.getElementById('admin-section-team-setup').classList.remove('hidden');
+        document.getElementById('admin-sub-team-setup').className = "font-headline-md text-body-md py-3 text-primary-container border-b-2 border-primary-container font-semibold";
+      } else if (sub === 'media-vault') {
+        document.getElementById('admin-section-media-vault').classList.remove('hidden');
+        document.getElementById('admin-sub-media-vault').className = "font-headline-md text-body-md py-3 text-primary-container border-b-2 border-primary-container font-semibold";
+      }
+    }
+
+    function handleTeamSetup(e) {
+      e.preventDefault();
+      teamAName = document.getElementById('setup-team-a-name').value;
+      teamBName = document.getElementById('setup-team-b-name').value;
+
+      // Update in DOM
+      document.getElementById('admin-table-teamA').textContent = teamAName;
+      document.getElementById('admin-table-teamB').textContent = teamBName;
+      document.getElementById('referee-team-a-title').textContent = teamAName;
+      document.getElementById('referee-team-b-title').textContent = teamBName;
+      document.getElementById('bracket-node-teamA').textContent = teamAName;
+      document.getElementById('bracket-node-teamB').textContent = teamBName;
+      document.getElementById('jumbo-team-a').textContent = teamAName.toUpperCase();
+      document.getElementById('jumbo-team-b').textContent = teamBName.toUpperCase();
+
+      showToast(`Data Tim Disinkronkan: ${teamAName} vs ${teamBName}`);
+      switchAdminSubTab('overview');
+    }
+
+    // --- REFEREE VIEWPORT EMULATOR ---
+    function setRefereeWidth(wClass) {
+      const box = document.getElementById('referee-console-box');
+      box.className = `w-full ${wClass} bg-surface-container-lowest border-2 border-outline-variant rounded-xl p-5 md:p-6 shadow-2xl space-y-6 transition-all duration-300`;
+
+      document.getElementById('ref-mode-mobile').className = "px-3 py-1 text-xs font-label-telemetry text-on-surface-variant hover:text-primary rounded flex items-center gap-1";
+      document.getElementById('ref-mode-tablet').className = "px-3 py-1 text-xs font-label-telemetry text-on-surface-variant hover:text-primary rounded flex items-center gap-1";
+      document.getElementById('ref-mode-full').className = "px-3 py-1 text-xs font-label-telemetry text-on-surface-variant hover:text-primary rounded flex items-center gap-1";
+
+      if (wClass === 'max-w-md') document.getElementById('ref-mode-mobile').className = "px-3 py-1 text-xs font-label-telemetry bg-surface-container-high text-primary-container font-bold rounded flex items-center gap-1";
+      if (wClass === 'max-w-2xl') document.getElementById('ref-mode-tablet').className = "px-3 py-1 text-xs font-label-telemetry bg-surface-container-high text-primary-container font-bold rounded flex items-center gap-1";
+      if (wClass === 'max-w-full') document.getElementById('ref-mode-full').className = "px-3 py-1 text-xs font-label-telemetry bg-surface-container-high text-primary-container font-bold rounded flex items-center gap-1";
+    }
+
+    // --- THEME SWITCHER (Dark/Light) ---
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        icon.textContent = "dark_mode";
+        showToast("Theme switched to Light Mode");
+      } else {
+        html.classList.add('dark');
+        icon.textContent = "brightness_medium";
+        showToast("Theme switched to Arena Dark Mode");
+      }
+    }
+
+    // --- MISC TELEMETRY & TOASTS ---
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = "px-4 py-2.5 bg-surface-container-highest/95 border border-primary-container text-primary font-body-md text-xs font-semibold rounded shadow-2xl flex items-center gap-2 transform transition-all duration-300 translate-y-2 pointer-events-auto glow-cyan";
+      toast.innerHTML = `<span class="material-symbols-outlined text-primary-container text-sm" data-icon="broadcast_on_personal">broadcast_on_personal</span><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-2'), 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-x-4');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function triggerGoLive() {
+      showToast("LIVE BROADCAST ACTIVE: Sending NDI & SRT Feed to Transmitters!");
+    }
+
+    function syncWebSocket() {
+      showToast("WebSocket Heartbeat: 12ms (All Desks Synced)");
+    }
+
+    function triggerVARReview() {
+      showToast("🚨 VAR REVIEW TRIGGERED! Broadcaster Lower Thirds Updated.");
+    }
+
+    function openDiagnosticModal() {
+      showToast("Telemetry Diag: 0 Packet Loss, 60.0 FPS Video Engine");
+    }
+
+    function lockScreenModal() {
+      showToast("Console Lock Screen Activated. Tap unlock to resume.");
+    }
+
+    function copyShareableLink() {
+      navigator.clipboard?.writeText("https://scoreboard.live/bracket/bkt-899");
+      showToast("Link Bracket disalin ke Clipboard!");
+    }
+
+    function changeSport(sport) {
+      showToast(`Konfigurasi Lapangan Diubah: ${sport}`);
+    }
+
+    function resetMatchAllData() {
+      scoreA = 0;
+      scoreB = 0;
+      foulA = 0;
+      foulB = 0;
+      timerSeconds = 20 * 60;
+      syncAllScores();
+      syncAllClocks();
+      document.getElementById('foul-count-a').textContent = 0;
+      document.getElementById('foul-count-b').textContent = 0;
+      document.getElementById('jumbo-foul-a-txt').textContent = "0 / 5 Limit";
+      document.getElementById('jumbo-foul-b-txt').textContent = "0 / 5 Limit";
+      showToast("Semua data pertandingan telah di-reset ke 0-0.");
+    }
+
+    function openAddMatchModal() {
+      showToast("Membuka form penambahan jadwal court baru...");
+    }
+
+    // Initialize display on startup
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAllScores();
+      syncAllClocks();
+    });
+  </script>
+  <script src="/scoreboard/main_suite_client.js"></script>
+</body></html>

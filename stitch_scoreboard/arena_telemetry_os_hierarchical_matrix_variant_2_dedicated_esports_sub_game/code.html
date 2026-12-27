@@ -1,0 +1,902 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARENA TELEMETRY OS | Esports &amp; Sports Dual Workspace (VCT Pacific &amp; IBL)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#10141a",
+        "background": "#10141a",
+        "surface-dim": "#10141a",
+        "surface-bright": "#353940",
+        "surface-container-lowest": "#0a0e14",
+        "surface-container-low": "#181c22",
+        "surface-container": "#1c2026",
+        "surface-container-high": "#262a31",
+        "surface-container-highest": "#31353c",
+        "primary": "#e0fdff",
+        "primary-container": "#00f2fe",
+        "on-primary": "#00373a",
+        "secondary-container": "#0affa1",
+        "on-secondary": "#003920",
+        "outline": "#849495",
+        "outline-variant": "#3a494b",
+        "on-surface": "#dfe2eb",
+        "on-surface-variant": "#b9cacb",
+        "error": "#ffb4ab",
+        "error-container": "#93000a",
+        "valorant-red": "#ff4655"
+      },
+      fontFamily: {
+        "headline": ["Space Grotesk", "sans-serif"],
+        "body": ["Inter", "sans-serif"],
+        "telemetry": ["JetBrains Mono", "monospace"]
+      }
+    }
+  }
+};
+</script>
+<style>
+.glow-cyan { box-shadow: 0 0 16px rgba(0, 242, 254, 0.3); }
+.glow-amber { box-shadow: 0 0 18px rgba(251, 191, 36, 0.4); }
+.glow-crimson { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+.glow-val { box-shadow: 0 0 18px rgba(255, 70, 85, 0.35); }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+.animate-pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+.checker-bg {
+  background-image: linear-gradient(45deg, #1c2026 25%, transparent 25%), linear-gradient(-45deg, #1c2026 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1c2026 75%), linear-gradient(-45deg, transparent 75%, #1c2026 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #10141a;
+}
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: #3a494b; border-radius: 4px; }
+</style>
+</head>
+<body class="bg-[#10141a] text-[#dfe2eb] font-body min-h-screen flex flex-col antialiased selection:bg-cyan-400 selection:text-black">
+<!-- HEADER TOP NAV BAR WITH DUAL HIERARCHY SWITCHER -->
+<header class="w-full h-16 px-4 md:px-6 flex items-center justify-between border-b border-[#3a494b] bg-[#0a0e14] sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 cursor-pointer" onclick="activateWorkspace('esports')">
+<span class="material-symbols-outlined text-cyan-400 text-2xl">hub</span>
+<span class="font-headline text-lg font-bold text-[#e0fdff] tracking-wider uppercase">ARENA TELEMETRY OS</span>
+</div>
+<!-- Mode Segment Switcher on Top Nav -->
+<div class="hidden sm:flex items-center p-1 bg-[#181c22] border border-[#3a494b] rounded-lg">
+<button class="px-3 py-1 rounded text-xs font-headline font-bold flex items-center gap-1.5 text-[#b9cacb] hover:text-white transition-all" id="top-btn-sports" onclick="activateWorkspace('sports')">
+<span class="text-sm">🏀</span>
+<span>Sports Arena (9 Cabor)</span>
+</button>
+<button class="px-3 py-1 rounded text-xs font-headline font-bold flex items-center gap-1.5 bg-[#00f2fe]/15 text-cyan-300 border border-cyan-400/50 shadow-[0_0_10px_rgba(0,242,254,0.2)] transition-all" id="top-btn-esports" onclick="activateWorkspace('esports')">
+<span class="text-sm">🎮</span>
+<span>Esports League (6 Games)</span>
+</button>
+</div>
+<div class="hidden xl:flex items-center gap-2 px-3 py-1 bg-[#181c22] border border-[#3a494b] rounded-full">
+<span class="w-2 h-2 rounded-full bg-[#0affa1] animate-pulse-dot shadow-[0_0_8px_#0affa1]"></span>
+<span class="font-telemetry text-xs text-[#0affa1] font-semibold" id="top-connection-status">RIOT VCT LIVE RELAY</span>
+<span class="font-telemetry text-xs text-[#849495]">| Room: #VCT-PACIFIC-GF</span>
+<span class="font-telemetry text-xs text-[#b9cacb]">| 4ms sub-frame</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#181c22] hover:bg-[#262a31] border border-cyan-400/50 text-cyan-300 font-headline text-xs font-bold rounded transition-all" onclick="openVetoModal()">
+<span class="material-symbols-outlined text-[16px]">how_to_vote</span>
+<span class="hidden sm:inline">Map Veto Engine</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#ff4655] hover:bg-[#e03b49] text-white font-headline text-xs font-bold rounded glow-val transition-all shadow-[0_0_12px_rgba(255,70,85,0.4)]" onclick="triggerObsLowerThird('VCT GF - PRX vs GEN.G MAP 3')">
+<span class="material-symbols-outlined text-[16px]">sensors</span>
+<span>OBS Lower-Third</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#0affa1] text-[#003920] font-headline text-xs font-bold rounded shadow-[0_0_10px_rgba(10,255,161,0.3)]" onclick="showToast('Broadcast Stream Online: 4K NDI &amp; Riot API Direct')">
+<span class="material-symbols-outlined text-[16px]">videocam</span>
+<span class="hidden sm:inline">Go Live</span>
+</button>
+<div class="w-8 h-8 rounded bg-[#31353c] border border-[#3a494b] flex items-center justify-center text-cyan-300 font-headline text-xs font-bold" title="Director Console">DIR</div>
+</div>
+</header>
+<!-- MAIN APP BODY -->
+<div class="flex-1 flex overflow-hidden">
+<!-- SEGMENTED SIDEBAR WORKSPACE WITH DUAL HIERARCHY -->
+<aside class="w-72 border-r border-[#3a494b] bg-[#181c22] flex flex-col justify-between shrink-0 h-[calc(100vh-4rem)]">
+<div class="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-4">
+<!-- Arena Live Telemetry Badge -->
+<div class="p-3 bg-[#0a0e14] border border-[#3a494b] rounded">
+<div class="flex items-center justify-between">
+<span class="font-headline text-xs font-bold text-[#e0fdff] flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#ff4655] animate-pulse-dot"></span>
+<span id="side-feed-title">VCT PACIFIC ARENA 01</span>
+</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#ff4655]/20 border border-[#ff4655] text-[#ff4655] font-telemetry text-[10px] font-bold rounded">
+LIVE BO5
+</span>
+</div>
+<p class="font-telemetry text-[11px] text-cyan-300 mt-1" id="side-feed-subtitle">PRX 1 - 1 GEN.G (MAP 3: LOTUS)</p>
+<p class="text-[11px] text-[#849495] mt-0.5">Stage 2 Grand Finals - Production Deck</p>
+</div>
+<!-- DIVISION 1: TRADITIONAL SPORTS SUITE -->
+<div class="space-y-1">
+<div class="px-2 py-1 flex items-center justify-between text-[11px] font-telemetry font-bold text-[#849495] tracking-wider uppercase border-b border-[#3a494b]/60">
+<span class="flex items-center gap-1 text-cyan-400">
+<span class="material-symbols-outlined text-[14px]">stadium</span>
+TRADITIONAL SPORTS SUITE
+</span>
+<span class="text-[10px] text-[#849495]">9 CABOR</span>
+</div>
+<div class="space-y-0.5 pt-1">
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Basket')">
+<span class="flex items-center gap-2"><span>🏀</span><span>Bola Basket (FIBA/IBL)</span></span>
+<span class="text-[10px] font-telemetry text-amber-400">Court 1</span>
+</button>
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Sepak Bola')">
+<span class="flex items-center gap-2"><span>⚽</span><span>Sepak Bola (FIFA VAR)</span></span>
+<span class="text-[10px] font-telemetry text-[#849495]">Match 4</span>
+</button>
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Badminton')">
+<span class="flex items-center gap-2"><span>🏸</span><span>Bulu Tangkis (BWF Hawk-Eye)</span></span>
+<span class="text-[10px] font-telemetry text-[#849495]">Court 3</span>
+</button>
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Voli')">
+<span class="flex items-center gap-2"><span>🏐</span><span>Bola Voli (FIVB Challenge)</span></span>
+<span class="text-[10px] font-telemetry text-[#849495]">Court 2</span>
+</button>
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Tenis')">
+<span class="flex items-center gap-2"><span>🎾</span><span>Tenis Lapangan (ATP/WTA)</span></span>
+<span class="text-[10px] font-telemetry text-[#849495]">Center</span>
+</button>
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Pencak Silat')">
+<span class="flex items-center gap-2"><span>🥋</span><span>Pencak Silat (PERSILAT Digital)</span></span>
+<span class="text-[10px] font-telemetry text-[#849495]">Gelanggang A</span>
+</button>
+<button class="w-full text-left px-2.5 py-1.5 rounded flex items-center justify-between text-xs font-headline text-[#dfe2eb] hover:bg-[#262a31] transition-all" onclick="selectSportItem('Futsal')">
+<span class="flex items-center gap-2"><span>🥅</span><span>Futsal Pro League</span></span>
+<span class="text-[10px] font-telemetry text-[#849495]">Live</span>
+</button>
+</div>
+</div>
+<!-- DIVISION 2: ESPORTS OPERATIONS HUB (ACCORDION GAMES) -->
+<div class="space-y-1 pt-2">
+<div class="px-2 py-1 flex items-center justify-between text-[11px] font-telemetry font-bold text-[#849495] tracking-wider uppercase border-b border-[#3a494b]/60">
+<span class="flex items-center gap-1 text-[#0affa1]">
+<span class="material-symbols-outlined text-[14px]">sports_esports</span>
+ESPORTS OPERATIONS HUB
+</span>
+<span class="text-[10px] text-[#0affa1]">6 GAMES</span>
+</div>
+<div class="space-y-1 pt-1">
+<!-- Game 1: VALORANT (ACTIVE WITH ACCORDION SUB-ITEMS) -->
+<div class="border border-[#ff4655]/40 rounded overflow-hidden bg-[#0a0e14]">
+<button class="w-full p-2.5 flex items-center justify-between bg-[#ff4655]/15 text-white hover:bg-[#ff4655]/25 transition-all text-left" onclick="toggleAccordion('acc-valorant')">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-[#ff4655]"></span>
+<div>
+<span class="font-headline text-xs font-bold text-white block">Valorant Champions</span>
+<span class="font-telemetry text-[10px] text-[#ff4655]">VCT Pacific Masters (Active)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-sm text-[#ff4655]" id="arrow-valorant">expand_less</span>
+</button>
+<div class="p-1 space-y-0.5 bg-[#0a0e14] border-t border-[#3a494b]" id="acc-valorant">
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 bg-[#262a31] text-cyan-300 border-l-2 border-cyan-400" onclick="selectEsportSubMenu('veto')">
+<span class="material-symbols-outlined text-xs text-cyan-400">map</span>
+<span>Map Veto Engine</span>
+</button>
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="selectEsportSubMenu('bracket')">
+<span class="material-symbols-outlined text-xs">account_tree</span>
+<span>Bracket Tree Bo5</span>
+</button>
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="selectEsportSubMenu('spike')">
+<span class="material-symbols-outlined text-xs">timer</span>
+<span>Live Spike HUD (45s)</span>
+</button>
+</div>
+</div>
+<!-- Game 2: Mobile Legends Bang Bang -->
+<div class="border border-[#3a494b] rounded overflow-hidden">
+<button class="w-full p-2 flex items-center justify-between bg-[#181c22] text-[#dfe2eb] hover:bg-[#262a31] transition-all text-left" onclick="toggleAccordion('acc-mlbb')">
+<div class="flex items-center gap-2">
+<span class="text-sm">⚔️</span>
+<div>
+<span class="font-headline text-xs font-bold block">Mobile Legends: BB</span>
+<span class="font-telemetry text-[10px] text-amber-400">MPL Arena Season 15</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-sm text-[#849495]" id="arrow-mlbb">expand_more</span>
+</button>
+<div class="p-1 space-y-0.5 bg-[#0a0e14] border-t border-[#3a494b] hidden" id="acc-mlbb">
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="showToast('Draft Pick Ban 10 Heroes aktif!')">
+<span class="material-symbols-outlined text-xs">group</span>
+<span>Draft Pick Ban 10 Heroes</span>
+</button>
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="showToast('Gold Lead Tracker &amp; Turtle Buff aktif!')">
+<span class="material-symbols-outlined text-xs">monitoring</span>
+<span>Gold Lead Tracker</span>
+</button>
+</div>
+</div>
+<!-- Game 3: Dota 2 -->
+<div class="border border-[#3a494b] rounded overflow-hidden">
+<button class="w-full p-2 flex items-center justify-between bg-[#181c22] text-[#dfe2eb] hover:bg-[#262a31] transition-all text-left" onclick="toggleAccordion('acc-dota')">
+<div class="flex items-center gap-2">
+<span class="text-sm">🛡️</span>
+<div>
+<span class="font-headline text-xs font-bold block">Dota 2</span>
+<span class="font-telemetry text-[10px] text-cyan-300">The Aegis Circuit</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-sm text-[#849495]" id="arrow-dota">expand_more</span>
+</button>
+<div class="p-1 space-y-0.5 bg-[#0a0e14] border-t border-[#3a494b] hidden" id="acc-dota">
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="showToast('Captain\'s Mode Draft Interface disiapkan!')">
+<span class="material-symbols-outlined text-xs">shield</span>
+<span>Captain\'s Mode Pick/Ban</span>
+</button>
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="showToast('Net Worth &amp; Buyback Status Matrix disinkronkan!')">
+<span class="material-symbols-outlined text-xs">show_chart</span>
+<span>Net Worth Chart &amp; Buybacks</span>
+</button>
+</div>
+</div>
+<!-- Game 4: CS2 -->
+<div class="border border-[#3a494b] rounded overflow-hidden">
+<button class="w-full p-2 flex items-center justify-between bg-[#181c22] text-[#dfe2eb] hover:bg-[#262a31] transition-all text-left" onclick="toggleAccordion('acc-cs2')">
+<div class="flex items-center gap-2">
+<span class="text-sm">🎯</span>
+<div>
+<span class="font-headline text-xs font-bold block">Counter-Strike 2</span>
+<span class="font-telemetry text-[10px] text-amber-300">Major Series MR12</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-sm text-[#849495]" id="arrow-cs2">expand_more</span>
+</button>
+<div class="p-1 space-y-0.5 bg-[#0a0e14] border-t border-[#3a494b] hidden" id="acc-cs2">
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="showToast('Economy Reroute &amp; Loss Bonus Loaded')">
+<span class="material-symbols-outlined text-xs">payments</span>
+<span>Economy Reroute ($16k)</span>
+</button>
+<button class="w-full text-left px-3 py-1.5 rounded text-xs font-telemetry flex items-center gap-2 text-[#b9cacb] hover:bg-[#181c22] hover:text-white" onclick="showToast('MR12 Match Deck &amp; Bomb Timer Aktif')">
+<span class="material-symbols-outlined text-xs">timer_3</span>
+<span>MR12 Match Deck</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Footer Actions -->
+<div class="p-3 border-t border-[#3a494b] bg-[#0a0e14] space-y-2">
+<button class="w-full py-2 px-3 bg-red-950/80 text-red-300 border border-red-500/40 font-headline text-xs uppercase tracking-wider font-bold rounded flex items-center justify-center gap-2 hover:bg-red-900 transition-colors glow-crimson" onclick="showToast('🚨 TECH PAUSE / REPLAY DISPATCHED KE OBS SCREEN!')">
+<span class="material-symbols-outlined text-sm">pause_circle</span>
+<span>Tactical / Tech Pause</span>
+</button>
+<div class="flex items-center justify-between text-[11px] font-telemetry text-[#849495] pt-1">
+<span>ENGINE: V3.8-CYBER</span>
+<span class="text-[#0affa1]">PING: 4ms</span>
+</div>
+</div>
+</aside>
+<!-- CONTENT MAIN WORKSPACE -->
+<main class="flex-1 overflow-y-auto bg-[#10141a] p-4 md:p-6 space-y-6">
+<!-- ESPORTS VALORANT DASHBOARD WORKSPACE (ACTIVE VIEW) -->
+<section class="space-y-6 block" id="workspace-esports">
+<!-- Top Banner / Game Context Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-[#181c22] via-[#1c2026] to-[#0a0e14] p-4 md:p-5 border-2 border-[#ff4655]/40 rounded-xl shadow-2xl relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none text-9xl font-headline font-black text-[#ff4655]">VAL</div>
+<div class="space-y-1.5 z-10">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 bg-[#ff4655] text-white font-telemetry text-xs rounded font-bold uppercase tracking-wider">VCT PACIFIC GRAND FINALS</span>
+<span class="px-2 py-0.5 bg-cyan-400/20 text-cyan-300 font-telemetry text-xs rounded border border-cyan-400/40 font-semibold">BEST OF 5 SERIES</span>
+<span class="text-xs font-telemetry text-[#0affa1] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0affa1] animate-pulse-dot"></span> MAP 3 LIVE ON-AIR
+</span>
+</div>
+<h1 class="font-headline text-2xl md:text-3xl text-white font-bold tracking-tight">Paper Rex (PRX) <span class="text-[#ff4655] text-xl">vs</span> Gen.G Esports (GEN)</h1>
+<p class="text-xs md:text-sm text-[#b9cacb]">Venue: Sangam Colosseum, Seoul | Map Score: 1 - 1 | Current Map: <span class="text-cyan-300 font-bold">LOTUS (Spike Active)</span></p>
+</div>
+<div class="flex flex-wrap items-center gap-2 z-10">
+<button class="px-3.5 py-2 bg-[#ff4655] hover:bg-[#e03b49] text-white font-headline text-xs font-bold rounded flex items-center gap-1.5 glow-val transition-all" onclick="openVetoModal()">
+<span class="material-symbols-outlined text-sm">tune</span>
+<span>Map Veto Pool</span>
+</button>
+<button class="px-3.5 py-2 bg-[#181c22] border border-[#3a494b] text-cyan-300 hover:text-white font-headline text-xs font-bold rounded flex items-center gap-1.5" onclick="triggerObsLowerThird('VCT GF - PRX vs GEN.G MAP 3')">
+<span class="material-symbols-outlined text-sm">broadcast_on_home</span>
+<span>Sync Lower-Third</span>
+</button>
+<button class="px-3 py-2 bg-[#262a31] text-[#849495] hover:text-white border border-[#3a494b] font-headline text-xs font-bold rounded flex items-center gap-1" onclick="activateWorkspace('sports')">
+<span>🏀 Ke Sports Arena</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Summary Counters -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded">
+<span class="text-[#849495] font-telemetry text-[11px] block">CURRENT MAP &amp; HALF</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-headline text-xl font-bold text-white">LOTUS</span>
+<span class="text-xs font-telemetry text-[#ff4655] font-semibold">DEF / ATK</span>
+</div>
+</div>
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded">
+<span class="text-[#849495] font-telemetry text-[11px] block">MATCH SCORE (BO5)</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-headline text-xl font-bold text-cyan-300" id="val-series-score">PRX 1 - 1 GEN</span>
+<span class="text-xs font-telemetry text-[#0affa1]">Series Tied</span>
+</div>
+</div>
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded">
+<span class="text-[#849495] font-telemetry text-[11px] block">LIVE SPIKE CLOCK</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-headline text-xl font-bold text-amber-400" id="val-spike-metric">30.4s</span>
+<span class="text-xs font-telemetry text-red-400 animate-pulse font-bold">PLANTED B-SITE</span>
+</div>
+</div>
+<div class="p-3 bg-[#181c22] border border-[#3a494b] rounded">
+<span class="text-[#849495] font-telemetry text-[11px] block">RIOT GAME SERVER TELEMETRY</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-headline text-xl font-bold text-[#0affa1]">128 TICK</span>
+<span class="text-xs font-telemetry text-[#849495]">AP-SEOUL 02</span>
+</div>
+</div>
+</div>
+<!-- LIVE ROUND & SPIKE HUD CONTROL DECK -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Team A PRX Card -->
+<div class="lg:col-span-5 bg-[#181c22] border-2 border-cyan-400/50 rounded-xl p-5 space-y-4 glow-cyan">
+<div class="flex items-center justify-between pb-3 border-b border-[#3a494b]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-cyan-400/20 border border-cyan-400 flex items-center justify-center font-headline font-bold text-cyan-300 text-lg">
+PRX
+</div>
+<div>
+<h3 class="font-headline text-base font-bold text-white">PAPER REX</h3>
+<span class="text-[11px] font-telemetry text-cyan-300 block">DEFENDERS (CT SIDE)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline text-4xl font-bold text-cyan-300" id="val-score-a">11</span>
+<span class="text-[10px] font-telemetry text-[#849495] block">ROUNDS WON</span>
+</div>
+</div>
+<!-- PRX Players Live Health & Ultimate Matrix -->
+<div class="space-y-2">
+<span class="font-telemetry text-[11px] text-[#849495] font-bold block">AGENT LOADOUT &amp; ULTIMATE MATRIX</span>
+<div class="space-y-1.5 text-xs font-telemetry">
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-300 font-bold rounded text-[10px]">JETT</span>
+<span class="text-white font-bold">f0rsakeN</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[#0affa1] font-bold">HP: 100/50</span>
+<span class="px-1.5 py-0.2 bg-[#0affa1] text-black font-bold rounded text-[10px]">BLADE STORM READY</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-300 font-bold rounded text-[10px]">RAZE</span>
+<span class="text-white font-bold">jinggg</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[#0affa1] font-bold">HP: 85/25</span>
+<span class="text-amber-400">ULT: 6/8</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-300 font-bold rounded text-[10px]">OMEN</span>
+<span class="text-white font-bold">mindfreak</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[#0affa1] font-bold">HP: 100/50</span>
+<span class="px-1.5 py-0.2 bg-[#0affa1] text-black font-bold rounded text-[10px]">READY</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-300 font-bold rounded text-[10px]">SKYE</span>
+<span class="text-white font-bold">d4v41</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-red-400 font-bold">ELIMINATED</span>
+<span class="text-[#849495]">ULT: 4/7</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-300 font-bold rounded text-[10px]">KILLJOY</span>
+<span class="text-white font-bold">something</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[#0affa1] font-bold">HP: 100/50</span>
+<span class="text-amber-400">LOCKDOWN: 7/8</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#3a494b]">
+<button class="py-2 bg-cyan-400 hover:bg-cyan-300 text-black font-headline text-xs font-bold rounded active:scale-95 transition-all" onclick="adjustValScore('A', 1)">
++1 Round (PRX)
+</button>
+<button class="py-2 bg-[#262a31] hover:bg-[#31353c] text-white font-headline text-xs font-bold rounded" onclick="adjustValScore('A', -1)">
+-1 Round
+</button>
+<button class="py-2 bg-[#262a31] text-cyan-300 border border-cyan-400/40 text-xs font-telemetry rounded" onclick="showToast('Tactical Timeout PRX (60s) Dipanggil!')">
+Timeout
+</button>
+</div>
+</div>
+<!-- Center Spike HUD & Round Timeline -->
+<div class="lg:col-span-2 flex flex-col justify-between space-y-4">
+<!-- Round Timer / Spike Box -->
+<div class="bg-[#0a0e14] border-2 border-amber-500 rounded-xl p-4 text-center space-y-3 glow-amber">
+<div class="flex items-center justify-between">
+<span class="font-telemetry text-[11px] font-bold text-amber-400">ROUND 21 / 24</span>
+<span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse-dot"></span>
+</div>
+<div class="space-y-1">
+<span class="text-[11px] font-telemetry text-[#849495] block">SPIKE COUNTDOWN</span>
+<div class="font-headline text-4xl md:text-5xl font-bold text-amber-400 tracking-tight" id="val-spike-timer">30.4s</div>
+<span class="text-[10px] font-telemetry text-red-400 font-bold block animate-pulse">45s FUSE ENGAGED</span>
+</div>
+<div class="space-y-1.5 pt-2">
+<button class="w-full py-2 bg-red-600 hover:bg-red-500 text-white font-headline text-xs font-bold rounded shadow-[0_0_10px_rgba(220,38,38,0.4)]" onclick="defuseSpikeTrigger()">
+DEFUSE SPIKE (7.0s)
+</button>
+<button class="w-full py-1.5 bg-[#181c22] border border-[#3a494b] text-[#b9cacb] hover:text-white font-telemetry text-xs rounded" onclick="resetSpikeTimer()">
+Reset Spike 45s
+</button>
+</div>
+</div>
+<!-- Match Quick Switchers -->
+<div class="bg-[#181c22] border border-[#3a494b] rounded-xl p-3 text-xs space-y-2">
+<span class="font-telemetry text-[11px] text-[#849495] font-bold block">FAST GAME SWITCH:</span>
+<div class="grid grid-cols-2 gap-1.5 font-headline">
+<button class="p-1.5 bg-[#262a31] hover:bg-[#ff4655] hover:text-white rounded text-center text-[11px] text-[#dfe2eb] transition-colors" onclick="showToast('Memuat Modul CS2 Major MR12...')">
+CS2 Major
+</button>
+<button class="p-1.5 bg-[#262a31] hover:bg-amber-500 hover:text-black rounded text-center text-[11px] text-[#dfe2eb] transition-colors" onclick="showToast('Memuat MPL MLBB Draft...')">
+MLBB MPL
+</button>
+<button class="p-1.5 bg-[#262a31] hover:bg-cyan-400 hover:text-black rounded text-center text-[11px] text-[#dfe2eb] transition-colors" onclick="showToast('Memuat Dota 2 Captains Mode...')">
+Dota 2 Aegis
+</button>
+<button class="p-1.5 bg-[#262a31] hover:bg-[#0affa1] hover:text-black rounded text-center text-[11px] text-[#dfe2eb] transition-colors" onclick="activateWorkspace('sports')">
+🏀 Basket (IBL)
+</button>
+</div>
+</div>
+</div>
+<!-- Team B GEN.G Card -->
+<div class="lg:col-span-5 bg-[#181c22] border-2 border-amber-500/50 rounded-xl p-5 space-y-4 glow-amber">
+<div class="flex items-center justify-between pb-3 border-b border-[#3a494b]">
+<div class="text-left">
+<span class="font-headline text-4xl font-bold text-amber-400" id="val-score-b">09</span>
+<span class="text-[10px] font-telemetry text-[#849495] block">ROUNDS WON</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<h3 class="font-headline text-base font-bold text-white">GEN.G ESPORTS</h3>
+<span class="text-[11px] font-telemetry text-amber-400 block">ATTACKERS (T SIDE)</span>
+</div>
+<div class="w-10 h-10 rounded bg-amber-500/20 border border-amber-400 flex items-center justify-center font-headline font-bold text-amber-300 text-lg">
+GEN
+</div>
+</div>
+</div>
+<!-- GEN Players Live Health & Ultimate Matrix -->
+<div class="space-y-2">
+<span class="font-telemetry text-[11px] text-[#849495] font-bold block text-right">AGENT LOADOUT &amp; ULTIMATE MATRIX</span>
+<div class="space-y-1.5 text-xs font-telemetry">
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-3">
+<span class="px-1.5 py-0.2 bg-amber-400 text-black font-bold rounded text-[10px]">HUNTER'S FURY READY</span>
+<span class="text-[#0affa1] font-bold">HP: 100/50</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-white font-bold">Meteor</span>
+<span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold rounded text-[10px]">SOVA</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-3">
+<span class="text-amber-400">ULT: 5/8</span>
+<span class="text-[#0affa1] font-bold">HP: 100/50</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-white font-bold">t3xture</span>
+<span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold rounded text-[10px]">JETT</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-3">
+<span class="px-1.5 py-0.2 bg-amber-400 text-black font-bold rounded text-[10px]">VIPER'S PIT READY</span>
+<span class="text-[#0affa1] font-bold">HP: 60/0</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-white font-bold">Lakia</span>
+<span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold rounded text-[10px]">VIPER</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-3">
+<span class="text-amber-400">ULT: 7/8</span>
+<span class="text-[#0affa1] font-bold">HP: 100/50</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-white font-bold">Munchkin</span>
+<span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold rounded text-[10px]">KAY/O</span>
+</div>
+</div>
+<div class="p-2 bg-[#0a0e14] rounded flex items-center justify-between border border-[#3a494b]">
+<div class="flex items-center gap-3">
+<span class="text-red-400 font-bold">ELIMINATED</span>
+<span class="text-[#849495]">ULT: 3/7</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-white font-bold">Karon</span>
+<span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold rounded text-[10px]">ASTRA</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#3a494b]">
+<button class="py-2 bg-amber-500 hover:bg-amber-400 text-black font-headline text-xs font-bold rounded active:scale-95 transition-all" onclick="adjustValScore('B', 1)">
++1 Round (GEN)
+</button>
+<button class="py-2 bg-[#262a31] hover:bg-[#31353c] text-white font-headline text-xs font-bold rounded" onclick="adjustValScore('B', -1)">
+-1 Round
+</button>
+<button class="py-2 bg-[#262a31] text-amber-400 border border-amber-500/40 text-xs font-telemetry rounded" onclick="showToast('Tactical Timeout GEN (60s) Dipanggil!')">
+Timeout
+</button>
+</div>
+</div>
+</div>
+<!-- MAP POOL BO5 VETO PROGRESSION BAR -->
+<div class="bg-[#181c22] border border-[#3a494b] rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between border-b border-[#3a494b] pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cyan-400">map</span>
+<h2 class="font-headline text-sm font-bold text-white uppercase">Grand Final Bo5 Map Veto Order &amp; Status</h2>
+</div>
+<span class="font-telemetry text-xs text-[#0affa1]">DECIDER: BREEZE / HAVEN</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
+<!-- Map 1 -->
+<div class="p-3 bg-[#0a0e14] border border-cyan-400/40 rounded space-y-1">
+<div class="flex justify-between font-telemetry text-[10px] text-[#849495]">
+<span>MAP 1 (PRX PICK)</span>
+<span class="text-cyan-300 font-bold">FINISHED</span>
+</div>
+<div class="font-headline text-sm font-bold text-white">SUNSET</div>
+<div class="font-telemetry text-xs text-cyan-300 font-bold">PRX 13 - 9 GEN</div>
+<span class="text-[10px] text-[#849495] block">Winner: Paper Rex</span>
+</div>
+<!-- Map 2 -->
+<div class="p-3 bg-[#0a0e14] border border-amber-500/40 rounded space-y-1">
+<div class="flex justify-between font-telemetry text-[10px] text-[#849495]">
+<span>MAP 2 (GEN PICK)</span>
+<span class="text-amber-400 font-bold">FINISHED</span>
+</div>
+<div class="font-headline text-sm font-bold text-white">BIND</div>
+<div class="font-telemetry text-xs text-amber-400 font-bold">GEN 13 - 11 PRX</div>
+<span class="text-[10px] text-[#849495] block">Winner: Gen.G Esports</span>
+</div>
+<!-- Map 3 (Active) -->
+<div class="p-3 bg-[#0a0e14] border-2 border-[#ff4655] rounded space-y-1 glow-val relative overflow-hidden">
+<div class="flex justify-between font-telemetry text-[10px]">
+<span class="text-[#ff4655] font-bold">MAP 3 (PRX PICK)</span>
+<span class="text-[#ff4655] font-bold animate-pulse">● LIVE ON-AIR</span>
+</div>
+<div class="font-headline text-sm font-bold text-white">LOTUS</div>
+<div class="font-telemetry text-xs text-white font-bold" id="map-live-summary">PRX 11 - 9 GEN</div>
+<span class="text-[10px] text-amber-400 font-bold block">Defenders CT: PRX</span>
+</div>
+<!-- Map 4 -->
+<div class="p-3 bg-[#0a0e14] border border-[#3a494b] rounded space-y-1 opacity-75">
+<div class="flex justify-between font-telemetry text-[10px] text-[#849495]">
+<span>MAP 4 (GEN PICK)</span>
+<span class="text-[#849495]">UPCOMING</span>
+</div>
+<div class="font-headline text-sm font-bold text-[#dfe2eb]">ASCENT</div>
+<div class="font-telemetry text-xs text-[#849495]">0 - 0</div>
+<span class="text-[10px] text-[#849495] block">Pending Map 3 Result</span>
+</div>
+<!-- Map 5 -->
+<div class="p-3 bg-[#0a0e14] border border-[#3a494b] rounded space-y-1 opacity-60">
+<div class="flex justify-between font-telemetry text-[10px] text-[#849495]">
+<span>MAP 5 (DECIDER)</span>
+<span class="text-[#849495]">IF NEEDED</span>
+</div>
+<div class="font-headline text-sm font-bold text-[#dfe2eb]">SPLIT</div>
+<div class="font-telemetry text-xs text-[#849495]">0 - 0</div>
+<span class="text-[10px] text-[#849495] block">Decider Arena</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SPORTS ARENA WORKSPACE (TRADITIONAL CABOR VIEW - CAN TOGGLE) -->
+<section class="space-y-6 hidden" id="workspace-sports">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#181c22] p-4 border border-[#3a494b] rounded-xl">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 font-telemetry text-xs rounded border border-amber-500/40 font-bold">TRADITIONAL SPORTS SUITE</span>
+<span class="font-telemetry text-xs text-[#0affa1]">FIBA &amp; MULTI-SPORT PROTOCOL ONLINE</span>
+</div>
+<h2 class="font-headline text-2xl text-white font-bold tracking-tight">Court 01 - Basketball FIBA Grand Finals</h2>
+<p class="text-xs text-[#b9cacb]">Satria Muda Pertamina vs Pelita Jaya Basketball | Q4 02:45.8</p>
+</div>
+<button class="px-4 py-2 bg-cyan-400 text-black font-headline text-xs font-bold rounded hover:bg-cyan-300" onclick="activateWorkspace('esports')">
+<span>🎮 Kembali ke VCT Valorant Deck</span>
+</button>
+</div>
+<!-- Basketball Controls -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 bg-[#0a0e14] border border-[#3a494b] rounded-xl text-center space-y-3">
+<span class="font-telemetry text-xs text-[#849495]">SATRIA MUDA (HOME)</span>
+<div class="font-headline text-6xl font-bold text-cyan-300" id="sport-sc-a">86</div>
+<div class="flex gap-2 justify-center">
+<button class="px-3 py-1.5 bg-[#262a31] text-white rounded font-headline text-xs font-bold" onclick="updateSportScore('A', 1)">+1 FT</button>
+<button class="px-3 py-1.5 bg-cyan-400 text-black rounded font-headline text-xs font-bold" onclick="updateSportScore('A', 2)">+2 FG</button>
+<button class="px-3 py-1.5 bg-amber-400 text-black rounded font-headline text-xs font-bold" onclick="updateSportScore('A', 3)">+3 3PT</button>
+</div>
+</div>
+<div class="p-5 bg-[#0a0e14] border border-[#3a494b] rounded-xl text-center space-y-3">
+<span class="font-telemetry text-xs text-[#849495]">PELITA JAYA (AWAY)</span>
+<div class="font-headline text-6xl font-bold text-amber-400" id="sport-sc-b">82</div>
+<div class="flex gap-2 justify-center">
+<button class="px-3 py-1.5 bg-[#262a31] text-white rounded font-headline text-xs font-bold" onclick="updateSportScore('B', 1)">+1 FT</button>
+<button class="px-3 py-1.5 bg-amber-500 text-black rounded font-headline text-xs font-bold" onclick="updateSportScore('B', 2)">+2 FG</button>
+<button class="px-3 py-1.5 bg-amber-400 text-black rounded font-headline text-xs font-bold" onclick="updateSportScore('B', 3)">+3 3PT</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- FLOATING QUICK DISPATCH BAR (VALORANT ESPORTS OPERATIONS) -->
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#0a0e14]/95 backdrop-blur-md border border-[#3a494b] px-4 py-2 rounded-full shadow-2xl flex flex-wrap items-center justify-center gap-2">
+<span class="font-telemetry text-xs text-[#849495] hidden md:inline">VALORANT HUD DISPATCH:</span>
+<button class="px-2.5 py-1 bg-cyan-400/20 hover:bg-cyan-400 text-cyan-300 hover:text-black border border-cyan-400/40 font-headline text-xs font-bold rounded-full transition-all" onclick="adjustValScore('A', 1)">+1 Round (PRX)</button>
+<button class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-500/40 font-headline text-xs font-bold rounded-full transition-all" onclick="adjustValScore('B', 1)">+1 Round (GEN)</button>
+<button class="px-2.5 py-1 bg-red-600 hover:bg-red-500 text-white font-headline text-xs font-bold rounded-full transition-all glow-val" onclick="triggerSpikeExplode()">🚨 Spike Detonated</button>
+<button class="px-2.5 py-1 bg-[#0affa1] hover:bg-[#00e38e] text-black font-headline text-xs font-bold rounded-full transition-all" onclick="defuseSpikeTrigger()">🛡️ Defused</button>
+<button class="px-2.5 py-1 bg-[#262a31] hover:bg-[#31353c] text-white border border-[#3a494b] font-headline text-xs rounded-full" onclick="openVetoModal()">Map Veto Modal</button>
+</div>
+<!-- MODAL: MAP VETO ENGINE FOR ESPORTS (BO5) -->
+<div class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4" id="modal-veto">
+<div class="bg-[#181c22] border-2 border-[#ff4655] w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl flex flex-col glow-val">
+<div class="p-4 bg-[#0a0e14] border-b border-[#3a494b] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#ff4655]">map</span>
+<div>
+<h3 class="font-headline text-base font-bold text-white">VCT Map Veto Engine (Bo5 Protocol)</h3>
+<p class="text-xs text-[#849495] font-telemetry">Ban, Pick, Decider sequence between PRX and GEN.G</p>
+</div>
+</div>
+<button class="text-[#849495] hover:text-white" onclick="closeVetoModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+<div class="p-3 bg-[#0a0e14] rounded border border-cyan-400/30 flex items-center justify-between text-xs">
+<div>
+<span class="font-bold text-white block font-headline">Map 1: SUNSET (PRX Pick)</span>
+<span class="text-[#849495]">PRX won 13 - 9 (DEF side start)</span>
+</div>
+<span class="px-2 py-1 bg-cyan-400 text-black font-bold font-telemetry rounded">COMPLETED</span>
+</div>
+<div class="p-3 bg-[#0a0e14] rounded border border-amber-400/30 flex items-center justify-between text-xs">
+<div>
+<span class="font-bold text-white block font-headline">Map 2: BIND (GEN.G Pick)</span>
+<span class="text-[#849495]">GEN won 13 - 11 (ATK side start)</span>
+</div>
+<span class="px-2 py-1 bg-amber-400 text-black font-bold font-telemetry rounded">COMPLETED</span>
+</div>
+<div class="p-3 bg-[#0a0e14] rounded border-2 border-[#ff4655] flex items-center justify-between text-xs glow-val">
+<div>
+<span class="font-bold text-white block font-headline">Map 3: LOTUS (PRX Pick)</span>
+<span class="text-[#ff4655] font-bold">Sedang Berlangsung (PRX 11 - 9 GEN)</span>
+</div>
+<span class="px-2 py-1 bg-[#ff4655] text-white font-bold font-telemetry rounded animate-pulse">CURRENT MAP</span>
+</div>
+<div class="p-3 bg-[#0a0e14] rounded border border-[#3a494b] flex items-center justify-between text-xs">
+<div>
+<span class="font-bold text-[#dfe2eb] block font-headline">Map 4: ASCENT (GEN.G Pick)</span>
+<span class="text-[#849495]">Upcoming - Sisi tim akan diundi bila skor 2-1</span>
+</div>
+<span class="px-2 py-1 bg-[#262a31] text-[#849495] font-telemetry rounded">PENDING</span>
+</div>
+<div class="p-3 bg-[#0a0e14] rounded border border-[#3a494b] flex items-center justify-between text-xs">
+<div>
+<span class="font-bold text-[#dfe2eb] block font-headline">Map 5: SPLIT (Decider Remainder)</span>
+<span class="text-[#849495]">Map sisa setelah ban Breeze &amp; Icebox</span>
+</div>
+<span class="px-2 py-1 bg-[#262a31] text-[#849495] font-telemetry rounded">DECIDER</span>
+</div>
+</div>
+<div class="p-4 bg-[#0a0e14] border-t border-[#3a494b] flex items-center justify-between">
+<span class="text-xs font-telemetry text-[#849495]">Riot Games Official Ruleset VCT 2025</span>
+<button class="px-4 py-2 bg-cyan-400 text-black font-headline text-xs font-bold rounded hover:bg-cyan-300" onclick="closeVetoModal(); showToast('Veto Map disinkronkan ke VCT OBS Graphic Engine!')">
+Terapkan ke OBS Live Feed
+</button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div class="fixed top-20 right-6 z-50 space-y-2 pointer-events-none" id="toast-container"></div>
+<!-- JAVASCRIPT ENGINE FOR DUAL HIERARCHY WORKSPACE -->
+<script>
+let valScoreA = 11;
+let valScoreB = 9;
+let spikeSeconds = 31.4;
+let isSpikeRunning = true;
+let spikeInterval = null;
+
+let sportScoreA = 86;
+let sportScoreB = 82;
+
+function showToast(msg) {
+  const c = document.getElementById('toast-container');
+  if (!c) return;
+  const t = document.createElement('div');
+  t.className = "px-4 py-2.5 bg-[#0a0e14]/95 border border-[#ff4655]/60 text-white font-telemetry text-xs rounded shadow-2xl flex items-center gap-2";
+  t.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#ff4655] animate-pulse"></span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+// Switch between Sports Arena and Esports League
+function activateWorkspace(type) {
+  const wsEsports = document.getElementById('workspace-esports');
+  const wsSports = document.getElementById('workspace-sports');
+  const btnSports = document.getElementById('top-btn-sports');
+  const btnEsports = document.getElementById('top-btn-esports');
+  const connStatus = document.getElementById('top-connection-status');
+  const sideTitle = document.getElementById('side-feed-title');
+  const sideSubtitle = document.getElementById('side-feed-subtitle');
+
+  if (type === 'esports') {
+    wsEsports.classList.remove('hidden');
+    wsSports.classList.add('hidden');
+    
+    btnEsports.className = "px-3 py-1 rounded text-xs font-headline font-bold flex items-center gap-1.5 bg-[#00f2fe]/15 text-cyan-300 border border-cyan-400/50 shadow-[0_0_10px_rgba(0,242,254,0.2)] transition-all";
+    btnSports.className = "px-3 py-1 rounded text-xs font-headline font-bold flex items-center gap-1.5 text-[#b9cacb] hover:text-white transition-all";
+    
+    if (connStatus) connStatus.textContent = "RIOT VCT LIVE RELAY";
+    if (sideTitle) sideTitle.textContent = "VCT PACIFIC ARENA 01";
+    if (sideSubtitle) sideSubtitle.textContent = "PRX 1 - 1 GEN.G (MAP 3: LOTUS)";
+    showToast("Workspace dialihkan: ESPORTS OPERATIONS HUB (Valorant Active)");
+  } else {
+    wsEsports.classList.add('hidden');
+    wsSports.classList.remove('hidden');
+    
+    btnSports.className = "px-3 py-1 rounded text-xs font-headline font-bold flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_10px_rgba(251,191,36,0.2)] transition-all";
+    btnEsports.className = "px-3 py-1 rounded text-xs font-headline font-bold flex items-center gap-1.5 text-[#b9cacb] hover:text-white transition-all";
+    
+    if (connStatus) connStatus.textContent = "FIBA BASKETBALL STATS FEED";
+    if (sideTitle) sideTitle.textContent = "COURT-01 BASKET (IBL)";
+    if (sideSubtitle) sideSubtitle.textContent = "Satria Muda vs Pelita Jaya";
+    showToast("Workspace dialihkan: TRADITIONAL SPORTS SUITE (Basket IBL)");
+  }
+}
+
+// Collapsible accordion for esports games in sidebar
+function toggleAccordion(id) {
+  const el = document.getElementById(id);
+  const arrow = document.getElementById(id.replace('acc-', 'arrow-'));
+  if (!el) return;
+  if (el.classList.contains('hidden')) {
+    el.classList.remove('hidden');
+    if (arrow) arrow.textContent = 'expand_less';
+  } else {
+    el.classList.add('hidden');
+    if (arrow) arrow.textContent = 'expand_more';
+  }
+}
+
+function selectSportItem(name) {
+  activateWorkspace('sports');
+  showToast(`Modul ${name} dipilih! Menyiapkan telemetry meja wasit.`);
+}
+
+function selectEsportSubMenu(view) {
+  activateWorkspace('esports');
+  if (view === 'veto') openVetoModal();
+  else if (view === 'bracket') showToast('Bracket Playoff Bo5: PRX vs GEN.G di Grand Final!');
+  else if (view === 'spike') showToast('Live Spike HUD diprioritaskan di monitor observer!');
+}
+
+function adjustValScore(team, delta) {
+  if (team === 'A') valScoreA = Math.max(0, valScoreA + delta);
+  else valScoreB = Math.max(0, valScoreB + delta);
+  
+  const a = document.getElementById('val-score-a');
+  const b = document.getElementById('val-score-b');
+  const mapSum = document.getElementById('map-live-summary');
+  if (a) a.textContent = String(valScoreA).padStart(2, '0');
+  if (b) b.textContent = String(valScoreB).padStart(2, '0');
+  if (mapSum) mapSum.textContent = `PRX ${valScoreA} - ${valScoreB} GEN`;
+  
+  showToast(`Skor Map 3 Diperbarui: PRX ${valScoreA} - ${valScoreB} GEN.G`);
+}
+
+function startSpikeCountdown() {
+  spikeInterval = setInterval(() => {
+    if (spikeSeconds > 0.1) {
+      spikeSeconds = (parseFloat(spikeSeconds) - 0.1).toFixed(1);
+      const el = document.getElementById('val-spike-timer');
+      const met = document.getElementById('val-spike-metric');
+      if (el) el.textContent = `${spikeSeconds}s`;
+      if (met) met.textContent = `${spikeSeconds}s`;
+    } else {
+      triggerSpikeExplode();
+    }
+  }, 100);
+}
+
+function resetSpikeTimer() {
+  spikeSeconds = 45.0;
+  const el = document.getElementById('val-spike-timer');
+  const met = document.getElementById('val-spike-metric');
+  if (el) el.textContent = "45.0s";
+  if (met) met.textContent = "45.0s";
+  showToast("Spike Timer Reset ke 45.0s (Plant Initiated)");
+}
+
+function defuseSpikeTrigger() {
+  clearInterval(spikeInterval);
+  showToast("🛡️ SPIKE TELAH DI-DEFUSE OLEH DEFENDER (PRX DEFUSED)!");
+}
+
+function triggerSpikeExplode() {
+  clearInterval(spikeInterval);
+  spikeSeconds = 0.0;
+  const el = document.getElementById('val-spike-timer');
+  if (el) el.textContent = "00.0s";
+  showToast("💥 SPIKE DETONATED! ATTACKERS WIN THE ROUND!");
+}
+
+function triggerObsLowerThird(title) {
+  showToast(`OBS Stream Overlay Terkirim: [${title}] dengan NDI Alpha Channel!`);
+}
+
+function openVetoModal() {
+  const m = document.getElementById('modal-veto');
+  if (m) {
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+}
+
+function closeVetoModal() {
+  const m = document.getElementById('modal-veto');
+  if (m) {
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+}
+
+function updateSportScore(team, pts) {
+  if (team === 'A') sportScoreA += pts;
+  else sportScoreB += pts;
+  const elA = document.getElementById('sport-sc-a');
+  const elB = document.getElementById('sport-sc-b');
+  if (elA) elA.textContent = sportScoreA;
+  if (elB) elB.textContent = sportScoreB;
+  showToast(`Basket Score: Satria Muda ${sportScoreA} - ${sportScoreB} Pelita Jaya`);
+}
+
+// Init countdown on load
+startSpikeCountdown();
+</script>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

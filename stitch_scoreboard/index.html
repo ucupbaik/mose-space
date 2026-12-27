@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARENA TELEMETRY OS | Web Scoreboard & Multi-Sport Broadcast Hub</title>
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#0a0e14",
+            surface: "#10141a",
+            "surface-container": "#181c22",
+            "surface-high": "#222730",
+            primary: "#00f2fe",
+            "primary-glow": "#00dce6",
+            secondary: "#0affa1",
+            outline: "#3a494b",
+            "outline-dim": "#263238",
+            "text-main": "#dfe2eb",
+            "text-muted": "#849495"
+          },
+          fontFamily: {
+            headline: ["Space Grotesk", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0e14;
+      color: #dfe2eb;
+      font-family: 'Inter', sans-serif;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    }
+    .glow-mint {
+      box-shadow: 0 0 20px rgba(10, 255, 161, 0.25);
+    }
+    .glow-card:hover {
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 242, 254, 0.2);
+      border-color: rgba(0, 242, 254, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-primary selection:text-black">
+
+  <!-- ==================== MASTER TOP HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-[#0a0e14]/90 backdrop-blur-md border-b border-outline/50 px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 md:gap-4">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 p-0.5 flex items-center justify-center glow-cyan">
+        <div class="w-full h-full bg-[#10141a] rounded-[7px] flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-xl">sports_score</span>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-headline text-lg md:text-xl font-extrabold text-white tracking-wider">ARENA TELEMETRY OS</h1>
+          <span class="px-2 py-0.5 bg-secondary/15 text-secondary border border-secondary/40 font-mono text-[10px] font-bold rounded">
+            ● 87 SCREENS LIVE
+          </span>
+        </div>
+        <p class="font-mono text-[11px] text-text-muted hidden sm:block">
+          UNIFIED WEB SCOREBOARD, STADIUM JUMBOTRON 4K, OBS BROADCAST OVERLAYS & REFEREE DESK
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Quick Telemetry & Room Input -->
+    <div class="flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg border border-outline font-mono text-xs text-text-muted">
+        <span class="text-secondary font-bold">WS ENGINE:</span>
+        <span class="text-white font-semibold">ONLINE (&lt;1.5ms)</span>
+        <span class="text-outline">|</span>
+        <span class="text-primary">PRD v1.1 COMPLIANT</span>
+      </div>
+
+      <div class="flex items-center gap-2 bg-surface-container px-2.5 py-1 rounded-lg border border-outline">
+        <span class="font-mono text-xs text-text-muted">Room:</span>
+        <input id="global-room-input" type="text" value="arena-01" class="w-20 md:w-24 bg-surface text-primary font-mono text-xs font-bold px-2 py-1 rounded border border-outline focus:border-primary focus:outline-none" title="Pilih ID Room untuk isolasi pertandingan">
+      </div>
+
+      <a href="/" class="px-3 py-1.5 bg-surface-container hover:bg-surface-high border border-outline text-white font-headline text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all">
+        <span class="material-symbols-outlined text-sm">home</span>
+        <span class="hidden sm:inline">Beranda MOSE</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN HERO SHOWCASE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 space-y-8">
+
+    <!-- Top Notice & Suite Showcase Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT: MASTER SUITE BANNER (Col 1-7) -->
+      <div class="lg:col-span-7 bg-gradient-to-br from-[#10141a] via-[#141b24] to-[#0d131a] border-2 border-primary/40 rounded-2xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden glow-cyan">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-primary/20 text-primary font-mono text-xs font-bold uppercase tracking-wider border border-primary/40">
+              FEATURED // MASTER SUITE
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-secondary/15 text-secondary font-mono text-xs font-bold">
+              4 OUTPUT VIEWS
+            </span>
+          </div>
+          <h2 class="font-headline text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">
+            Arena Telemetry OS Broadcast Suite
+          </h2>
+          <p class="text-text-muted text-sm mt-2 max-w-xl leading-relaxed">
+            Suite utama terlengkap dengan 4 modul terhubung secara real-time via WebSocket: 
+            <strong>Dashboard Admin</strong>, <strong>Referee Tactical Desk</strong>, <strong>Public Knockout Bracket</strong>, serta <strong>Jumbotron 4K & OBS Broadcast Overlay</strong>.
+          </p>
+        </div>
+
+        <!-- 4 Output Links Grid -->
+        <div class="mt-6 pt-5 border-t border-outline/50 space-y-3">
+          <div class="text-xs font-mono font-bold text-text-muted tracking-wider uppercase">
+            PILIH MODE TAMPILAN OUTPUT:
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button onclick="launchMainSuite('')" class="p-2.5 bg-surface-container hover:bg-primary/20 border border-outline hover:border-primary rounded-xl text-left transition-all group">
+              <div class="font-headline text-xs font-bold text-white group-hover:text-primary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-primary">dashboard</span>
+                Full Suite
+              </div>
+              <div class="font-mono text-[10px] text-text-muted mt-0.5">4 Tab Lengkap</div>
+            </button>
+
+            <button onclick="launchMainSuite('controller')" class="p-2.5 bg-surface-container hover:bg-secondary/20 border border-outline hover:border-secondary rounded-xl text-left transition-all group">
+              <div class="font-headline text-xs font-bold text-white group-hover:text-secondary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-secondary">sports</span>
+                Controller
+              </div>
+              <div class="font-mono text-[10px] text-text-muted mt-0.5">Wasit (Ubah Skor)</div>
+            </button>
+
+            <button onclick="launchMainSuite('jumbotron')" class="p-2.5 bg-surface-container hover:bg-yellow-400/20 border border-outline hover:border-yellow-400 rounded-xl text-left transition-all group">
+              <div class="font-headline text-xs font-bold text-white group-hover:text-yellow-400 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-yellow-400">tv</span>
+                Jumbotron
+              </div>
+              <div class="font-mono text-[10px] text-text-muted mt-0.5">Zero-Scroll 4K</div>
+            </button>
+
+            <button onclick="launchMainSuite('obs')" class="p-2.5 bg-surface-container hover:bg-pink-500/20 border border-outline hover:border-pink-500 rounded-xl text-left transition-all group">
+              <div class="font-headline text-xs font-bold text-white group-hover:text-pink-400 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-pink-400">layers</span>
+                OBS Overlay
+              </div>
+              <div class="font-mono text-[10px] text-text-muted mt-0.5">Transparan / Chroma</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FOOTBALL SUITE SHOWCASE (Col 8-12) -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-[#10141a] to-[#141b24] border-2 border-emerald-500/40 rounded-2xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden glow-mint">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-secondary font-mono text-xs font-bold uppercase tracking-wider border border-emerald-500/40">
+              TAHAP LANJUTAN // SEPAK BOLA
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-white/10 text-white font-mono text-xs font-bold">
+              END-TO-END SYNC
+            </span>
+          </div>
+          <h2 class="font-headline text-xl md:text-2xl font-bold text-white tracking-tight leading-tight">
+            BRI Liga 1 Indonesia Suite
+          </h2>
+          <p class="text-text-muted text-xs md:text-sm mt-2 leading-relaxed">
+            Sinkronisasi penuh antara 4 layar: <strong>Controller Wasit 90' (B1)</strong>, <strong>Jumbotron 4K Stadion (B2)</strong>, <strong>OBS Scorebug (B3)</strong>, dan <strong>Bagan 16 Besar (B4)</strong>.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-outline/50 space-y-2">
+          <div class="text-xs font-mono font-bold text-text-muted tracking-wider uppercase">
+            BUKA LAYAR SEPAK BOLA TERINTEGRASI:
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="/scoreboard/football_suite_referee_desk_match_controller_90_layar_b1/code.html?room=football-01" target="_blank" class="p-2 bg-surface-container hover:bg-emerald-500/20 border border-outline hover:border-secondary rounded-lg text-xs font-headline font-bold text-white flex items-center justify-between transition-all">
+              <span>B1: Wasit 90'</span>
+              <span class="material-symbols-outlined text-sm text-secondary">open_in_new</span>
+            </a>
+            <a href="/scoreboard/football_suite_jumbotron_stadium_screen_4k_fullscreen_output_layar_b2/code.html?room=football-01" target="_blank" class="p-2 bg-surface-container hover:bg-emerald-500/20 border border-outline hover:border-secondary rounded-lg text-xs font-headline font-bold text-white flex items-center justify-between transition-all">
+              <span>B2: Jumbotron 4K</span>
+              <span class="material-symbols-outlined text-sm text-secondary">open_in_new</span>
+            </a>
+            <a href="/scoreboard/football_suite_obs_live_broadcast_scorebug_lower_third_layar_b3/code.html?room=football-01" target="_blank" class="p-2 bg-surface-container hover:bg-emerald-500/20 border border-outline hover:border-secondary rounded-lg text-xs font-headline font-bold text-white flex items-center justify-between transition-all">
+              <span>B3: OBS Scorebug</span>
+              <span class="material-symbols-outlined text-sm text-secondary">open_in_new</span>
+            </a>
+            <a href="/scoreboard/football_suite_knockout_bracket_tree_16_besar_matrix_hub_layar_b4/code.html?room=football-01" target="_blank" class="p-2 bg-surface-container hover:bg-emerald-500/20 border border-outline hover:border-secondary rounded-lg text-xs font-headline font-bold text-white flex items-center justify-between transition-all">
+              <span>B4: Bracket 16 Besar</span>
+              <span class="material-symbols-outlined text-sm text-secondary">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== CONTROLS: SEARCH & CATEGORY FILTERS ==================== -->
+    <section class="space-y-4 pt-4 border-t border-outline/60">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-lg">
+          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-lg">search</span>
+          <input id="search-input" type="text" placeholder="Cari nama layar, cabang olahraga, wasit, OBS, jumbotron..." class="w-full pl-10 pr-4 py-2.5 bg-surface-container border border-outline rounded-xl text-sm text-white placeholder-text-muted focus:outline-none focus:border-primary transition-all">
+        </div>
+
+        <!-- Total Count Badge -->
+        <div class="flex items-center gap-2 font-mono text-xs text-text-muted">
+          <span>Menampilkan:</span>
+          <span id="screen-count-badge" class="px-2 py-0.5 rounded bg-primary/15 text-primary font-bold">87 Layar</span>
+        </div>
+      </div>
+
+      <!-- Type Filters (Controller, Jumbotron, OBS, Bracket, Hub) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="type-filter-container">
+        <button onclick="setTypeFilter('all')" class="type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-primary bg-primary/20 text-primary transition-all shrink-0">Semua Jenis</button>
+        <button onclick="setTypeFilter('controller')" class="type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-outline bg-surface-container text-text-muted hover:text-white transition-all shrink-0">🎮 Controller (19)</button>
+        <button onclick="setTypeFilter('jumbotron')" class="type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-outline bg-surface-container text-text-muted hover:text-white transition-all shrink-0">📺 Jumbotron 4K (15)</button>
+        <button onclick="setTypeFilter('obs')" class="type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-outline bg-surface-container text-text-muted hover:text-white transition-all shrink-0">📡 OBS Overlay (19)</button>
+        <button onclick="setTypeFilter('bracket')" class="type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-outline bg-surface-container text-text-muted hover:text-white transition-all shrink-0">🏆 Bracket (12)</button>
+        <button onclick="setTypeFilter('hub')" class="type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-outline bg-surface-container text-text-muted hover:text-white transition-all shrink-0">📊 Hub & Admin (14)</button>
+      </div>
+
+      <!-- Sport Filters (Football, Basketball, Volleyball, Esports, etc.) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="sport-filter-container">
+        <button onclick="setSportFilter('all')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-secondary bg-secondary/15 text-secondary transition-all shrink-0">Semua Cabor</button>
+        <button onclick="setSportFilter('football')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">⚽ Sepak Bola</button>
+        <button onclick="setSportFilter('futsal')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🥅 Futsal</button>
+        <button onclick="setSportFilter('basketball')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🏀 Basket</button>
+        <button onclick="setSportFilter('volleyball')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🏐 Voli</button>
+        <button onclick="setSportFilter('badminton')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🏸 Badminton</button>
+        <button onclick="setSportFilter('tennis')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🎾 Tenis</button>
+        <button onclick="setSportFilter('table_tennis')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🏓 Tenis Meja</button>
+        <button onclick="setSportFilter('esports')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🎮 Esports</button>
+        <button onclick="setSportFilter('mma')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🥊 MMA / UFC</button>
+        <button onclick="setSportFilter('boxing')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🥊 Tinju</button>
+        <button onclick="setSportFilter('baseball')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">⚾ Baseball</button>
+        <button onclick="setSportFilter('ice_hockey')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🏒 Ice Hockey</button>
+        <button onclick="setSportFilter('rugby')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🏉 Rugby</button>
+        <button onclick="setSportFilter('pencak_silat')" class="sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0">🥋 Pencak Silat</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN CARDS GRID ==================== -->
+    <div id="screens-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Injected by JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-16 border-t border-outline/50 bg-surface px-6 py-6 text-center text-xs font-mono text-text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        ARENA TELEMETRY OS // MULTI-SPORT WEB SCOREBOARD BROADCAST SUITE
+      </div>
+      <div class="text-text-muted">
+        mose-official.space • Server-Side Timer & WebSocket Live Telemetry Engine
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APP LOGIC ==================== -->
+  <script>
+    let allScreens = [];
+    let currentTypeFilter = 'all';
+    let currentSportFilter = 'all';
+    let searchQuery = '';
+
+    function getRoom() {
+      return (document.getElementById('global-room-input')?.value || 'arena-01').trim();
+    }
+
+    function launchMainSuite(view) {
+      const room = getRoom();
+      let url = `/scoreboard/arena_telemetry_os_real_time_web_scoreboard_broadcast_suite/code.html?room=${encodeURIComponent(room)}`;
+      if (view) {
+        url += `&view=${view}`;
+        if (view === 'obs') url += `&bg=chroma`;
+      }
+      window.open(url, '_blank');
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('/scoreboard/screens_catalog.json');
+        allScreens = await res.json();
+        renderGrid();
+      } catch (err) {
+        console.error('Failed to load screens catalog:', err);
+      }
+    }
+
+    function setTypeFilter(t) {
+      currentTypeFilter = t;
+      document.querySelectorAll('.type-filter-btn').forEach(btn => {
+        btn.className = 'type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-outline bg-surface-container text-text-muted hover:text-white transition-all shrink-0';
+      });
+      event.target.className = 'type-filter-btn px-3.5 py-1.5 rounded-lg font-headline text-xs font-bold border border-primary bg-primary/20 text-primary transition-all shrink-0';
+      renderGrid();
+    }
+
+    function setSportFilter(s) {
+      currentSportFilter = s;
+      document.querySelectorAll('.sport-filter-btn').forEach(btn => {
+        btn.className = 'sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-outline bg-surface text-text-muted hover:text-white transition-all shrink-0';
+      });
+      event.target.className = 'sport-filter-btn px-3 py-1 rounded-md font-mono text-[11px] font-bold border border-secondary bg-secondary/15 text-secondary transition-all shrink-0';
+      renderGrid();
+    }
+
+    document.getElementById('search-input')?.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderGrid();
+    });
+
+    function renderGrid() {
+      const grid = document.getElementById('screens-grid');
+      const badge = document.getElementById('screen-count-badge');
+      if (!grid) return;
+
+      const filtered = allScreens.filter(sc => {
+        // Type filter
+        if (currentTypeFilter !== 'all' && sc.typeCode !== currentTypeFilter) return false;
+        // Sport filter
+        if (currentSportFilter !== 'all' && sc.sportCode !== currentSportFilter) return false;
+        // Search query
+        if (searchQuery) {
+          const hay = (sc.title + ' ' + sc.sport + ' ' + sc.type + ' ' + sc.dir).toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (badge) badge.textContent = `${filtered.length} Layar`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-text-muted font-mono text-sm">
+            <span class="material-symbols-outlined text-4xl mb-2 text-outline">search_off</span>
+            <div>Tidak ada layar yang cocok dengan filter atau kata kunci "${searchQuery}".</div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(sc => {
+        const room = getRoom();
+        const screenUrl = `${sc.url}?room=${encodeURIComponent(room)}`;
+        const thumbUrl = sc.hasScreenImg ? `/scoreboard/${sc.dir}/screen.png` : '';
+
+        return `
+          <div class="glow-card bg-surface-container border border-outline rounded-xl p-4 flex flex-col justify-between transition-all duration-200">
+            <div>
+              <!-- Thumbnail Preview -->
+              <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-black/60 border border-outline/60 mb-3 group">
+                ${thumbUrl ? `
+                  <img src="${thumbUrl}" alt="${sc.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                ` : `
+                  <div class="w-full h-full flex items-center justify-center font-mono text-xs text-text-muted">
+                    No Preview
+                  </div>
+                `}
+                <div class="absolute top-2 left-2 flex gap-1">
+                  <span class="px-2 py-0.5 rounded font-mono text-[9.5px] font-bold uppercase bg-black/80 text-primary border border-primary/30">
+                    ${sc.type}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Sport -->
+              <div class="font-mono text-[10.5px] text-secondary font-semibold uppercase tracking-wider mb-1">
+                ${sc.sport}
+              </div>
+              <h3 class="font-headline text-sm font-bold text-white leading-snug line-clamp-2" title="${sc.title}">
+                ${sc.title}
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-outline/50 flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] text-text-muted truncate max-w-[140px]" title="${sc.dir}">
+                ${sc.dir.split('_').slice(0, 3).join('_')}
+              </span>
+              <a href="${screenUrl}" target="_blank" class="px-3 py-1.5 bg-surface-high hover:bg-primary hover:text-black border border-outline hover:border-primary rounded-lg font-headline text-xs font-bold text-white transition-all flex items-center gap-1">
+                <span>Buka Layar</span>
+                <span class="material-symbols-outlined text-xs">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize catalog on load
+    loadCatalog();
+  </script>
+</body>
+</html>

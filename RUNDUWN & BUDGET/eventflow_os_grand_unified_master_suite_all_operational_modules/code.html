@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EventFlow OS - Master Operations &amp; All Modals Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#0f172a',
+            accent: '#0051d5',
+            surface: '#f8f9ff',
+            card: '#ffffff',
+            border: '#e2e8f0',
+            subtle: '#eff4ff'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-[#f8f9ff] text-slate-800 font-sans min-h-screen text-[13px]">
+<!-- LEFT SIDEBAR -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-white border-r border-slate-200 z-50 flex flex-col justify-between shadow-sm">
+<div>
+<div class="h-14 px-4 flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-[#0F172A] flex items-center justify-center p-1"><img alt="EventFlow Logo" class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XJB58eeQx_A3nJ8jOZTX713INIiGfV6hpJLEVwI0bS9c3LjmqRWwVlOyfQNTXL1YjUQochqXEVZ7yyZjKLYueQUoV18-evw6MbzozEIGp5C1gDD2KWqPcSoJdo3TLkIe-omdxBirD8f0uJAhI2qcwHtMqqL9SHBnlvSsXKUxY-3XOVSVvaLm6PqWWUuPyA6wBX4t8IsRBcKwW2oYq0fx4Rq2Sjadjaahaa_uixMDMFAlEZbZlgGOfpug"/></div>
+<span class="font-bold text-slate-900 tracking-wider text-sm uppercase">EventFlow OS</span>
+</div>
+<span class="font-mono text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">v2.4</span>
+</div>
+<div class="px-4 py-2 flex items-center justify-between">
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Modul Operasional</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+</div>
+<nav class="px-2 space-y-1"><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-left shadow-sm text-xs" onclick="scrollToSection('sec-overview')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">dashboard_customize</span><span>Semua Modul Terbuka</span></div><span class="w-2 h-2 rounded-full bg-white animate-pulse"></span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-spreadsheet')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-slate-500">table_chart</span><span>1. Rundown Excel Grid</span></div><span class="font-mono text-[9px] bg-slate-100 px-1 py-0.5 rounded">Master</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-print')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-slate-500">print</span><span>2. Cetak Lembar A4</span></div><span class="font-mono text-[9px] bg-blue-50 text-blue-700 font-bold px-1 py-0.5 rounded">PDF</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-rab')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-slate-500">payments</span><span>3. Budget &amp; RAB Event</span></div><span class="font-mono text-[9px] bg-slate-100 text-slate-600 px-1 py-0.5 rounded">Rp 485jt</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-share')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-slate-500">qr_code_scanner</span><span>4. QR Kru &amp; Akses</span></div><span class="font-mono text-[9px] bg-emerald-50 text-emerald-700 font-bold px-1 py-0.5 rounded">Live</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-av')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-slate-500">tune</span><span>5. Inspeksi Teknis AV</span></div><span class="font-mono text-[9px] bg-purple-50 text-purple-700 font-bold px-1 py-0.5 rounded">RF/DMX</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-addrow')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-slate-500">add_circle</span><span>6. Form Tambah Baris</span></div><span class="font-mono text-[9px] bg-blue-600 text-white font-bold px-1 py-0.5 rounded">+15m</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-penalty-matrix')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-amber-600">balance</span><span>7. Negosiasi Overtime</span></div><span class="font-mono text-[9px] bg-emerald-100 text-emerald-800 font-bold px-1 py-0.5 rounded">Waived</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-cad-rigging')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-purple-600">view_in_ar</span><span>8. CAD Rigging H-04</span></div><span class="font-mono text-[9px] bg-purple-100 text-purple-800 font-bold px-1 py-0.5 rounded">1.480kg</span></button><button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-left text-xs" onclick="scrollToSection('sec-reconcile-audit')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-blue-600">file_download</span><span>9. Unduh Rekonsiliasi</span></div><span class="font-mono text-[9px] bg-blue-100 text-blue-800 font-bold px-1 py-0.5 rounded">Audit</span></button></nav>
+</div>
+<!-- Master Live Sync Indicator -->
+<div class="p-3 m-3 bg-slate-50 rounded-xl border border-slate-200">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Master Timecode</span>
+<span class="h-2 w-2 rounded-full bg-blue-600 animate-pulse"></span>
+</div>
+<div class="font-mono text-xs font-bold text-slate-800">SMPTE 25fps Locked</div>
+<div class="text-[10px] text-slate-500 mt-0.5">Latency: 14ms (Primary FOH)</div>
+</div>
+</aside>
+<!-- MAIN WRAPPER -->
+<div class="pl-60">
+<!-- TOP HEADER -->
+<header class="fixed top-0 left-60 right-0 h-14 bg-white/95 backdrop-blur-md border-b border-slate-200 z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">event_seat</span>
+<span class="font-bold text-slate-900 text-sm">Nusantara Tech Summit 2025 - Day 1 Grand Ballroom</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">arrow_drop_down</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Countdown Tag -->
+<div class="hidden xl:flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1 rounded-lg">
+<span class="material-symbols-outlined text-rose-500 text-[18px]">timer</span>
+<div>
+<div class="text-[9px] uppercase font-bold text-slate-500">Next Cue Countdown</div>
+<div class="font-mono text-xs font-bold text-rose-600">00:04:12 <span class="text-slate-400 font-normal">(WIB)</span></div>
+</div>
+</div>
+<!-- Collaborators -->
+<div class="flex items-center -space-x-2 bg-slate-100 px-2 py-1 rounded-full border border-slate-200">
+<span class="text-[11px] font-semibold text-slate-500 px-1 mr-1">3 Editors</span>
+<div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[10px]">SC</div>
+<div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">TD</div>
+<div class="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-[10px]">SM</div>
+</div>
+<button class="h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1.5 border border-slate-300" onclick="scrollToSection('sec-print')">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak</span>
+</button>
+<button class="h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1.5 border border-slate-300" onclick="scrollToSection('sec-rab')">
+<span class="material-symbols-outlined text-blue-600 text-[16px]">payments</span>
+<span>RAB Rp 485jt</span>
+</button>
+<button class="h-8 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 shadow-sm" onclick="scrollToSection('sec-share')">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Bagikan / QR</span>
+</button>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="pt-14 pb-20 px-6 space-y-6 max-w-7xl mx-auto">
+<!-- STICKY QUICK-NAVIGATION STRIP -->
+<section class="sticky top-14 z-30 bg-white/95 backdrop-blur border-b border-slate-200 -mx-6 px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs" id="sec-overview">
+<div class="flex items-center gap-1.5 flex-wrap"><span class="text-[11px] font-bold uppercase text-slate-500 mr-2">Pintas Layar:</span><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-spreadsheet')"><span class="material-symbols-outlined text-[15px] text-blue-600">table_chart</span> 1. Excel Grid</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-print')"><span class="material-symbols-outlined text-[15px] text-blue-600">print</span> 2. Cetak A4</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-rab')"><span class="material-symbols-outlined text-[15px] text-emerald-600">payments</span> 3. RAB Rp 485jt</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-share')"><span class="material-symbols-outlined text-[15px] text-blue-600">qr_code</span> 4. QR Kru</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-av')"><span class="material-symbols-outlined text-[15px] text-purple-600">tune</span> 5. AV &amp; Telemetri</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-addrow')"><span class="material-symbols-outlined text-[15px] text-blue-600">add_circle</span> 6. Tambah Baris</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-penalty-matrix')"><span class="material-symbols-outlined text-[15px] text-emerald-600">balance</span> 7. Denda JCC Waived</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-cad-rigging')"><span class="material-symbols-outlined text-[15px] text-purple-600">view_in_ar</span> 8. CAD Rigging H-04</button><button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors border border-slate-200" onclick="scrollToSection('sec-reconcile-audit')"><span class="material-symbols-outlined text-[15px] text-blue-600">file_download</span> 9. Rekonsiliasi</button></div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> 7 Modul Terbuka Penuh
+          </span>
+</div>
+</section><section class="bg-gradient-to-r from-emerald-50 via-white to-blue-50 rounded-xl border border-emerald-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4" id="sec-negotiation-banner"><div class="flex items-start md:items-center gap-3"><div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm"><span class="material-symbols-outlined text-[24px]">verified</span></div><div><div class="flex items-center gap-2"><span class="font-mono text-[10px] uppercase font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">Status Negosiasi Disetujui</span><span class="font-mono text-[10px] text-slate-500 font-semibold">JCC Plenary Management • Adendum #VEN-2025-09</span></div><h3 class="font-bold text-slate-900 text-sm md:text-base mt-0.5">Denda Overtime Venue JCC Berhasil Dihapuskan (Waived) • Hemat Rp 21.500.000</h3><p class="text-slate-600 text-xs mt-0.5">Kompensasi: Jam teardown dan load-out dimajukan ke pukul <strong>20:45 WIB</strong> (Durasi bongkar dipadatkan menjadi 120 menit dengan 4 tim rigger simultan).</p></div></div><div class="flex items-center gap-3 shrink-0"><div class="text-right"><div class="text-[10px] font-bold text-slate-500 uppercase">Efisiensi Anggaran</div><div class="font-mono text-base font-extrabold text-emerald-700">+Rp 21.500.000</div></div><button class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors" onclick="scrollToSection('sec-penalty-matrix')"><span class="material-symbols-outlined text-[16px]">balance</span><span>Lihat Matriks Trade-off</span></button></div></section>
+<!-- LIVE RUNNER TELEMETRY STRIP -->
+<section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-wrap">
+<div class="flex items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-lg">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+<span class="text-[11px] font-bold uppercase text-blue-800">LIVE SHOW RUNNER</span>
+<span class="font-mono text-sm font-bold text-slate-900 ml-1">09:14:22 WIB</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-600">
+<span>Total Agenda:</span>
+<span class="font-mono font-bold bg-slate-100 px-2 py-0.5 rounded text-slate-800">16 Cue Sesi</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-600">
+<span>Durasi Bersih:</span>
+<span class="font-mono font-bold text-slate-800">07j 45m</span>
+<span class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded text-[11px] border border-emerald-200">+15m Buffer Aman</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-600">
+<span>Kesiapan Kru:</span>
+<span class="font-bold text-slate-800">94% (15/16 Pos)</span>
+<div class="w-20 bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
+<div class="bg-blue-600 h-full w-[94%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold flex items-center gap-1 border border-slate-300" onclick="alert('Kalkulasi ulang durasi otomatis berhasil disinkronkan!')">
+<span class="material-symbols-outlined text-[16px] text-blue-600">auto_fix_high</span> Auto-Calc Time
+          </button>
+<button class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm" onclick="scrollToSection('sec-addrow')">
+<span class="material-symbols-outlined text-[16px]">add</span> Tambah Baris
+          </button>
+</div>
+</section>
+<!-- SPREADSHEET FORMULA BAR -->
+<div class="bg-white rounded-lg border border-slate-200 p-2 flex items-center gap-3 shadow-xs">
+<div class="font-mono text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">C03:D03</div>
+<div class="font-mono text-xs font-bold text-slate-400">fx</div>
+<div class="flex-1 font-mono text-xs text-slate-700 truncate bg-slate-50 px-3 py-1 rounded border border-slate-100">
+<span class="text-blue-700 font-bold">=TIME_SUM</span>(START_TIME: "09:00:00", DURATION_MIN: 25) → END_TIME: "09:25:00" [Opening Performance: Tari Kontemporer Nusantara]
+        </div>
+<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Auto Synced</span>
+</div>
+<!-- ========================================================================= -->
+<!-- MODUL 1: MASTER SPREADSHEET RUNDOWN TABLE                                 -->
+<!-- ========================================================================= -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="sec-spreadsheet">
+<div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">1</span>
+<h2 class="font-bold text-slate-900 text-sm">MODUL 1: Master Rundown Spreadsheet Grid (Excel Engine)</h2>
+</div>
+<span class="text-xs font-mono text-slate-500">SMPTE Timecode 25fps</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-[12px] border-collapse min-w-[1100px]">
+<thead class="bg-slate-100 text-slate-600 font-bold uppercase text-[10px] border-b border-slate-200 tracking-wider">
+<tr>
+<th class="py-2.5 px-3 w-10 text-center border-r border-slate-200">#</th>
+<th class="py-2.5 px-3 w-28 border-r border-slate-200">Waktu (WIB)</th>
+<th class="py-2.5 px-2 w-14 text-center border-r border-slate-200">Dur</th>
+<th class="py-2.5 px-3 w-64 border-r border-slate-200">Nama Sesi / Agenda Rundown</th>
+<th class="py-2.5 px-3 w-40 border-r border-slate-200">PIC / Stage Mgr</th>
+<th class="py-2.5 px-3 w-32 border-r border-slate-200">Stage / Ruang</th>
+<th class="py-2.5 px-3 w-72 border-r border-slate-200">Audio &amp; Visual Cue (Cuesheet)</th>
+<th class="py-2.5 px-3 w-44 border-r border-slate-200">Talent / Pengisi Acara</th>
+<th class="py-2.5 px-3 w-28 text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 font-sans">
+<!-- Group 1 -->
+<tr class="bg-slate-100/70 font-bold text-slate-700 text-[11px]">
+<td class="py-1.5 px-3" colspan="9">
+<span class="text-blue-700 font-bold mr-1">• BAGIAN I:</span> REGISTRASI &amp; OPENING CEREMONY (08:00 - 09:30 WIB • 90m)
+                </td>
+</tr>
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50">
+<td class="text-center font-mono text-slate-400 border-r border-slate-200">01</td>
+<td class="px-3 py-2 font-mono font-semibold text-slate-800 border-r border-slate-200">08:00 - 08:45</td>
+<td class="text-center border-r border-slate-200"><span class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">45m</span></td>
+<td class="px-3 py-2 font-semibold text-slate-900 border-r border-slate-200">Registrasi Peserta, VIP Arrival &amp; Morning Coffee</td>
+<td class="px-3 py-2 border-r border-slate-200">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px]">DI</span>
+<span>Dina Irawan <span class="text-slate-400 text-[10px]">(LO Lead)</span></span>
+</div>
+</td>
+<td class="px-3 py-2 border-r border-slate-200"><span class="bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">Grand Foyer Lt. 1</span></td>
+<td class="px-3 py-2 text-slate-600 border-r border-slate-200 font-mono text-[11px]">
+<span class="text-blue-600 font-bold">[AV-01]</span> BG Music Corporate Ambient • Welcome LED P1.8 Loop
+                </td>
+<td class="px-3 py-2 text-slate-600 border-r border-slate-200">Registrar &amp; Usher Team</td>
+<td class="text-center"><span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-[10px]">Selesai</span></td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50">
+<td class="text-center font-mono text-slate-400 border-r border-slate-200">02</td>
+<td class="px-3 py-2 font-mono font-semibold text-slate-800 border-r border-slate-200">08:45 - 09:00</td>
+<td class="text-center border-r border-slate-200"><span class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">15m</span></td>
+<td class="px-3 py-2 font-semibold text-slate-900 border-r border-slate-200">Pintu Ballroom Dibuka &amp; Housekeeping Rules Video</td>
+<td class="px-3 py-2 border-r border-slate-200">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[10px]">BS</span>
+<span>Bambang S. <span class="text-slate-400 text-[10px]">(Stage Mgr)</span></span>
+</div>
+</td>
+<td class="px-3 py-2 border-r border-slate-200"><span class="bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">Plenary Hall A</span></td>
+<td class="px-3 py-2 text-slate-600 border-r border-slate-200 font-mono text-[11px]">
+<span class="text-blue-600 font-bold">[AV-02]</span> Chime 3x, VOG Sarah N (Bilingual), Dim House Light 40%
+                </td>
+<td class="px-3 py-2 text-slate-600 border-r border-slate-200">Voice Talent: Sarah N.</td>
+<td class="text-center"><span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-[10px]">Selesai</span></td>
+</tr>
+<!-- Row 3 LIVE -->
+<tr class="bg-blue-50/70 border-y-2 border-blue-600">
+<td class="text-center font-mono text-blue-600 font-bold border-r border-slate-200">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+</td>
+<td class="px-3 py-2 font-mono font-bold text-blue-700 border-r border-slate-200">09:00 - 09:25</td>
+<td class="text-center border-r border-slate-200"><span class="font-mono text-[11px] bg-blue-600 text-white font-bold px-1.5 py-0.5 rounded">25m</span></td>
+<td class="px-3 py-2 font-bold text-slate-900 border-r border-slate-200">
+                  Opening Performance: Tari Kontemporer Nusantara &amp; Video Mapping
+                  <span class="ml-2 inline-block bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">LIVE ON AIR</span>
+</td>
+<td class="px-3 py-2 border-r border-slate-200">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[10px]">RA</span>
+<span class="font-semibold text-slate-900">Rian Arya <span class="text-blue-600 text-[10px]">(Caller)</span></span>
+</div>
+</td>
+<td class="px-3 py-2 border-r border-slate-200"><span class="bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded text-[11px]">Panggung Utama A</span></td>
+<td class="px-3 py-2 text-slate-800 border-r border-slate-200 font-mono text-[11px] font-medium">
+<span class="text-blue-700 font-bold">[CUE-03]</span> Bumper 4K Sync Timecode • Moving Head Strobe Blue-Gold • Smoke Machine Standby
+                </td>
+<td class="px-3 py-2 font-bold text-slate-900 border-r border-slate-200">Swara Dance Troupe (18 Talent)</td>
+<td class="text-center"><span class="bg-blue-600 text-white font-bold px-2 py-0.5 rounded text-[10px] animate-pulse">BERLANGSUNG</span></td>
+</tr>
+<!-- Group 2 -->
+<tr class="bg-slate-100/70 font-bold text-slate-700 text-[11px]">
+<td class="py-1.5 px-3" colspan="9">
+<span class="text-blue-700 font-bold mr-1">• BAGIAN II:</span> KEYNOTE SESSION &amp; TECH UNVEILING SUMMIT (09:25 - 12:00 WIB • 155m)
+                </td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50">
+<td class="text-center font-mono text-slate-400 border-r border-slate-200">04</td>
+<td class="px-3 py-2 font-mono font-semibold text-slate-800 border-r border-slate-200">09:25 - 09:35</td>
+<td class="text-center border-r border-slate-200"><span class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">10m</span></td>
+<td class="px-3 py-2 font-semibold text-slate-900 border-r border-slate-200">Opening Greeting by Master of Ceremony &amp; Sambutan</td>
+<td class="px-3 py-2 border-r border-slate-200">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-[10px]">AL</span>
+<span>Anissa L. <span class="text-slate-400 text-[10px]">(Talent LO)</span></span>
+</div>
+</td>
+<td class="px-3 py-2 border-r border-slate-200"><span class="bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">Center Stage A</span></td>
+<td class="px-3 py-2 text-slate-600 border-r border-slate-200 font-mono text-[11px]">
+<span class="text-blue-600 font-bold">[AV-04]</span> Mic Wireless Handheld MC 1 &amp; 2 Aktif • Follow Spot ON MC
+                </td>
+<td class="px-3 py-2 text-slate-900 font-semibold border-r border-slate-200">MC Indra Herlambang &amp; Marissa Anita</td>
+<td class="text-center"><span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[10px]">Standby</span></td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50">
+<td class="text-center font-mono text-slate-400 border-r border-slate-200">05</td>
+<td class="px-3 py-2 font-mono font-semibold text-slate-800 border-r border-slate-200">09:35 - 10:05</td>
+<td class="text-center border-r border-slate-200"><span class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">30m</span></td>
+<td class="px-3 py-2 font-semibold text-slate-900 border-r border-slate-200">Keynote: "Akselerasi Sovereign AI &amp; Ekosistem Digital 2030"</td>
+<td class="px-3 py-2 border-r border-slate-200">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px]">HW</span>
+<span>Hendra W. <span class="text-slate-400 text-[10px]">(Protocol)</span></span>
+</div>
+</td>
+<td class="px-3 py-2 border-r border-slate-200"><span class="bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">Podium Main Stage</span></td>
+<td class="px-3 py-2 text-slate-600 border-r border-slate-200 font-mono text-[11px]">
+<span class="text-blue-600 font-bold">[AV-05]</span> Switcher: Laptop 1 (16:9) • Confidence Monitor Timer 30m • DPA Headset
+                </td>
+<td class="px-3 py-2 text-slate-900 font-bold border-r border-slate-200">Menteri Komunikasi &amp; Digital RI</td>
+<td class="text-center"><span class="bg-slate-100 text-slate-600 font-medium px-2 py-0.5 rounded text-[10px]">VIP Briefing</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MODUL 2: CETAK LEMBAR KERJA A4 / PDF REAL-WORLD PREVIEW                   -->
+<!-- ========================================================================= -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" id="sec-print">
+<div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">2</span>
+<div>
+<h2 class="font-bold text-slate-900 text-sm">MODUL 2: Lembar Cetak &amp; PDF Master Rundown (Format A4 Landscape)</h2>
+<p class="text-[11px] text-slate-500">Pratinjau fisik lembar produksi panggung dengan kop surat resmi, watermark, dan pengesahan tanda tangan</p>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm hover:bg-blue-700" onclick="window.print()">
+<span class="material-symbols-outlined text-[16px]">print</span> Cetak Lembar Produksi (.PDF)
+          </button>
+</div>
+<div class="p-6 bg-slate-100/60">
+<!-- Real Paper A4 simulation -->
+<div class="relative bg-white text-slate-900 p-8 rounded-lg shadow-md border border-slate-300 font-mono text-[11px] space-y-4 overflow-hidden max-w-5xl mx-auto">
+<!-- Watermark -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 opacity-[0.05] rotate-[-20deg]">
+<span class="text-7xl font-extrabold tracking-widest text-black">OFFICIAL FOH CUESHEET</span>
+</div>
+<!-- Header Kop Surat -->
+<div class="relative z-10 flex items-center justify-between border-b-2 border-slate-900 pb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-[#0F172A] flex items-center justify-center p-1 shrink-0"><img alt="Logo" class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XJB58eeQx_A3nJ8jOZTX713INIiGfV6hpJLEVwI0bS9c3LjmqRWwVlOyfQNTXL1YjUQochqXEVZ7yyZjKLYueQUoV18-evw6MbzozEIGp5C1gDD2KWqPcSoJdo3TLkIe-omdxBirD8f0uJAhI2qcwHtMqqL9SHBnlvSsXKUxY-3XOVSVvaLm6PqWWUuPyA6wBX4t8IsRBcKwW2oYq0fx4Rq2Sjadjaahaa_uixMDMFAlEZbZlgGOfpug"/></div>
+<div>
+<h3 class="font-sans font-bold text-base text-slate-950 uppercase tracking-tight">NUSANTARA TECH SUMMIT 2025</h3>
+<p class="font-sans text-[11px] text-slate-600">Grand Ballroom Jakarta Convention Center • Master Run-of-Show Technical Production</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-blue-700 text-xs">DOC: ROS-2025-D1-REV2.4</div>
+<div class="text-[10px] text-slate-500">Timecode: 25fps Locked • Waktu Indonesia Barat</div>
+<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">STATUS: FINAL DISAHKAN</span>
+</div>
+</div>
+<!-- Meta info grid -->
+<div class="relative z-10 grid grid-cols-2 gap-4 text-slate-700 text-[11px]">
+<div>
+<div><strong>Hari/Tanggal:</strong> Jumat, 24 Oktober 2025 (Day 1)</div>
+<div><strong>Durasi Bersih:</strong> 07 Jam 45 Menit (16 Agenda Cues)</div>
+<div><strong>Panggung:</strong> Grand Ballroom Lt. 3, Panggung Utama A</div>
+</div>
+<div class="border-l border-slate-200 pl-4">
+<div><strong>Lead Show Caller:</strong> Rian Arya</div>
+<div><strong>Technical Director:</strong> Bambang Sujatmiko</div>
+<div><strong>Distribusi:</strong> FOH Booth, Backstage LO, Video Switcher</div>
+</div>
+</div>
+<!-- Compact Print Table -->
+<div class="relative z-10 overflow-x-auto border border-slate-300 rounded">
+<table class="w-full text-left text-[10px] border-collapse">
+<thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+<tr>
+<th class="p-1.5 border-r border-slate-300 w-12 text-center">TIME</th>
+<th class="p-1.5 border-r border-slate-300 w-10 text-center">DUR</th>
+<th class="p-1.5 border-r border-slate-300">AGENDA SESI</th>
+<th class="p-1.5 border-r border-slate-300 w-36">STAGE / PIC</th>
+<th class="p-1.5 border-r border-slate-300">AUDIO &amp; VISUAL CUESHEET</th>
+<th class="p-1.5 w-24">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200">
+<tr>
+<td class="p-1.5 border-r border-slate-300 text-center font-bold">08:00</td>
+<td class="p-1.5 border-r border-slate-300 text-center">45m</td>
+<td class="p-1.5 border-r border-slate-300 font-semibold">Registrasi Peserta, VIP Arrival &amp; Coffee</td>
+<td class="p-1.5 border-r border-slate-300">Foyer • Dina Irawan</td>
+<td class="p-1.5 border-r border-slate-300">[AV-01] BG Music Playlist A • Welcome LED Loop</td>
+<td class="p-1.5 text-emerald-700 font-bold">SELESAI</td>
+</tr>
+<tr class="bg-blue-50/60 font-semibold">
+<td class="p-1.5 border-r border-slate-300 text-center font-bold text-blue-700">09:00</td>
+<td class="p-1.5 border-r border-slate-300 text-center text-blue-700 font-bold">25m</td>
+<td class="p-1.5 border-r border-slate-300 font-bold text-blue-900">Opening Performance: Tari Nusantara &amp; Mapping</td>
+<td class="p-1.5 border-r border-slate-300">Stage A • Rian Arya</td>
+<td class="p-1.5 border-r border-slate-300">[CUE-03] Bumper 4K Sync • Moving Head Blue-Gold</td>
+<td class="p-1.5 text-blue-700 font-bold">LIVE ON AIR</td>
+</tr>
+<tr>
+<td class="p-1.5 border-r border-slate-300 text-center font-bold">09:25</td>
+<td class="p-1.5 border-r border-slate-300 text-center">10m</td>
+<td class="p-1.5 border-r border-slate-300 font-semibold">Opening Greeting MC Indra &amp; Marissa</td>
+<td class="p-1.5 border-r border-slate-300">Stage A • Anissa L.</td>
+<td class="p-1.5 border-r border-slate-300">[AV-04] Mic Wireless MC 1-2 • Follow Spot ON</td>
+<td class="p-1.5 text-amber-700 font-bold">STANDBY</td>
+</tr>
+<tr>
+<td class="p-1.5 border-r border-slate-300 text-center font-bold">09:35</td>
+<td class="p-1.5 border-r border-slate-300 text-center">30m</td>
+<td class="p-1.5 border-r border-slate-300 font-semibold">Keynote: Sovereign AI 2030 (Menkomdigi)</td>
+<td class="p-1.5 border-r border-slate-300">Podium • Hendra W.</td>
+<td class="p-1.5 border-r border-slate-300">[AV-05] Slide Deck 16:9 • Timer 30m • Headset Mic</td>
+<td class="p-1.5 text-slate-600">VIP BRIEF</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Signatures Section -->
+<div class="relative z-10 border-t-2 border-slate-900 pt-3 mt-4">
+<div class="text-[10px] uppercase font-bold text-slate-700 text-center mb-2">Kolom Pengesahan Resmi Pimpinan Produksi &amp; Pelaksana Acara:</div>
+<div class="grid grid-cols-3 gap-4 text-center">
+<div class="border border-slate-300 rounded p-2 bg-slate-50">
+<div class="text-[9px] text-slate-500">Disusun oleh:</div>
+<div class="h-10 flex items-center justify-center font-serif italic text-base text-slate-800">Rian Arya, S.Sn</div>
+<div class="font-bold text-slate-900 text-[11px] border-t border-slate-300 pt-1">Rian Arya</div>
+<div class="text-[9px] text-blue-700 font-semibold">[ Show Director ]</div>
+</div>
+<div class="border border-slate-300 rounded p-2 bg-slate-50">
+<div class="text-[9px] text-slate-500">Diperiksa Teknis FOH:</div>
+<div class="h-10 flex items-center justify-center font-serif italic text-base text-slate-800">Bambang S.</div>
+<div class="font-bold text-slate-900 text-[11px] border-t border-slate-300 pt-1">Bambang Sujatmiko</div>
+<div class="text-[9px] text-blue-700 font-semibold">[ Technical Director ]</div>
+</div>
+<div class="border border-slate-300 rounded p-2 bg-slate-50">
+<div class="text-[9px] text-slate-500">Disetujui &amp; Disahkan:</div>
+<div class="h-10 flex items-center justify-center font-serif italic text-base text-slate-800">Dina Irawan, M.M.</div>
+<div class="font-bold text-slate-900 text-[11px] border-t border-slate-300 pt-1">Dina Irawan</div>
+<div class="text-[9px] text-blue-700 font-semibold">[ General Producer ]</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MODUL 3 & MODUL 4: BUDGET RAB & QR SHARE COLLABORATION                    -->
+<!-- ========================================================================= -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- MODUL 3: BUDGET & RAB EVENT -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between" id="sec-rab">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">3</span>
+<div>
+<h2 class="font-bold text-slate-900 text-sm">MODUL 3: Budgeting &amp; RAB Event</h2>
+<p class="text-[11px] text-slate-500">Realisasi plafon Rp 485jt terikat dengan item rundown</p>
+</div>
+</div>
+<span class="font-mono text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-bold">Terhubung Rundown</span>
+</div>
+<!-- Financial Summary Cards -->
+<div class="grid grid-cols-3 gap-3 mb-4"><div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200"><div class="text-[9px] font-bold text-slate-500 uppercase">Plafon Disetujui</div><div class="font-mono font-bold text-slate-900 text-sm mt-0.5">Rp 485.000.000</div><div class="text-[10px] text-slate-500">Budget Limit Capex+Opex</div></div><div class="bg-blue-50 p-2.5 rounded-lg border border-blue-200"><div class="text-[9px] font-bold text-blue-700 uppercase">Realisasi Terikat (83.4%)</div><div class="font-mono font-bold text-blue-800 text-sm mt-0.5">Rp 404.650.000</div><div class="text-[10px] text-blue-600">Terserap per Run-of-Show</div></div><div class="bg-emerald-50 p-2.5 rounded-lg border border-emerald-200"><div class="text-[9px] font-bold text-emerald-700 uppercase">Kontingensi Tersisa</div><div class="font-mono font-bold text-emerald-800 text-sm mt-0.5">Rp 80.350.000</div><div class="text-[10px] text-emerald-600">Aman • Efisiensi Denda JCC</div></div></div>
+<!-- Cost Breakdown Progress Bar -->
+<div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+<div class="flex justify-between text-[11px] mb-1.5 font-semibold">
+<span>Distribusi Anggaran:</span>
+<span class="font-mono text-blue-700">5 Pos Utama</span>
+</div>
+<div class="h-2.5 rounded-full overflow-hidden flex bg-slate-200 gap-0.5">
+<div class="bg-blue-600 h-full w-[37%]" title="Videotron LED: 37%"></div>
+<div class="bg-indigo-500 h-full w-[22%]" title="Audio Sound: 22%"></div>
+<div class="bg-emerald-500 h-full w-[20%]" title="Catering: 20%"></div>
+<div class="bg-amber-500 h-full w-[12%]" title="Talent MC: 12%"></div>
+<div class="bg-purple-500 h-full w-[9%]" title="Opening Dance: 9%"></div>
+</div>
+<div class="grid grid-cols-5 gap-1 text-[9px] font-mono text-slate-500 mt-2">
+<div><span class="inline-block w-2 h-2 rounded bg-blue-600 mr-1"></span>LED 37%</div>
+<div><span class="inline-block w-2 h-2 rounded bg-indigo-500 mr-1"></span>Audio 22%</div>
+<div><span class="inline-block w-2 h-2 rounded bg-emerald-500 mr-1"></span>F&amp;B 20%</div>
+<div><span class="inline-block w-2 h-2 rounded bg-amber-500 mr-1"></span>MC 12%</div>
+<div><span class="inline-block w-2 h-2 rounded bg-purple-500 mr-1"></span>Art 9%</div>
+</div>
+</div>
+<!-- Itemized list -->
+<div class="space-y-2 text-xs mb-4">
+<div class="flex items-center justify-between p-2 bg-slate-50 rounded border border-slate-200">
+<span class="font-medium text-slate-800">Videotron LED P1.8 Ground Rig (18x5m)</span>
+<span class="font-mono font-bold text-slate-900">Rp 145.000.000</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-slate-50 rounded border border-slate-200">
+<span class="font-medium text-slate-800">Audio Line Array L-Acoustics + Mic Axient</span>
+<span class="font-mono font-bold text-slate-900">Rp 88.000.000</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-slate-50 rounded border border-slate-200">
+<span class="font-medium text-slate-800">Catering Buffet &amp; VIP Luncheon (650 Pax)</span>
+<span class="font-mono font-bold text-slate-900">Rp 78.500.000</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-slate-50 rounded border border-slate-200">
+<span class="font-medium text-slate-800">Honorarium MC Indra &amp; Marissa + Panelis</span>
+<span class="font-mono font-bold text-slate-900">Rp 45.900.000</span>
+</div>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-blue-50 border-l-4 border-blue-600 flex items-start gap-2 text-[11px] text-slate-700">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">info</span>
+<div><strong>Buffer Overtime:</strong> Jeda waktu cadangan 15 menit dimasukkan di rundown. Penalti overtime ballroom berlaku setelah 17:30 WIB.</div>
+</div>
+</section>
+<!-- MODUL 4: HAK AKSES & QR CODE SCANNER -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between" id="sec-share">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">4</span>
+<div>
+<h2 class="font-bold text-slate-900 text-sm">MODUL 4: Hak Akses &amp; QR Scanner Kru</h2>
+<p class="text-[11px] text-slate-500">Sinkronisasi instan live show runner ke smartphone kru tanpa login</p>
+</div>
+</div>
+<span class="font-mono text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-bold">3 Kru Online</span>
+</div>
+<!-- Master Link -->
+<div class="mb-4">
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Tautan Live Master Rundown</label>
+<div class="flex items-center gap-1.5 bg-slate-50 p-1 rounded-lg border border-slate-200">
+<input class="flex-1 bg-transparent px-2 font-mono text-xs text-slate-700 outline-none truncate" readonly="" type="text" value="https://eventflow.id/rundown/nusantara-summit-2025-live"/>
+<button class="px-3 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700" onclick="alert('Tautan berhasil disalin!');">Salin</button>
+</div>
+</div>
+<!-- Backstage QR Box -->
+<div class="bg-slate-50 p-3 rounded-lg flex items-center gap-4 border border-slate-200 mb-4">
+<div class="w-20 h-20 bg-white p-1.5 rounded-lg border border-slate-300 flex items-center justify-center shrink-0">
+<svg class="w-full h-full text-slate-900" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 2h2v4h-2v-4zm-4-4h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 4h2v2h-2v-2z"></path>
+</svg>
+</div>
+<div>
+<div class="font-bold text-slate-900 text-xs">Scan Cepat Kru Panggung &amp; LO</div>
+<p class="text-[11px] text-slate-500 mt-0.5">Membuka lembar kendali mobile dengan countdown panggung real-time.</p>
+<span class="inline-block mt-1 font-mono text-[9px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded">Auto Authorized via WiFi Venue</span>
+</div>
+</div>
+<!-- Role Selector -->
+<div class="space-y-1.5 text-xs mb-4">
+<label class="text-[10px] font-bold text-slate-500 uppercase block">Pilihan Hak Akses:</label>
+<label class="p-2 rounded bg-blue-50 border border-blue-200 flex items-start gap-2 cursor-pointer">
+<input checked="" class="mt-0.5 text-blue-600" name="role-select" type="radio"/>
+<div>
+<div class="font-bold text-slate-900">Show Caller &amp; Director (Full Edit)</div>
+<div class="text-[10px] text-slate-500">Izin geser timecode, triggers, dan penambahan agenda.</div>
+</div>
+</label>
+<label class="p-2 rounded bg-slate-50 border border-slate-200 flex items-start gap-2 cursor-pointer">
+<input class="mt-0.5 text-blue-600" name="role-select" type="radio"/>
+<div>
+<div class="font-bold text-slate-800">FOH Crew &amp; Stage LO (Live Runner View)</div>
+<div class="text-[10px] text-slate-500">Melihat waktu nyata tanpa izin ubah struktur.</div>
+</div>
+</label>
+</div>
+</div>
+<button class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-semibold text-xs transition-colors" onclick="alert('Pengaturan hak akses berhasil disimpan!');">
+            Simpan &amp; Sinkronisasikan Izin Kru
+          </button>
+</section>
+</div>
+<!-- ========================================================================= -->
+<!-- MODUL 5 & MODUL 6: AV TELEMETRY & ADD ROW FORM                            -->
+<!-- ========================================================================= -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- MODUL 5: TEKNIS AV & CUE INSPECTION -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between" id="sec-av">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">5</span>
+<div>
+<h2 class="font-bold text-slate-900 text-sm">MODUL 5: Inspeksi Teknis AV &amp; Cue Telemetri</h2>
+<p class="text-[11px] text-slate-500">Monitoring status RF Shure Axient, Novastar 4K Switcher &amp; DMX</p>
+</div>
+</div>
+<span class="font-mono text-[10px] bg-purple-50 text-purple-800 border border-purple-200 px-2 py-0.5 rounded font-bold">LIVE TELEMETRY</span>
+</div>
+<!-- Telemetry List -->
+<div class="space-y-2.5 mb-4">
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+<div>
+<div class="font-mono font-bold text-blue-700 text-xs">Shure Axient Digital AD4Q (4 Ch Wireless RF)</div>
+<div class="text-[11px] text-slate-500 mt-0.5">CH 01: MC Indra (560.200 MHz) • CH 02: MC Marissa (562.450 MHz) • Batt: 94%</div>
+</div>
+<span class="font-mono text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">ONLINE 100%</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+<div>
+<div class="font-mono font-bold text-blue-700 text-xs">Novastar H9 4K Video Switcher</div>
+<div class="text-[11px] text-slate-500 mt-0.5">PGM Out: 7680x2160 UHD @60Hz • Input: Keynote MacBook SDI-1 • Aux: PTZ 1</div>
+</div>
+<span class="font-mono text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">LOCKED 4K</span>
+</div>
+<div class="p-3 bg-blue-50 rounded-lg border border-blue-200 flex items-center justify-between">
+<div>
+<div class="font-mono font-bold text-blue-800 text-xs">GrandMA3 DMX Lighting Cue #03 (Active)</div>
+<div class="text-[11px] text-slate-600 mt-0.5">Preset: Moving Head Blue-Gold Wash • Beam 380W Center • Dimmer 100%</div>
+</div>
+<span class="font-mono text-[10px] bg-blue-600 text-white font-bold px-2 py-0.5 rounded animate-pulse">ACTIVE ON AIR</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+<div>
+<div class="font-mono font-bold text-blue-700 text-xs">Stage Confidence Monitor &amp; DSAN PerfectCue</div>
+<div class="text-[11px] text-slate-500 mt-0.5">55" Floor Monitor (Countdown Keynote 30m) • Green Flag Standby</div>
+</div>
+<span class="font-mono text-[10px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded">STANDBY</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+<span class="text-[11px] font-mono text-slate-500">SMPTE LTC 25fps audio feed on Aux 4</span>
+<button class="px-3 py-1.5 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700" onclick="alert('Ping trigger timecode sukses dikirim!');">
+              Test Ping Sync DMX
+            </button>
+</div>
+</section>
+<!-- MODUL 6: FORM TAMBAH AGENDA BARU -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between" id="sec-addrow">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">6</span>
+<div>
+<h2 class="font-bold text-slate-900 text-sm">MODUL 6: Form Tambah Baris Agenda Rundown</h2>
+<p class="text-[11px] text-slate-500">Entri cepat agenda, durasi, PIC stage manager &amp; cuesheet AV</p>
+</div>
+</div>
+<span class="font-mono text-[10px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-bold">+ New Row</span>
+</div>
+<form class="space-y-3" onsubmit="event.preventDefault(); alert('Baris agenda baru berhasil ditambahkan ke master spreadsheet!');">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Waktu Mulai (WIB)</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded font-mono text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="13:15"/>
+</div>
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Durasi (Menit)</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded font-mono text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="45"/>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Nama Sesi / Agenda Utama</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="Panel Breakout: Penerapan AI Pada Pemerintahan Modern"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">PIC / Stage Manager</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="Farhan K. (Stage Mgr)"/>
+</div>
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Panggung / Lokasi</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="Stage 2: Breakout Room Alpha"/>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Audio &amp; Visual Cue (Cuesheet)</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded font-mono text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="[AV-09] Mic 1 &amp; 2 Aktif • Switcher Aux 2 Slide PPT • Floor Timer 45m"/>
+</div>
+<div>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Talent / Pengisi Acara</label>
+<input class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-800 outline-none focus:border-blue-500" type="text" value="Dirjen Aptika Kominfo &amp; 3 Panelis Asosiasi Data"/>
+</div>
+<div class="pt-2 flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded text-xs font-semibold hover:bg-slate-200" type="reset">Reset</button>
+<button class="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-bold shadow-sm flex items-center gap-1" type="submit">
+<span class="material-symbols-outlined text-[16px]">save</span> Simpan Baris
+                </button>
+</div>
+</form>
+</div>
+</section>
+</div>
+<!-- ========================================================================= -->
+<!-- MODUL 7: MULTI-TRACK & MULTI-STAGE SYNC HUB                               -->
+<!-- ========================================================================= -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5" id="sec-penalty-matrix"><div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">7</span><div><h2 class="font-bold text-slate-900 text-sm">MODUL 7: Simulasi Penalti Overtime Venue JCC vs Opsi Negosiasi Potong Teardown</h2><p class="text-[11px] text-slate-500">Perbandingan trade-off finansial penalti pemakaian ballroom vs percepatan load-out rigging panggung</p></div></div><span class="font-mono text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-bold">Negosiasi Diterima</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><div class="border-2 border-rose-200 bg-rose-50/50 p-4 rounded-xl"><div class="flex items-center justify-between mb-2"><span class="font-bold text-rose-800 text-xs uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">warning</span> Skenario A: Default Overtime JCC</span><span class="font-mono text-[11px] bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded">Beban Biaya Tinggi</span></div><div class="space-y-2 text-xs text-slate-700"><div class="flex justify-between border-b border-rose-200/60 pb-1"><span>Penalti Ballroom (&gt;17:30 WIB, 3 Jam):</span><span class="font-mono font-bold text-rose-700">Rp 15.000.000</span></div><div class="flex justify-between border-b border-rose-200/60 pb-1"><span>Biaya Tambahan Genset &amp; AC Venue:</span><span class="font-mono font-bold text-rose-700">Rp 4.500.000</span></div><div class="flex justify-between border-b border-rose-200/60 pb-1"><span>Overtime Crew Security &amp; Venue Cleaning:</span><span class="font-mono font-bold text-rose-700">Rp 2.000.000</span></div><div class="flex justify-between pt-1 font-bold text-rose-900 text-sm"><span>Total Tagihan Tambahan:</span><span class="font-mono text-rose-700">Rp 21.500.000</span></div></div></div><div class="border-2 border-emerald-500 bg-emerald-50/60 p-4 rounded-xl shadow-xs"><div class="flex items-center justify-between mb-2"><span class="font-bold text-emerald-800 text-xs uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">check_circle</span> Skenario B: Negosiasi Teardown 20:45 WIB</span><span class="font-mono text-[11px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded">Disahkan FOH &amp; Venue</span></div><div class="space-y-2 text-xs text-slate-700"><div class="flex justify-between border-b border-emerald-200 pb-1"><span>Denda Overtime Venue:</span><span class="font-mono font-bold text-emerald-700">Rp 0 (100% WAIVED)</span></div><div class="flex justify-between border-b border-emerald-200 pb-1"><span>Jadwal Mulai Bongkar (Teardown):</span><span class="font-mono font-bold text-slate-900">Tepat 20:45 WIB</span></div><div class="flex justify-between border-b border-emerald-200 pb-1"><span>Optimasi Kru Rigging:</span><span class="font-mono font-bold text-slate-900">4 Regu Rigger Simultan</span></div><div class="flex justify-between pt-1 font-bold text-emerald-900 text-sm"><span>Total Penghematan Event:</span><span class="font-mono text-emerald-700">Rp 21.500.000</span></div></div></div></div><div class="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-xs"><div class="flex items-center gap-2 text-slate-600"><span class="material-symbols-outlined text-blue-600 text-[18px]">handshake</span><span>Surat Persetujuan Bersama Venue JCC telah ditandatangani oleh General Producer Dina Irawan &amp; Technical Director Bambang Sujatmiko.</span></div><span class="font-mono text-[11px] font-bold text-slate-700 bg-white px-2 py-1 border border-slate-200 rounded">Ref: JCC-NTS-AGR-09</span></div></section><section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5" id="sec-cad-rigging"><div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">8</span><div><h2 class="font-bold text-slate-900 text-sm">MODUL 8: CAD Venue Ops &amp; Rigging Telemetry Viewport</h2><p class="text-[11px] text-slate-500">Verifikasi sekuens Hoist H-04 (1.480 kg), sensor beban titik gantung, dan jadwal penurunan (descent) 20:15 WIB</p></div></div><span class="font-mono text-[10px] bg-purple-50 text-purple-800 border border-purple-200 px-2 py-0.5 rounded font-bold">Safety Factor 10:1 Verified</span></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4"><div class="lg:col-span-2 bg-slate-900 rounded-xl p-4 text-white relative overflow-hidden flex flex-col justify-between min-h-[220px]"><div class="flex items-center justify-between border-b border-slate-800 pb-2 z-10"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="font-mono text-xs font-bold text-slate-200">TOP-DOWN RIGGING VIEW • PLENARY TRUSS GRID 40x20M</span></div><span class="font-mono text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Scale 1:100 CAD</span></div><div class="my-4 grid grid-cols-4 gap-2 z-10 text-center"><div class="p-2 rounded bg-slate-800/80 border border-slate-700"><div class="font-mono text-[10px] text-slate-400">HOIST H-01 (FOH)</div><div class="font-mono text-sm font-bold text-emerald-400">920 kg</div><div class="text-[9px] text-slate-400">Load OK</div></div><div class="p-2 rounded bg-slate-800/80 border border-slate-700"><div class="font-mono text-[10px] text-slate-400">HOIST H-02 (MAIN)</div><div class="font-mono text-sm font-bold text-emerald-400">1.150 kg</div><div class="text-[9px] text-slate-400">Load OK</div></div><div class="p-2 rounded bg-slate-800/80 border border-slate-700"><div class="font-mono text-[10px] text-slate-400">HOIST H-03 (BACK)</div><div class="font-mono text-sm font-bold text-emerald-400">880 kg</div><div class="text-[9px] text-slate-400">Load OK</div></div><div class="p-2 rounded bg-blue-900/60 border-2 border-blue-400"><div class="font-mono text-[10px] text-blue-200 font-bold">HOIST H-04 (LED TRUSS)</div><div class="font-mono text-sm font-bold text-white">1.480 kg</div><div class="text-[9px] text-amber-300 font-semibold">Descent 20:15 WIB</div></div></div><div class="flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800 pt-2 z-10"><span>Motor Type: CM Lodestar D8+ 2-Ton</span><span>Descent Speed: 4.0 m/min</span><span>Emergency Stop: ARMED • READY</span></div></div><div class="space-y-2.5"><div class="p-3 bg-slate-50 border border-slate-200 rounded-lg"><div class="text-[10px] font-bold uppercase text-slate-500">Sekuens Penurunan Hoist H-04</div><div class="font-mono text-xs font-bold text-slate-900 mt-1">20:15 WIB • Target Ground 20:25 WIB</div><p class="text-[11px] text-slate-600 mt-1">Menurunkan frame videotron LED 18x5m bertahap setinggi 7.5 meter untuk dekonstruksi kabinet panel P1.8.</p></div><div class="p-3 bg-blue-50 border border-blue-200 rounded-lg"><div class="text-[10px] font-bold uppercase text-blue-700">Tim Rigger Siap (Lead Rigger)</div><div class="font-bold text-xs text-blue-950 mt-1">Agus Triyono • Lisensi Migas Rigging TK II</div><p class="text-[11px] text-blue-800 mt-0.5">Radio Komunikasi C04 Channel Khusus Rigging &amp; FOH Tech Switcher.</p></div></div></div></section><section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5" id="sec-reconcile-audit"><div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs">9</span><div><h2 class="font-bold text-slate-900 text-sm">MODUL 9: Unduh Laporan Rekonsiliasi Rundown &amp; Biaya</h2><p class="text-[11px] text-slate-500">Ekspor laporan resmi penutupan acara, Berita Acara Rekonsiliasi, dan integritas hash audit</p></div></div><span class="font-mono text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-bold">Audit Trail Verified</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4"><div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-rose-600 text-[28px]">picture_as_pdf</span><div><div class="font-bold text-slate-900 text-xs">Paket Berita Acara &amp; Audit (.PDF)</div><div class="text-[11px] text-slate-500 mt-0.5">Lengkap dengan tanda tangan digital 3 pimpinan &amp; timecode log.</div></div></div><button class="mt-3 w-full py-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs" onclick="alert('Mengunduh Laporan Rekonsiliasi EventFlow-ROS-Final.pdf');"><span class="material-symbols-outlined text-[16px]">download</span> Unduh PDF Resmi (4.2 MB)</button></div><div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-emerald-600 text-[28px]">table_view</span><div><div class="font-bold text-slate-900 text-xs">Master Rekonsiliasi Spreadsheet (.XLSX)</div><div class="text-[11px] text-slate-500 mt-0.5">Semua rumus =TIME_SUM, realisasi item RAB Rp 404.65jt &amp; catatan.</div></div></div><button class="mt-3 w-full py-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs" onclick="alert('Mengunduh Master Rekonsiliasi EventFlow-RAB-Reconcile.xlsx');"><span class="material-symbols-outlined text-[16px]">download</span> Unduh Excel (.XLSX)</button></div><div class="p-4 rounded-xl border border-blue-200 bg-blue-50/60 flex flex-col justify-between"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-blue-600 text-[28px]">lock</span><div><div class="font-bold text-blue-950 text-xs">Integritas Data &amp; Checksum Audit</div><div class="font-mono text-[10px] text-blue-800 mt-1 break-all bg-white/80 p-1.5 rounded border border-blue-200">MD5: 8f4b67e2a901c0d75a89e4c81f</div></div></div><div class="text-[10px] text-blue-700 font-semibold mt-2">Status: Immutable Log • Cloud Backup Synchronized</div></div></div><div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2 text-slate-600"><span class="material-symbols-outlined text-emerald-600 text-[18px]">verified_user</span><span>Berita Acara Rekonsiliasi #BA-2025-NTS dinyatakan lengkap, seluruh 9 modul siap diserahkan ke komite audit.</span></div><span class="font-mono text-[11px] font-bold text-slate-800">Timestamp: 24-Okt-2025 09:14 WIB</span></div></section>
+</main>
+<!-- FOOTER STATUS -->
+<footer class="fixed bottom-0 left-60 right-0 h-9 bg-white/95 backdrop-blur border-t border-slate-200 z-40 flex items-center justify-between px-6 text-xs text-slate-500">
+<div class="flex items-center gap-4">
+<span>Total: <strong class="text-slate-800">16 Agenda Cues</strong></span>
+<span>Durasi: <strong class="text-slate-800">07j 45m</strong></span>
+<span class="text-emerald-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span> Cloud Sync Real-time Aktif
+        </span>
+</div>
+<div class="font-mono text-[11px]">WIB (GMT+7) • EventFlow OS v2.4</div>
+</footer>
+</div>
+<script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  </script>
+</body>
+</html>

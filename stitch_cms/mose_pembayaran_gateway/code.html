@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mose - Pembayaran &amp; Gateway (Spesifikasi 5.3) | Mose Control Center</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration matching Theme Tokens -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdf92",
+            "inverse-primary": "#765a0b",
+            "surface-bright": "#3a3939",
+            "on-primary-container": "#5b4400",
+            "inverse-surface": "#e5e2e1",
+            "on-surface-variant": "#d0c5b3",
+            "tertiary-fixed": "#91f7bf",
+            "outline": "#99907f",
+            "tertiary-fixed-dim": "#75daa4",
+            "primary-fixed": "#ffdf9a",
+            "primary": "#f4cd76",
+            "surface-container-low": "#1c1b1b",
+            "surface-variant": "#353534",
+            "on-error": "#690005",
+            "on-tertiary-container": "#005334",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#5a4300",
+            "secondary-fixed-dim": "#e3c373",
+            "surface": "#131313",
+            "secondary-container": "#5e4800",
+            "outline-variant": "#4d4638",
+            "surface-container-high": "#2a2a2a",
+            "surface-tint": "#e7c26c",
+            "on-secondary-fixed": "#241a00",
+            "secondary": "#e3c373",
+            "surface-container-highest": "#353534",
+            "inverse-on-surface": "#313030",
+            "on-secondary-container": "#d7b969",
+            "tertiary": "#81e6b0",
+            "on-background": "#e5e2e1",
+            "primary-fixed-dim": "#e7c26c",
+            "surface-container": "#201f1f",
+            "on-tertiary": "#003822",
+            "surface-dim": "#131313",
+            "on-primary-fixed": "#251a00",
+            "on-primary": "#3f2e00",
+            "tertiary-container": "#65ca95",
+            "on-error-container": "#ffdad6",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary-fixed-variant": "#005233",
+            "background": "#131313",
+            "on-surface": "#e5e2e1",
+            "on-secondary": "#3e2e00",
+            "on-tertiary-fixed": "#002112",
+            "primary-container": "#d6b25e",
+            "on-secondary-fixed-variant": "#594400"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["EB Garamond", "serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "headline-xl": ["EB Garamond", "serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "label-lg": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "headline-xl-mobile": ["EB Garamond", "serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "headline-sm": ["EB Garamond", "serif"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", { "lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["15px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #000000;
+      color: #F2F2F2;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0C0C0C;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #282828;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #D6B25E;
+    }
+    .gold-glow {
+      box-shadow: 0 0 18px rgba(214, 178, 94, 0.25);
+    }
+    .gilded-hero-card {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.12) 0%, rgba(12, 12, 12, 0) 65%), #0C0C0C;
+    }
+  </style>
+</head>
+<body class="bg-black text-on-surface antialiased selection:bg-primary selection:text-on-primary min-h-screen">
+<!-- ========================================================= -->
+<!-- SIDEBAR NAVIGATION (Semantic Shell: 250px Fixed Left Rail) -->
+<!-- ========================================================= -->
+<aside class="fixed top-0 left-0 h-full w-[250px] z-40 bg-surface-container-lowest flex flex-col justify-between p-4 border-r border-outline-variant">
+<!-- Brand & Workspace Header -->
+<div>
+<div class="flex items-center gap-3 px-2 py-2 mb-6">
+<div class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline-lg font-bold shadow-inner">
+          M
+        </div>
+<div class="flex flex-col">
+<span class="text-headline-lg font-headline-lg tracking-tight text-on-surface flex items-center gap-1">
+            Mose
+            <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block ml-0.5"></span>
+</span>
+<span class="text-label-sm font-label-sm text-outline tracking-wider uppercase">mose-official.space</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1 custom-scrollbar overflow-y-auto max-h-[calc(100vh-220px)] pr-1">
+<!-- Item: Ringkasan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Ringkasan</span>
+</a>
+<!-- Item: Pembayaran (AKTIF) -->
+<a class="relative flex items-center gap-3 px-4 h-11 text-on-surface bg-gradient-to-r from-primary/15 to-transparent font-label-md text-label-md rounded-lg before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-primary">Pembayaran</span>
+<span class="ml-auto text-[10px] font-label-sm px-1.5 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">5.3</span>
+</a>
+<!-- Item: Kelola Paket & Fitur -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">diamond</span>
+<span>Kelola Paket &amp; Fitur</span>
+</a>
+<!-- Item: Akun Pengguna -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Akun Pengguna</span>
+</a>
+<!-- Item: Konten Situs (CMS) -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">article</span>
+<span>Konten Situs (CMS)</span>
+</a>
+<!-- Item: Generator Konten (AI) -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Generator Konten (AI)</span>
+</a>
+<!-- Item: Media & Galeri -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">photo_library</span>
+<span>Media &amp; Galeri</span>
+</a>
+<!-- Item: SEO & Analisis -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>SEO &amp; Analisis</span>
+</a>
+<!-- Item: Batasan & Pengaturan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Batasan &amp; Pengaturan</span>
+</a>
+<!-- Item: Email & Konfirmasi -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Email &amp; Konfirmasi</span>
+</a>
+<!-- Item: Laporan -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>Laporan Keuangan</span>
+</a>
+<!-- Item: Akses API & Log -->
+<a class="flex items-center gap-3 px-4 h-11 text-outline hover:text-on-surface hover:bg-surface-container-high/40 font-label-md text-label-md rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Akses API &amp; Log</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-3 border-t border-outline-variant/60 space-y-2">
+<!-- Edge Worker Status -->
+<div class="flex items-center justify-between px-3 py-1.5 rounded-md bg-surface-container text-[11px] font-label-sm border border-outline-variant/40">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-on-surface-variant font-mono">mose-node-01</span>
+</div>
+<span class="text-tertiary font-mono">24ms</span>
+</div>
+<!-- Quick Actions -->
+<div class="flex items-center justify-between pt-1">
+<a class="flex items-center gap-1.5 text-outline hover:text-primary font-label-sm text-label-sm transition-colors px-2 py-1" href="https://mose-official.space" target="_blank">
+<span class="material-symbols-outlined text-[15px]">open_in_new</span>
+<span>Buka situs</span>
+</a>
+<button class="flex items-center gap-1.5 text-outline hover:text-on-surface font-label-sm text-label-sm transition-colors px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[15px]">dark_mode</span>
+<span>Ganti tema</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ========================================================= -->
+<!-- TOP NAVIGATION BAR (Fixed Top Header Offset by 250px) -->
+<!-- ========================================================= -->
+<header class="fixed top-0 right-0 z-30 flex items-center justify-between h-16 px-8 w-[calc(100%-250px)] bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+<!-- Breadcrumb & Live Status -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-outline tracking-wider">
+<span class="hover:text-on-surface cursor-pointer transition-colors">PUSAT KENDALI MOSE</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-semibold">MANAJEMEN TRANSAKSI</span>
+</div>
+<!-- Search Input in Top Nav -->
+<div class="relative ml-6 w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-[#141414] border border-[#282828] rounded-lg pl-10 pr-4 py-2 text-body-sm font-body-sm text-on-surface placeholder-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all duration-150" placeholder="Cari invoice, pelanggan, kode transaksi... (⌘K)" type="text"/>
+</div>
+</div>
+<!-- Right Actions & User Profile Cluster -->
+<div class="flex items-center gap-5">
+<!-- Status Pill -->
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant/60 text-label-sm font-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Sistem Normal (WIB)</span>
+</div>
+<!-- Action Icons -->
+<div class="flex items-center gap-1">
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Zona Waktu: Asia/Jakarta">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</button>
+<button class="p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Enkripsi Keamanan Aktif">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</button>
+<button class="relative p-2 text-outline hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Notifikasi Baru">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<!-- Admin Identity Profile -->
+<div class="flex items-center gap-3 pl-1">
+<div class="relative w-9 h-9 rounded-full bg-secondary-container border border-primary/40 flex items-center justify-center text-primary font-headline-sm font-semibold overflow-hidden">
+          DW
+        </div>
+<div class="flex flex-col text-left">
+<span class="text-label-md font-label-md text-on-surface font-semibold leading-tight">Danur Wibawa</span>
+<span class="text-[11px] font-label-sm text-primary tracking-wide">Super Admin</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ========================================================= -->
+<!-- MAIN CONTENT CANVAS (Offset by 250px Rail & 64px Topbar) -->
+<!-- ========================================================= -->
+<main class="ml-[250px] pt-20 px-8 pb-16 min-h-screen">
+<!-- HEADER HALAMAN & ACTIONS -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-outline-variant/60">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-primary font-semibold">Spesifikasi 5.3 Modul Finansial</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-sm bg-surface-container border border-outline-variant text-on-surface-variant">v5.3-STABLE</span>
+</div>
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">
+          Transaksi &amp; Integrasi Pembayaran
+        </h1>
+<p class="text-body-md font-body-md text-outline max-w-3xl mt-1">
+          Kelola alur pembayaran paket langganan, verifikasi transfer manual, konfigurasi gateway otomatis Midtrans/Xendit, dan manajemen kode promo.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary text-primary hover:bg-primary/10 font-label-md text-label-md font-semibold transition-all duration-150">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Ekspor CSV Transaksi</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-[#E8C877] text-[#15120A] font-label-md text-label-md font-semibold gold-glow transition-all duration-150">
+<span class="material-symbols-outlined text-[18px]">settings_input_component</span>
+<span>Konfigurasi Gateway</span>
+</button>
+</div>
+</div>
+<!-- TAB NAVIGASI HALAMAN UTAMA -->
+<div class="flex items-center gap-1 border-b border-outline-variant mt-4 mb-6">
+<button class="flex items-center gap-2 px-5 py-3.5 border-b-2 border-primary text-on-surface font-label-md text-label-md font-semibold bg-primary/5 transition-colors">
+<span>Semua Transaksi</span>
+<span class="text-xs px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-mono">1.482</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3.5 border-b-2 border-transparent text-outline hover:text-on-surface font-label-md text-label-md transition-colors group">
+<span>Menunggu Verifikasi</span>
+<span class="text-xs px-2 py-0.5 rounded-full bg-secondary-container/40 text-primary border border-primary/40 font-mono group-hover:border-primary">6</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3.5 border-b-2 border-transparent text-outline hover:text-on-surface font-label-md text-label-md transition-colors">
+<span>Pengaturan Gateway (Super Admin)</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3.5 border-b-2 border-transparent text-outline hover:text-on-surface font-label-md text-label-md transition-colors">
+<span>Kupon &amp; Promo Diskon</span>
+</button>
+</div>
+<!-- BARIS RINGKASAN METRIK TRANSAKSI CEPAT (BENTO CARDS) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+<!-- Metric 1: Total Terkumpul (Gilded Hero) -->
+<div class="gilded-hero-card rounded-xl p-5 border border-[#38301E] relative overflow-hidden">
+<div class="flex items-center justify-between text-outline mb-2">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Total Terkumpul Bulan Ini</span>
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-primary tracking-tight font-semibold">
+          Rp142.850.000
+        </div>
+<div class="flex items-center gap-2 mt-2 text-label-sm font-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span class="font-semibold">+18.4%</span>
+<span class="text-outline">vs Mei 2025</span>
+</div>
+</div>
+<!-- Metric 2: Menunggu Konfirmasi -->
+<div class="bg-[#0C0C0C] rounded-xl p-5 border border-outline-variant relative">
+<div class="flex items-center justify-between text-outline mb-2">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Menunggu Konfirmasi</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">hourglass_top</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface tracking-tight font-semibold flex items-baseline gap-2">
+<span>6 Transaksi</span>
+<span class="text-label-sm font-label-sm text-primary font-mono font-normal">(Rp4.750.000)</span>
+</div>
+<div class="flex items-center gap-2 mt-2 text-label-sm font-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span>Perlu aksi manual Spesifikasi 5.3</span>
+</div>
+</div>
+<!-- Metric 3: Transaksi Berhasil -->
+<div class="bg-[#0C0C0C] rounded-xl p-5 border border-outline-variant">
+<div class="flex items-center justify-between text-outline mb-2">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Transaksi Berhasil (30 Hari)</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface tracking-tight font-semibold">
+          1.412 Transaksi
+        </div>
+<div class="flex items-center gap-2 mt-2 text-label-sm font-label-sm text-on-surface-variant">
+<span class="text-tertiary font-semibold font-mono">97.8%</span>
+<span class="text-outline">conversion rate keseluruhan</span>
+</div>
+</div>
+<!-- Metric 4: Gateway Aktif -->
+<div class="bg-[#0C0C0C] rounded-xl p-5 border border-outline-variant">
+<div class="flex items-center justify-between text-outline mb-2">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Gateway Aktif</span>
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+</div>
+<div class="text-label-lg font-label-lg text-on-surface font-semibold truncate">
+          Midtrans Prod + Xendit Fallback
+        </div>
+<div class="flex items-center gap-2 mt-2 text-label-sm font-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Semua saluran operasional (100%)</span>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- SPLIT LAYOUT: KOLOM KIRI (TABEL) & KOLOM KANAN (DRAWER 5.3) -->
+<!-- ========================================================= -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- ======================================================= -->
+<!-- KOLOM KIRI: TABEL TRANSAKSI UTAMA (7 COLUMNS / EXPANDS) -->
+<!-- ======================================================= -->
+<div class="col-span-12 xl:col-span-7 space-y-4">
+<!-- CARD WRAPPER TABEL -->
+<div class="bg-[#0C0C0C] border border-outline-variant rounded-xl overflow-hidden shadow-2xl">
+<!-- Filter & Kontrol Bar -->
+<div class="p-4 border-b border-outline-variant bg-[#111111] space-y-3">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+<!-- Search Bar -->
+<div class="md:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
+<input class="w-full bg-[#141414] border border-[#282828] rounded-lg pl-9 pr-3 py-1.5 text-body-sm font-body-sm text-on-surface placeholder-outline focus:outline-none focus:border-primary" placeholder="Filter invoice atau nama..." type="text" value=""/>
+</div>
+<!-- Status Dropdown -->
+<div class="md:col-span-3">
+<select class="w-full bg-[#141414] border border-[#282828] rounded-lg px-2.5 py-1.5 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary">
+<option>Semua Status</option>
+<option selected="">Menunggu (6)</option>
+<option>Lunas</option>
+<option>Ditolak</option>
+<option>Kedaluwarsa</option>
+<option>Dikembalikan (Refund)</option>
+</select>
+</div>
+<!-- Metode Dropdown -->
+<div class="md:col-span-2">
+<select class="w-full bg-[#141414] border border-[#282828] rounded-lg px-2 py-1.5 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary">
+<option>Metode</option>
+<option>QRIS</option>
+<option>BCA VA</option>
+<option>Mandiri VA</option>
+<option>GoPay</option>
+<option>Kartu Kredit</option>
+<option>Transfer Manual</option>
+</select>
+</div>
+<!-- Tanggal Range -->
+<div class="md:col-span-2 flex items-center justify-end">
+<button class="w-full flex items-center justify-center gap-1 px-2.5 py-1.5 bg-[#141414] border border-[#282828] rounded-lg text-body-sm text-outline hover:text-on-surface hover:border-outline transition-colors truncate">
+<span class="material-symbols-outlined text-[15px]">calendar_month</span>
+<span class="text-[11px] font-label-sm">1 - 30 Jun 2025</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Tabel Container -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-[11px] font-label-sm text-outline uppercase tracking-wider bg-surface-container-lowest/60">
+<th class="py-3 px-4">INVOICE</th>
+<th class="py-3 px-3">PELANGGAN</th>
+<th class="py-3 px-3">PAKET</th>
+<th class="py-3 px-3">METODE</th>
+<th class="py-3 px-3">NOMINAL</th>
+<th class="py-3 px-3">STATUS</th>
+<th class="py-3 px-3">TANGGAL</th>
+<th class="py-3 px-4 text-right">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#1A1A1A] text-body-sm font-body-sm">
+<!-- BARIS 1: DIPILIH (Active Row with Golden Left Accent) -->
+<tr class="bg-primary/5 border-l-2 border-l-primary hover:bg-primary/10 transition-colors cursor-pointer group">
+<td class="py-3.5 px-4 font-mono font-medium text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">arrow_right</span>
+<span>INV-2025-0689</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-semibold text-on-surface leading-tight">Sarah Wijaya</div>
+<div class="text-[11px] text-outline truncate max-w-[120px]">sarah@wijayadesign.com</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm">Bespoke Business</span>
+</td>
+<td class="py-3.5 px-3 text-outline truncate max-w-[110px]">
+                    Transfer Bank (BCA)
+                  </td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">
+                    Rp3.850.000
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[rgba(224,170,74,0.4)] text-[#E0AA4A] bg-[rgba(224,170,74,0.1)]">
+                      Menunggu
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-[11px] text-outline whitespace-nowrap">
+                    12 Menit lalu
+                  </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 bg-primary text-[#15120A] rounded text-xs font-label-sm font-semibold hover:bg-[#E8C877] transition-all">
+                        Konfirmasi
+                      </button>
+<button class="px-2 py-1 bg-transparent hover:bg-surface-container text-error rounded text-xs font-label-sm transition-all">
+                        Tolak
+                      </button>
+</div>
+</td>
+</tr>
+<!-- BARIS 2 -->
+<tr class="hover:bg-[#111111] transition-colors">
+<td class="py-3.5 px-4 font-mono text-on-surface">INV-2025-0688</td>
+<td class="py-3.5 px-3">
+<div class="font-semibold text-on-surface leading-tight">Ardi Pratama</div>
+<div class="text-[11px] text-outline truncate max-w-[120px]">ardi.p@studio.id</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm">Exclusive Pro</span>
+</td>
+<td class="py-3.5 px-3 text-outline truncate max-w-[110px]">
+                    QRIS (Gopay/ShopeePay)
+                  </td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">
+                    Rp1.750.000
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[rgba(95,196,144,0.3)] text-[#5FC490] bg-[rgba(95,196,144,0.08)]">
+                      Lunas
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-[11px] text-outline whitespace-nowrap">
+                    42 Menit lalu
+                  </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2.5 py-1 text-xs text-outline hover:text-on-surface rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+                        Detail
+                      </button>
+<button class="px-2 py-1 text-xs text-outline hover:text-error transition-colors">
+                        Refund
+                      </button>
+</div>
+</td>
+</tr>
+<!-- BARIS 3 -->
+<tr class="hover:bg-[#111111] transition-colors">
+<td class="py-3.5 px-4 font-mono text-on-surface">INV-2025-0687</td>
+<td class="py-3.5 px-3">
+<div class="font-semibold text-on-surface leading-tight">Dimas Dananjaya</div>
+<div class="text-[11px] text-outline truncate max-w-[120px]">dananjaya@craft.co</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm">Starter Luxe</span>
+</td>
+<td class="py-3.5 px-3 text-outline truncate max-w-[110px]">
+                    VA Mandiri
+                  </td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">
+                    Rp750.000
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[rgba(95,196,144,0.3)] text-[#5FC490] bg-[rgba(95,196,144,0.08)]">
+                      Lunas
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-[11px] text-outline whitespace-nowrap">
+                    2 Jam lalu
+                  </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="px-2.5 py-1 text-xs text-outline hover:text-on-surface rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+                      Detail
+                    </button>
+</td>
+</tr>
+<!-- BARIS 4 -->
+<tr class="hover:bg-[#111111] transition-colors">
+<td class="py-3.5 px-4 font-mono text-on-surface">INV-2025-0686</td>
+<td class="py-3.5 px-3">
+<div class="font-semibold text-on-surface leading-tight">PT Nusantara Kreatif</div>
+<div class="text-[11px] text-outline truncate max-w-[120px]">kezia@nusantarakreatif.id</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-xs px-2 py-0.5 rounded bg-secondary-container/30 text-primary font-label-sm">Enterprise</span>
+</td>
+<td class="py-3.5 px-3 text-outline truncate max-w-[110px]">
+                    CC (Mastercard)
+                  </td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">
+                    Rp8.900.000
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[rgba(95,196,144,0.3)] text-[#5FC490] bg-[rgba(95,196,144,0.08)]">
+                      Lunas
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-[11px] text-outline whitespace-nowrap">
+                    4 Jam lalu
+                  </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="px-2.5 py-1 text-xs text-outline hover:text-on-surface rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+                      Detail
+                    </button>
+</td>
+</tr>
+<!-- BARIS 5 -->
+<tr class="hover:bg-[#111111] transition-colors">
+<td class="py-3.5 px-4 font-mono text-outline">INV-2025-0685</td>
+<td class="py-3.5 px-3">
+<div class="font-semibold text-on-surface leading-tight">Hendra Setiawan</div>
+<div class="text-[11px] text-outline truncate max-w-[120px]">hendra.s@cybertech.id</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm">Exclusive Pro</span>
+</td>
+<td class="py-3.5 px-3 text-outline truncate max-w-[110px]">
+                    BCA VA
+                  </td>
+<td class="py-3.5 px-3 font-semibold text-outline font-mono">
+                    Rp1.750.000
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[#282828] text-[#8C8C8C] bg-[rgba(255,255,255,0.04)]">
+                      Kedaluwarsa
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-[11px] text-outline whitespace-nowrap">
+                    Kemarin, 14:10
+                  </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="px-2.5 py-1 text-xs text-outline hover:text-on-surface rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+                      Detail
+                    </button>
+</td>
+</tr>
+<!-- BARIS 6 -->
+<tr class="hover:bg-[#111111] transition-colors">
+<td class="py-3.5 px-4 font-mono text-error">INV-2025-0684</td>
+<td class="py-3.5 px-3">
+<div class="font-semibold text-on-surface leading-tight">Maya Angelica</div>
+<div class="text-[11px] text-outline truncate max-w-[120px]">maya@atelierluxe.com</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm">Bespoke Business</span>
+</td>
+<td class="py-3.5 px-3 text-outline truncate max-w-[110px]">
+                    Kartu Kredit
+                  </td>
+<td class="py-3.5 px-3 font-semibold text-error font-mono">
+                    -Rp3.850.000
+                  </td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[rgba(226,119,109,0.3)] text-[#E2776D] bg-[rgba(226,119,109,0.08)]">
+                      Dikembalikan
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-[11px] text-outline whitespace-nowrap">
+                    28 Mei 2025
+                  </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="px-2 py-1 text-xs text-on-error-container hover:underline transition-colors">
+                      Catatan Refund
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Bar -->
+<div class="p-4 border-t border-outline-variant bg-[#111111] flex items-center justify-between text-body-sm font-body-sm text-outline">
+<div>
+              Menampilkan <span class="text-on-surface font-semibold">1-6</span> dari <span class="text-on-surface font-semibold">1.482</span> transaksi
+            </div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono">Halaman 1 dari 124</span>
+<div class="flex items-center gap-1 ml-2">
+<button class="p-1 rounded border border-[#282828] text-outline-variant cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="px-2.5 py-0.5 rounded bg-primary text-[#15120A] text-xs font-semibold">1</button>
+<button class="px-2.5 py-0.5 rounded hover:bg-surface-container text-xs text-outline hover:text-on-surface">2</button>
+<button class="px-2.5 py-0.5 rounded hover:bg-surface-container text-xs text-outline hover:text-on-surface">3</button>
+<span class="text-xs">...</span>
+<button class="px-2.5 py-0.5 rounded hover:bg-surface-container text-xs text-outline hover:text-on-surface">124</button>
+<button class="p-1 rounded border border-[#282828] text-outline hover:text-on-surface hover:border-outline">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- MODULAR SUB-SECTIONS: KONFIGURASI GATEWAY & KUPON PROMO -->
+<!-- ========================================================= -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+<!-- Modul Gateway Settings -->
+<div class="bg-[#0C0C0C] border border-outline-variant rounded-xl p-5 relative">
+<div class="flex items-center justify-between pb-3 border-b border-[#222222]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<h3 class="text-label-lg font-label-lg text-on-surface">Gateway Midtrans &amp; Xendit</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-sm font-semibold uppercase tracking-wider bg-tertiary/10 text-tertiary border border-tertiary/30">
+                PRODUKSI
+              </span>
+</div>
+<div class="mt-4 space-y-3 text-body-sm font-body-sm">
+<div class="flex justify-between items-center py-1">
+<span class="text-outline">Server Key (Midtrans)</span>
+<span class="font-mono text-on-surface text-xs bg-surface-container px-2 py-0.5 rounded border border-[#282828]">••••••••••••x9A12</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-outline">Batas Waktu Bayar</span>
+<span class="font-mono text-on-surface text-xs">24 Jam (Otomatis Expired)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-outline">Webhook Worker Status</span>
+<span class="text-tertiary font-mono text-xs flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 200 OK (Edge)
+                </span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-[#1C1B1B] flex justify-end">
+<button class="text-xs text-primary hover:underline flex items-center gap-1 font-label-sm">
+<span>Perbarui API Keys &amp; Webhook Secret</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Modul Kupon Promo -->
+<div class="bg-[#0C0C0C] border border-outline-variant rounded-xl p-5 relative">
+<div class="flex items-center justify-between pb-3 border-b border-[#222222]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">loyalty</span>
+<h3 class="text-label-lg font-label-lg text-on-surface">Kupon Promo Aktif</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-sm font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/30">
+                1 AKTIF
+              </span>
+</div>
+<div class="mt-4 space-y-2.5">
+<div class="p-2.5 rounded-lg bg-surface-container border border-outline-variant/60 flex items-center justify-between">
+<div>
+<div class="font-mono text-primary font-bold text-sm tracking-wide">MOSELAUNCH25</div>
+<div class="text-[11px] text-outline">Diskon 25% Seluruh Paket Tahunan</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-mono font-semibold text-on-surface">48 / 100 Digunakan</div>
+<div class="text-[10px] text-on-surface-variant">Hingga 31 Des 2025</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-[#1C1B1B] flex items-center justify-between">
+<span class="text-[11px] text-outline">Pemberlakuan via checkout mose-official</span>
+<button class="text-xs text-primary hover:underline font-label-sm">+ Buat Kupon Baru</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ======================================================= -->
+<!-- KOLOM KANAN: DETAIL DRAWER PANEL SESUAI SPESIFIKASI 5.3 -->
+<!-- ======================================================= -->
+<div class="col-span-12 xl:col-span-5 bg-[#0C0C0C] border border-outline-variant rounded-xl p-6 shadow-2xl relative">
+<!-- Header Drawer -->
+<div class="flex items-start justify-between pb-4 border-b border-outline-variant">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Verifikasi Pembayaran Manual</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label-sm uppercase font-semibold border border-[rgba(224,170,74,0.4)] text-[#E0AA4A] bg-[rgba(224,170,74,0.1)]">
+                Menunggu Konfirmasi
+              </span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">
+              Detail Faktur #INV-2025-0689
+            </h2>
+</div>
+<button class="p-1 text-outline hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Rincian Pelanggan & Paket -->
+<div class="mt-5 p-4 rounded-lg bg-[#141414] border border-[#282828] space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-[11px] font-label-sm text-outline uppercase tracking-wider">Pelanggan</span>
+<div class="text-label-lg font-label-lg text-on-surface font-semibold">Sarah Wijaya</div>
+<div class="text-body-sm font-body-sm text-outline">Wijaya Atelier (ID: ACC-09821)</div>
+</div>
+<span class="px-2.5 py-1 rounded bg-secondary-container/30 text-primary border border-primary/30 text-xs font-label-sm font-semibold">
+              Bespoke Business (1 Tahun)
+            </span>
+</div>
+<div class="pt-3 border-t border-[#222222] flex justify-between items-baseline">
+<span class="text-body-sm font-body-sm text-outline">Total Tagihan (Termasuk PPN 11%)</span>
+<span class="text-headline-sm font-headline-sm text-primary font-bold font-mono">Rp3.850.000</span>
+</div>
+</div>
+<!-- Bukti Transfer Manual Preview (Spesifikasi 5.3) -->
+<div class="mt-5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">receipt</span>
+              Dokumen Slip Bukti Transfer Pelanggan
+            </span>
+<span class="text-[11px] text-tertiary font-mono">BCA 829-012-9901</span>
+</div>
+<!-- Preview Container -->
+<div class="rounded-lg border border-[#282828] bg-black p-4 relative overflow-hidden group">
+<!-- Simulated Bank Receipt View -->
+<div class="border border-dashed border-[#333333] rounded p-4 font-mono text-xs space-y-2 bg-[#090909]">
+<div class="flex justify-between text-outline border-b border-[#222] pb-2">
+<span>BANK CENTRAL ASIA</span>
+<span>BERHASIL</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">TANGGAL:</span>
+<span class="text-on-surface">30 JUN 2025 14:25 WIB</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">DARI:</span>
+<span class="text-on-surface">SARAH WIJAYA</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">TUJUAN:</span>
+<span class="text-primary font-semibold">PT MOSE LUXURY INDONESIA</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">REKENING:</span>
+<span class="text-on-surface">7190-2819-00</span>
+</div>
+<div class="flex justify-between border-t border-[#222] pt-2 text-sm font-bold">
+<span class="text-on-surface">JUMLAH:</span>
+<span class="text-primary">Rp 3.850.000,00</span>
+</div>
+<div class="flex justify-between text-[10px] text-outline pt-1">
+<span>BERITA:</span>
+<span>INV-2025-0689 MOSE</span>
+</div>
+</div>
+<!-- View Full Document Button -->
+<div class="mt-3 flex justify-between items-center">
+<span class="text-[11px] text-outline">File: slip-bca-sarah-wijaya-0689.pdf (1.2 MB)</span>
+<button class="text-xs text-primary hover:text-[#E8C877] font-label-sm font-semibold flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Lihat Dokumen Asli (PDF/JPG)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Riwayat Status Transaksi (Audit Trail) -->
+<div class="mt-5">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider block mb-3">
+            Jejak Riwayat Aktivitas Transaksi
+          </span>
+<div class="space-y-3 border-l border-[#282828] ml-2 pl-4">
+<div class="relative">
+<span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-black"></span>
+<div class="text-xs text-on-surface font-medium">Invoice dibuat otomatis oleh sistem</div>
+<div class="text-[11px] text-outline font-mono">14:22:10 WIB • Checkout via mose-official.space</div>
+</div>
+<div class="relative">
+<span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-primary border-2 border-black"></span>
+<div class="text-xs text-on-surface font-medium">Bukti transfer diunggah oleh pelanggan</div>
+<div class="text-[11px] text-outline font-mono">14:26:45 WIB • IP 182.253.12.88 (Jakarta)</div>
+</div>
+<div class="relative">
+<span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-secondary border-2 border-black animate-pulse"></span>
+<div class="text-xs text-secondary font-medium">Menunggu verifikasi admin keuangan</div>
+<div class="text-[11px] text-outline font-mono">Sedang ditinjau oleh Danur Wibawa (Super Admin)</div>
+</div>
+</div>
+</div>
+<!-- Penegakan Otomatis (Notice Card Spesifikasi 5.3) -->
+<div class="mt-5 p-3.5 rounded-lg bg-surface-container border border-outline-variant/60 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">auto_mode</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-primary font-semibold">Penegakan Otomatis Spesifikasi 5.3:</strong> Setelah pembayaran dikonfirmasi, paket akun <span class="font-mono text-on-surface">ACC-09821</span> otomatis aktif hingga <span class="text-on-surface font-semibold">24 Nov 2026</span> tanpa deploy ulang.
+          </p>
+</div>
+<!-- Tombol Aksi Konfirmasi (Spesifikasi 5.3 Execution) -->
+<div class="mt-6 pt-4 border-t border-outline-variant space-y-2.5">
+<!-- Primary CTA -->
+<button class="w-full py-3 px-4 rounded-lg bg-primary text-[#15120A] font-label-md text-label-md font-semibold flex items-center justify-center gap-2 gold-glow hover:bg-[#E8C877] transition-all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Konfirmasi Pembayaran (Otomatis Aktifkan Paket)</span>
+</button>
+<!-- Danger Action -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-transparent border border-error/40 text-error hover:bg-error/10 font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Tolak Transfer</span>
+</button>
+<!-- Secondary Utilities -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="py-2 px-3 rounded-lg border border-[#282828] text-outline hover:text-on-surface hover:border-outline text-xs font-label-sm transition-colors flex items-center justify-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[15px]">forward_to_inbox</span>
+<span>Kirim Ulang Invoice</span>
+</button>
+<button class="py-2 px-3 rounded-lg border border-[#282828] text-outline hover:text-error hover:border-error/50 text-xs font-label-sm transition-colors flex items-center justify-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[15px]">undo</span>
+<span>Proses Refund</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RIG-CAD // VENUE OPS v5.5 ENTERPRISE</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#131b2e",
+            "primary-fixed-dim": "#89ceff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary": "#472a00",
+            "tertiary-fixed-dim": "#ffb95f",
+            "error": "#ffb4ab",
+            "primary-container": "#0ea5e9",
+            "outline-variant": "#3e4850",
+            "on-secondary-fixed": "#002113",
+            "secondary-container": "#00a572",
+            "on-tertiary-container": "#4a2c00",
+            "outline": "#88929b",
+            "on-surface-variant": "#bec8d2",
+            "background": "#0b1326",
+            "on-secondary": "#003824",
+            "tertiary-container": "#d88a00",
+            "on-secondary-container": "#00311f",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#001e2f",
+            "primary": "#89ceff",
+            "surface-container-high": "#222a3d",
+            "tertiary-fixed": "#ffddb8",
+            "secondary-fixed": "#6ffbbe",
+            "on-background": "#dae2fd",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#004c6e",
+            "surface-tint": "#89ceff",
+            "on-surface": "#dae2fd",
+            "error-container": "#93000a",
+            "tertiary": "#ffb95f",
+            "inverse-primary": "#006591",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed-dim": "#4edea3",
+            "primary-fixed": "#c9e6ff",
+            "inverse-on-surface": "#283044",
+            "secondary": "#4edea3",
+            "surface": "#0b1326",
+            "surface-variant": "#2d3449",
+            "on-primary-container": "#003751",
+            "surface-bright": "#31394d",
+            "on-primary": "#00344d",
+            "surface-container-highest": "#2d3449",
+            "surface-container-lowest": "#060e20",
+            "inverse-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "surface-container": "#171f33"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "0.5rem",
+            "space-md": "0.5rem",
+            "space-sm": "0.25rem",
+            "margin-sm": "0.5rem",
+            "space-xl": "1rem",
+            "space-lg": "0.75rem",
+            "gutter-lg": "0.75rem",
+            "margin": "0.75rem",
+            "margin-lg": "1rem",
+            "gutter-sm": "0.25rem",
+            "space-xs": "0.125rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Geist"],
+            "headline-lg": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "code": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "label-lg": ["JetBrains Mono"],
+            "body-md": ["Geist"]
+          },
+          "fontSize": {
+            "body-lg": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+            "label-sm": ["10px", {"lineHeight": "12px", "fontWeight": "400"}],
+            "headline-lg-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "700"}],
+            "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+            "headline-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "code": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+            "body-sm": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+            "label-lg": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "body-md": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* CAD Technical Blueprint Grid Styling */
+    .cad-grid-major {
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      background-image: 
+        linear-gradient(to right, rgba(62, 72, 80, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(62, 72, 80, 0.45) 1px, transparent 1px),
+        linear-gradient(to right, rgba(45, 52, 73, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 52, 73, 0.25) 1px, transparent 1px);
+    }
+    .cad-dot-matrix {
+      background-image: radial-gradient(rgba(137, 206, 255, 0.15) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    /* Hairline & Scroller */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1326;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3e4850;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #89ceff;
+    }
+    .hairline-b { border-bottom: 1px solid #3e4850; }
+    .hairline-r { border-right: 1px solid #3e4850; }
+    .hairline-l { border-left: 1px solid #3e4850; }
+    .hairline-t { border-top: 1px solid #3e4850; }
+    .hairline-all { border: 1px solid #3e4850; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md select-none overflow-hidden h-screen w-screen flex flex-col antialiased">
+<!-- ========================================================================= -->
+<!-- 1. TOP NAVIGATION HUD (Integrated Header & Live Rigging Telemetry)       -->
+<!-- ========================================================================= -->
+<header class="flex justify-between items-center h-9 px-gutter-lg w-full bg-surface-container border-b border-outline-variant shrink-0 z-40">
+<!-- Brand & Project Specs -->
+<div class="flex items-center gap-space-md">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">view_in_ar</span>
+        RIG-CAD // VENUE OPS
+      </span>
+<span class="text-outline-variant font-label-md">|</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse inline-block"></span>
+        Grand Arena Hall — Arena Spec v4.2 / Main Stage (48.0m × 36.0m)
+      </span>
+</div>
+<!-- Live Telemetry Ticker (ANSI E1.21 & Eurocode 9 Verification) -->
+<div class="hidden xl:flex items-center gap-space-lg font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 px-space-md py-space-xs bg-surface-container-low border border-outline-variant rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">cell_tower</span>
+<span class="text-on-surface-variant">MESH:</span>
+<span class="text-secondary font-medium">16/16 HOISTS SYNC (433MHz)</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-md py-space-xs bg-surface-container-low border border-outline-variant rounded">
+<span class="material-symbols-outlined text-primary text-[14px]">weight</span>
+<span class="text-on-surface-variant">ROOF LOAD:</span>
+<span class="text-primary font-medium">14,860 kg</span>
+<span class="text-on-surface-variant">/ 32,000 kg</span>
+<span class="text-secondary bg-secondary/10 px-1 rounded text-[9px] font-bold">46.4% WLL SAFE</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-md py-space-xs bg-surface-container-low border border-outline-variant rounded">
+<span class="material-symbols-outlined text-tertiary text-[14px]">warning</span>
+<span class="text-on-surface-variant">PEAK:</span>
+<span class="text-tertiary font-medium">H-04 1,476 kg</span>
+<span class="text-tertiary-fixed-dim">(73.8% WLL)</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-md py-space-xs bg-surface-container-low border border-secondary/40 rounded text-secondary">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>SF 5.4:1 PASS (ANSI E1.21)</span>
+</div>
+</div>
+<!-- Right HUD Primary Actions & Modal Openers -->
+<div class="flex items-center gap-space-md">
+<!-- Quick Modal Bar -->
+<button class="px-2 py-0.5 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-bold rounded flex items-center gap-1 hover:brightness-110 active:scale-95 transition" onclick="openModal('modal-pe')">
+<span class="material-symbols-outlined text-[13px]">military_tech</span>
+        PE Sign-Off &amp; Seal
+      </button>
+<button class="px-2 py-0.5 bg-surface-container-high hover:bg-surface-variant text-primary font-label-sm text-label-sm rounded border border-outline-variant flex items-center gap-1 transition" onclick="openModal('modal-loadcheck')">
+<span class="material-symbols-outlined text-[13px]">calculate</span>
+        Calc Loads
+      </button>
+<button class="px-2 py-0.5 bg-primary hover:bg-primary-fixed text-on-primary font-label-sm text-label-sm font-bold rounded flex items-center gap-1 transition" onclick="openModal('modal-export')">
+<span class="material-symbols-outlined text-[13px]">picture_as_pdf</span>
+        Export DWG/PDF
+      </button>
+<!-- View & Utility Icons -->
+<div class="flex items-center gap-1 border-l border-outline-variant pl-space-md">
+<button class="w-6 h-6 flex items-center justify-center rounded text-primary bg-surface-container-highest hover:text-on-surface" id="btn-snap" onclick="toggleGridSnap()" title="Toggle 0.5m Snap Grid">
+<span class="material-symbols-outlined text-[16px]">grid_4x4</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-primary" onclick="openModal('modal-bridle')" title="2-Way Bridle Solver">
+<span class="material-symbols-outlined text-[16px]">straighten</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-primary" onclick="openModal('modal-dmx')" title="DMX Network Patch">
+<span class="material-symbols-outlined text-[16px]">hub</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-primary" onclick="openModal('modal-custom-fixture')" title="Add Custom Fixture">
+<span class="material-symbols-outlined text-[16px]">add_box</span>
+</button>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- 2. SECONDARY VIEWPORT CONTROL SHELF (Fixed 32px height CAD bar)          -->
+<!-- ========================================================================= -->
+<div class="h-8 w-full bg-surface-container-low border-b border-outline-variant flex items-center justify-between px-gutter-lg shrink-0 z-30">
+<!-- Viewport Layout Switchers -->
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-outline mr-2">LAYOUT:</span>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-primary border border-primary/40 flex items-center gap-1 font-medium" id="v-quad" onclick="setViewportMode('quad')">
+<span class="material-symbols-outlined text-[14px]">grid_view</span> Quad Multi-Ratio
+      </button>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high flex items-center gap-1" id="v-top" onclick="setViewportMode('top')">
+<span class="material-symbols-outlined text-[14px]">layers</span> Top Plan 2D (1:100)
+      </button>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high flex items-center gap-1" id="v-elevation" onclick="setViewportMode('elevation')">
+<span class="material-symbols-outlined text-[14px]">view_column</span> Elevation Z-Cut (1:50)
+      </button>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high flex items-center gap-1" id="v-axo" onclick="setViewportMode('axo')">
+<span class="material-symbols-outlined text-[14px]">3d_rotation</span> 3D Axo Orbit
+      </button>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high flex items-center gap-1" id="v-spl" onclick="setViewportMode('spl')">
+<span class="material-symbols-outlined text-[14px]">graphic_eq</span> Acoustic SPL (dBA)
+      </button>
+</div>
+<!-- Active Drafting Parameters / Units / Cursors -->
+<div class="flex items-center gap-4 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="text-outline">CURSOR:</span>
+<span class="text-primary font-code" id="live-cursor-coords">X: -09.200m | Y: +04.100m | Z: +10.500m</span>
+</div>
+<div class="flex items-center gap-1 border-l border-outline-variant pl-3">
+<span class="text-outline">DATUM:</span>
+<span class="text-on-surface">±0.000m SLAB (AFFL)</span>
+</div>
+<div class="flex items-center gap-1 border-l border-outline-variant pl-3">
+<span class="text-outline">SNAP:</span>
+<span class="text-secondary font-bold" id="snap-indicator">0.500m ORTHO</span>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- 3. MAIN WORKBENCH (Left Tool/Layers + Center Viewports + Right Inspector)  -->
+<!-- ========================================================================= -->
+<div class="flex flex-1 w-full overflow-hidden relative">
+<!-- --------------------------------------------------------------------- -->
+<!-- LEFT RAIL & DRAWER: Tools + Equipment Library & Layers                -->
+<!-- --------------------------------------------------------------------- -->
+<aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col shrink-0 z-20 select-none">
+<!-- Top Tool Strip (28px icon buttons) -->
+<div class="p-1.5 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1">
+<button class="w-7 h-7 flex items-center justify-center rounded bg-primary/15 border border-primary text-primary" title="Select / Transform (V)">
+<span class="material-symbols-outlined text-[16px]">near_me</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Calipers / Dimension Tape (D)">
+<span class="material-symbols-outlined text-[16px]">square_foot</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Truss Pen (T)">
+<span class="material-symbols-outlined text-[16px]">draw</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Array Angle Protractor (A)">
+<span class="material-symbols-outlined text-[16px]">rotate_90_degrees_ccw</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Bridle Leg Wire (B)">
+<span class="material-symbols-outlined text-[16px]">conversion_path</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Cable Run Vector (C)">
+<span class="material-symbols-outlined text-[16px]">settings_ethernet</span>
+</button>
+</div>
+</div>
+<!-- Tab Switcher: Layers vs Equipment Lib -->
+<div class="grid grid-cols-2 text-center border-b border-outline-variant font-label-md text-label-md bg-surface-container-low">
+<button class="py-1.5 font-bold text-primary border-b-2 border-primary bg-surface-container-highest/60 flex items-center justify-center gap-1" id="tab-btn-layers" onclick="switchLeftTab('layers')">
+<span class="material-symbols-outlined text-[14px]">layers</span> Rig Layers (8)
+        </button>
+<button class="py-1.5 text-on-surface-variant hover:text-on-surface border-b-2 border-transparent flex items-center justify-center gap-1" id="tab-btn-equip" onclick="switchLeftTab('equip')">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Equip Lib (78)
+        </button>
+</div>
+<!-- Tab Content 1: Layers -->
+<div class="flex-1 overflow-y-auto p-1 space-y-0.5" id="tab-content-layers">
+<!-- Layer Row 1: Mother Grid -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock_open</button>
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span class="truncate font-medium">Mother Grid (+11.8m)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline group-hover:text-primary">4,200kg</span>
+</div>
+<!-- Layer Row 2: Hoist Points -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container-highest/80 rounded hover:bg-surface-container-high text-primary text-body-sm group border-l-2 border-primary">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock_open</button>
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<span class="truncate font-medium">Hoist Points (H01-16)</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">16 pts</span>
+</div>
+<!-- Layer Row 3: Audio Arrays -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock_open</button>
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shrink-0"></span>
+<span class="truncate">Audio (d&amp;b GSL Main)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">2,960kg</span>
+</div>
+<!-- Layer Row 4: Lighting Fixtures -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock_open</button>
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<span class="truncate">Lighting Movers (48x)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">3,120kg</span>
+</div>
+<!-- Layer Row 5: LED Screens -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock_open</button>
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span class="truncate">ROE CB3 LED (16x6m)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">3,800kg</span>
+</div>
+<!-- Layer Row 6: Stage Decking -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock</button>
+<span class="w-2 h-2 rounded-full bg-outline-variant shrink-0"></span>
+<span class="truncate">Deck (+1.80m AFFL)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">216 m²</span>
+</div>
+<!-- Layer Row 7: Mojo & Crowd Barriers -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock</button>
+<span class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
+<span class="truncate">Mojo Barrier Line</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">110m run</span>
+</div>
+<!-- Layer Row 8: Venue Outer Shell -->
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high text-on-surface text-body-sm group">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<button class="material-symbols-outlined text-[14px] text-primary">visibility</button>
+<button class="material-symbols-outlined text-[14px] text-outline">lock</button>
+<span class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
+<span class="truncate">Arena Slab &amp; Roof Steel</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">48×36m</span>
+</div>
+<!-- Quick Summary Box -->
+<div class="p-2 mt-2 bg-surface-container-lowest border border-outline-variant rounded font-label-sm text-label-sm space-y-1">
+<div class="flex justify-between text-on-surface-variant">
+<span>TOTAL ATTACHMENTS:</span>
+<span class="text-primary font-bold">16 Hoists</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>TOTAL FLYING LOAD:</span>
+<span class="text-primary font-bold">14,860 kg</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>PE LOAD LIMIT:</span>
+<span class="text-secondary font-bold">32,000 kg (SAFE)</span>
+</div>
+</div>
+</div>
+<!-- Tab Content 2: Equipment Library (Hidden by default) -->
+<div class="hidden flex-1 overflow-y-auto p-1 space-y-1" id="tab-content-equip">
+<div class="p-1">
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded font-label-sm text-label-sm text-on-surface focus:border-primary outline-none" placeholder="Search 78 inventory items..." type="text"/>
+</div>
+<!-- Category: Truss & Rigging -->
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider px-2 pt-1">Truss &amp; Motors</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>CM Lodestar 2T Double-Brake</span>
+<span class="font-label-sm text-label-sm text-secondary">52kg</span>
+</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>Prolyte H30V Truss 3.0m</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">19.4kg</span>
+</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>Eurotruss HD44 Box Truss 4.0m</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">42.0kg</span>
+</div>
+<!-- Category: Audio Array -->
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider px-2 pt-1">Audio Transducers</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>d&amp;b audiotechnik GSL8 Top</span>
+<span class="font-label-sm text-label-sm text-primary">80kg</span>
+</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>d&amp;b audiotechnik SL-SUB</span>
+<span class="font-label-sm text-label-sm text-primary">138kg</span>
+</div>
+<!-- Category: Lighting -->
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider px-2 pt-1">Lighting Fixtures</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>Robe MegaPointe (470W)</span>
+<span class="font-label-sm text-label-sm text-tertiary">22kg</span>
+</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>Martin MAC Ultra Performance</span>
+<span class="font-label-sm text-label-sm text-tertiary">44kg</span>
+</div>
+<!-- Category: Video -->
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider px-2 pt-1">LED Video Panels</div>
+<div class="px-2 py-1 bg-surface-container rounded hover:bg-surface-container-high cursor-pointer flex justify-between items-center text-body-sm">
+<span>ROE Visual Carbon CB3 Panel</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">9.5kg</span>
+</div>
+<button class="w-full mt-2 py-1 border border-dashed border-outline hover:border-primary text-primary font-label-sm text-label-sm rounded flex items-center justify-center gap-1 transition" onclick="openModal('modal-custom-fixture')">
+<span class="material-symbols-outlined text-[13px]">add</span> Add Custom Fixture
+        </button>
+</div>
+<!-- Bottom Drawer Controls -->
+<div class="p-2 border-t border-outline-variant bg-surface-container space-y-1">
+<button class="w-full py-1 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm rounded flex items-center justify-between px-2" onclick="openModal('modal-dmx')">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">hub</span> DMX Universe Patch</span>
+<span class="text-secondary font-bold">Uni 1-8</span>
+</button>
+<button class="w-full py-1 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm rounded flex items-center justify-between px-2" onclick="openModal('modal-bridle')">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">tune</span> Rigging Config &amp; Limits</span>
+<span class="text-primary font-bold">ANSI/EC9</span>
+</button>
+</div>
+</aside>
+<!-- --------------------------------------------------------------------- -->
+<!-- CENTER VIEWPORT CANVAS (Multi-Ratio Quad or Maximized Engineering View) -->
+<!-- --------------------------------------------------------------------- -->
+<main class="flex-1 h-full relative overflow-hidden bg-surface-container-lowest flex flex-col">
+<!-- Quad Mode Container (Default 4-Split Grid) -->
+<div class="w-full h-full grid grid-cols-2 grid-rows-2 gap-[1px] bg-outline-variant" id="viewport-container">
+<!-- VIEWPORT A: TOP PLAN 2D (1:100) -->
+<section class="relative bg-surface-container-lowest overflow-hidden cad-grid-major flex flex-col group">
+<!-- Viewport Header HUD -->
+<div class="absolute top-1.5 left-2 z-10 flex items-center gap-2 bg-surface-container/90 backdrop-blur px-2 py-0.5 rounded border border-outline-variant">
+<span class="font-headline-sm text-headline-sm text-primary font-bold text-[11px] tracking-wide">VIEW A // TOP PLAN 2D</span>
+<span class="font-label-sm text-label-sm text-outline">SCALE 1:100</span>
+<span class="font-label-sm text-label-sm text-secondary">GRID 1.0m</span>
+</div>
+<!-- Quick Viewport Actions -->
+<div class="absolute top-1.5 right-2 z-10 flex items-center gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container/90 text-[10px] font-label-sm text-on-surface-variant border border-outline-variant rounded">X: -24m ~ +24m | Y: -18m ~ +18m</span>
+<button class="p-0.5 bg-surface-container text-on-surface-variant hover:text-primary rounded border border-outline-variant" onclick="setViewportMode('top')" title="Maximize View">
+<span class="material-symbols-outlined text-[14px]">fullscreen</span>
+</button>
+</div>
+<!-- SVG CAD Blueprint Content (Interactive Vector Floorplan) -->
+<div class="w-full h-full relative flex items-center justify-center p-4">
+<svg class="w-full h-full max-w-[700px] max-h-[500px]" fill="none" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+<!-- Arena Outer Perimeter Hairline -->
+<rect fill="rgba(19, 27, 46, 0.3)" height="560" stroke="#3e4850" stroke-dasharray="8 4" stroke-width="2" width="760" x="20" y="20"></rect>
+<text fill="#88929b" font-family="JetBrains Mono" font-size="10" x="30" y="40">ARENA PERIMETER 48.0m × 36.0m (SLAB ±0.00)</text>
+<!-- Fire Egress Passages (3.5m clearance) -->
+<path d="M 20 180 L 140 180 M 20 420 L 140 420" stroke="#ffb4ab" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="9" x="30" y="172">EGRESS PATH A (3.5m CLEAR)</text>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="9" x="30" y="435">EGRESS PATH B (3.5m CLEAR)</text>
+<!-- Stage Deck (18.0m x 12.0m @ +1.80m AFFL) -->
+<rect fill="#171f33" height="240" stroke="#89ceff" stroke-width="1.5" width="360" x="220" y="160"></rect>
+<text fill="#89ceff" font-family="Space Grotesk" font-size="12" font-weight="bold" x="230" y="180">MAIN STAGE DECK (18.0m × 12.0m // +1.80m AFFL)</text>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="10" x="230" y="196">216 m² Surface / Rated 7.5 kN/m² Live Load</text>
+<!-- Stage Catwalk Thrust (8.0m x 2.4m) -->
+<rect fill="#222a3d" height="60" stroke="#89ceff" stroke-width="1.5" width="120" x="580" y="250"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="9" x="590" y="285">THRUST (8×2.4m)</text>
+<!-- ROE CB3 Upstage LED Wall (16.0m x 6.0m) -->
+<rect fill="#0ea5e9" fill-opacity="0.4" height="12" stroke="#0ea5e9" stroke-width="1.5" width="330" x="235" y="170"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="9" font-weight="bold" x="245" y="166">ROE CB3 LED WALL (16.0m WIDE × 6.0m HIGH) — 3,800 kg</text>
+<!-- Mojo Crowd Safety Barrier Arc (110m total) -->
+<path d="M 200 130 C 210 100, 720 100, 740 280 C 720 480, 210 480, 200 450" fill="none" stroke="#88929b" stroke-dasharray="6 3" stroke-width="2"></path>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="9" x="640" y="150">MOJO BARRIER ARC (110m)</text>
+<!-- FOH Mix Position (28.5m from stage front) -->
+<rect fill="#131b2e" height="80" stroke="#3e4850" stroke-width="1.5" width="80" x="680" y="240"></rect>
+<text fill="#dae2fd" font-family="Space Grotesk" font-size="10" font-weight="bold" x="686" y="275">FOH MIX TOWER</text>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="8" x="686" y="290">Dist: 28.5m @ ±0.00</text>
+<!-- PA Stereo Sound Dispersion Cones (80° horizontal) -->
+<!-- Left PA Hang -->
+<path d="M 280 140 L 680 40 L 680 340 Z" fill="rgba(78, 222, 163, 0.05)" stroke="rgba(78, 222, 163, 0.4)" stroke-dasharray="3 3" stroke-width="1"></path>
+<!-- Right PA Hang -->
+<path d="M 280 420 L 680 220 L 680 520 Z" fill="rgba(78, 222, 163, 0.05)" stroke="rgba(78, 222, 163, 0.4)" stroke-dasharray="3 3" stroke-width="1"></path>
+<!-- 16 HOIST NODES (H-01 to H-16) With Interactive Selection -->
+<!-- Mothergrid boundary box -->
+<rect fill="none" height="320" stroke="#89ceff" stroke-dasharray="4 4" stroke-width="1" width="300" x="250" y="120"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="8" x="255" y="132">MOTHERGRID PERIMETER (+11.80m AFFL)</text>
+<!-- Node H-01 (Upstage L) -->
+<g class="cursor-pointer" onclick="selectNode('H-01', 980, 'Upstage Left Truss', -12.0, 6.0, 11.8)">
+<circle cx="260" cy="140" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" font-weight="bold" x="272" y="143">H-01 <tspan fill="#4edea3">980kg</tspan></text>
+</g>
+<!-- Node H-02 (Upstage Center-L) -->
+<g class="cursor-pointer" onclick="selectNode('H-02', 1120, 'LED Upstage Center L', -4.0, 6.0, 11.8)">
+<circle cx="360" cy="140" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="372" y="143">H-02 <tspan fill="#4edea3">1120kg</tspan></text>
+</g>
+<!-- Node H-03 (Upstage Center-R) -->
+<g class="cursor-pointer" onclick="selectNode('H-03', 1150, 'LED Upstage Center R', 4.0, 6.0, 11.8)">
+<circle cx="440" cy="140" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="452" y="143">H-03 <tspan fill="#4edea3">1150kg</tspan></text>
+</g>
+<!-- Node H-04 (Main PA Left Hang) -> ACTIVE SELECTED NODE -->
+<g class="cursor-pointer" onclick="selectNode('H-04', 1476, 'Main PA Left - d&amp;b GSL', -9.2, 4.1, 10.5)">
+<circle class="animate-ping" cx="280" cy="140" fill="#f59e0b" fill-opacity="0.3" r="13" stroke="#f59e0b" stroke-width="2"></circle>
+<circle cx="280" cy="140" fill="#d88a00" r="9" stroke="#fff" stroke-width="2"></circle>
+<rect fill="#0f172a" height="26" rx="2" stroke="#38bdf8" stroke-width="1" width="130" x="294" y="125"></rect>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="300" y="138">★ H-04 [SELECTED]</text>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="300" y="148">1,476 kg (73.8% WLL)</text>
+</g>
+<!-- Node H-05 (Main PA Right Hang) -->
+<g class="cursor-pointer" onclick="selectNode('H-05', 1470, 'Main PA Right - d&amp;b GSL', 9.2, 4.1, 10.5)">
+<circle cx="520" cy="140" fill="#d88a00" r="9" stroke="#fff" stroke-width="1.5"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="534" y="144">H-05 <tspan fill="#ffb95f">1,470kg</tspan></text>
+</g>
+<!-- Mid-Stage & Downstage Hoists -->
+<!-- H-06 & H-07 Mid Truss -->
+<circle cx="320" cy="240" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="8" x="332" y="244">H-06: 840kg</text>
+<circle cx="480" cy="240" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="8" x="492" y="244">H-07: 860kg</text>
+<!-- Downstage FOH Audio/Lighting Truss (H-08..H-12) -->
+<circle cx="260" cy="380" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="8" x="272" y="384">H-08: 910kg</text>
+<circle cx="350" cy="380" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="8" x="362" y="384">H-09: 890kg</text>
+<circle cx="450" cy="380" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="8" x="462" y="384">H-10: 920kg</text>
+<circle cx="540" cy="380" fill="#10b981" r="8" stroke="#fff" stroke-width="1"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="8" x="552" y="384">H-11: 895kg</text>
+<!-- Caliper Dimension Lines -->
+<!-- Stage Width Dimension -->
+<line stroke="#38bdf8" stroke-width="1.5" x1="220" x2="580" y1="415" y2="415"></line>
+<line stroke="#38bdf8" stroke-width="1.5" x1="220" x2="220" y1="405" y2="425"></line>
+<line stroke="#38bdf8" stroke-width="1.5" x1="580" x2="580" y1="405" y2="425"></line>
+<rect fill="#0f172a" height="16" rx="2" stroke="#38bdf8" stroke-width="1" width="70" x="365" y="407"></rect>
+<text fill="#f8fafc" font-family="JetBrains Mono" font-size="9" font-weight="bold" x="372" y="419">18.000 m</text>
+<!-- Arena Width Dimension -->
+<line stroke="#88929b" stroke-width="1" x1="20" x2="780" y1="570" y2="570"></line>
+<rect fill="#0f172a" height="16" rx="2" stroke="#88929b" stroke-width="1" width="70" x="365" y="562"></rect>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="9" x="372" y="574">48.000 m</text>
+</svg>
+</div>
+</section>
+<!-- VIEWPORT B: ELEVATION SECTION CUT Z (1:50) -->
+<section class="relative bg-surface-container-lowest overflow-hidden cad-grid-major flex flex-col group">
+<!-- Viewport Header HUD -->
+<div class="absolute top-1.5 left-2 z-10 flex items-center gap-2 bg-surface-container/90 backdrop-blur px-2 py-0.5 rounded border border-outline-variant">
+<span class="font-headline-sm text-headline-sm text-primary font-bold text-[11px] tracking-wide">VIEW B // ELEVATION SECTION CUT Z-AXIS</span>
+<span class="font-label-sm text-label-sm text-outline">SCALE 1:50</span>
+<span class="font-label-sm text-label-sm text-secondary">HEADROOM CLEAR: 8.70m</span>
+</div>
+<div class="absolute top-1.5 right-2 z-10 flex items-center gap-1">
+<button class="p-0.5 bg-surface-container text-on-surface-variant hover:text-primary rounded border border-outline-variant" onclick="setViewportMode('elevation')" title="Maximize View">
+<span class="material-symbols-outlined text-[14px]">fullscreen</span>
+</button>
+</div>
+<!-- SVG Elevation Cut Drawing -->
+<div class="w-full h-full relative flex items-center justify-center p-3">
+<svg class="w-full h-full max-w-[700px] max-h-[500px]" fill="none" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+<!-- Datum Levels (Horizontal Reference Lines) -->
+<!-- Roof Apex (+16.20m) -->
+<line stroke="#88929b" stroke-dasharray="5 3" stroke-width="1" x1="80" x2="740" y1="40" y2="40"></line>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="90" y="34">+16.20m ROOF APEX STEEL (WLL 32,000kg)</text>
+<!-- Low Steel Flange (+14.50m) -->
+<line stroke="#88929b" stroke-width="1.5" x1="80" x2="740" y1="90" y2="90"></line>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="10" x="90" y="84">+14.50m LOW STEEL BEAM FLANGE (BEAM CLAMP ANCHOR)</text>
+<!-- Mother Grid Level (+11.80m) -->
+<line stroke="#89ceff" stroke-width="2" x1="80" x2="740" y1="160" y2="160"></line>
+<rect fill="#171f33" height="8" stroke="#89ceff" stroke-width="1" width="660" x="80" y="156"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="90" y="150">+11.80m MOTHER GRID DATUM (EUROTRUSS HD44)</text>
+<!-- FOH Audio/Lighting Trim (+10.50m) -->
+<line stroke="#38bdf8" stroke-dasharray="4 2" stroke-width="1.5" x1="140" x2="680" y1="210" y2="210"></line>
+<text fill="#38bdf8" font-family="JetBrains Mono" font-size="10" x="145" y="204">+10.50m TRIM HEIGHT // D&amp;B GSL BUMPER PICK POINT</text>
+<!-- Stage Deck Surface (+1.80m) -->
+<rect fill="#171f33" height="60" stroke="#89ceff" stroke-width="2" width="520" x="140" y="470"></rect>
+<line stroke="#4edea3" stroke-width="2" x1="80" x2="740" y1="470" y2="470"></line>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="90" y="462">+1.80m STAGE DECK DATUM (AFFL)</text>
+<!-- Arena Slab Floor (±0.00m) -->
+<line stroke="#dae2fd" stroke-width="3" x1="40" x2="760" y1="530" y2="530"></line>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="11" font-weight="bold" x="50" y="548">±0.00m ARENA POLISHED CONCRETE SLAB (BASE REFERENCE)</text>
+<!-- Performer Silhouette on Stage (+1.80m to +3.60m) -->
+<circle cx="400" cy="425" fill="#88929b" r="7"></circle>
+<path d="M 400 432 L 400 455 M 392 440 L 408 440 M 395 470 L 400 455 L 405 470" stroke="#88929b" stroke-width="2"></path>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="9" x="415" y="440">PERFORMER (1.80m)</text>
+<!-- Upstage LED Screen Cut (+2.80m to +10.80m) -->
+<rect fill="#0ea5e9" fill-opacity="0.3" height="260" stroke="#0ea5e9" stroke-width="2" width="16" x="180" y="200"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="9" transform="rotate(-90 125 320)" x="125" y="320">ROE CB3 LED (6.0m H) - 3,800kg</text>
+<!-- d&b GSL Array J-Curve (Left Hang Elevation) -->
+<!-- Bridle leg cables from +14.50m beam to +11.80m mothergrid -->
+<line stroke="#ffb95f" stroke-width="2" x1="480" x2="520" y1="90" y2="160"></line>
+<line stroke="#ffb95f" stroke-width="2" x1="560" x2="520" y1="90" y2="160"></line>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="8" x="530" y="125">2-WAY BRIDLE (58.4°)</text>
+<!-- Hoist H-04 Motor Body -->
+<rect fill="#d88a00" height="24" rx="2" stroke="#fff" stroke-width="1" width="16" x="512" y="165"></rect>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="9" font-weight="bold" x="532" y="180">H-04 (1,476kg)</text>
+<!-- Array Bumper & 12 J-Curved Cabinets -->
+<rect fill="#38bdf8" height="6" width="24" x="508" y="210"></rect>
+<path d="M 510 216 L 512 232 L 515 248 L 519 264 L 524 280 L 530 296 L 537 312 L 545 328 L 554 344 L 565 358 L 577 370 L 590 380" fill="none" stroke="#4edea3" stroke-linecap="round" stroke-width="12"></path>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="9" x="590" y="360">12× d&amp;b GSL8 J-CURVE</text>
+<!-- Headroom Caliper (Deck to Lowest PA cabinet) -->
+<line stroke="#10b981" stroke-width="2" x1="620" x2="620" y1="380" y2="470"></line>
+<line stroke="#10b981" stroke-width="2" x1="610" x2="630" y1="380" y2="380"></line>
+<line stroke="#10b981" stroke-width="2" x1="610" x2="630" y1="470" y2="470"></line>
+<rect fill="#0f172a" height="20" rx="2" stroke="#10b981" stroke-width="1" width="120" x="625" y="415"></rect>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="632" y="429">CLEARANCE: 8.70m</text>
+</svg>
+</div>
+</section>
+<!-- VIEWPORT C: 3D AXONOMETRIC ISOMETRIC VIEW -->
+<section class="relative bg-surface-container-lowest overflow-hidden cad-grid-major flex flex-col group">
+<!-- Viewport Header HUD -->
+<div class="absolute top-1.5 left-2 z-10 flex items-center gap-2 bg-surface-container/90 backdrop-blur px-2 py-0.5 rounded border border-outline-variant">
+<span class="font-headline-sm text-headline-sm text-primary font-bold text-[11px] tracking-wide">VIEW C // 3D AXO ISOMETRIC ORBIT</span>
+<span class="font-label-sm text-label-sm text-outline">ANG: 35.26° / 45°</span>
+<span class="font-label-sm text-label-sm text-secondary">ISO WIREFRAME</span>
+</div>
+<div class="absolute top-1.5 right-2 z-10 flex items-center gap-1">
+<button class="p-0.5 bg-surface-container text-on-surface-variant hover:text-primary rounded border border-outline-variant" onclick="setViewportMode('axo')" title="Maximize View">
+<span class="material-symbols-outlined text-[14px]">fullscreen</span>
+</button>
+</div>
+<!-- Axonometric 3D Blueprint Illustration -->
+<div class="w-full h-full relative flex items-center justify-center p-3">
+<svg class="w-full h-full max-w-[700px] max-h-[500px]" fill="none" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+<!-- Ground Plane Iso Grid -->
+<path d="M 400 500 L 720 340 L 400 180 L 80 340 Z" fill="rgba(19, 27, 46, 0.4)" stroke="#3e4850" stroke-width="1.5"></path>
+<!-- 3D Stage Box (+1.80m) -->
+<!-- Stage Top -->
+<path d="M 400 420 L 580 330 L 400 240 L 220 330 Z" fill="#171f33" stroke="#89ceff" stroke-width="2"></path>
+<!-- Stage Front & Sides -->
+<path d="M 220 330 L 220 370 L 400 460 L 400 420 Z" fill="#131b2e" stroke="#89ceff" stroke-width="1.5"></path>
+<path d="M 400 420 L 400 460 L 580 370 L 580 330 Z" fill="#222a3d" stroke="#89ceff" stroke-width="1.5"></path>
+<text fill="#dae2fd" font-family="Space Grotesk" font-size="11" font-weight="bold" x="360" y="340">STAGE SURFACE (+1.8m)</text>
+<!-- 3D ROE LED Video Wall Volume -->
+<path d="M 280 270 L 460 180 L 460 70 L 280 160 Z" fill="#0ea5e9" fill-opacity="0.3" stroke="#0ea5e9" stroke-width="2"></path>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="320" y="160">LED VOLUME 16×6m</text>
+<!-- Overhead Mothergrid Box Truss Iso (+11.8m) -->
+<path d="M 400 120 L 640 240 L 400 360 L 160 240 Z" fill="none" stroke="#89ceff" stroke-dasharray="5 3" stroke-width="2"></path>
+<line stroke="#3e4850" stroke-dasharray="2 2" stroke-width="1" x1="160" x2="160" y1="240" y2="440"></line>
+<line stroke="#3e4850" stroke-dasharray="2 2" stroke-width="1" x1="640" x2="640" y1="240" y2="440"></line>
+<!-- Bridle Cables to Roof Apex -->
+<line stroke="#ffb95f" stroke-width="1.5" x1="400" x2="280" y1="20" y2="180"></line>
+<line stroke="#ffb95f" stroke-width="1.5" x1="400" x2="520" y1="20" y2="180"></line>
+<circle cx="400" cy="20" fill="#ffb95f" r="4"></circle>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="9" x="380" y="15">ROOF APEX (+16.2m)</text>
+<!-- Line Array PA Hang Iso (Left & Right) -->
+<g transform="translate(230, 180)">
+<rect fill="#4edea3" height="50" rx="2" width="14" x="0" y="0"></rect>
+<line stroke="#f59e0b" stroke-width="2" x1="7" x2="7" y1="-30" y2="0"></line>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="9" x="-40" y="25">GSL LEFT</text>
+</g>
+<g transform="translate(530, 220)">
+<rect fill="#4edea3" height="50" rx="2" width="14" x="0" y="0"></rect>
+<line stroke="#f59e0b" stroke-width="2" x1="7" x2="7" y1="-30" y2="0"></line>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="9" x="20" y="25">GSL RIGHT</text>
+</g>
+<!-- Lighting Mover Beams (Volumetric Cones) -->
+<polygon fill="rgba(137, 206, 255, 0.1)" points="340,150 290,340 370,340" stroke="rgba(137, 206, 255, 0.3)" stroke-width="1"></polygon>
+<polygon fill="rgba(255, 185, 95, 0.1)" points="460,150 410,340 490,340" stroke="rgba(255, 185, 95, 0.3)" stroke-width="1"></polygon>
+</svg>
+</div>
+</section>
+<!-- VIEWPORT D: ACOUSTIC SPL & 2-WAY BRIDLE VECTOR FORCE DIAGRAM -->
+<section class="relative bg-surface-container-lowest overflow-hidden cad-grid-major flex flex-col group">
+<!-- Viewport Header HUD -->
+<div class="absolute top-1.5 left-2 z-10 flex items-center gap-2 bg-surface-container/90 backdrop-blur px-2 py-0.5 rounded border border-outline-variant">
+<span class="font-headline-sm text-headline-sm text-primary font-bold text-[11px] tracking-wide">VIEW D // ACOUSTIC SPL &amp; BRIDLE FORCES</span>
+<span class="font-label-sm text-label-sm text-secondary">dBA HEATMAP</span>
+<span class="font-label-sm text-label-sm text-tertiary">VECTOR STATICS</span>
+</div>
+<div class="absolute top-1.5 right-2 z-10 flex items-center gap-1">
+<button class="p-0.5 bg-surface-container text-on-surface-variant hover:text-primary rounded border border-outline-variant" onclick="setViewportMode('spl')" title="Maximize View">
+<span class="material-symbols-outlined text-[14px]">fullscreen</span>
+</button>
+</div>
+<!-- Dual SPL & Vector Math Blueprint -->
+<div class="w-full h-full relative flex items-center justify-center p-3">
+<svg class="w-full h-full max-w-[700px] max-h-[500px]" fill="none" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+<!-- Split Section: Left Side = Bridle Vector Statics -->
+<g transform="translate(20, 40)">
+<rect fill="#131b2e" height="480" rx="4" stroke="#3e4850" stroke-width="1" width="360" x="0" y="0"></rect>
+<text fill="#89ceff" font-family="Space Grotesk" font-size="12" font-weight="bold" x="15" y="25">2-WAY BRIDLE VECTOR RESOLUTION</text>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="9" x="15" y="42">Node H-04 Rigging Statics (ANSI E1.21-2020)</text>
+<!-- Beam Flange Anchors -->
+<line stroke="#88929b" stroke-width="3" x1="30" x2="330" y1="90" y2="90"></line>
+<rect fill="#2d3449" height="15" stroke="#dae2fd" width="30" x="70" y="80"></rect>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="65" y="72">Beam A (Left)</text>
+<rect fill="#2d3449" height="15" stroke="#dae2fd" width="30" x="250" y="80"></rect>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="245" y="72">Beam B (Right)</text>
+<!-- Span Dimension -->
+<line stroke="#38bdf8" stroke-width="1" x1="85" x2="265" y1="110" y2="110"></line>
+<text fill="#38bdf8" font-family="JetBrains Mono" font-size="9" x="145" y="105">SPAN = 4.80 m</text>
+<!-- Bridle Legs to Apex -->
+<!-- Leg 1 -->
+<line stroke="#ffb95f" stroke-width="3" x1="85" x2="165" y1="95" y2="220"></line>
+<!-- Leg 2 -->
+<line stroke="#ffb95f" stroke-width="3" x1="265" x2="165" y1="95" y2="220"></line>
+<!-- Apex Point -->
+<circle cx="165" cy="220" fill="#f59e0b" r="6" stroke="#fff" stroke-width="1.5"></circle>
+<text fill="#f59e0b" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="175" y="215">APEX (58.4°)</text>
+<!-- Vertical Down-Force Vector -->
+<line marker-end="url(#arrow)" stroke="#ef4444" stroke-width="3" x1="165" x2="165" y1="220" y2="340"></line>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="11" font-weight="bold" x="175" y="310">W = 1,476 kg (14.48 kN)</text>
+<!-- Computed Leg Tensions -->
+<rect fill="#0f172a" height="100" rx="2" stroke="#3e4850" stroke-width="1" width="320" x="20" y="360"></rect>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="30" y="380">LEG 1 TENSION (T₁):</text>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="210" y="380">8.94 kN (PASS)</text>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="30" y="405">LEG 2 TENSION (T₂):</text>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="210" y="405">8.12 kN (PASS)</text>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="30" y="430">BEAM CLAMP SHEAR:</text>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="210" y="430">4.62 kN // SF 6.1:1</text>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="8" x="30" y="450">Steel Rope: 5/8" EIPS IWRC Wire (Breaking: 178 kN)</text>
+</g>
+<!-- Split Section: Right Side = Acoustic SPL Dispersion Map -->
+<g transform="translate(410, 40)">
+<rect fill="#131b2e" height="480" rx="4" stroke="#3e4850" stroke-width="1" width="370" x="0" y="0"></rect>
+<text fill="#4edea3" font-family="Space Grotesk" font-size="12" font-weight="bold" x="15" y="25">ACOUSTIC SPL ISOLINES (dBA WEIGHTED)</text>
+<text fill="#bec8d2" font-family="JetBrains Mono" font-size="9" x="15" y="42">Predictive Leq 15-min Main Coverage Field</text>
+<!-- SPL Heatmap Rings -->
+<!-- Front Pit: 105 dBA (Intense) -->
+<ellipse cx="185" cy="110" fill="rgba(239, 68, 68, 0.25)" rx="140" ry="45" stroke="#ef4444" stroke-width="1.5"></ellipse>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="145" y="115">105.4 dBA (PIT)</text>
+<!-- Mid Hall: 102 dBA -->
+<ellipse cx="185" cy="180" fill="rgba(245, 158, 11, 0.2)" rx="160" ry="60" stroke="#f59e0b" stroke-width="1.5"></ellipse>
+<text fill="#ffb95f" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="140" y="185">101.8 dBA (MID)</text>
+<!-- FOH Mix: 98 dBA -->
+<ellipse cx="185" cy="270" fill="rgba(78, 222, 163, 0.18)" rx="170" ry="80" stroke="#4edea3" stroke-width="1.5"></ellipse>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="135" y="275">98.2 dBA (FOH MIX)</text>
+<!-- Balcony / Egress: 94 dBA -->
+<ellipse cx="185" cy="380" fill="rgba(14, 165, 233, 0.12)" rx="175" ry="90" stroke="#0ea5e9" stroke-width="1.5"></ellipse>
+<text fill="#89ceff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="125" y="385">94.6 dBA (PERIMETER)</text>
+<!-- Frequency Response Metrics -->
+<rect fill="#0f172a" height="45" rx="2" stroke="#3e4850" stroke-width="1" width="330" x="20" y="420"></rect>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="30" y="438">STI (Speech Intelligibility Index): <tspan fill="#4edea3" font-weight="bold">0.68 EXCELLENT</tspan></text>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="9" x="30" y="455">Sub-Low Phase Coherence @ 63Hz: <tspan fill="#89ceff" font-weight="bold">±8° TIMED</tspan></text>
+</g>
+</svg>
+</div>
+</section>
+</div>
+</main>
+<!-- --------------------------------------------------------------------- -->
+<!-- RIGHT DOCK: BIM RIGGING INSPECTOR & HOIST TELEMETRY                  -->
+<!-- --------------------------------------------------------------------- -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant flex flex-col shrink-0 z-20 select-none overflow-y-auto">
+<!-- Selection Header -->
+<div class="p-space-lg bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">OBJECT PROPERTIES</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold flex items-center gap-1.5" id="inspector-title">
+<span class="material-symbols-outlined text-[18px] text-tertiary">precision_manufacturing</span>
+            Hoist Node #1084 (H-04)
+          </h2>
+</div>
+<span class="px-2 py-0.5 bg-tertiary/15 border border-tertiary text-tertiary font-label-sm text-label-sm font-bold rounded">
+          LIVE ATTACHED
+        </span>
+</div>
+<div class="p-space-lg space-y-space-lg">
+<!-- 3D Transform Coordinates (Micro Inputs with Axis Badges) -->
+<div class="space-y-1">
+<div class="flex justify-between items-center text-outline font-label-sm text-label-sm">
+<span class="uppercase">COORDINATES (AFFL DATUM)</span>
+<span class="text-primary font-mono text-[10px]">METRIC (m)</span>
+</div>
+<div class="grid grid-cols-3 gap-1">
+<!-- X Input -->
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<span class="px-1.5 py-0.5 bg-surface-variant font-label-sm text-label-sm text-primary font-bold border-r border-outline-variant">X</span>
+<input class="w-full bg-transparent px-1 py-0.5 font-label-sm text-label-sm text-on-surface border-none focus:ring-0 text-right" id="prop-x" type="text" value="-09.200"/>
+</div>
+<!-- Y Input -->
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<span class="px-1.5 py-0.5 bg-surface-variant font-label-sm text-label-sm text-secondary font-bold border-r border-outline-variant">Y</span>
+<input class="w-full bg-transparent px-1 py-0.5 font-label-sm text-label-sm text-on-surface border-none focus:ring-0 text-right" id="prop-y" type="text" value="+04.100"/>
+</div>
+<!-- Z Input -->
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<span class="px-1.5 py-0.5 bg-surface-variant font-label-sm text-label-sm text-tertiary font-bold border-r border-outline-variant">Z</span>
+<input class="w-full bg-transparent px-1 py-0.5 font-label-sm text-label-sm text-on-surface border-none focus:ring-0 text-right" id="prop-z" type="text" value="+10.500"/>
+</div>
+</div>
+</div>
+<!-- Rotational Attitude (Pitch / Yaw / Roll) -->
+<div class="space-y-1">
+<div class="flex justify-between items-center text-outline font-label-sm text-label-sm">
+<span class="uppercase">ATTITUDE ANGLES</span>
+<span class="text-on-surface-variant text-[10px]">DEGREES (°)</span>
+</div>
+<div class="grid grid-cols-3 gap-1">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<span class="px-1.5 py-0.5 bg-surface-variant font-label-sm text-label-sm text-outline border-r border-outline-variant">P</span>
+<input class="w-full bg-transparent px-1 py-0.5 font-label-sm text-label-sm text-on-surface border-none focus:ring-0 text-right" type="text" value="-4.2°"/>
+</div>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<span class="px-1.5 py-0.5 bg-surface-variant font-label-sm text-label-sm text-outline border-r border-outline-variant">Y</span>
+<input class="w-full bg-transparent px-1 py-0.5 font-label-sm text-label-sm text-on-surface border-none focus:ring-0 text-right" type="text" value="+12.0°"/>
+</div>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<span class="px-1.5 py-0.5 bg-surface-variant font-label-sm text-label-sm text-outline border-r border-outline-variant">R</span>
+<input class="w-full bg-transparent px-1 py-0.5 font-label-sm text-label-sm text-on-surface border-none focus:ring-0 text-right" type="text" value="0.0°"/>
+</div>
+</div>
+</div>
+<!-- Broadweigh Shackle Live Telemetry Card -->
+<div class="p-space-md bg-surface-container rounded border border-outline-variant space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping inline-block"></span>
+              BROADWEIGH CELL #BW-4091
+            </span>
+<span class="text-[10px] font-mono text-secondary">RSSI: -62dBm</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-tertiary font-bold font-mono" id="prop-weight">
+              1,476 <span class="text-sm font-normal text-on-surface-variant">kg</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+              PEAK: <strong class="text-tertiary">1,480 kg</strong>
+</span>
+</div>
+<!-- Capacity Bar Meter -->
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-label-sm">
+<span class="text-on-surface-variant">LOAD VS 2,000kg WLL:</span>
+<span class="text-tertiary font-bold" id="prop-wll-percent">73.8% UTILIZED</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest rounded overflow-hidden flex border border-outline-variant">
+<div class="h-full bg-tertiary transition-all duration-300" id="prop-meter-bar" style="width: 73.8%"></div>
+</div>
+</div>
+</div>
+<!-- Suspended Load Breakdown -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">ATTACHED ASSEMBLY BREAKDOWN</span>
+<div class="bg-surface-container-lowest border border-outline-variant rounded divide-y divide-outline-variant text-body-sm">
+<div class="p-2 flex justify-between">
+<span>12× d&amp;b audiotechnik GSL8</span>
+<span class="font-mono text-primary">960 kg</span>
+</div>
+<div class="p-2 flex justify-between">
+<span>GSL Touring Rigging Frame</span>
+<span class="font-mono text-primary">145 kg</span>
+</div>
+<div class="p-2 flex justify-between">
+<span>Cable Loom &amp; Multicore</span>
+<span class="font-mono text-primary">185 kg</span>
+</div>
+<div class="p-2 flex justify-between">
+<span>Eurotruss HD44 Sub-Spreader</span>
+<span class="font-mono text-primary">186 kg</span>
+</div>
+<div class="p-2 flex justify-between bg-surface-container font-bold text-on-surface">
+<span>TOTAL MEASURED SYSTEM</span>
+<span class="font-mono text-tertiary">1,476 kg</span>
+</div>
+</div>
+</div>
+<!-- 2-Way Bridle Configuration Summary -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">BRIDLE &amp; FLANGE STATICS</span>
+<div class="p-2 bg-surface-container rounded border border-outline-variant font-label-sm text-label-sm space-y-1">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Bridle Apex Angle:</span>
+<span class="text-on-surface font-mono">58.4° (Optimal &lt; 90°)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Leg 1 Length:</span>
+<span class="text-on-surface font-mono">3.24 m (5/8" Wire)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Leg 2 Length:</span>
+<span class="text-on-surface font-mono">2.98 m (5/8" Wire)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Max Beam Flange Shear:</span>
+<span class="text-secondary font-mono">4.62 kN (PASS)</span>
+</div>
+</div>
+</div>
+<!-- Structural Clearances -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">VENUE SAFETY CLEARANCES</span>
+<div class="grid grid-cols-2 gap-1 text-center font-label-sm text-label-sm">
+<div class="p-2 bg-surface-container rounded border border-secondary/40">
+<span class="text-outline block text-[9px]">HEADROOM</span>
+<span class="text-secondary font-bold text-[13px]">8.70 m</span>
+<span class="text-[9px] text-secondary block">COMPLIANT</span>
+</div>
+<div class="p-2 bg-surface-container rounded border border-primary/40">
+<span class="text-outline block text-[9px]">ROOF MARGIN</span>
+<span class="text-primary font-bold text-[13px]">62.0%</span>
+<span class="text-[9px] text-primary block">WLL RESERVE</span>
+</div>
+</div>
+</div>
+<!-- ETCP Stamp & Verification Seal -->
+<div class="p-2 bg-surface-container-highest/40 border border-outline-variant rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold block">ETCP RIGGER #8492</span>
+<span class="text-[10px] text-outline">Digital Signature Hash: #8F-902-C4</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- ========================================================================= -->
+<!-- 4. BOTTOM FLOATING CAD STATUS BAR                                         -->
+<!-- ========================================================================= -->
+<footer class="h-6 w-full bg-surface-container-high border-t border-outline-variant px-3 flex items-center justify-between text-[10px] font-label-sm text-on-surface-variant shrink-0 z-30">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> CAD ENGINE: ACTIVE (60 FPS)</span>
+<span>TOLERANCE: ±2.5mm</span>
+<span>SOLVER: FINITE ELEMENT 3D (v5.5.2)</span>
+<span>MVR 1.6 / IFC4 SYNC: OK</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="hover:text-primary" onclick="openModal('modal-loadcheck')">LOAD MATRIX (16 HOISTS)</button>
+<span>|</span>
+<button class="hover:text-primary" onclick="openModal('modal-dmx')">DMX ROUTING (4,096 CH)</button>
+<span>|</span>
+<span class="text-primary font-bold">READY FOR LIVE RIGGING</span>
+</div>
+</footer>
+<!-- ========================================================================= -->
+<!-- 5. INTERACTIVE POPUP MODALS & DIALOGS (Zero missing elements)             -->
+<!-- ========================================================================= -->
+<!-- MODAL 1: PE STRUCTURAL SIGN-OFF CERTIFICATE & ENGINEERING SEAL -->
+<div class="hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" id="modal-pe">
+<div class="w-full max-w-2xl bg-surface-container border border-tertiary-container rounded shadow-2xl overflow-hidden flex flex-col">
+<!-- Modal Header -->
+<div class="p-3 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[22px]">military_tech</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">PROFESSIONAL ENGINEER STRUCTURAL SIGN-OFF &amp; SEAL</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('modal-pe')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Certificate Body -->
+<div class="p-6 space-y-4 text-body-md text-on-surface-variant overflow-y-auto max-h-[768px]">
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded font-mono text-center space-y-2">
+<div class="text-tertiary font-bold text-[14px]">STATE BOARD OF PROFESSIONAL ENGINEERS &amp; RIGGING RIGIDITY</div>
+<div class="text-[12px] text-on-surface">CERTIFICATE OF OCCUPANCY &amp; RIGGING SUSPENSION CLEARANCE</div>
+<div class="text-[10px] text-outline">PROJECT ID: RIG-2025-ARENA-MAIN-V4 • JURISDICTION: ANSI E1.21-2020 / IBC CHAPTER 31</div>
+</div>
+<div class="grid grid-cols-2 gap-4 text-body-sm">
+<div>
+<strong class="text-on-surface block">VENUE / BUILDING:</strong>
+            Grand Arena Hall — Festival Main Stage (48.0m × 36.0m)
+          </div>
+<div>
+<strong class="text-on-surface block">LICENSED STRUCTURAL ENGINEER:</strong>
+            Marcus Vance, P.E., S.E., ETCP Certified #8492
+          </div>
+<div>
+<strong class="text-on-surface block">MAX PERMISSIBLE ROOF LOAD:</strong>
+            32,000 kg total / 2,000 kg per node point
+          </div>
+<div>
+<strong class="text-on-surface block">ACTIVE MEASURED SUSPENDED LOAD:</strong>
+            14,860 kg (46.4% WLL — FULL COMPLIANCE)
+          </div>
+</div>
+<div class="p-3 bg-secondary/10 border border-secondary/30 rounded text-secondary text-body-sm">
+<strong>ENGINEERING STATEMENT:</strong> The mathematical 3D finite element calculation of the suspended mothergrid, d&amp;b audio line arrays, ROE LED video screens, and automated lighting trusses has been fully reviewed. Structural margins exceed minimum 5.0:1 design factors on all wire ropes, beam clamps, and bridles.
+        </div>
+<!-- Official Seal Graphic -->
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-tertiary flex items-center justify-center text-center p-1">
+<span class="font-mono text-[8px] text-tertiary font-bold uppercase leading-tight">SEALED<br/>APEX ENG<br/>#992014</span>
+</div>
+<div>
+<div class="font-mono text-on-surface font-bold text-[11px]">DIGITALLY STAMPED &amp; LOCKED</div>
+<div class="text-outline text-[10px]">SHA-256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069</div>
+</div>
+</div>
+<button class="px-4 py-2 bg-primary hover:bg-primary-fixed text-on-primary font-label-md text-label-md font-bold rounded" onclick="closeModal('modal-pe')">
+            Acknowledge &amp; Seal Rig
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL 2: 2-WAY BRIDLE VECTOR SOLVER & OPTIMIZER -->
+<div class="hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" id="modal-bridle">
+<div class="w-full max-w-xl bg-surface-container border border-outline-variant rounded shadow-2xl overflow-hidden flex flex-col">
+<div class="p-3 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">straighten</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">2-WAY BRIDLE VECTOR SOLVER</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('modal-bridle')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-4 space-y-3 font-label-sm text-label-sm">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="text-outline block mb-1">BEAM SPAN (m):</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" step="0.1" type="number" value="4.8"/>
+</div>
+<div>
+<label class="text-outline block mb-1">APEX DROP BELOW STEEL (m):</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" step="0.1" type="number" value="2.7"/>
+</div>
+<div>
+<label class="text-outline block mb-1">NODE LOAD (kg):</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" type="number" value="1476"/>
+</div>
+<div>
+<label class="text-outline block mb-1">OFF-CENTER APEX OFFSET (m):</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" step="0.05" type="number" value="0.20"/>
+</div>
+</div>
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded space-y-2">
+<div class="text-primary font-bold">CALCULATED RIGGING SOLUTION:</div>
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span>Apex Included Angle:</span>
+<span class="text-secondary font-bold font-mono">58.4° (Target: &lt; 90° PASS)</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span>Leg 1 Tension (T1):</span>
+<span class="text-on-surface font-bold font-mono">8.94 kN (5/8" Wire IWRC)</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-1">
+<span>Leg 2 Tension (T2):</span>
+<span class="text-on-surface font-bold font-mono">8.12 kN (5/8" Wire IWRC)</span>
+</div>
+<div class="flex justify-between">
+<span>Max Horizontal Reaction:</span>
+<span class="text-tertiary font-bold font-mono">4.62 kN Flange Shear</span>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button class="px-3 py-1.5 bg-surface-container-high rounded text-on-surface" onclick="closeModal('modal-bridle')">Cancel</button>
+<button class="px-3 py-1.5 bg-primary text-on-primary font-bold rounded" onclick="closeModal('modal-bridle')">Apply to Selected Hoist</button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL 3: FULL 16-HOIST LOAD CHECK MATRIX TABLE -->
+<div class="hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" id="modal-loadcheck">
+<div class="w-full max-w-4xl bg-surface-container border border-outline-variant rounded shadow-2xl overflow-hidden flex flex-col">
+<div class="p-3 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calculate</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">COMPREHENSIVE 16-HOIST LOAD CHECK MATRIX</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('modal-loadcheck')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-4 overflow-y-auto max-h-[716px]">
+<table class="w-full text-left font-label-sm text-label-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-outline">
+<th class="py-1.5 px-2">POINT</th>
+<th class="py-1.5 px-2">DESIGNATION</th>
+<th class="py-1.5 px-2">COORD (X, Y, Z)</th>
+<th class="py-1.5 px-2">WLL (kg)</th>
+<th class="py-1.5 px-2">LIVE LOAD</th>
+<th class="py-1.5 px-2">UTILIZATION</th>
+<th class="py-1.5 px-2">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-01</td>
+<td class="p-2">Upstage Mothergrid L</td>
+<td class="p-2 font-mono">-12.0, +6.0, +11.8</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-secondary">980 kg</td>
+<td class="p-2">49.0%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-02</td>
+<td class="p-2">Upstage Center LED L</td>
+<td class="p-2 font-mono">-4.0, +6.0, +11.8</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-secondary">1,120 kg</td>
+<td class="p-2">56.0%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-03</td>
+<td class="p-2">Upstage Center LED R</td>
+<td class="p-2 font-mono">+4.0, +6.0, +11.8</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-secondary">1,150 kg</td>
+<td class="p-2">57.5%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="bg-tertiary/10 hover:bg-tertiary/20">
+<td class="p-2 font-bold text-tertiary">H-04</td>
+<td class="p-2 font-bold text-on-surface">Main PA Left Hang (d&amp;b GSL)</td>
+<td class="p-2 font-mono">-9.2, +4.1, +10.5</td>
+<td class="p-2 font-bold">2,000</td>
+<td class="p-2 font-mono text-tertiary font-bold">1,476 kg</td>
+<td class="p-2 font-bold text-tertiary">73.8%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-tertiary/20 text-tertiary rounded font-bold">PEAK LOAD</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-05</td>
+<td class="p-2">Main PA Right Hang (d&amp;b GSL)</td>
+<td class="p-2 font-mono">+9.2, +4.1, +10.5</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-tertiary">1,470 kg</td>
+<td class="p-2">73.5%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-06</td>
+<td class="p-2">Midstage LX Truss 1</td>
+<td class="p-2 font-mono">-6.0, 0.0, +11.2</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-secondary">840 kg</td>
+<td class="p-2">42.0%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-07</td>
+<td class="p-2">Midstage LX Truss 2</td>
+<td class="p-2 font-mono">+6.0, 0.0, +11.2</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-secondary">860 kg</td>
+<td class="p-2">43.0%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-08</td>
+<td class="p-2">Downstage Front Truss L</td>
+<td class="p-2 font-mono">-10.0, -5.5, +11.8</td>
+<td class="p-2">2,000</td>
+<td class="p-2 font-mono text-secondary">910 kg</td>
+<td class="p-2">45.5%</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">SAFE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high">
+<td class="p-2 font-bold text-primary">H-09..16</td>
+<td class="p-2">Auxiliary &amp; Outfill Rig Points</td>
+<td class="p-2 font-mono">Various Arena Points</td>
+<td class="p-2">2,000 ea</td>
+<td class="p-2 font-mono text-secondary">6,054 kg total</td>
+<td class="p-2">37.8% avg</td>
+<td class="p-2"><span class="px-1.5 py-0.5 bg-secondary/15 text-secondary rounded font-bold">ALL PASS</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-3 bg-surface-container border-t border-outline-variant flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-on-surface-variant">TOTAL COMBINED SUSPENSION: <strong class="text-primary font-mono text-[13px]">14,860 kg</strong> (46.4% WLL)</span>
+<button class="px-3 py-1 bg-primary text-on-primary font-bold rounded" onclick="closeModal('modal-loadcheck')">Export Table CSV</button>
+</div>
+</div>
+</div>
+<!-- MODAL 4: EXPORT CAD PACKAGE -->
+<div class="hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" id="modal-export">
+<div class="w-full max-w-md bg-surface-container border border-outline-variant rounded shadow-2xl overflow-hidden flex flex-col">
+<div class="p-3 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">picture_as_pdf</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">EXPORT BLUEPRINT &amp; DATA</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('modal-export')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-4 space-y-3 font-label-sm text-label-sm">
+<div class="space-y-2">
+<label class="flex items-center gap-2 p-2 bg-surface-container-lowest rounded border border-outline-variant cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-0" type="checkbox"/>
+<span>AutoCAD DWG / DXF 2024 (Layers + 3D Solids)</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-lowest rounded border border-outline-variant cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-0" type="checkbox"/>
+<span>Vector Engineering PDF (Plot 1:100 Arch E 36×48")</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-lowest rounded border border-outline-variant cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-0" type="checkbox"/>
+<span>MVR (My Virtual Rig) &amp; GDTF Fixture Exchange</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-lowest rounded border border-outline-variant cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-0" type="checkbox"/>
+<span>PE Rigging Report &amp; Broadweigh Load Log (.CSV)</span>
+</label>
+</div>
+<button class="w-full py-2 bg-primary hover:bg-primary-fixed text-on-primary font-bold rounded flex items-center justify-center gap-1 mt-2" onclick="closeModal('modal-export')">
+<span class="material-symbols-outlined text-[16px]">download</span> Generate Production Bundle (.ZIP)
+        </button>
+</div>
+</div>
+</div>
+<!-- MODAL 5: DMX UNIVERSES & NETWORK ROUTING -->
+<div class="hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" id="modal-dmx">
+<div class="w-full max-w-xl bg-surface-container border border-outline-variant rounded shadow-2xl overflow-hidden flex flex-col">
+<div class="p-3 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">hub</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">DMX UNIVERSE PATCH &amp; SACN ROUTING</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('modal-dmx')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-4 space-y-2 font-label-sm text-label-sm">
+<div class="p-2 bg-surface-container-lowest border border-outline-variant rounded space-y-1">
+<div class="flex justify-between text-on-surface">
+<span class="font-bold text-primary">Uni 1: FOH Spot &amp; Wash</span>
+<span class="text-secondary font-mono">sACN 10.0.1.1 (512 / 512 Ch)</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span class="font-bold text-primary">Uni 2: Midstage Profile Rig</span>
+<span class="text-secondary font-mono">sACN 10.0.1.2 (480 / 512 Ch)</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span class="font-bold text-primary">Uni 3: Upstage Effects &amp; Strobes</span>
+<span class="text-secondary font-mono">sACN 10.0.1.3 (504 / 512 Ch)</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span class="font-bold text-primary">Uni 4-6: Video Screen Pixel Bar Mapping</span>
+<span class="text-secondary font-mono">ArtNet 2.0 (1536 Ch)</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span class="font-bold text-primary">Uni 7-8: Motor Control &amp; Emergency E-Stop</span>
+<span class="text-tertiary font-mono">Kinesys Vector Network</span>
+</div>
+</div>
+<div class="flex justify-end pt-2">
+<button class="px-3 py-1 bg-secondary text-on-secondary font-bold rounded" onclick="closeModal('modal-dmx')">Save Routing</button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL 6: ADD CUSTOM FIXTURE -->
+<div class="hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" id="modal-custom-fixture">
+<div class="w-full max-w-md bg-surface-container border border-outline-variant rounded shadow-2xl overflow-hidden flex flex-col">
+<div class="p-3 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">add_box</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">ADD CUSTOM FIXTURE / ASSET</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('modal-custom-fixture')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-4 space-y-3 font-label-sm text-label-sm">
+<div>
+<label class="text-outline block mb-1">FIXTURE / ASSET NAME:</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" placeholder="e.g., Ayrton Cobra Laser Source" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="text-outline block mb-1">TOTAL WEIGHT (kg):</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" type="number" value="38.5"/>
+</div>
+<div>
+<label class="text-outline block mb-1">POWER DRAW (W):</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface" type="number" value="750"/>
+</div>
+</div>
+<div>
+<label class="text-outline block mb-1">TARGET LAYER:</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-on-surface">
+<option>Lighting Movers (48 Fix)</option>
+<option>Audio Arrays</option>
+<option>Truss &amp; Rigging</option>
+<option>LED Screens</option>
+</select>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary font-bold rounded mt-2" onclick="closeModal('modal-custom-fixture')">
+          Insert Into Blueprint Library
+        </button>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- 6. JAVASCRIPT LOGIC (Interactive Viewports, Modal Controls, Node Picking)  -->
+<!-- ========================================================================= -->
+<script>
+    // Tab Switcher for Left Drawer
+    function switchLeftTab(tab) {
+      const layersTab = document.getElementById('tab-content-layers');
+      const equipTab = document.getElementById('tab-content-equip');
+      const btnLayers = document.getElementById('tab-btn-layers');
+      const btnEquip = document.getElementById('tab-btn-equip');
+
+      if (tab === 'layers') {
+        layersTab.classList.remove('hidden');
+        equipTab.classList.add('hidden');
+        btnLayers.classList.add('text-primary', 'border-primary', 'bg-surface-container-highest/60');
+        btnLayers.classList.remove('border-transparent');
+        btnEquip.classList.remove('text-primary', 'border-primary', 'bg-surface-container-highest/60');
+        btnEquip.classList.add('border-transparent', 'text-on-surface-variant');
+      } else {
+        layersTab.classList.add('hidden');
+        equipTab.classList.remove('hidden');
+        btnEquip.classList.add('text-primary', 'border-primary', 'bg-surface-container-highest/60');
+        btnEquip.classList.remove('border-transparent');
+        btnLayers.classList.remove('text-primary', 'border-primary', 'bg-surface-container-highest/60');
+        btnLayers.classList.add('border-transparent', 'text-on-surface-variant');
+      }
+    }
+
+    // Modal Manager
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Viewport Mode Switcher
+    function setViewportMode(mode) {
+      const container = document.getElementById('viewport-container');
+      const buttons = ['v-quad', 'v-top', 'v-elevation', 'v-axo', 'v-spl'];
+
+      // Reset button highlights
+      buttons.forEach(btnId => {
+        const b = document.getElementById(btnId);
+        if (b) {
+          b.className = "px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high flex items-center gap-1";
+        }
+      });
+
+      const activeBtn = document.getElementById(`v-${mode}`);
+      if (activeBtn) {
+        activeBtn.className = "px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-primary border border-primary/40 flex items-center gap-1 font-medium";
+      }
+
+      if (mode === 'quad') {
+        container.className = "w-full h-full grid grid-cols-2 grid-rows-2 gap-[1px] bg-outline-variant";
+        Array.from(container.children).forEach(child => child.classList.remove('hidden'));
+      } else {
+        container.className = "w-full h-full grid grid-cols-1 grid-rows-1 gap-[1px] bg-outline-variant";
+        const map = {
+          'top': 0,
+          'elevation': 1,
+          'axo': 2,
+          'spl': 3
+        };
+        Array.from(container.children).forEach((child, idx) => {
+          if (idx === map[mode]) {
+            child.classList.remove('hidden');
+          } else {
+            child.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    // Snap Grid Toggle
+    let snapActive = true;
+    function toggleGridSnap() {
+      snapActive = !snapActive;
+      const indicator = document.getElementById('snap-indicator');
+      const btn = document.getElementById('btn-snap');
+      if (snapActive) {
+        indicator.innerText = "0.500m ORTHO";
+        indicator.className = "text-secondary font-bold";
+        btn.className = "w-6 h-6 flex items-center justify-center rounded text-primary bg-surface-container-highest";
+      } else {
+        indicator.innerText = "FREE FLOAT (OFF)";
+        indicator.className = "text-outline";
+        btn.className = "w-6 h-6 flex items-center justify-center rounded text-outline hover:bg-surface-container-high";
+      }
+    }
+
+    // Interactive Node Selection in Right Inspector
+    function selectNode(code, weight, name, x, y, z) {
+      document.getElementById('inspector-title').innerHTML = `
+        <span class="material-symbols-outlined text-[18px] text-tertiary">precision_manufacturing</span>
+        Hoist Node ${code}
+      `;
+      document.getElementById('prop-x').value = (x >= 0 ? '+' : '') + x.toFixed(3);
+      document.getElementById('prop-y').value = (y >= 0 ? '+' : '') + y.toFixed(3);
+      document.getElementById('prop-z').value = (z >= 0 ? '+' : '') + z.toFixed(3);
+      document.getElementById('prop-weight').innerHTML = `${weight.toLocaleString()} <span class="text-sm font-normal text-on-surface-variant">kg</span>`;
+      
+      const pct = ((weight / 2000) * 100).toFixed(1);
+      document.getElementById('prop-wll-percent').innerText = `${pct}% UTILIZED`;
+      document.getElementById('prop-meter-bar').style.width = `${pct}%`;
+      
+      if (pct > 70) {
+        document.getElementById('prop-meter-bar').className = "h-full bg-tertiary transition-all duration-300";
+      } else {
+        document.getElementById('prop-meter-bar').className = "h-full bg-secondary transition-all duration-300";
+      }
+    }
+
+    // Simulated mouse move coordinates update
+    window.addEventListener('mousemove', (e) => {
+      const coords = document.getElementById('live-cursor-coords');
+      if (coords && Math.random() > 0.8) {
+        const mx = ((e.clientX / window.innerWidth) * 48 - 24).toFixed(3);
+        const my = ((e.clientY / window.innerHeight) * 36 - 18).toFixed(3);
+        coords.innerText = `X: ${mx > 0 ? '+' : ''}${mx}m | Y: ${my > 0 ? '+' : ''}${my}m | Z: +10.500m`;
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arena Telemetry OS - Ice Hockey Suite (Layar L4: Playoff Bracket Hub)</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#002110",
+            "on-surface": "#dfe2eb",
+            "surface-container-high": "#262a31",
+            "on-surface-variant": "#b9cacb",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005230",
+            "on-primary-container": "#006a70",
+            "surface-dim": "#10141a",
+            "on-tertiary-fixed": "#400011",
+            "on-primary-fixed": "#002022",
+            "surface-container-lowest": "#0a0e14",
+            "on-primary": "#00373a",
+            "error-container": "#93000a",
+            "primary-fixed-dim": "#00dce6",
+            "on-tertiary": "#670020",
+            "error": "#ffb4ab",
+            "surface-bright": "#353940",
+            "surface-variant": "#31353c",
+            "primary-fixed": "#6ff6ff",
+            "inverse-primary": "#00696f",
+            "tertiary-fixed-dim": "#ffb2ba",
+            "on-tertiary-fixed-variant": "#910030",
+            "primary-container": "#00f2fe",
+            "secondary": "#f5fff4",
+            "primary": "#e0fdff",
+            "on-secondary-container": "#007145",
+            "outline": "#849495",
+            "secondary-container": "#0affa1",
+            "on-secondary": "#003920",
+            "surface-container": "#1c2026",
+            "inverse-on-surface": "#2d3137",
+            "tertiary-container": "#ffcfd3",
+            "outline-variant": "#3a494b",
+            "surface": "#10141a",
+            "on-background": "#dfe2eb",
+            "inverse-surface": "#dfe2eb",
+            "secondary-fixed-dim": "#00e38e",
+            "tertiary": "#fff5f5",
+            "on-error": "#690005",
+            "surface-tint": "#00dce6",
+            "background": "#10141a",
+            "secondary-fixed": "#54ffaa",
+            "tertiary-fixed": "#ffd9dc",
+            "on-primary-fixed-variant": "#004f53",
+            "surface-container-highest": "#31353c",
+            "on-tertiary-container": "#c00043",
+            "surface-container-low": "#181c22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin-desktop": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-xl": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "display-jumbotron": ["Space Grotesk"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "display-jumbotron-mobile": ["Space Grotesk"],
+            "label-scoreboard": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-scoreboard-mobile": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "label-telemetry": ["JetBrains Mono"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+            "display-jumbotron": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-jumbotron-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-scoreboard": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-scoreboard-mobile": ["32px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "label-telemetry": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "label-badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .bracket-connector-left {
+      position: relative;
+    }
+    .bracket-connector-left::after {
+      content: '';
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      width: 12px;
+      height: 2px;
+      background: #3a494b;
+    }
+    .bracket-connector-right {
+      position: relative;
+    }
+    .bracket-connector-right::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      width: 12px;
+      height: 2px;
+      background: #3a494b;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.3); }
+    }
+    .telemetry-pulse {
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    }
+    .glow-gold {
+      box-shadow: 0 0 25px rgba(255, 184, 0, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased select-none min-h-screen overflow-x-hidden font-body-md text-body-md flex flex-col">
+<!-- ========================================================================= -->
+<!-- 1. SHARED COMPONENT: TopNavBar Header (from JSON specification)          -->
+<!-- ========================================================================= -->
+<header class="w-full h-16 px-6 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest backdrop-blur-md sticky top-0 z-50">
+<!-- Left: Brand Logo & Suite Tag -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">videocam</span>
+<span class="font-headline-lg text-headline-lg tracking-wider font-bold text-primary uppercase">ARENA TELEMETRY OS</span>
+</div>
+<span class="h-4 w-px bg-outline-variant"></span>
+<div class="flex items-center gap-2 px-2.5 py-1 bg-surface-container-high border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-container telemetry-pulse"></span>
+<span class="font-label-telemetry text-label-telemetry text-primary-container">ICE HOCKEY SUITE // LAYAR L4</span>
+</div>
+</div>
+<!-- Center: Navigation Links from JSON ("Bracket Tree" is the exact active item) -->
+<nav class="hidden md:flex items-center h-full">
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+        Dashboard
+      </a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+        Referee Desk
+      </a>
+<a class="border-b-2 border-primary-container text-primary font-headline-md text-headline-md h-full flex items-center px-4 hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+        Bracket Tree
+      </a>
+<a class="text-on-surface-variant font-headline-md text-headline-md h-full flex items-center px-4 border-b-2 border-transparent hover:text-primary hover:bg-surface-container-high transition-colors duration-150" href="#">
+        Jumbotron &amp; OBS
+      </a>
+</nav>
+<!-- Right: Trailing Actions matching JSON (Go Live, WebSocket Sync, Icons) -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-high border border-outline-variant text-on-surface font-label-telemetry text-label-telemetry hover:text-primary hover:bg-surface-container-highest active:scale-[0.98] transition-all duration-100">
+<span class="material-symbols-outlined text-primary-container text-sm">tune</span>
+<span>WebSocket Sync</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 bg-primary-container text-on-primary-container font-headline-md text-body-sm font-bold tracking-wider hover:bg-primary hover:text-surface-container-lowest active:scale-[0.98] transition-all duration-100 glow-cyan">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span>Go Live</span>
+</button>
+<div class="h-5 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Video Cam Router">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Display Theme / Invert Brightness">
+<span class="material-symbols-outlined">brightness_medium</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Matrix Settings">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- TELEMETRY TICKER RIBBON (Broadcasting Metadata)                           -->
+<!-- ========================================================================= -->
+<div class="w-full bg-surface-container-low border-b border-outline-variant px-6 py-1.5 flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-3 overflow-hidden whitespace-nowrap">
+<div class="flex items-center gap-1.5 px-2 py-0.5 bg-error-container text-on-error font-label-badge text-label-badge rounded-none uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-white telemetry-pulse"></span>
+<span>ON-AIR // DSK-04</span>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-primary-fixed-dim">
+        NHL PLAYOFFS 2024 // STANLEY CUP FINALS GAME 7 DECIDER • ROGERS PLACE • EDMONTON OILERS VS FLORIDA PANTHERS • ATTENDANCE: 18,347 • WEBSOCKET: 0.08ms • NDI 4K 60FPS LOCKED
+      </span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="px-2 py-0.5 bg-surface-container border border-outline-variant font-label-telemetry text-body-sm text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors">
+        Export Bracket PDF
+      </button>
+<button class="px-2 py-0.5 bg-surface-container border border-outline-variant font-label-telemetry text-body-sm text-on-surface-variant hover:text-secondary-container hover:border-secondary-container transition-colors">
+        Auto-Refresh [100ms]
+      </button>
+<button class="px-2 py-0.5 bg-surface-container-high border border-primary-container font-label-telemetry text-body-sm text-primary-container hover:bg-primary-container hover:text-surface-container-lowest transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">layers</span>
+        Push Tree to OBS DSK-04
+      </button>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE: 12-Column Responsive Telemetry Grid                       -->
+<!-- ========================================================================= -->
+<div class="flex-1 flex overflow-hidden">
+<!-- --------------------------------------------------------------------- -->
+<!-- CENTER STAGE & BRACKET TREE CANVAS (8 to 9.5 cols on large screens)   -->
+<!-- --------------------------------------------------------------------- -->
+<main class="flex-1 overflow-y-auto p-5 flex flex-col gap-5 border-r border-outline-variant">
+<!-- ===================================================================== -->
+<!-- STANLEY CUP CHAMPIONSHIP HERO MATCHUP BANNER (Jumbotron Score Bug)   -->
+<!-- ===================================================================== -->
+<section class="bg-surface-container border border-outline-variant p-4 relative overflow-hidden">
+<!-- Top Micro Header with Golden Stanley Cup Emblem -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">sports_hockey</span>
+<span class="font-headline-md text-headline-md text-primary uppercase tracking-wide">
+              THE STANLEY CUP FINALS // BEST-OF-7 SERIES (TIED 3-3 → GAME 7 DECIDER)
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-badge text-label-badge bg-secondary-container/10 border border-secondary-container text-secondary-container px-2 py-0.5">
+              LORD STANLEY ON-SITE AT EDMONTON
+            </span>
+<span class="font-label-telemetry text-label-telemetry text-on-surface-variant">
+              VENUE: ROGERS PLACE, EDMONTON, AB
+            </span>
+</div>
+</div>
+<!-- 3-Segment Matchup Stage -->
+<div class="grid grid-cols-12 gap-4 items-center">
+<!-- LEFT CONTENDER: Edmonton Oilers (West Champions) -->
+<div class="col-span-4 bg-surface-container-low border border-outline-variant p-3.5 relative group hover:border-primary-container transition-colors">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start pl-2">
+<div>
+<div class="flex items-center gap-1.5 font-label-badge text-label-badge text-primary-fixed-dim">
+<span>WESTERN CONFERENCE CHAMPIONS</span>
+<span class="text-outline">/ SEED #1 PACIFIC</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight mt-0.5">EDMONTON OILERS</h3>
+<div class="flex items-center gap-3 mt-1 font-label-telemetry text-label-telemetry text-on-surface-variant">
+<span>PLAYOFF RECORD: <strong class="text-on-surface">15-7</strong></span>
+<span>SERIES: <strong class="text-primary-container text-base">3 WINS</strong></span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-scoreboard text-label-scoreboard text-primary-container leading-none">3</span>
+<span class="block font-label-badge text-label-badge text-outline">SERIES PTS</span>
+</div>
+</div>
+<!-- Top Performer Line -->
+<div class="mt-3 pt-2 border-t border-outline-variant/60 flex items-center justify-between text-body-sm pl-2">
+<span class="text-on-surface-variant">Captain / Playoff Scoring Leader:</span>
+<span class="font-label-telemetry text-label-telemetry text-primary font-bold">#97 C. McDavid (38 PTS / 24 GP)</span>
+</div>
+</div>
+<!-- CENTER CLIMAX: Live Game 7 Decider Clock & Probabilities -->
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant p-3 flex flex-col items-center justify-center text-center relative glow-cyan">
+<!-- Pulsing Game 7 Badge -->
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container telemetry-pulse"></span>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container font-bold uppercase">
+                GAME 7 DECIDER // LIVE IN PROGRESS
+              </span>
+</div>
+<!-- Recessed Carbon Well Score Display -->
+<div class="flex items-center justify-center gap-4 my-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">EDM</span>
+<div class="px-4 py-1.5 bg-surface-dim border border-outline-variant flex items-center gap-3">
+<span class="font-label-scoreboard text-label-scoreboard text-primary leading-none">3</span>
+<span class="text-outline font-label-scoreboard text-headline-md">:</span>
+<span class="font-label-scoreboard text-label-scoreboard text-on-surface leading-none">2</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">FLA</span>
+</div>
+<!-- Period & Game Clock Telemetry -->
+<div class="flex items-center gap-3 mt-1 font-label-telemetry text-label-telemetry">
+<span class="px-2 py-0.5 bg-surface-container-high border border-outline text-on-surface font-bold">
+                PERIOD 3 • 02:44.2
+              </span>
+<span class="px-2 py-0.5 bg-primary-container text-on-primary-container font-extrabold uppercase">
+                EDM 5v4 POWER PLAY
+              </span>
+</div>
+<!-- Stanley Cup Win Probability Meter -->
+<div class="w-full mt-3 pt-2 border-t border-outline-variant">
+<div class="flex justify-between font-label-badge text-label-badge text-on-surface-variant mb-1">
+<span>EDM WIN PROBABILITY: <strong class="text-primary-container font-label-telemetry">68.4%</strong></span>
+<span>FLA WIN PROBABILITY: <strong class="text-on-surface font-label-telemetry">31.6%</strong></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 68.4%"></div>
+<div class="bg-outline-variant h-full" style="width: 31.6%"></div>
+</div>
+</div>
+</div>
+<!-- RIGHT CONTENDER: Florida Panthers (East Champions) -->
+<div class="col-span-4 bg-surface-container-low border border-outline-variant p-3.5 relative group hover:border-primary-container transition-colors">
+<div class="absolute top-0 right-0 w-1.5 h-full bg-outline"></div>
+<div class="flex justify-between items-start pr-2">
+<div class="text-left">
+<span class="font-label-scoreboard text-label-scoreboard text-on-surface leading-none">3</span>
+<span class="block font-label-badge text-label-badge text-outline">SERIES PTS</span>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end gap-1.5 font-label-badge text-label-badge text-on-surface-variant">
+<span class="text-outline">SEED #1 ATLANTIC /</span>
+<span>EASTERN CONFERENCE CHAMPIONS</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight mt-0.5">FLORIDA PANTHERS</h3>
+<div class="flex items-center justify-end gap-3 mt-1 font-label-telemetry text-label-telemetry text-on-surface-variant">
+<span>PLAYOFF RECORD: <strong class="text-on-surface">15-8</strong></span>
+<span>SERIES: <strong class="text-on-surface text-base">3 WINS</strong></span>
+</div>
+</div>
+</div>
+<!-- Top Performer Line -->
+<div class="mt-3 pt-2 border-t border-outline-variant/60 flex items-center justify-between text-body-sm pr-2">
+<span class="font-label-telemetry text-label-telemetry text-on-surface font-bold">#16 A. Barkov (24 PTS / 24 GP)</span>
+<span class="text-on-surface-variant">Captain / Selke Leader:</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================== -->
+<!-- INTERACTIVE 4-TIER FULL PLAYOFF BRACKET TREE                          -->
+<!-- ===================================================================== -->
+<section class="bg-surface-container-lowest border border-outline-variant p-4 flex-1 flex flex-col">
+<!-- Section Header Bar -->
+<div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">account_tree</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-wide">
+              2024 STANLEY CUP PLAYOFF KNOCKOUT BRACKET TREE
+            </h2>
+</div>
+<div class="flex items-center gap-4 text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 bg-primary-container inline-block"></span>
+<span class="text-on-surface-variant font-label-telemetry text-label-telemetry">ADVANCED / CURRENT LEADER</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 bg-surface-container-high border border-outline inline-block"></span>
+<span class="text-on-surface-variant font-label-telemetry text-label-telemetry">ELIMINATED</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 bg-secondary-container telemetry-pulse inline-block"></span>
+<span class="text-secondary-container font-label-telemetry text-label-telemetry">LIVE DECIDER</span>
+</div>
+</div>
+</div>
+<!-- 7-Column Symmetrical Bracket Flow (West Round 1 -> West Semis -> West Conf Final -> STANLEY CUP FINALS <- East Conf Final <- East Semis <- East Round 1) -->
+<div class="grid grid-cols-7 gap-3 h-full items-stretch py-2 overflow-x-auto text-body-sm">
+<!-- ========================= COL 1: WEST ROUND 1 ========================= -->
+<div class="flex flex-col justify-around gap-2">
+<div class="text-center font-label-telemetry text-label-telemetry text-primary-fixed-dim border-b border-outline-variant pb-1">
+              WEST ROUND 1 (BEST-OF-7)
+            </div>
+<!-- Matchup 1: EDM vs LAK -->
+<div class="bg-surface-container border-l-2 border-l-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-left">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(P2) EDM Oilers</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(P3) LA Kings</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">1</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-1)</div>
+</div>
+<!-- Matchup 2: VAN vs NSH -->
+<div class="bg-surface-container border-l-2 border-l-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-left">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(P1) VAN Canucks</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(WC1) NSH Predators</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">2</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-2)</div>
+</div>
+<!-- Matchup 3: DAL vs VGK -->
+<div class="bg-surface-container border-l-2 border-l-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-left">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(C1) DAL Stars</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(WC2) VGK Knights</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">3</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-3)</div>
+</div>
+<!-- Matchup 4: COL vs WPG -->
+<div class="bg-surface-container border-l-2 border-l-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-left">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(C3) COL Avalanche</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(C2) WPG Jets</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">1</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-1)</div>
+</div>
+</div>
+<!-- ========================= COL 2: WEST SECOND ROUND (DIV FINALS) ========================= -->
+<div class="flex flex-col justify-around gap-4">
+<div class="text-center font-label-telemetry text-label-telemetry text-primary-fixed-dim border-b border-outline-variant pb-1">
+              WEST 2ND ROUND
+            </div>
+<!-- Matchup W-R2-A: EDM vs VAN -->
+<div class="bg-surface-container-low border-l-2 border-l-primary-container border border-outline-variant p-2.5 hover:border-primary-container cursor-pointer transition-colors bracket-connector-left">
+<div class="flex justify-between items-center py-1">
+<span class="font-headline-md text-body-sm text-primary font-bold">EDM Oilers</span>
+<span class="font-label-telemetry text-label-telemetry px-2 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-60">
+<span class="text-on-surface-variant text-body-sm">VAN Canucks</span>
+<span class="font-label-telemetry text-label-telemetry px-2 text-on-surface-variant">3</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">SERIES DECIDER G7 (4-3)</div>
+</div>
+<!-- Matchup W-R2-B: DAL vs COL -->
+<div class="bg-surface-container-low border-l-2 border-l-primary-container border border-outline-variant p-2.5 hover:border-primary-container cursor-pointer transition-colors bracket-connector-left">
+<div class="flex justify-between items-center py-1">
+<span class="font-headline-md text-body-sm text-primary font-bold">DAL Stars</span>
+<span class="font-label-telemetry text-label-telemetry px-2 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-60">
+<span class="text-on-surface-variant text-body-sm">COL Avalanche</span>
+<span class="font-label-telemetry text-label-telemetry px-2 text-on-surface-variant">2</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-2)</div>
+</div>
+</div>
+<!-- ========================= COL 3: WEST CONFERENCE FINAL ========================= -->
+<div class="flex flex-col justify-around">
+<div class="text-center font-label-telemetry text-label-telemetry text-primary-fixed-dim border-b border-outline-variant pb-1 mb-2">
+              WEST FINAL
+            </div>
+<div class="bg-surface-container border-2 border-primary-container p-3 relative glow-cyan bracket-connector-left">
+<div class="font-label-badge text-label-badge text-primary-container uppercase font-bold mb-1">
+                CLARENCE S. CAMPBELL BOWL
+              </div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/60">
+<span class="font-headline-md text-headline-md text-primary font-bold">EDM Oilers</span>
+<span class="font-label-scoreboard text-headline-md text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-60">
+<span class="text-on-surface-variant text-body-md">DAL Stars</span>
+<span class="font-label-scoreboard text-headline-md text-on-surface-variant">2</span>
+</div>
+<div class="text-[11px] font-label-telemetry text-secondary-container mt-2 font-bold text-center">
+                OILERS ADVANCE TO FINALS (4-2)
+              </div>
+</div>
+</div>
+<!-- ========================= COL 4: STANLEY CUP FINALS (CENTER APEX) ========================= -->
+<div class="flex flex-col justify-center items-center px-1">
+<div class="w-full bg-surface-container-high border-2 border-secondary-fixed p-3 flex flex-col items-center justify-center text-center glow-gold relative">
+<!-- Stanley Cup Trophy Centerpiece Label -->
+<span class="material-symbols-outlined text-secondary-fixed text-4xl mb-1" style="font-variation-settings: 'FILL' 1;">
+                trophy
+              </span>
+<div class="font-headline-md text-headline-md text-secondary-fixed font-black tracking-wider uppercase">
+                STANLEY CUP
+              </div>
+<div class="font-label-badge text-label-badge text-on-surface-variant">
+                BEST-OF-SEVEN CHAMPIONSHIP
+              </div>
+<!-- Matchup in Center -->
+<div class="w-full mt-3 p-2 bg-surface-container-lowest border border-outline-variant">
+<div class="flex justify-between items-center text-body-sm font-bold text-primary py-0.5">
+<span>EDMONTON</span>
+<span class="font-label-telemetry text-primary-container text-base">3</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-bold text-on-surface py-0.5">
+<span>FLORIDA</span>
+<span class="font-label-telemetry text-on-surface text-base">3</span>
+</div>
+</div>
+<!-- Current Live State Trigger inside Bracket -->
+<div class="mt-2 text-center">
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-secondary-container bg-secondary-container/10 px-2 py-0.5 border border-secondary-container/50">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container telemetry-pulse"></span>
+                  G7: EDM 3 - 2 FLA [3rd 02:44]
+                </span>
+</div>
+<button class="w-full mt-2 py-1 bg-primary-container text-on-primary-container font-label-telemetry text-body-sm font-bold hover:bg-primary transition-colors">
+                Series Box Score
+              </button>
+</div>
+</div>
+<!-- ========================= COL 5: EAST CONFERENCE FINAL ========================= -->
+<div class="flex flex-col justify-around">
+<div class="text-center font-label-telemetry text-label-telemetry text-primary-fixed-dim border-b border-outline-variant pb-1 mb-2">
+              EAST FINAL
+            </div>
+<div class="bg-surface-container border-2 border-outline-variant p-3 relative bracket-connector-right">
+<div class="font-label-badge text-label-badge text-on-surface-variant uppercase font-bold mb-1">
+                PRINCE OF WALES TROPHY
+              </div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/60">
+<span class="font-headline-md text-headline-md text-primary font-bold">FLA Panthers</span>
+<span class="font-label-scoreboard text-headline-md text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-60">
+<span class="text-on-surface-variant text-body-md">NYR Rangers</span>
+<span class="font-label-scoreboard text-headline-md text-on-surface-variant">2</span>
+</div>
+<div class="text-[11px] font-label-telemetry text-secondary-container mt-2 font-bold text-center">
+                PANTHERS ADVANCE TO FINALS (4-2)
+              </div>
+</div>
+</div>
+<!-- ========================= COL 6: EAST SECOND ROUND (DIV FINALS) ========================= -->
+<div class="flex flex-col justify-around gap-4">
+<div class="text-center font-label-telemetry text-label-telemetry text-primary-fixed-dim border-b border-outline-variant pb-1">
+              EAST 2ND ROUND
+            </div>
+<!-- Matchup E-R2-A: FLA vs BOS -->
+<div class="bg-surface-container-low border-r-2 border-r-primary-container border border-outline-variant p-2.5 hover:border-primary-container cursor-pointer transition-colors bracket-connector-right">
+<div class="flex justify-between items-center py-1">
+<span class="font-headline-md text-body-sm text-primary font-bold">FLA Panthers</span>
+<span class="font-label-telemetry text-label-telemetry px-2 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-60">
+<span class="text-on-surface-variant text-body-sm">BOS Bruins</span>
+<span class="font-label-telemetry text-label-telemetry px-2 text-on-surface-variant">2</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-2)</div>
+</div>
+<!-- Matchup E-R2-B: NYR vs CAR -->
+<div class="bg-surface-container-low border-r-2 border-r-primary-container border border-outline-variant p-2.5 hover:border-primary-container cursor-pointer transition-colors bracket-connector-right">
+<div class="flex justify-between items-center py-1">
+<span class="font-headline-md text-body-sm text-primary font-bold">NYR Rangers</span>
+<span class="font-label-telemetry text-label-telemetry px-2 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-60">
+<span class="text-on-surface-variant text-body-sm">CAR Hurricanes</span>
+<span class="font-label-telemetry text-label-telemetry px-2 text-on-surface-variant">2</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-2)</div>
+</div>
+</div>
+<!-- ========================= COL 7: EAST ROUND 1 ========================= -->
+<div class="flex flex-col justify-around gap-2">
+<div class="text-center font-label-telemetry text-label-telemetry text-primary-fixed-dim border-b border-outline-variant pb-1">
+              EAST ROUND 1 (BEST-OF-7)
+            </div>
+<!-- Matchup 1: FLA vs TBL -->
+<div class="bg-surface-container border-r-2 border-r-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-right">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(A1) FLA Panthers</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(WC1) TBL Lightning</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">1</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-1)</div>
+</div>
+<!-- Matchup 2: BOS vs TOR -->
+<div class="bg-surface-container border-r-2 border-r-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-right">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(A2) BOS Bruins</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(A3) TOR Maple Leafs</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">3</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-3 OT)</div>
+</div>
+<!-- Matchup 3: NYR vs WSH -->
+<div class="bg-surface-container border-r-2 border-r-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-right">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(M1) NYR Rangers</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(WC2) WSH Capitals</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">0</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">SWEEP (4-0)</div>
+</div>
+<!-- Matchup 4: CAR vs NYI -->
+<div class="bg-surface-container border-r-2 border-r-primary-container border border-outline-variant p-2 hover:border-primary-container cursor-pointer transition-colors bracket-connector-right">
+<div class="flex justify-between items-center py-0.5">
+<span class="font-headline-md text-body-sm text-primary font-bold">(M2) CAR Hurricanes</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 bg-primary-container/20 text-primary-container font-bold">4</span>
+</div>
+<div class="flex justify-between items-center py-0.5 opacity-60">
+<span class="text-on-surface-variant text-body-sm">(M3) NYI Islanders</span>
+<span class="font-label-telemetry text-label-telemetry px-1.5 text-on-surface-variant">1</span>
+</div>
+<div class="text-[10px] font-label-telemetry text-outline text-right mt-1">FINAL (4-1)</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- --------------------------------------------------------------------- -->
+<!-- RIGHT SIDEBAR: Live Analytics, Conn Smythe Race, Special Teams (3.5c)  -->
+<!-- --------------------------------------------------------------------- -->
+<aside class="w-96 bg-surface-container-low flex flex-col justify-between overflow-y-auto shrink-0 p-4 gap-4">
+<!-- Top Widget: Conn Smythe Playoff MVP Race -->
+<div class="bg-surface-container border border-outline-variant p-3.5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<h3 class="font-headline-md text-headline-md text-primary">CONN SMYTHE TROPHY RACE</h3>
+</div>
+<span class="font-label-badge text-label-badge text-primary-container bg-surface-container-high px-1.5 py-0.5">PLAYOFF MVP</span>
+</div>
+<div class="space-y-2">
+<!-- Candidate 1: McDavid -->
+<div class="p-2 bg-surface-container-lowest border-l-2 border-l-primary-container border border-outline-variant">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-primary-container font-extrabold text-sm">#1</span>
+<div>
+<span class="font-headline-md text-body-md text-primary font-bold">Connor McDavid</span>
+<span class="text-xs text-outline ml-1">(EDM • C)</span>
+</div>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-secondary-container font-extrabold">38 PTS</span>
+</div>
+<div class="grid grid-cols-4 gap-1 text-[11px] font-label-telemetry text-on-surface-variant mt-1.5 pt-1 border-t border-outline-variant/40">
+<div>GP: <strong class="text-on-surface">24</strong></div>
+<div>G: <strong class="text-on-surface">12</strong></div>
+<div>A: <strong class="text-on-surface">26</strong></div>
+<div>+/-: <strong class="text-secondary-container">+14</strong></div>
+</div>
+</div>
+<!-- Candidate 2: Aleksander Barkov -->
+<div class="p-2 bg-surface-container-lowest border-l-2 border-l-outline border border-outline-variant">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-on-surface font-extrabold text-sm">#2</span>
+<div>
+<span class="font-headline-md text-body-md text-on-surface font-bold">Aleksander Barkov</span>
+<span class="text-xs text-outline ml-1">(FLA • C)</span>
+</div>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-on-surface font-extrabold">24 PTS</span>
+</div>
+<div class="grid grid-cols-4 gap-1 text-[11px] font-label-telemetry text-on-surface-variant mt-1.5 pt-1 border-t border-outline-variant/40">
+<div>GP: <strong class="text-on-surface">24</strong></div>
+<div>G: <strong class="text-on-surface">9</strong></div>
+<div>A: <strong class="text-on-surface">15</strong></div>
+<div>SELKE: <strong class="text-primary-container">ELITE</strong></div>
+</div>
+</div>
+<!-- Candidate 3: Sergei Bobrovsky -->
+<div class="p-2 bg-surface-container-lowest border-l-2 border-l-outline border border-outline-variant">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-on-surface font-extrabold text-sm">#3</span>
+<div>
+<span class="font-headline-md text-body-md text-on-surface font-bold">Sergei Bobrovsky</span>
+<span class="text-xs text-outline ml-1">(FLA • G)</span>
+</div>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-on-surface font-extrabold">.912 SV%</span>
+</div>
+<div class="grid grid-cols-4 gap-1 text-[11px] font-label-telemetry text-on-surface-variant mt-1.5 pt-1 border-t border-outline-variant/40">
+<div>REC: <strong class="text-on-surface">15-8</strong></div>
+<div>GAA: <strong class="text-on-surface">2.24</strong></div>
+<div>SO: <strong class="text-on-surface">2</strong></div>
+<div>SVS: <strong class="text-on-surface">638</strong></div>
+</div>
+</div>
+<!-- Candidate 4: Leon Draisaitl -->
+<div class="p-2 bg-surface-container-lowest border-l-2 border-l-outline border border-outline-variant">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="font-label-telemetry text-on-surface font-extrabold text-sm">#4</span>
+<div>
+<span class="font-headline-md text-body-md text-on-surface font-bold">Leon Draisaitl</span>
+<span class="text-xs text-outline ml-1">(EDM • C)</span>
+</div>
+</div>
+<span class="font-label-telemetry text-label-telemetry text-primary-container font-extrabold">32 PTS</span>
+</div>
+<div class="grid grid-cols-4 gap-1 text-[11px] font-label-telemetry text-on-surface-variant mt-1.5 pt-1 border-t border-outline-variant/40">
+<div>GP: <strong class="text-on-surface">24</strong></div>
+<div>G: <strong class="text-on-surface">11</strong></div>
+<div>A: <strong class="text-on-surface">21</strong></div>
+<div>PPG: <strong class="text-secondary-container">6</strong></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mid Widget: Special Teams Playoff Efficiency -->
+<div class="bg-surface-container border border-outline-variant p-3.5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">speed</span>
+<h3 class="font-headline-md text-headline-md text-primary">SPECIAL TEAMS TELEMETRY</h3>
+</div>
+<span class="font-label-badge text-label-badge text-outline">POSTSEASON</span>
+</div>
+<div class="space-y-3 font-label-telemetry text-body-sm">
+<!-- EDM Power Play -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-primary font-bold">EDM Power Play Efficiency</span>
+<span class="text-secondary-container font-bold">32.8% (Playoff #1)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest border border-outline-variant">
+<div class="bg-secondary-container h-full" style="width: 32.8%"></div>
+</div>
+</div>
+<!-- EDM Penalty Kill -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-primary font-bold">EDM Penalty Kill Success</span>
+<span class="text-primary-container font-bold">88.4% (10 SHG)</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest border border-outline-variant">
+<div class="bg-primary-container h-full" style="width: 88.4%"></div>
+</div>
+</div>
+<!-- FLA Power Play -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface font-bold">FLA Power Play Efficiency</span>
+<span class="text-on-surface-variant font-bold">23.4%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest border border-outline-variant">
+<div class="bg-outline h-full" style="width: 23.4%"></div>
+</div>
+</div>
+<!-- FLA Penalty Kill -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface font-bold">FLA Penalty Kill Success</span>
+<span class="text-secondary-container font-bold">89.1%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest border border-outline-variant">
+<div class="bg-secondary-container h-full" style="width: 89.1%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Widget: Official NHL Verification Seal -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-xl shrink-0" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div class="text-body-sm">
+<div class="font-headline-md text-body-sm text-primary font-bold">NHL SITUATION ROOM VERIFIED</div>
+<div class="text-xs text-on-surface-variant mt-0.5">
+              Certified by NHL Operations Toronto. Timecode Genlock sync validated via PTP IEEE 1588.
+            </div>
+<div class="font-label-badge text-label-badge text-outline mt-2 break-all bg-surface-container p-1 border border-outline-variant">
+              HASH: #NHL-SCF-G7-2024-EDM-FLA-4K-TELEMETRY-SYNC-9921
+            </div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- ========================================================================= -->
+<!-- 5. BOTTOM BAR / SUITE FAST SWITCHER FOOTER                                -->
+<!-- ========================================================================= -->
+<footer class="w-full h-10 bg-surface-container-lowest border-t border-outline-variant px-6 flex items-center justify-between text-body-sm shrink-0 z-40">
+<!-- Left: Telemetry Hardware Status -->
+<div class="flex items-center gap-4 text-xs font-label-telemetry text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>GENLOCK PTP: LOCKED (0.00ms JITTER)</span>
+</div>
+<span class="text-outline">|</span>
+<span>ACTIVE SATELLITE UPLINK: SES-14 KU-BAND</span>
+<span class="text-outline">|</span>
+<span>VENUE TEMPERATURE: -4.5°C ICE SURFACE</span>
+</div>
+<!-- Center/Right: Fast Layar Switcher Tabs -->
+<div class="flex items-center gap-1">
+<span class="font-label-badge text-label-badge text-outline mr-2 uppercase">Layar Switcher:</span>
+<button class="px-2.5 py-1 text-xs font-label-telemetry text-on-surface-variant bg-surface-container hover:text-primary transition-colors">
+        L1: Scorekeeper
+      </button>
+<button class="px-2.5 py-1 text-xs font-label-telemetry text-on-surface-variant bg-surface-container hover:text-primary transition-colors">
+        L2: OBS Broadcast
+      </button>
+<button class="px-2.5 py-1 text-xs font-label-telemetry text-on-surface-variant bg-surface-container hover:text-primary transition-colors">
+        L3: Jumbotron 4K
+      </button>
+<button class="px-2.5 py-1 text-xs font-label-telemetry text-primary-container bg-surface-container-high border-b-2 border-primary-container font-bold">
+        L4: Bracket Hub (Aktif)
+      </button>
+</div>
+</footer>
+<!-- Micro Interaction Script for Tabular Highlighting & Hotkeys -->
+<script>
+    document.addEventListener('keydown', (e) => {
+      // Hotkeys for live operators
+      if (e.key === '1') console.log('Switched to L1 Scorekeeper');
+      if (e.key === '2') console.log('Switched to L2 OBS');
+      if (e.key === '3') console.log('Switched to L3 Jumbotron');
+      if (e.key === '4') console.log('Bracket Tree Hub Refreshed');
+    });
+  </script>
+<script src="/scoreboard/stitch_screen_helper.js"></script>
+</body></html>

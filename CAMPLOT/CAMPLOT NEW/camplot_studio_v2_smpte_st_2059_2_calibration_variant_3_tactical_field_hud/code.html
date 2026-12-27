@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Field Engineer Tactical HUD &amp; Multi-Rig Rapid Committer (SMPTE ST 2059-2)</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#181c24",
+            "surface-tint": "#00dbe9",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#006c3b",
+            "on-tertiary": "#680012",
+            "primary-fixed-dim": "#00dbe9",
+            "surface-variant": "#31353e",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#002022",
+            "primary-container": "#00f0ff",
+            "primary-fixed": "#7df4ff",
+            "primary": "#dbfcff",
+            "secondary": "#d0ffda",
+            "surface-container": "#1c2028",
+            "on-tertiary-fixed-variant": "#92001d",
+            "secondary-fixed-dim": "#00e382",
+            "secondary-fixed": "#5bffa0",
+            "on-background": "#dfe2ee",
+            "on-primary-fixed-variant": "#004f54",
+            "surface-dim": "#0f131c",
+            "on-error": "#690005",
+            "on-surface": "#dfe2ee",
+            "background": "#0f131c",
+            "outline": "#849495",
+            "surface": "#0f131c",
+            "on-surface-variant": "#b9cacb",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00522b",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "on-primary-container": "#006970",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#2c3039",
+            "on-secondary-fixed": "#00210e",
+            "surface-bright": "#353942",
+            "inverse-surface": "#dfe2ee",
+            "on-tertiary-container": "#c00029",
+            "on-tertiary-fixed": "#410007",
+            "tertiary": "#fff4f3",
+            "on-primary": "#00363a",
+            "tertiary-fixed": "#ffdad8",
+            "on-secondary": "#00391c",
+            "secondary-container": "#07f68e",
+            "tertiary-container": "#ffcecc",
+            "inverse-primary": "#006970",
+            "outline-variant": "#3b494b",
+            "surface-container-lowest": "#0a0e16",
+            "surface-container-highest": "#31353e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "gutter": "0.5rem",
+            "space-sm": "0.375rem",
+            "margin-mobile": "0.5rem",
+            "margin": "0.75rem",
+            "space-lg": "1rem",
+            "gutter-mobile": "0.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-tally": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "label-timecode": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1c2028;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3b494b;
+    }
+    .rack-screw {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #849495 25%, #1c2028 85%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+      position: relative;
+    }
+    .rack-screw::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 1px;
+      width: 5px;
+      height: 1px;
+      background: #0a0e16;
+    }
+    @keyframes radarSweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .animate-radar-sweep {
+      animation: radarSweep 4s linear infinite;
+      transform-origin: center center;
+    }
+    @keyframes pulseTarget {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .animate-target-pulse {
+      animation: pulseTarget 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface select-none overflow-x-hidden min-h-screen flex flex-col font-body-md antialiased">
+<!-- ================================================================= -->
+<!-- 1. COMPACT TACTICAL TOP RACK-MOUNT HEADER                         -->
+<!-- ================================================================= -->
+<header class="flex flex-wrap justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+<!-- Brand / Studio Identity -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary text-[9px] font-label-data-sm tracking-widest border border-outline-variant">TACTICAL HUD · FIELD V3</span>
+</div>
+<!-- Live UTC Clock, SMPTE Phase, & ST 2110-20 Bandwidth -->
+<div class="hidden lg:flex items-center gap-space-sm pl-space-md border-l border-outline-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse shadow-[0_0_8px_#07f68e]"></span>
+<span class="text-label-data-sm font-label-data-sm text-secondary tracking-wider font-bold">STAGE B: VOL-02</span>
+<span class="text-outline-variant font-label-data-sm">|</span>
+<div class="flex items-center gap-1.5 font-label-data-sm">
+<span class="text-outline">UTC LIVE:</span>
+<span class="text-label-timecode font-label-timecode text-primary-container text-[14px]">07:15:28 DF</span>
+<span class="px-1 py-0.2 bg-surface-container-high rounded text-on-surface text-[10px] font-mono">59.94p</span>
+</div>
+<span class="text-outline-variant font-label-data-sm">|</span>
+<!-- ST 2110-20 Bandwidth Bar -->
+<div class="flex items-center gap-1.5 font-label-data-sm text-[11px]">
+<span class="text-outline">ST 2110-20 BW:</span>
+<div class="w-16 h-2 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary-container rounded-full" style="width: 74%;"></div>
+</div>
+<span class="text-secondary font-mono font-bold">44.8 Gbps (74%)</span>
+</div>
+</div>
+</div>
+<!-- Center Direct Breadcrumb / Scope Indicator -->
+<div class="hidden xl:flex items-center gap-2 font-label-data-sm text-[11px]">
+<span class="px-2 py-0.5 bg-surface-container rounded border border-outline-variant text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary-container" data-icon="gps_fixed">gps_fixed</span>
+        GRANDMASTER: <strong class="text-on-surface">Meinberg M1000 GPS</strong>
+</span>
+<span class="px-2 py-0.5 bg-surface-container rounded border border-outline-variant text-on-surface-variant">
+        DEV: <strong class="text-secondary">±0.008μs</strong>
+</span>
+<span class="px-2 py-0.5 bg-surface-container rounded border border-outline-variant text-primary-container font-mono">
+        REG: 0x9AF84C12
+      </span>
+</div>
+<!-- Trailing Return to Stage B MCR Action -->
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-low border border-secondary-container/40 rounded">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="text-label-tally font-label-tally text-secondary tracking-wider text-[10px]">ALL 5 RIGS SYNCED</span>
+</div>
+<!-- Direct Return to Stage B MCR Button -->
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 bg-primary-container hover:bg-primary-fixed text-on-primary-fixed font-headline-sm text-[12px] font-bold rounded shadow-[0_0_12px_rgba(0,240,255,0.4)] transition-none active:scale-[0.98]">
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_back">arrow_back</span>
+<span>RETURN TO STAGE B MCR</span>
+</button>
+<div class="w-7 h-7 rounded bg-surface-variant border border-outline-variant flex items-center justify-center text-primary-container text-label-data-sm font-label-data-sm font-bold" title="Field Calibration Lead">
+        ENG
+      </div>
+</div>
+</header>
+<!-- ================================================================= -->
+<!-- SUB-BANNER: RAPID TELEMETRY MATRIX & GO/NO-GO COMMITTAL STRIP     -->
+<!-- ================================================================= -->
+<div class="w-full bg-surface-container-lowest border-b border-outline-variant px-space-md py-1.5 flex flex-wrap items-center justify-between gap-2 text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-on-secondary-container text-secondary font-label-tally rounded text-[9px] border border-secondary-container/50 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+          SMPTE ST 2059-2 PHASE COMMITTED
+        </span>
+<span class="text-on-surface font-semibold uppercase tracking-wider text-[11px]">Field Tactical Calibration Console</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant">
+<span>CONVERGENCE COHERENCE: <span class="text-secondary font-bold font-mono">0.9998 / 1.0000</span></span>
+<span>•</span>
+<span>PROBES LOCKED: <span class="text-primary-container font-mono font-bold">5 OF 5 RIGS</span></span>
+<span>•</span>
+<span>SWAP BARRIER: <span class="text-secondary font-bold font-mono">0.00 JITTER</span></span>
+</div>
+</div>
+<!-- Tactical Quick Mode Badges -->
+<div class="flex items-center gap-2 font-mono text-[10px]">
+<span class="text-outline">MODE:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary-container border border-outline-variant font-bold">MULTI-RIG AUTO LOCK</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary border border-outline-variant">PTP LEAP-SEC: 0</span>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- MAIN TACTICAL HUD WORKSPACE                                       -->
+<!-- ================================================================= -->
+<main class="flex-1 w-full bg-surface-dim p-2 sm:p-3 overflow-y-auto custom-scrollbar flex flex-col gap-3">
+<div class="max-w-[1920px] mx-auto w-full grid grid-cols-1 xl:grid-cols-12 gap-3 flex-1">
+<!-- ============================================================= -->
+<!-- LEFT COLUMN (7 COLS): 5 LIVE RIG TACTICAL TELEMETRY CARDS    -->
+<!-- ============================================================= -->
+<div class="xl:col-span-7 flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="videocam">videocam</span>
+<h2 class="text-headline-sm text-[13px] font-bold uppercase tracking-wider text-on-surface">5 LIVE CAMERA RIGS · TACTICAL TELEMETRY &amp; COMPLIANCE</h2>
+</div>
+<span class="text-label-data-sm text-[11px] text-secondary font-bold font-mono">ALL CHANNELS COMPLIANT (5/5 PASS)</span>
+</div>
+<!-- RIG 1: Technocrane ARRI Alexa 35 -->
+<div class="bg-surface-container-lowest border border-secondary-container/50 rounded p-2.5 shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2 pl-1.5">
+<span class="px-2 py-0.5 bg-on-tertiary text-tertiary font-label-tally text-[10px] rounded font-bold border border-error-container">PGM 01</span>
+<div>
+<h3 class="font-headline-sm text-[13px] font-bold text-on-surface leading-none">RIG 01 · TECHNOCRANE ARRI ALEXA 35</h3>
+<span class="text-[10px] font-label-data-sm text-on-surface-variant">Stype Optical Crane Tracker · 24mm Prime · Cooke S8/i</span>
+</div>
+</div>
+<!-- Big Prominent GO/NO-GO Compliance Badges -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 bg-on-secondary-container/90 text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="check_circle">check_circle</span>
+                SMPTE 2059-2 PASS
+              </span>
+<span class="px-2 py-1 bg-surface-container text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container/40 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                PTP LOCKED (33.18ms)
+              </span>
+<span class="px-2 py-1 bg-surface-container text-primary-container font-label-tally text-[10px] font-bold rounded border border-primary-container/40 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="sync">sync</span>
+                OPTICAL PULSE MATCH
+              </span>
+</div>
+</div>
+<!-- Telemetry Metrics & Tactile Shutter Controls -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container-low/70 p-2 rounded border border-outline-variant/40 font-label-data-sm text-[10px] mb-2">
+<div>
+<span class="text-outline block">TIME OFFSET</span>
+<span class="text-secondary font-mono font-bold text-[12px]">+0.002 ms</span>
+</div>
+<div>
+<span class="text-outline block">SUB-MICRO JITTER</span>
+<span class="text-primary-container font-mono font-bold text-[12px]">±0.001 μs</span>
+</div>
+<div>
+<span class="text-outline block">FIFO BUFFER</span>
+<span class="text-on-surface font-mono font-bold text-[12px]">16.68 ms</span>
+</div>
+<div>
+<span class="text-outline block">PHASE COHERENCE</span>
+<span class="text-secondary font-mono font-bold text-[12px]">0.9999</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="flex items-center gap-2 flex-1">
+<span class="text-[9px] text-outline font-mono uppercase">Shutter Phase Sync</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded overflow-hidden relative">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[11px] font-mono text-secondary font-bold">180.0°</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant font-mono">AUTO-NUDGE</button>
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] rounded border border-outline-variant font-mono">PROBE CH</button>
+</div>
+</div>
+</div>
+<!-- RIG 2: Motorized Pedestal RED V-Raptor -->
+<div class="bg-surface-container-lowest border border-secondary-container/50 rounded p-2.5 shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2 pl-1.5">
+<span class="px-2 py-0.5 bg-on-secondary-container text-secondary font-label-tally text-[10px] rounded font-bold">PVW 02</span>
+<div>
+<h3 class="font-headline-sm text-[13px] font-bold text-on-surface leading-none">RIG 02 · MOTORIZED PEDESTAL RED V-RAPTOR</h3>
+<span class="text-[10px] font-label-data-sm text-on-surface-variant">OptiTrack Prime-X Active Markers · Zeiss Master Prime 35mm</span>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 bg-on-secondary-container/90 text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="check_circle">check_circle</span>
+                SMPTE 2059-2 PASS
+              </span>
+<span class="px-2 py-1 bg-surface-container text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container/40 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                PTP LOCKED (33.20ms)
+              </span>
+<span class="px-2 py-1 bg-surface-container text-primary-container font-label-tally text-[10px] font-bold rounded border border-primary-container/40 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="sync">sync</span>
+                OPTICAL PULSE MATCH
+              </span>
+</div>
+</div>
+<!-- Metrics -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container-low/70 p-2 rounded border border-outline-variant/40 font-label-data-sm text-[10px] mb-2">
+<div>
+<span class="text-outline block">TIME OFFSET</span>
+<span class="text-secondary font-mono font-bold text-[12px]">+0.003 ms</span>
+</div>
+<div>
+<span class="text-outline block">SUB-MICRO JITTER</span>
+<span class="text-primary-container font-mono font-bold text-[12px]">±0.002 μs</span>
+</div>
+<div>
+<span class="text-outline block">FIFO BUFFER</span>
+<span class="text-on-surface font-mono font-bold text-[12px]">16.70 ms</span>
+</div>
+<div>
+<span class="text-outline block">PHASE COHERENCE</span>
+<span class="text-secondary font-mono font-bold text-[12px]">0.9998</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="flex items-center gap-2 flex-1">
+<span class="text-[9px] text-outline font-mono uppercase">Shutter Phase Sync</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded overflow-hidden relative">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[11px] font-mono text-secondary font-bold">180.0°</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant font-mono">AUTO-NUDGE</button>
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] rounded border border-outline-variant font-mono">PROBE CH</button>
+</div>
+</div>
+</div>
+<!-- RIG 3: Steadicam Sony Venice 2 -->
+<div class="bg-surface-container-lowest border border-secondary-container/50 rounded p-2.5 shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2 pl-1.5">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-label-tally text-[10px] rounded font-bold">STEADI 03</span>
+<div>
+<h3 class="font-headline-sm text-[13px] font-bold text-on-surface leading-none">RIG 03 · STEADICAM SONY VENICE 2</h3>
+<span class="text-[10px] font-label-data-sm text-on-surface-variant">Mo-Sys StarTracker Horizon · Wireless Genlock RF-Link</span>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 bg-on-secondary-container/90 text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="check_circle">check_circle</span>
+                SMPTE 2059-2 PASS
+              </span>
+<span class="px-2 py-1 bg-surface-container text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container/40 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                PTP LOCKED (33.16ms)
+              </span>
+<span class="px-2 py-1 bg-surface-container text-primary-container font-label-tally text-[10px] font-bold rounded border border-primary-container/40 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="sync">sync</span>
+                OPTICAL PULSE MATCH
+              </span>
+</div>
+</div>
+<!-- Metrics -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container-low/70 p-2 rounded border border-outline-variant/40 font-label-data-sm text-[10px] mb-2">
+<div>
+<span class="text-outline block">TIME OFFSET</span>
+<span class="text-secondary font-mono font-bold text-[12px]">-0.001 ms</span>
+</div>
+<div>
+<span class="text-outline block">SUB-MICRO JITTER</span>
+<span class="text-primary-container font-mono font-bold text-[12px]">±0.003 μs</span>
+</div>
+<div>
+<span class="text-outline block">RF PACKET LOSS</span>
+<span class="text-secondary font-mono font-bold text-[12px]">0.00%</span>
+</div>
+<div>
+<span class="text-outline block">PHASE COHERENCE</span>
+<span class="text-secondary font-mono font-bold text-[12px]">0.9998</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="flex items-center gap-2 flex-1">
+<span class="text-[9px] text-outline font-mono uppercase">Shutter Phase Sync</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded overflow-hidden relative">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[11px] font-mono text-secondary font-bold">180.0°</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant font-mono">AUTO-NUDGE</button>
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] rounded border border-outline-variant font-mono">PROBE CH</button>
+</div>
+</div>
+</div>
+<!-- RIG 4: Sony FR7 PTZ Robotic -->
+<div class="bg-surface-container-lowest border border-secondary-container/50 rounded p-2.5 shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary-container"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2 pl-1.5">
+<span class="px-2 py-0.5 bg-on-primary-container text-primary-container font-label-tally text-[10px] rounded font-bold">PTZ 04</span>
+<div>
+<h3 class="font-headline-sm text-[13px] font-bold text-on-surface leading-none">RIG 04 · SONY FR7 PTZ ROBOTIC</h3>
+<span class="text-[10px] font-label-data-sm text-on-surface-variant">High-Speed Pan/Tilt Servo · FreeD Protocol ST 2110-43</span>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 bg-on-secondary-container/90 text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="check_circle">check_circle</span>
+                SMPTE 2059-2 PASS
+              </span>
+<span class="px-2 py-1 bg-surface-container text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container/40 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                PTP LOCKED (33.20ms)
+              </span>
+<span class="px-2 py-1 bg-surface-container text-primary-container font-label-tally text-[10px] font-bold rounded border border-primary-container/40 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="sync">sync</span>
+                OPTICAL PULSE MATCH
+              </span>
+</div>
+</div>
+<!-- Metrics -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container-low/70 p-2 rounded border border-outline-variant/40 font-label-data-sm text-[10px] mb-2">
+<div>
+<span class="text-outline block">FIFO DRIFT</span>
+<span class="text-primary-container font-mono font-bold text-[12px]">0.000 fr</span>
+</div>
+<div>
+<span class="text-outline block">SUB-MICRO JITTER</span>
+<span class="text-primary-container font-mono font-bold text-[12px]">±0.004 μs</span>
+</div>
+<div>
+<span class="text-outline block">SERVO DELAY</span>
+<span class="text-on-surface font-mono font-bold text-[12px]">25.60 ms</span>
+</div>
+<div>
+<span class="text-outline block">PHASE COHERENCE</span>
+<span class="text-secondary font-mono font-bold text-[12px]">0.9997</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="flex items-center gap-2 flex-1">
+<span class="text-[9px] text-outline font-mono uppercase">Shutter Phase Sync</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded overflow-hidden relative">
+<div class="h-full bg-primary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[11px] font-mono text-primary-container font-bold">180.0°</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant font-mono">AUTO-NUDGE</button>
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] rounded border border-outline-variant font-mono">PROBE CH</button>
+</div>
+</div>
+</div>
+<!-- RIG 5: Virtual UE5 CineCam -->
+<div class="bg-surface-container-lowest border border-secondary-container/50 rounded p-2.5 shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2 pl-1.5">
+<span class="px-2 py-0.5 bg-surface-container-high text-secondary font-label-tally text-[10px] rounded font-bold border border-secondary-container/30">V-CAM 05</span>
+<div>
+<h3 class="font-headline-sm text-[13px] font-bold text-on-surface leading-none">RIG 05 · VIRTUAL UE5 CINECAM (SYNTHETIC)</h3>
+<span class="text-[10px] font-label-data-sm text-on-surface-variant">Unreal Engine 5.4 LiveLink · SMPTE Timecode Lock · nDisplay Inner Frustum</span>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 bg-on-secondary-container/90 text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="check_circle">check_circle</span>
+                SMPTE 2059-2 PASS
+              </span>
+<span class="px-2 py-1 bg-surface-container text-secondary font-label-tally text-[10px] font-bold rounded border border-secondary-container/40 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                PTP LOCKED (33.20ms)
+              </span>
+<span class="px-2 py-1 bg-surface-container text-primary-container font-label-tally text-[10px] font-bold rounded border border-primary-container/40 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="sync">sync</span>
+                OPTICAL PULSE MATCH
+              </span>
+</div>
+</div>
+<!-- Metrics -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-surface-container-low/70 p-2 rounded border border-outline-variant/40 font-label-data-sm text-[10px] mb-2">
+<div>
+<span class="text-outline block">RENDER JITTER</span>
+<span class="text-secondary font-mono font-bold text-[12px]">0.000 ms</span>
+</div>
+<div>
+<span class="text-outline block">SUB-MICRO JITTER</span>
+<span class="text-primary-container font-mono font-bold text-[12px]">±0.001 μs</span>
+</div>
+<div>
+<span class="text-outline block">SWAP BARRIER</span>
+<span class="text-secondary font-mono font-bold text-[12px]">LOCKED</span>
+</div>
+<div>
+<span class="text-outline block">PHASE COHERENCE</span>
+<span class="text-secondary font-mono font-bold text-[12px]">1.0000</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/40">
+<div class="flex items-center gap-2 flex-1">
+<span class="text-[9px] text-outline font-mono uppercase">Shutter Phase Sync</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded overflow-hidden relative">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[11px] font-mono text-secondary font-bold">180.0°</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant font-mono">AUTO-NUDGE</button>
+<button class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] rounded border border-outline-variant font-mono">PROBE CH</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- RIGHT COLUMN (5 COLS): CIRCULAR RADAR SCOPE & AUDIT STATUS   -->
+<!-- ============================================================= -->
+<div class="xl:col-span-5 flex flex-col gap-2.5">
+<!-- Radar Scope Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-3 shadow-lg flex flex-col flex-1">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-2 mb-2">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="radar">radar</span>
+<h3 class="font-headline-sm text-[13px] font-bold uppercase tracking-wider text-on-surface">CO-PHASE CONVERGENCE RADAR</h3>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 bg-on-secondary-container text-secondary text-[9px] font-label-tally font-bold rounded">RETICLE LOCKED</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Radar Display Canvas & Polar Scope -->
+<div class="relative w-full aspect-square max-h-[340px] mx-auto bg-surface-container-low rounded-lg border border-outline-variant/70 overflow-hidden flex items-center justify-center p-2">
+<!-- Background concentric sub-microsecond drift rings -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<!-- Ring 4: 0.100 μs -->
+<div class="w-[90%] h-[90%] rounded-full border border-outline-variant/30 flex items-center justify-center">
+<!-- Ring 3: 0.050 μs -->
+<div class="w-[70%] h-[70%] rounded-full border border-outline-variant/40 flex items-center justify-center">
+<!-- Ring 2: 0.020 μs -->
+<div class="w-[45%] h-[45%] rounded-full border border-primary-container/30 flex items-center justify-center">
+<!-- Ring 1 (Target Reticle Deadband): ±0.005 μs -->
+<div class="w-[22%] h-[22%] rounded-full border-2 border-dashed border-secondary-container/70 bg-secondary-container/5 flex items-center justify-center shadow-[0_0_15px_rgba(7,246,142,0.1)] animate-target-pulse">
+<!-- Center Reticle Cross -->
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_8px_#07f68e]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Crosshairs Axis Lines -->
+<div class="absolute inset-x-4 top-1/2 h-px bg-outline-variant/40 pointer-events-none"></div>
+<div class="absolute inset-y-4 left-1/2 w-px bg-outline-variant/40 pointer-events-none"></div>
+<div class="absolute inset-x-8 top-1/2 h-px bg-outline-variant/20 -rotate-45 pointer-events-none"></div>
+<div class="absolute inset-x-8 top-1/2 h-px bg-outline-variant/20 rotate-45 pointer-events-none"></div>
+<!-- Rotating Radar Sweep Line -->
+<div class="absolute inset-4 rounded-full pointer-events-none overflow-hidden animate-radar-sweep">
+<div class="w-1/2 h-1/2 absolute right-0 top-0 bg-gradient-to-bl from-primary-container/20 to-transparent origin-bottom-left"></div>
+</div>
+<!-- Locked Rigs plotted onto Center Target Reticle -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<!-- Rig 1 Dot (Cooke 35) -->
+<div class="absolute -translate-x-1 -translate-y-2 flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container border border-surface-container-lowest shadow-[0_0_6px_#07f68e]"></span>
+<span class="text-[8px] font-mono text-secondary font-bold bg-surface-container-lowest/80 px-1 py-0.2 rounded">R1</span>
+</div>
+<!-- Rig 2 Dot (RED) -->
+<div class="absolute translate-x-2 -translate-y-1 flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed border border-surface-container-lowest shadow-[0_0_6px_#5bffa0]"></span>
+<span class="text-[8px] font-mono text-secondary-fixed font-bold bg-surface-container-lowest/80 px-1 py-0.2 rounded">R2</span>
+</div>
+<!-- Rig 3 Dot (Sony Venice) -->
+<div class="absolute -translate-x-2 translate-y-1.5 flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim border border-surface-container-lowest shadow-[0_0_6px_#00e382]"></span>
+<span class="text-[8px] font-mono text-secondary-fixed-dim font-bold bg-surface-container-lowest/80 px-1 py-0.2 rounded">R3</span>
+</div>
+<!-- Rig 4 Dot (Canon PTZ) -->
+<div class="absolute translate-x-2 translate-y-2 flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container border border-surface-container-lowest shadow-[0_0_6px_#00f0ff]"></span>
+<span class="text-[8px] font-mono text-primary-container font-bold bg-surface-container-lowest/80 px-1 py-0.2 rounded">R4</span>
+</div>
+<!-- Rig 5 Dot (UE5 CineCam) -->
+<div class="absolute translate-x-0 translate-y-0 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary border border-surface-container-lowest"></span>
+<span class="text-[8px] font-mono text-primary font-bold bg-surface-container-lowest/80 px-1 py-0.2 rounded">R5</span>
+</div>
+</div>
+<!-- Scope Ring Scale Annotations -->
+<div class="absolute top-2 left-2 text-[9px] font-mono text-outline">
+            SCALE: ±0.100 μs
+          </div>
+<div class="absolute top-2 right-2 text-[9px] font-mono text-primary-container">
+            RATE: 59.940 Hz
+          </div>
+<div class="absolute bottom-2 left-2 text-[9px] font-mono text-secondary font-bold">
+            RETICLE: ±0.005 μs (LOCK)
+          </div>
+<div class="absolute bottom-2 right-2 text-[9px] font-mono text-outline">
+            BEARING: 000° REL
+          </div>
+</div>
+<!-- Score Display Strip -->
+<div class="grid grid-cols-2 gap-2 mt-2 bg-surface-container p-2.5 rounded border border-outline-variant/60 font-label-data-sm">
+<div class="border-r border-outline-variant/50 pr-2">
+<span class="text-outline text-[10px] block uppercase">Convergence Coherence Score</span>
+<div class="flex items-baseline gap-1">
+<span class="text-[20px] font-headline-lg font-bold text-secondary font-mono">0.9998</span>
+<span class="text-[11px] text-on-surface-variant font-mono">/ 1.0000</span>
+</div>
+<span class="text-[10px] text-secondary font-bold">● PHASE INTEGRATION PERFECT</span>
+</div>
+<div class="pl-2 flex flex-col justify-between">
+<span class="text-outline text-[10px] block uppercase">Maximum Co-Phase Drift</span>
+<div class="flex items-baseline gap-1">
+<span class="text-[20px] font-headline-lg font-bold text-primary-container font-mono">0.002</span>
+<span class="text-[11px] text-on-surface-variant font-mono">μs</span>
+</div>
+<span class="text-[10px] text-outline">Tolerance: ±0.200 μs</span>
+</div>
+</div>
+<!-- Cluster Jitter Table & Shutter Committal Log -->
+<div class="mt-2 bg-surface-container-low rounded border border-outline-variant/60 p-2 space-y-1 text-[10px] font-label-data-sm flex-1 flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline text-[9px] uppercase font-bold border-b border-outline-variant/40 pb-1">
+<span>LIVE RIG CLUSTER MATRIX</span>
+<span class="text-secondary">5/5 HARDWARE LOCKED</span>
+</div>
+<div class="divide-y divide-outline-variant/20 font-mono text-[10px]">
+<div class="py-1 flex items-center justify-between">
+<span class="text-on-surface">R1 · Technocrane ARRI</span>
+<span class="text-secondary font-bold">+0.002 μs</span>
+<span class="text-outline">180.0°</span>
+<span class="text-secondary font-bold">SYNC</span>
+</div>
+<div class="py-1 flex items-center justify-between">
+<span class="text-on-surface">R2 · Pedestal RED Raptor</span>
+<span class="text-secondary font-bold">+0.003 μs</span>
+<span class="text-outline">180.0°</span>
+<span class="text-secondary font-bold">SYNC</span>
+</div>
+<div class="py-1 flex items-center justify-between">
+<span class="text-on-surface">R3 · Steadicam Venice 2</span>
+<span class="text-secondary font-bold">-0.001 μs</span>
+<span class="text-outline">180.0°</span>
+<span class="text-secondary font-bold">SYNC</span>
+</div>
+<div class="py-1 flex items-center justify-between">
+<span class="text-on-surface">R4 · FR7 PTZ Robotic</span>
+<span class="text-primary-container font-bold">+0.000 μs</span>
+<span class="text-outline">180.0°</span>
+<span class="text-secondary font-bold">SYNC</span>
+</div>
+<div class="py-1 flex items-center justify-between">
+<span class="text-on-surface">R5 · Virtual CineCam UE5</span>
+<span class="text-secondary font-bold">+0.000 μs</span>
+<span class="text-outline">180.0°</span>
+<span class="text-secondary font-bold">SYNC</span>
+</div>
+</div>
+<div class="pt-1.5 border-t border-outline-variant/40 flex items-center justify-between text-[9px] text-outline">
+<span>FPGA REGISTER LATCH ADDR:</span>
+<span class="text-primary-container font-mono font-bold">0x8842_3320_A1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- ================================================================= -->
+<!-- 3. BOTTOM COMMAND BAR: QUICK 1-CLICK RAPID COMMITTAL ACTIONS      -->
+<!-- ================================================================= -->
+<div class="bg-surface-container-lowest border-t-2 border-outline-variant p-2 sm:px-space-md sm:py-2.5 z-40">
+<div class="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+<!-- Status Label & Rapid Action Group -->
+<div class="flex items-center gap-2 flex-wrap">
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 bg-surface-container rounded border border-outline-variant text-[11px] font-label-data-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary" data-icon="verified_user">verified_user</span>
+<span class="text-outline">STATUS:</span>
+<span class="text-secondary font-bold">ALL 5 RIGS CONVERGED</span>
+</div>
+<!-- Button 1: BATCH AUTO-NUDGE ALL RIGS -->
+<button class="px-3 py-2 bg-surface-container-high hover:bg-surface-bright text-primary-container font-headline-sm text-[12px] font-bold rounded border border-primary-container/40 flex items-center gap-1.5 transition-none active:scale-[0.98] shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="tune">tune</span>
+<span>BATCH AUTO-NUDGE ALL RIGS</span>
+</button>
+<!-- Button 2: PULSE TEST STROBE -->
+<button class="px-3 py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline-sm text-[12px] font-bold rounded border border-outline-variant flex items-center gap-1.5 transition-none active:scale-[0.98] shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="flash_on">flash_on</span>
+<span>PULSE TEST STROBE</span>
+</button>
+</div>
+<!-- Commit & Audit Certificate Group -->
+<div class="flex items-center gap-2 flex-wrap">
+<!-- Button 3: LOCK ALL HARDWARE REGISTERS (Prominent Primary Action) -->
+<button class="px-4 py-2 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container font-headline-sm text-[12px] font-bold rounded shadow-[0_0_12px_rgba(7,246,142,0.4)] flex items-center gap-2 transition-none active:scale-[0.98]">
+<span class="material-symbols-outlined text-[17px]" data-icon="lock">lock</span>
+<span>LOCK ALL HARDWARE REGISTERS</span>
+</button>
+<!-- Button 4: Signed Audit Certificate Download (.PDF / PKCS#7) -->
+<button class="px-3 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-headline-sm text-[12px] font-semibold rounded border border-outline-variant flex items-center gap-1.5 transition-none active:scale-[0.98]">
+<span class="material-symbols-outlined text-[16px] text-primary-container" data-icon="description">description</span>
+<span>AUDIT CERTIFICATE (.PDF / PKCS#7)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- 4. MASTER BOTTOM FOOTER BAR (Diagnostics & System State)         -->
+<!-- ================================================================= -->
+<footer class="h-8 bg-surface-container-lowest border-t border-outline-variant px-space-md flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant z-40">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-semibold">ST 2110-20 Clean Sync:</span>
+<span class="text-secondary font-bold">NOMINAL</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="hidden sm:flex items-center gap-1">
+<span class="text-outline">Meinberg M1000 IP:</span>
+<span class="text-on-surface font-mono">192.168.100.1</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Jitter:</span>
+<span class="text-secondary font-bold font-mono">8ns</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="hidden md:flex items-center gap-1">
+<span class="text-outline">Console Variant:</span>
+<span class="text-primary-container font-semibold">V3 TACTICAL RAPID COMMITTER</span>
+</div>
+<span class="text-outline-variant hidden md:inline">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Target Reticle:</span>
+<span class="text-secondary font-bold">LOCKED (5/5)</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Health:</span>
+<span class="text-secondary font-bold">100% NOMINAL</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CamPlot Studio v2 - Deep Telemetry &amp; Precision Waveform Scope Master (SMPTE ST 2059-2)</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#0a0e16",
+            "tertiary-container": "#ffcecc",
+            "on-secondary-fixed": "#00210e",
+            "error": "#ffb4ab",
+            "surface-variant": "#31353e",
+            "tertiary-fixed": "#ffdad8",
+            "surface-bright": "#353942",
+            "on-surface": "#dfe2ee",
+            "on-background": "#dfe2ee",
+            "surface-tint": "#00dbe9",
+            "on-primary-container": "#006970",
+            "inverse-primary": "#006970",
+            "primary-fixed-dim": "#00dbe9",
+            "on-primary-fixed-variant": "#004f54",
+            "inverse-on-surface": "#2c3039",
+            "surface-container": "#1c2028",
+            "surface": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-tertiary": "#680012",
+            "outline": "#849495",
+            "on-tertiary-fixed-variant": "#92001d",
+            "secondary": "#d0ffda",
+            "surface-container-low": "#181c24",
+            "primary-container": "#00f0ff",
+            "on-tertiary-fixed": "#410007",
+            "tertiary": "#fff4f3",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00522b",
+            "primary-fixed": "#7df4ff",
+            "surface-dim": "#0f131c",
+            "on-tertiary-container": "#c00029",
+            "background": "#0f131c",
+            "on-primary-fixed": "#002022",
+            "primary": "#dbfcff",
+            "secondary-container": "#07f68e",
+            "on-primary": "#00363a",
+            "on-error": "#690005",
+            "on-surface-variant": "#b9cacb",
+            "on-secondary-container": "#006c3b",
+            "outline-variant": "#3b494b",
+            "surface-container-highest": "#31353e",
+            "tertiary-fixed-dim": "#ffb3b1",
+            "secondary-fixed-dim": "#00e382",
+            "on-secondary": "#00391c",
+            "secondary-fixed": "#5bffa0",
+            "error-container": "#93000a",
+            "inverse-surface": "#dfe2ee"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "space-xl": "1.5rem",
+            "gutter": "0.5rem",
+            "space-sm": "0.375rem",
+            "margin-mobile": "0.5rem",
+            "margin": "0.75rem",
+            "space-lg": "1rem",
+            "gutter-mobile": "0.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-tally": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "label-timecode": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Space Grotesk"],
+            "label-data-sm": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "label-data-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "body-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "label-tally": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "800" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-timecode": ["18px", { "lineHeight": "22px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-data-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1c2028;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3b494b;
+    }
+    .rack-screw {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #849495 25%, #1c2028 85%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+      position: relative;
+    }
+    .rack-screw::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 1px;
+      width: 5px;
+      height: 1px;
+      background: #0a0e16;
+    }
+    @keyframes sweepGlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    .animate-sweep {
+      animation: sweepGlow 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .crt-grid {
+      background-image: linear-gradient(to right, rgba(28, 32, 40, 0.7) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(28, 32, 40, 0.7) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .crt-grid-dense {
+      background-image: linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+    .bnc-port {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #849495;
+      background: radial-gradient(circle, #00f0ff 25%, #0f131c 55%, #3b494b 90%);
+      box-shadow: 0 0 5px rgba(0,240,255,0.4);
+      display: inline-block;
+    }
+    .bnc-port-emerald {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #849495;
+      background: radial-gradient(circle, #07f68e 25%, #0f131c 55%, #3b494b 90%);
+      box-shadow: 0 0 5px rgba(7,246,142,0.4);
+      display: inline-block;
+    }
+    .qsfp-port {
+      width: 22px;
+      height: 10px;
+      border-radius: 1px;
+      border: 1px solid #00f0ff;
+      background: #0a0e16;
+      position: relative;
+    }
+    .qsfp-port::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 3px;
+      bottom: 3px;
+      background: #00f0ff;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface select-none overflow-x-hidden min-h-screen flex flex-col font-body-md antialiased">
+<!-- ================================================================= -->
+<!-- 1. TOP MASTER BAR                                                 -->
+<!-- ================================================================= -->
+<header class="flex justify-between items-center w-full px-space-md h-12 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+<!-- Brand / Studio Identity -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary-container uppercase">CamPlot Studio v2</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary text-[9px] font-label-data-sm tracking-widest border border-outline-variant">LAB-SCOPE · RU-24</span>
+</div>
+<!-- Stage & Timecode Status Flag -->
+<div class="hidden lg:flex items-center gap-space-sm pl-space-md border-l border-outline-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse shadow-[0_0_8px_#07f68e]"></span>
+<span class="text-label-data-sm font-label-data-sm text-secondary tracking-wider">STAGE A: VOL-01</span>
+<span class="text-outline-variant font-label-data-sm">|</span>
+<span class="text-label-data-sm font-label-data-sm text-on-surface-variant uppercase">SMPTE ST 2059-2 VERIFIED</span>
+<span class="text-outline-variant font-label-data-sm">|</span>
+<span class="text-label-timecode font-label-timecode text-primary-container">01:35:10:00</span>
+<span class="px-1 py-0.2 bg-surface-container-high rounded text-on-surface text-[10px] font-label-data-sm">59.94p</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg h-full">
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">MCR Switcher</a>
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">2D Stage</a>
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">3D Viewfinder</a>
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-headline-sm flex items-center gap-1.5" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container shadow-[0_0_6px_#00f0ff]"></span>
+<span>PTZ Telemetry &amp; Racks</span>
+</a>
+<a class="text-on-surface-variant font-headline-sm hover:bg-surface-container-high hover:text-primary transition-none py-1" href="#">Shot Rundown</a>
+</nav>
+<!-- Trailing Master Actions & Quick Return -->
+<div class="flex items-center gap-space-sm">
+<!-- Hardware Tally Master State -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-low border border-secondary-container/40 rounded">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+<span class="text-label-tally font-label-tally text-secondary tracking-wider">PTP LOCK 0.000µs</span>
+</div>
+<!-- Prominent Return to Switcher CTA in Header -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-container hover:bg-primary-fixed text-on-primary-fixed font-headline-sm text-[12px] font-bold rounded shadow-[0_0_10px_rgba(0,240,255,0.3)] transition-none active:scale-[0.98]">
+<span class="material-symbols-outlined text-[15px]" data-icon="grid_view">grid_view</span>
+<span>RETURN TO MCR SWITCHER</span>
+</button>
+<!-- Tools/Status Icon Actions -->
+<div class="hidden xl:flex items-center gap-1 text-on-surface-variant pl-1">
+<button class="p-1.5 hover:bg-surface-container-high hover:text-primary rounded" title="Optical Strobe Trigger"><span class="material-symbols-outlined text-secondary" data-icon="flash_on">flash_on</span></button>
+<button class="p-1.5 hover:bg-surface-container-high hover:text-primary rounded" title="Lissajous X-Y Mode"><span class="material-symbols-outlined text-primary-container" data-icon="all_inclusive">all_inclusive</span></button>
+<button class="p-1.5 hover:bg-surface-container-high hover:text-primary rounded" title="FPGA Registers"><span class="material-symbols-outlined" data-icon="memory">memory</span></button>
+</div>
+<div class="w-7 h-7 rounded bg-surface-variant border border-outline-variant flex items-center justify-center text-primary-container text-label-data-sm font-label-data-sm font-bold" title="Lab Master Calibration Profile">
+        CAL
+      </div>
+</div>
+</header>
+<!-- ================================================================= -->
+<!-- SUB-HEADER: GLOBAL TELEMETRY & HARDWARE STRIP                     -->
+<!-- ================================================================= -->
+<div class="w-full bg-surface-container-lowest border-b border-outline-variant px-space-md py-1.5 flex flex-wrap items-center justify-between gap-2 text-label-data-sm font-label-data-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-on-secondary-container text-secondary font-label-tally rounded text-[9px] border border-secondary-container/50 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+          SMPTE ST 2059-2 PHASE COMMITTED
+        </span>
+<span class="text-on-surface font-semibold tracking-wide">PRECISION WAVEFORM SCOPE MASTER [VARIANT 01]</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant">
+<span>GRANDMASTER: <span class="text-on-surface font-bold">Meinberg M1000 GPS</span></span>
+<span>•</span>
+<span>PHASE DEVIATION: <span class="text-secondary font-bold">±0.000µs (ST 2110-20)</span></span>
+<span>•</span>
+<span>SHA-256: <span class="text-primary-container font-mono font-bold">e7a4…9af8</span></span>
+</div>
+</div>
+<!-- Global Scope & Calibrate Action Buttons -->
+<div class="flex items-center gap-1.5">
+<span class="hidden xl:inline text-[9px] text-outline font-mono mr-1">SAMPLING: 250 MS/s · 14-BIT ADC</span>
+<button class="px-2 py-1 bg-surface-container hover:bg-surface-container-high text-secondary text-[10px] rounded border border-secondary-container/40 flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary" data-icon="monitor_heart">monitor_heart</span>
+        PTP HARMONIC DRIFT: ZERO
+      </button>
+<button class="px-2 py-1 bg-surface-container hover:bg-surface-container-high text-primary-container text-[10px] rounded border border-outline-variant flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[13px]" data-icon="sync_saved_locally">sync_saved_locally</span>
+        RE-CALIBRATE CLUSTER (P1)
+      </button>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- MAIN WORKSPACE: 19-INCH RACK CHASSIS (RU 01 - RU 24)               -->
+<!-- ================================================================= -->
+<main class="flex-1 w-full bg-surface-dim p-2 sm:p-3 overflow-y-auto custom-scrollbar space-y-3">
+<div class="max-w-[1920px] mx-auto space-y-3">
+<!-- ============================================================= -->
+<!-- MODULE 1: DENSE HORIZONTAL MULTI-SCOPE RACK [RU 01 - RU 08]    -->
+<!-- 3 Parallel Precision Scopes: Optical RF Strobe, Lissajous,   -->
+<!-- and Brompton Sub-Pixel Scanline Alignment                     -->
+<!-- ============================================================= -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-xl">
+<!-- 19-Inch Rack Header Bar -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-3">
+<div class="flex items-center gap-2.5">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-primary-container font-bold tracking-wider px-1.5 py-0.5 bg-surface-container-lowest rounded border border-outline-variant/60">RU 01-08</span>
+<h2 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="analytics">analytics</span>
+            PRECISION MULTI-CHANNEL HARDWARE SCOPE BAY (LAB CALIBRATOR)
+          </h2>
+</div>
+<!-- Hardware Rocker / Probe status -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2 text-[10px] font-label-data-sm text-outline">
+<span class="flex items-center gap-1"><span class="bnc-port-emerald"></span> BNC CH1-5 ACTIVE</span>
+<span class="flex items-center gap-1"><span class="qsfp-port"></span> QSFP28 100GbE</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[9px] font-label-tally border border-secondary-container/50">COHERENCE: 0.9998</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Triple Scope Horizontal Display Grid -->
+<div class="p-2.5 bg-surface-container-low/40 grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+<!-- SCOPE A: RF Optical Strobe Pulses & Shutter Alignment -->
+<div class="bg-surface-container rounded border border-outline-variant p-2 flex flex-col justify-between space-y-1.5">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container shadow-[0_0_5px_#07f68e]"></span>
+<span class="text-on-surface font-bold">SCOPE A: RF OPTICAL STROBE ALIGNMENT</span>
+</div>
+<span class="text-secondary font-mono font-bold">LOCKED @ 33.20ms</span>
+</div>
+<!-- CRT Waveform Screen -->
+<div class="relative w-full h-44 bg-surface-container-lowest border border-outline-variant/80 rounded overflow-hidden p-1.5 flex flex-col justify-between crt-grid">
+<!-- Shutter Exposure Window Shading -->
+<div class="absolute top-0 bottom-0 left-[54%] right-[22%] bg-secondary-container/10 border-l border-r border-dashed border-secondary-container/40 pointer-events-none"></div>
+<div class="absolute top-1 left-[55%] text-[8px] font-mono text-secondary font-bold">EXPOSURE GATE: 3.12ms</div>
+<!-- Master Detent line at 33.20ms -->
+<div class="absolute top-0 bottom-0 left-[64%] w-px bg-secondary-container shadow-[0_0_8px_#07f68e] z-10"></div>
+<!-- Moving sweep beam -->
+<div class="absolute top-0 bottom-0 w-16 bg-gradient-to-r from-transparent via-primary-container/15 to-transparent animate-sweep pointer-events-none"></div>
+<!-- Top Time markers -->
+<div class="relative z-10 flex justify-between text-[8px] font-mono text-outline border-b border-outline-variant/30 pb-0.5">
+<span>SOF: 0.00ms</span>
+<span>16.6ms</span>
+<span class="text-secondary font-bold">LOCK: 33.20ms</span>
+<span>49.9ms</span>
+</div>
+<!-- SVG Waveforms: Photodiode Traces -->
+<div class="relative z-10 w-full h-24 my-auto">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 90">
+<!-- Base sync pulse line -->
+<line opacity="0.2" stroke="#849495" stroke-dasharray="2 2" stroke-width="1" x1="0" x2="400" y1="70" y2="70"></line>
+<!-- Optical Sensor Pulse Rise Traces (Rise Time 1.08ms) -->
+<path d="M 0,75 L 210,75 C 240,75 245,74 250,30 L 256,12 L 265,75 L 400,75" fill="none" opacity="0.8" stroke="#07f68e" stroke-width="1.6"></path>
+<path d="M 0,75 L 212,75 C 242,75 247,74 251,32 L 257,12 L 266,75 L 400,75" fill="none" opacity="0.6" stroke="#5bffa0" stroke-width="1.2"></path>
+<path d="M 0,75 L 208,75 C 238,75 244,74 249,29 L 255,12 L 264,75 L 400,75" fill="none" opacity="0.6" stroke="#00dbe9" stroke-width="1.2"></path>
+<!-- Wall Strobe Flash Photodiode Trace (Cyan) -->
+<path d="M 0,75 L 235,75 C 248,75 252,70 255,14 L 258,10 L 272,75 L 400,75" fill="none" opacity="0.95" stroke="#00f0ff" stroke-width="1.8"></path>
+<!-- Threshold Trigger level -->
+<line opacity="0.5" stroke="#ffcecc" stroke-dasharray="4 2" stroke-width="1" x1="0" x2="400" y1="28" y2="28"></line>
+<text fill="#ffb4ab" font-family="monospace" font-size="7" x="5" y="25">TRIG LEVEL: +1.85V</text>
+</svg>
+</div>
+<!-- Scope A Footnote -->
+<div class="relative z-10 flex items-center justify-between text-[8px] font-mono text-outline border-t border-outline-variant/30 pt-0.5">
+<span class="text-secondary font-bold">RISE: 1.08ms &lt; 1.12ms</span>
+<span>JITTER: 0.002ms</span>
+<span class="text-primary-container">5/5 PROBES IN GATE</span>
+</div>
+</div>
+<!-- Channel Selector & Control Strip -->
+<div class="flex items-center justify-between text-[9px] font-label-data-sm pt-1 border-t border-outline-variant/40">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-primary-container">CH1-5 COMBINED</span>
+<span>50mV/div</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface text-[9px] font-mono">PEAK DET</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-primary text-[9px] font-mono">CH-ISOLATE</button>
+</div>
+</div>
+</div>
+<!-- SCOPE B: PTP Timecode Phase Slip Lissajous Pattern -->
+<div class="bg-surface-container rounded border border-outline-variant p-2 flex flex-col justify-between space-y-1.5">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_5px_#00f0ff]"></span>
+<span class="text-on-surface font-bold">SCOPE B: PTP PHASE SLIP (LISSAJOUS X-Y)</span>
+</div>
+<span class="text-primary-container font-mono font-bold">PHASE: 0.000°</span>
+</div>
+<!-- CRT Waveform Screen: Lissajous Ring -->
+<div class="relative w-full h-44 bg-surface-container-lowest border border-outline-variant/80 rounded overflow-hidden p-1.5 flex flex-col justify-between crt-grid-dense">
+<!-- Center Crosshairs -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="h-full w-px bg-outline-variant/30"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-24 h-24 rounded-full border border-dashed border-outline-variant/40"></div>
+</div>
+<!-- Lissajous Loop Visualisation -->
+<div class="relative z-10 w-full h-full flex items-center justify-center">
+<svg class="w-36 h-36 overflow-visible" viewbox="0 0 160 160">
+<!-- Ideal circle / zero phase error ellipse -->
+<ellipse cx="80" cy="80" fill="none" opacity="0.3" rx="60" ry="60" stroke="#849495" stroke-dasharray="3 2" stroke-width="1"></ellipse>
+<!-- Co-phased 1:1 Lissajous resonance line indicating zero phase drift -->
+<line opacity="0.2" stroke="#00f0ff" stroke-width="6" x1="25" x2="135" y1="135" y2="25"></line>
+<line opacity="0.95" stroke="#00f0ff" stroke-linecap="round" stroke-width="2" x1="25" x2="135" y1="135" y2="25"></line>
+<!-- High-speed orbital trail reflecting ±0.000µs jitter -->
+<ellipse cx="80" cy="80" fill="none" opacity="0.85" rx="58" ry="4" stroke="#07f68e" stroke-width="1.5" transform="rotate(-45 80 80)"></ellipse>
+<!-- Central lock beacon -->
+<circle cx="80" cy="80" fill="#07f68e" r="2.5"></circle>
+</svg>
+</div>
+<!-- Scope B Footnote -->
+<div class="relative z-10 flex items-center justify-between text-[8px] font-mono text-outline border-t border-outline-variant/30 pt-0.5">
+<span class="text-secondary font-bold">X: ST 2059 PTP (Meinberg)</span>
+<span>•</span>
+<span class="text-primary-container font-bold">Y: GENLOCK 59.94p</span>
+<span>SLIP: 0 ns/hr</span>
+</div>
+</div>
+<!-- Mode / Harmonic Multiplier Controls -->
+<div class="flex items-center justify-between text-[9px] font-label-data-sm pt-1 border-t border-outline-variant/40">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-secondary">RATIO 1:1</span>
+<span>X-Y ORTHOGONAL</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface text-[9px] font-mono">AUTOSCALE</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-primary text-[9px] font-mono">PHASE Δ</button>
+</div>
+</div>
+</div>
+<!-- SCOPE C: Brompton Sub-Pixel Scanline Alignment -->
+<div class="bg-surface-container rounded border border-outline-variant p-2 flex flex-col justify-between space-y-1.5">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-bold">SCOPE C: BROMPTON SUB-PIXEL SCANLINE</span>
+</div>
+<span class="text-secondary font-mono font-bold">RASTER SYNC 100%</span>
+</div>
+<!-- CRT Waveform Screen: Raster Scanline & Rolling Shutter Sweep -->
+<div class="relative w-full h-44 bg-surface-container-lowest border border-outline-variant/80 rounded overflow-hidden p-1.5 flex flex-col justify-between crt-grid">
+<!-- Horizontal scanlines representation -->
+<div class="absolute inset-0 flex flex-col justify-between py-2 px-3 pointer-events-none opacity-25">
+<div class="w-full h-px bg-primary-container"></div>
+<div class="w-full h-px bg-primary-container"></div>
+<div class="w-full h-px bg-primary-container"></div>
+<div class="w-full h-px bg-primary-container"></div>
+<div class="w-full h-px bg-primary-container"></div>
+<div class="w-full h-px bg-primary-container"></div>
+<div class="w-full h-px bg-primary-container"></div>
+</div>
+<!-- Vertical Genlock Blanking Bar -->
+<div class="absolute left-6 top-0 bottom-0 w-4 bg-surface-container-high/60 border-r border-outline-variant/40 flex items-center justify-center">
+<span class="rotate-90 text-[7px] font-mono text-outline tracking-widest whitespace-nowrap">V-BLANK</span>
+</div>
+<!-- Scanline Sweep Ramp Wave -->
+<div class="relative z-10 w-full h-24 my-auto pl-10">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 350 90">
+<!-- Raster active line stepped ramp -->
+<path d="M 0,80 L 70,20 L 71,80 L 140,20 L 141,80 L 210,20 L 211,80 L 280,20 L 281,80 L 350,20" fill="none" opacity="0.35" stroke="#849495" stroke-width="1"></path>
+<!-- Sensor Rolling Shutter Exposure Slit Correlation (Cyan & Green Overlap) -->
+<polygon fill="#00f0ff" opacity="0.15" points="140,20 280,20 281,80 141,80"></polygon>
+<line opacity="0.9" stroke="#00f0ff" stroke-width="2" x1="140" x2="280" y1="20" y2="20"></line>
+<line opacity="0.9" stroke="#07f68e" stroke-width="2" x1="141" x2="281" y1="80" y2="80"></line>
+<!-- Frame Boundary Flag -->
+<line opacity="0.8" stroke="#07f68e" stroke-dasharray="3 3" stroke-width="1.5" x1="210" x2="210" y1="5" y2="85"></line>
+<text fill="#07f68e" font-family="monospace" font-size="8" font-weight="bold" x="215" y="15">PIXEL DELAY: 0.00µs</text>
+</svg>
+</div>
+<!-- Scope C Footnote -->
+<div class="relative z-10 flex items-center justify-between text-[8px] font-mono text-outline border-t border-outline-variant/30 pt-0.5">
+<span class="text-on-surface font-semibold">PANEL REFRESH: 7680Hz</span>
+<span>•</span>
+<span class="text-secondary font-bold">TEARING: 0.00%</span>
+<span class="text-outline">SWAP BARRIER: OK</span>
+</div>
+</div>
+<!-- Sub-Pixel Controls -->
+<div class="flex items-center justify-between text-[9px] font-label-data-sm pt-1 border-t border-outline-variant/40">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-primary-container">SX40 · PRIMARY</span>
+<span>GENLOCK SYNC</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface text-[9px] font-mono">BLANKING</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-secondary text-[9px] font-mono">PHASE FINE</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Scope RU Bracket -->
+<div class="h-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-3">
+<div class="rack-screw"></div>
+<span class="text-[8px] font-mono text-outline">PATCH B-SCOPE / MATRIX BUS SMPTE 2059-2 REAL-TIME DSP</span>
+<div class="rack-screw"></div>
+</div>
+</section>
+<!-- ============================================================= -->
+<!-- MODULE 2: 4-BAY TELEMETRY & HARDWARE CALIBRATION RACK          -->
+<!-- [RU 09 - RU 24]                                               -->
+<!-- ============================================================= -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+<!-- ============================================================= -->
+<!-- BAY 1: PER-CAMERA HARDWARE TELEMETRY & HISTOGRAMS [RU 09-12]  -->
+<!-- ============================================================= -->
+<div class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-lg">
+<!-- Header -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-outline font-bold tracking-wider px-1 bg-surface-container-lowest rounded border border-outline-variant">RU 09-12</span>
+<h2 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide">CAMERA LAB TELEMETRY</h2>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary text-[9px] font-label-tally border border-secondary-container/40">5/5 CALIBRATED</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Bay Body: Per Camera Cards with Real-time Histograms & Detents -->
+<div class="p-2 space-y-2 flex-1 flex flex-col justify-between bg-surface-container-low/40">
+<div class="space-y-2 overflow-y-auto max-h-[580px] custom-scrollbar pr-0.5">
+<!-- CAM 01 Hardware Telemetry Card -->
+<div class="p-2 bg-surface-container rounded border border-secondary-container/40 relative overflow-hidden space-y-1.5">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 bg-on-tertiary text-tertiary font-label-tally text-[9px] rounded font-bold border border-error-container">PGM</span>
+<span class="font-headline-sm text-[12px] font-bold text-on-surface">CAM 01 · COOKE 35</span>
+</div>
+<span class="text-[9px] font-label-tally text-secondary font-bold flex items-center gap-1">
+<span class="bnc-port-emerald scale-75"></span>
+                  LOCK 33.18ms
+                </span>
+</div>
+<!-- Live Jitter Histogram & Rise Curve Display -->
+<div class="grid grid-cols-2 gap-1.5 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/60">
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>JITTER HISTOGRAM</span>
+<span class="text-secondary font-bold">σ 0.002ms</span>
+</div>
+<!-- Micro SVG Histogram Bars -->
+<div class="h-6 w-full flex items-end gap-0.5 pt-1">
+<div class="w-1 bg-outline-variant h-1 rounded-xs"></div>
+<div class="w-1 bg-outline-variant h-2 rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-5 rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-full rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-4 rounded-xs"></div>
+<div class="w-1 bg-outline-variant h-2 rounded-xs"></div>
+<div class="w-1 bg-outline-variant h-0.5 rounded-xs"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>PHOTODIODE RISE</span>
+<span class="text-primary-container font-bold">1.08ms</span>
+</div>
+<!-- Micro Pulse Curve SVG -->
+<svg class="h-6 w-full" viewbox="0 0 100 30">
+<path d="M 0,26 L 45,26 C 55,26 58,5 64,4 L 75,26 L 100,26" fill="none" opacity="0.9" stroke="#00f0ff" stroke-width="1.5"></path>
+<line opacity="0.5" stroke="#07f68e" stroke-dasharray="2 2" stroke-width="1" x1="64" x2="64" y1="0" y2="30"></line>
+</svg>
+</div>
+</div>
+<!-- Frame Offset Detents & Shutter Slider -->
+<div class="space-y-1">
+<div class="flex items-center justify-between text-[9px] font-mono">
+<span class="text-outline">GENLOCK DETENT OFFSET:</span>
+<span class="text-secondary font-bold">-1.488 fr (LATCHED)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 rounded border border-outline-variant/50">
+<span class="text-[9px] text-outline font-mono">SHUTTER</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded overflow-hidden">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[9px] font-mono text-secondary font-bold">180.0°</span>
+<span class="px-1 bg-surface-container-high text-[8px] font-mono text-outline rounded">BNC-1</span>
+</div>
+</div>
+</div>
+<!-- CAM 02 Hardware Telemetry Card -->
+<div class="p-2 bg-surface-container rounded border border-outline-variant relative overflow-hidden space-y-1.5">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 bg-on-secondary-container text-secondary font-label-tally text-[9px] rounded font-bold">PVW</span>
+<span class="font-headline-sm text-[12px] font-bold text-on-surface">CAM 02 · RED KOMODO</span>
+</div>
+<span class="text-[9px] font-label-tally text-secondary font-bold flex items-center gap-1">
+<span class="bnc-port-emerald scale-75"></span>
+                  LOCK 33.20ms
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-1.5 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/60">
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>JITTER HISTOGRAM</span>
+<span class="text-secondary font-bold">σ 0.003ms</span>
+</div>
+<div class="h-6 w-full flex items-end gap-0.5 pt-1">
+<div class="w-1 bg-outline-variant h-0.5 rounded-xs"></div>
+<div class="w-1 bg-outline-variant h-3 rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-full rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-5 rounded-xs"></div>
+<div class="w-1 bg-outline-variant h-1 rounded-xs"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>PHOTODIODE RISE</span>
+<span class="text-primary-container font-bold">1.10ms</span>
+</div>
+<svg class="h-6 w-full" viewbox="0 0 100 30">
+<path d="M 0,26 L 44,26 C 54,26 57,6 63,4 L 74,26 L 100,26" fill="none" opacity="0.9" stroke="#00f0ff" stroke-width="1.5"></path>
+<line opacity="0.5" stroke="#07f68e" stroke-dasharray="2 2" stroke-width="1" x1="63" x2="63" y1="0" y2="30"></line>
+</svg>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-[9px] font-mono">
+<span class="text-outline">GENLOCK DETENT OFFSET:</span>
+<span class="text-secondary font-bold">-1.020 fr (LATCHED)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 rounded border border-outline-variant/50">
+<span class="text-[9px] text-outline font-mono">SHUTTER</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded overflow-hidden">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[9px] font-mono text-secondary font-bold">180.0°</span>
+<span class="px-1 bg-surface-container-high text-[8px] font-mono text-outline rounded">BNC-2</span>
+</div>
+</div>
+</div>
+<!-- CAM 03 Hardware Telemetry Card -->
+<div class="p-2 bg-surface-container rounded border border-outline-variant relative overflow-hidden space-y-1.5">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 bg-surface-container-high text-on-surface-variant font-label-tally text-[9px] rounded font-bold">JIB</span>
+<span class="font-headline-sm text-[12px] font-bold text-on-surface">CAM 03 · ARRI 24MM</span>
+</div>
+<span class="text-[9px] font-label-tally text-secondary font-bold flex items-center gap-1">
+<span class="bnc-port-emerald scale-75"></span>
+                  LOCK 33.16ms
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-1.5 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/60">
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>JITTER HISTOGRAM</span>
+<span class="text-secondary font-bold">σ 0.001ms</span>
+</div>
+<div class="h-6 w-full flex items-end gap-0.5 pt-1">
+<div class="w-1 bg-outline-variant h-1 rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-4 rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-full rounded-xs"></div>
+<div class="w-1 bg-secondary-container h-3 rounded-xs"></div>
+<div class="w-1 bg-outline-variant h-0.5 rounded-xs"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>PHOTODIODE RISE</span>
+<span class="text-primary-container font-bold">1.06ms</span>
+</div>
+<svg class="h-6 w-full" viewbox="0 0 100 30">
+<path d="M 0,26 L 46,26 C 56,26 59,5 65,4 L 76,26 L 100,26" fill="none" opacity="0.9" stroke="#00f0ff" stroke-width="1.5"></path>
+<line opacity="0.5" stroke="#07f68e" stroke-dasharray="2 2" stroke-width="1" x1="65" x2="65" y1="0" y2="30"></line>
+</svg>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-[9px] font-mono">
+<span class="text-outline">GENLOCK DETENT OFFSET:</span>
+<span class="text-secondary font-bold">-0.492 fr (LATCHED)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 rounded border border-outline-variant/50">
+<span class="text-[9px] text-outline font-mono">SHUTTER</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded overflow-hidden">
+<div class="h-full bg-secondary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[9px] font-mono text-secondary font-bold">180.0°</span>
+<span class="px-1 bg-surface-container-high text-[8px] font-mono text-outline rounded">BNC-3</span>
+</div>
+</div>
+</div>
+<!-- CAM 04 PTZ Ingest Module -->
+<div class="p-2 bg-surface-container rounded border border-primary-container/40 relative overflow-hidden space-y-1.5 shadow-[0_0_6px_rgba(0,240,255,0.15)]">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 bg-on-primary-container text-primary-container font-label-tally text-[9px] rounded font-bold">PTZ</span>
+<span class="font-headline-sm text-[12px] font-bold text-on-surface">CAM 04 · CANON PTZ</span>
+</div>
+<span class="text-[9px] font-label-tally text-primary-container font-bold flex items-center gap-1">
+<span class="bnc-port scale-75"></span>
+                  HARMONIZED
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-1.5 bg-surface-container-lowest p-1.5 rounded border border-outline-variant/60">
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>FIFO BUFFER</span>
+<span class="text-primary-container font-bold">25.60ms</span>
+</div>
+<div class="h-6 w-full flex items-end gap-0.5 pt-1">
+<div class="w-1 bg-primary-container/40 h-2 rounded-xs"></div>
+<div class="w-1 bg-primary-container/60 h-4 rounded-xs"></div>
+<div class="w-1 bg-primary-container h-full rounded-xs"></div>
+<div class="w-1 bg-primary-container/60 h-4 rounded-xs"></div>
+<div class="w-1 bg-primary-container/40 h-1 rounded-xs"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between text-[8px] font-mono text-outline mb-0.5">
+<span>PHOTODIODE RISE</span>
+<span class="text-primary-container font-bold">1.11ms</span>
+</div>
+<svg class="h-6 w-full" viewbox="0 0 100 30">
+<path d="M 0,26 L 43,26 C 53,26 56,6 62,4 L 73,26 L 100,26" fill="none" opacity="0.9" stroke="#00f0ff" stroke-width="1.5"></path>
+<line opacity="0.5" stroke="#00f0ff" stroke-dasharray="2 2" stroke-width="1" x1="62" x2="62" y1="0" y2="30"></line>
+</svg>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-[9px] font-mono">
+<span class="text-outline">GENLOCK DETENT OFFSET:</span>
+<span class="text-primary-container font-bold">0.000 fr (LOCKED)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 rounded border border-outline-variant/50">
+<span class="text-[9px] text-outline font-mono">SHUTTER</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded overflow-hidden">
+<div class="h-full bg-primary-container rounded" style="width: 100%;"></div>
+</div>
+<span class="text-[9px] font-mono text-primary-container font-bold">180.0°</span>
+<span class="px-1 bg-surface-container-high text-[8px] font-mono text-primary rounded">BNC-4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tactical Optical Flash Trigger Sub-Panel -->
+<div class="p-2 bg-surface-container-lowest rounded border border-outline-variant space-y-1.5">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm text-outline">
+<span>OPTICAL SENSOR PULSER</span>
+<span class="text-secondary font-bold">LAB READY</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary-container" data-icon="flash_on">flash_on</span>
+                FIRE STROBE
+              </button>
+<button class="py-1 px-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary" data-icon="tune">tune</span>
+                TRIM DETENTS
+              </button>
+</div>
+</div>
+</div>
+<!-- Bottom Screw Strip -->
+<div class="h-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-2">
+<div class="rack-screw"></div>
+<span class="text-[8px] font-mono text-outline">PATCH B-01 / 75Ω BNC INPUTS</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- BAY 2: nDISPLAY CLUSTER & LED PROCESSOR LAB [RU 13-16]        -->
+<!-- ============================================================= -->
+<div class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-lg">
+<!-- Header -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-outline font-bold tracking-wider px-1 bg-surface-container-lowest rounded border border-outline-variant">RU 13-16</span>
+<h2 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide">BROMPTON &amp; nDISPLAY</h2>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-primary-container text-[9px] font-label-tally border border-primary-container/40">GENLOCK: 100%</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Bay Body -->
+<div class="p-2 space-y-2.5 flex-1 flex flex-col justify-between bg-surface-container-low/40">
+<div class="space-y-2">
+<!-- Brompton SX40 Master Processor Unit -->
+<div class="p-2.5 bg-surface-container rounded border border-primary-container/30 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shadow-[0_0_6px_#07f68e]"></span>
+<span class="font-headline-sm text-[12px] font-bold text-on-surface uppercase tracking-wide">BROMPTON SX40 (PRIMARY)</span>
+</div>
+<span class="px-1.5 py-0.5 bg-on-secondary-container text-secondary text-[9px] font-label-tally font-bold rounded">GENLOCKED</span>
+</div>
+<!-- Processor Metrics Grid -->
+<div class="grid grid-cols-2 gap-1.5 bg-surface-container-lowest p-2 rounded border border-outline-variant/60 font-label-data-sm text-[10px]">
+<div>
+<span class="text-outline block">FRAME RATE REF</span>
+<span class="text-primary-container font-bold">59.94 Hz (PTP Lock)</span>
+</div>
+<div>
+<span class="text-outline block">GENLOCK PHASE JITTER</span>
+<span class="text-secondary font-bold">&lt; 0.003 ms</span>
+</div>
+<div>
+<span class="text-outline block">OPTICAL FLASH DELAY</span>
+<span class="text-on-surface font-bold">1.12 ms</span>
+</div>
+<div>
+<span class="text-outline block">EXPOSURE WINDOW</span>
+<span class="text-secondary font-bold">+3.12 ms (SAFE)</span>
+</div>
+</div>
+<!-- Hardware Toggle Switches Simulation -->
+<div class="flex items-center justify-between text-[10px] font-label-data-sm pt-1 bg-surface-container-lowest/50 p-1.5 rounded border border-outline-variant/30">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                  Low Latency Interlock:
+                </span>
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.2 bg-surface-container-high text-secondary rounded font-mono font-bold text-[9px]">ACTIVE</span>
+<span class="px-1.5 py-0.2 bg-surface-container text-outline rounded font-mono text-[8px]">1-FRAME</span>
+</div>
+</div>
+</div>
+<!-- Brompton SX40 Backup / Hot Standby -->
+<div class="p-2 bg-surface-container rounded border border-outline-variant space-y-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-headline-sm text-[11px] font-bold text-on-surface uppercase">BROMPTON SX40 (HOT-STANDBY)</span>
+</div>
+<span class="text-[9px] font-label-tally text-secondary font-bold">PATH B MIRRORED</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-label-data-sm text-outline">
+<span>Matrix Sync Offset: <span class="text-on-surface font-mono">0.000ms</span></span>
+<span>Signal Status: <span class="text-secondary font-bold">ARMED</span></span>
+</div>
+</div>
+<!-- UE 5.4 nDisplay Cluster Node Stack -->
+<div class="p-2.5 bg-surface-container rounded border border-outline-variant space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="dns">dns</span>
+<span class="font-headline-sm text-[12px] font-bold text-on-surface uppercase">nDISPLAY CLUSTER NODES</span>
+</div>
+<span class="text-[9px] font-label-tally text-secondary font-bold">SWAP: 0 JITTER</span>
+</div>
+<!-- Render Node Strip Matrix -->
+<div class="space-y-1 font-label-data-sm text-[10px]">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded border border-outline-variant/40">
+<span class="text-on-surface">NODE-01 (WALL LEFT)</span>
+<span class="text-primary-container font-mono">26.80ms</span>
+<span class="text-secondary font-bold">LOCKED</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded border border-outline-variant/40">
+<span class="text-on-surface">NODE-02 (WALL CENTER)</span>
+<span class="text-primary-container font-mono">26.80ms</span>
+<span class="text-secondary font-bold">LOCKED</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded border border-outline-variant/40">
+<span class="text-on-surface">NODE-03 (WALL RIGHT)</span>
+<span class="text-primary-container font-mono">26.80ms</span>
+<span class="text-secondary font-bold">LOCKED</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded border border-outline-variant/40">
+<span class="text-on-surface">NODE-04 (CEILING FLIGHT)</span>
+<span class="text-primary-container font-mono">26.80ms</span>
+<span class="text-secondary font-bold">LOCKED</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hardware Interlock Action -->
+<div class="p-2 bg-surface-container-lowest rounded border border-outline-variant space-y-1.5">
+<button class="w-full py-1.5 px-2 bg-surface-container-high hover:bg-surface-bright text-primary text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant flex items-center justify-center gap-1.5 transition-none">
+<span class="material-symbols-outlined text-[14px]" data-icon="lock_reset">lock_reset</span>
+                SYNCHRONIZE CLUSTER SWAP BARRIER
+              </button>
+</div>
+</div>
+<!-- Bottom Screw Strip -->
+<div class="h-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-2">
+<div class="rack-screw"></div>
+<span class="text-[8px] font-mono text-outline">PATCH B-02 / DUAL QSFP28 100G OPTICAL</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- BAY 3: PTP PHASE OSCILLOSCOPE & JITTER MATRIX [RU 17-20]     -->
+<!-- ============================================================= -->
+<div class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-lg">
+<!-- Header -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-outline font-bold tracking-wider px-1 bg-surface-container-lowest rounded border border-outline-variant">RU 17-20</span>
+<h2 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide">PHASE CONVERGENCE LAB</h2>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary text-[9px] font-label-tally border border-secondary-container/40">SETTLED</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Bay Body -->
+<div class="p-2 space-y-2 flex-1 flex flex-col justify-between bg-surface-container-low/40">
+<div class="space-y-2">
+<!-- Detail Co-Phase Convergence Card -->
+<div class="bg-surface-container rounded border border-outline-variant p-2 space-y-1.5">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm">
+<span class="text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[14px]" data-icon="graphic_eq">graphic_eq</span>
+                  CO-PHASE CONVERGENCE
+                </span>
+<span class="text-primary-container font-mono font-bold">COHERENCE: 0.9998</span>
+</div>
+<!-- Mini Oscilloscope Waveform -->
+<div class="relative w-full h-32 bg-surface-container-lowest border border-outline-variant rounded overflow-hidden p-1.5 flex flex-col justify-between crt-grid">
+<!-- Master Detent line at 33.20ms -->
+<div class="absolute top-0 bottom-0 left-[64%] w-px bg-secondary-container shadow-[0_0_8px_#07f68e] z-10">
+<div class="absolute top-1 -left-10 px-1 py-0.2 bg-secondary-container text-surface-container-lowest text-[8px] font-label-data-sm font-bold rounded">
+                    33.20ms
+                  </div>
+</div>
+<!-- Sweeping pulse glow -->
+<div class="absolute top-0 bottom-0 w-16 bg-gradient-to-r from-transparent via-primary-container/10 to-transparent animate-sweep pointer-events-none"></div>
+<div class="relative z-10 flex justify-between text-[8px] font-mono text-outline border-b border-outline-variant/30 pb-0.5">
+<span>0ms</span>
+<span>16.6ms</span>
+<span class="text-secondary font-bold">33.20ms</span>
+<span>41.5ms</span>
+</div>
+<!-- Waveform SVG -->
+<div class="relative z-10 w-full h-16 my-auto">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 70">
+<path d="M0,50 L160,50 C190,50 215,48 235,18 L256,6 L265,50 L400,50" fill="none" opacity="0.8" stroke="#07f68e" stroke-width="1.5"></path>
+<path d="M0,50 L170,50 C200,50 220,49 240,17 L256,6 L265,50 L400,50" fill="none" opacity="0.7" stroke="#5bffa0" stroke-width="1.2"></path>
+<path d="M0,50 L175,50 C205,50 225,48 245,15 L256,6 L265,50 L400,50" fill="none" opacity="0.7" stroke="#00e382" stroke-width="1.2"></path>
+<path d="M0,50 L150,50 C190,50 215,48 238,16 L256,6 L265,50 L400,50" fill="none" opacity="0.95" stroke="#00f0ff" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[8px] font-mono text-outline border-t border-outline-variant/30 pt-0.5">
+<span class="text-secondary font-bold">5 RIGS PEAKED</span>
+<span>JITTER: 0.02ms</span>
+<span>MARGIN: +3.12ms</span>
+</div>
+</div>
+</div>
+<!-- Jitter Tolerance Matrix Table -->
+<div class="bg-surface-container rounded border border-outline-variant p-2 space-y-1">
+<div class="text-[10px] font-headline-sm uppercase text-outline tracking-wider mb-1">
+                  JITTER TOLERANCE MATRIX
+                </div>
+<table class="w-full text-left font-label-data-sm text-[10px]">
+<thead>
+<tr class="border-b border-outline-variant/50 text-outline text-[9px]">
+<th class="pb-1 font-normal">CHANNEL</th>
+<th class="pb-1 font-normal">ACTUAL</th>
+<th class="pb-1 font-normal">LIMIT</th>
+<th class="pb-1 font-normal text-right">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr>
+<td class="py-1 text-on-surface">CAM 01 (Cooke)</td>
+<td class="py-1 text-primary-container font-mono">0.00ms</td>
+<td class="py-1 text-on-surface-variant">±0.20ms</td>
+<td class="py-1 text-right text-secondary font-bold">OK</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface">CAM 02 (RED)</td>
+<td class="py-1 text-primary-container font-mono">0.01ms</td>
+<td class="py-1 text-on-surface-variant">±0.20ms</td>
+<td class="py-1 text-right text-secondary font-bold">OK</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface">CAM 03 (ARRI)</td>
+<td class="py-1 text-primary-container font-mono">0.00ms</td>
+<td class="py-1 text-on-surface-variant">±0.20ms</td>
+<td class="py-1 text-right text-secondary font-bold">OK</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface">CAM 04 (Canon PTZ)</td>
+<td class="py-1 text-primary-container font-mono">0.02ms</td>
+<td class="py-1 text-on-surface-variant">±0.20ms</td>
+<td class="py-1 text-right text-secondary font-bold">OK</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface">CAM 05 (FX9)</td>
+<td class="py-1 text-primary-container font-mono">0.00ms</td>
+<td class="py-1 text-on-surface-variant">±0.20ms</td>
+<td class="py-1 text-right text-secondary font-bold">OK</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Probe Controls -->
+<div class="p-2 bg-surface-container-lowest rounded border border-outline-variant space-y-1.5">
+<div class="flex items-center justify-between text-[10px] font-label-data-sm text-outline">
+<span>DSP PROBE SAMPLING</span>
+<span class="text-primary-container font-mono font-bold">100k S/s</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="auto_videocam">auto_videocam</span>
+                HOLD TRACE
+              </button>
+<button class="py-1 px-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="download">download</span>
+                DUMP CSV
+              </button>
+</div>
+</div>
+</div>
+<!-- Bottom Screw Strip -->
+<div class="h-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-2">
+<div class="rack-screw"></div>
+<span class="text-[8px] font-mono text-outline">PATCH B-03 / DSP CALIBRATOR FPGA</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- ============================================================= -->
+<!-- BAY 4: CRYPTOGRAPHIC REGISTER COMMIT & HARDWARE DRAWER       -->
+<!-- [RU 21-24]                                                    -->
+<!-- ============================================================= -->
+<div class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded overflow-hidden shadow-lg">
+<!-- Header -->
+<div class="h-9 bg-surface-container-high border-b border-outline-variant flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<div class="rack-screw"></div>
+<span class="text-label-tally text-[10px] text-outline font-bold tracking-wider px-1 bg-surface-container-lowest rounded border border-outline-variant">RU 21-24</span>
+<h2 class="text-headline-sm text-[13px] uppercase font-bold text-on-surface tracking-wide">CRYPTO REGISTER DRAWER</h2>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary text-[9px] font-label-tally border border-secondary-container/40">COMMITTED</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+<!-- Bay Body -->
+<div class="p-2 space-y-2.5 flex-1 flex flex-col justify-between bg-surface-container-low/40">
+<div class="space-y-2">
+<!-- Cryptographic Hardware Lock & Return Drawer Card -->
+<div class="p-2.5 bg-surface-container rounded border border-primary-container/40 space-y-2 shadow-[0_0_10px_rgba(0,240,255,0.15)] relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="verified_user">verified_user</span>
+<span class="text-label-tally text-primary-container font-bold text-[10px] tracking-wider uppercase">REGISTERS VALIDATED</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse shadow-[0_0_6px_#07f68e]"></span>
+</div>
+<p class="text-[11px] font-body-sm text-on-surface-variant leading-tight">
+                FPGA hardware registers cryptographically signed. Zero-frame phase drift validated across all 5 camera rigs and LED volume.
+              </p>
+<!-- Prominent Return to Switcher Button -->
+<button class="w-full py-2.5 px-space-md bg-primary-container hover:bg-primary-fixed text-on-primary-fixed font-headline-sm text-headline-sm rounded font-bold shadow-[0_0_12px_rgba(0,240,255,0.35)] transition-none flex items-center justify-center gap-2 active:scale-[0.99]">
+<span class="material-symbols-outlined text-[18px]" data-icon="grid_view">grid_view</span>
+                RETURN TO LIVE MCR SWITCHER
+              </button>
+<button class="w-full py-1.5 px-2 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant transition-none flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary" data-icon="verified">verified</span>
+                DOWNLOAD SIGNED CERTIFICATE (.PDF)
+              </button>
+</div>
+<!-- Network Telemetry Box -->
+<div class="bg-surface-container rounded border border-outline-variant p-2 space-y-1.5 font-label-data-sm text-[10px]">
+<div class="text-[10px] font-headline-sm uppercase text-outline tracking-wider flex items-center justify-between">
+<span>NETWORK INFRASTRUCTURE</span>
+<span class="text-[8px] font-mono text-secondary">ST 2110-20</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant/40">
+<span class="text-on-surface-variant">ST 2110-20 Video Margin</span>
+<span class="text-secondary font-bold font-mono">+42μs (PASS)</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant/40">
+<span class="text-on-surface-variant">PTP Phase Offset</span>
+<span class="text-secondary font-bold font-mono">+0.000μs</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant/40">
+<span class="text-on-surface-variant">StarTracker Constellation</span>
+<span class="text-primary-container font-bold font-mono">42/42 Stars</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant/40">
+<span class="text-on-surface-variant">Register SHA-256 Hash</span>
+<span class="text-primary-container font-mono font-bold">0x9AF84C12...E7A4</span>
+</div>
+</div>
+<!-- Live FPGA Write Log Terminal -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-2 font-mono text-[9px] space-y-1">
+<div class="flex items-center justify-between text-outline border-b border-outline-variant/40 pb-1 font-label-data-sm">
+<span>FPGA REGISTER LATCH LOG</span>
+<span class="text-secondary">COMMITTED</span>
+</div>
+<div class="text-on-surface-variant truncate"><span class="text-outline">01:35:08.112</span> [FPGA] REG 0x8842: 33.20ms</div>
+<div class="text-on-surface-variant truncate"><span class="text-outline">01:35:08.140</span> [MoSys] Offsets latched ACK</div>
+<div class="text-on-surface-variant truncate"><span class="text-outline">01:35:08.188</span> [Brompton] SX40 Genlock sync locked</div>
+<div class="text-on-surface-variant truncate"><span class="text-outline">01:35:08.204</span> [UE5.4] SwapBarrier jitter: 0ns</div>
+<div class="text-secondary truncate"><span class="text-outline">01:35:08.210</span> [SYSTEM] 5/5 RIGS COMMITTED</div>
+</div>
+</div>
+<!-- Redundant Path Action -->
+<div class="p-2 bg-surface-container-lowest rounded border border-outline-variant space-y-1.5">
+<button class="w-full py-1.5 px-2 bg-surface-container-high hover:bg-surface-bright text-on-surface text-[10px] font-label-data-sm font-semibold rounded border border-outline-variant transition-none flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-secondary" data-icon="settings_backup_restore">settings_backup_restore</span>
+                PUSH TO REDUNDANT RACK (PATH B)
+              </button>
+</div>
+</div>
+<!-- Bottom Screw Strip -->
+<div class="h-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between px-2">
+<div class="rack-screw"></div>
+<span class="text-[8px] font-mono text-outline">PATCH B-04 / CRYPTO SFP28 DRAWER</span>
+<div class="rack-screw"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- ================================================================= -->
+<!-- MASTER BOTTOM FOOTER BAR                                          -->
+<!-- ================================================================= -->
+<footer class="h-8 bg-surface-container-lowest border-t border-outline-variant px-space-md flex items-center justify-between text-label-data-sm font-label-data-sm text-on-surface-variant z-40">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-semibold">ST 2110-20 Clean Sync:</span>
+<span class="text-secondary font-bold">NOMINAL</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="hidden sm:flex items-center gap-1">
+<span class="text-outline">Meinberg M1000 IP:</span>
+<span class="text-on-surface">192.168.100.1</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">PTP Phase Drift:</span>
+<span class="text-secondary font-bold">0.000µs (±8ns)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="hidden md:flex items-center gap-1">
+<span class="text-outline">Scope Architecture:</span>
+<span class="text-primary-container font-semibold">TRIPLE REAL-TIME LAB CALIBRATOR</span>
+</div>
+<span class="text-outline-variant hidden md:inline">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Chassis:</span>
+<span class="text-on-surface">RU 01-24 MODULAR</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1">
+<span class="text-outline">Validation:</span>
+<span class="text-secondary font-bold">SHA-256 SIGNED</span>
+</div>
+</div>
+</footer>
+</body></html>
